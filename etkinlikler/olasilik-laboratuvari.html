@@ -260,10 +260,13 @@
                                 <p class="text-xs text-slate-500">Olası Durumlar: <strong>{Yazı, Tura}</strong> (2 eş olasılıklı durum)</p>
                             </div>
                         </div>
-                        <span class="text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 px-3 py-1.5 rounded-xl">
+                        <span id="coinTheoryBadge" class="hidden text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 px-3 py-1.5 rounded-xl">
                             Teorik Olasılık: 1/2 (%50)
                         </span>
                     </div>
+
+                    <!-- Tahmin Kilidi -->
+                    <div id="coinPrediction" class="mt-3 rounded-2xl border-2 border-dashed border-amber-300 bg-amber-50/60 text-amber-900 p-3 text-sm" aria-live="polite"></div>
 
                     <!-- 3B Para Sahnesi -->
                     <div class="py-4 flex flex-col items-center justify-center bg-gradient-to-b from-amber-50/50 to-slate-50 rounded-2xl border border-slate-100 relative overflow-hidden">
@@ -336,7 +339,7 @@
                                 </div>
                                 <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden relative">
                                     <!-- %50 Teorik Çizgi -->
-                                    <div class="absolute left-1/2 top-0 bottom-0 w-0.5 bg-slate-400/60 z-10" title="Teorik Olasılık (%50)"></div>
+                                    <div id="coinTheoryLineHeads" class="hidden absolute left-1/2 top-0 bottom-0 w-0.5 bg-slate-400/60 z-10" title="Teorik Olasılık (%50)"></div>
                                     <div id="headsBar" class="bg-gradient-to-r from-amber-400 to-amber-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
                                 </div>
                             </div>
@@ -354,7 +357,7 @@
                                     </div>
                                 </div>
                                 <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden relative">
-                                    <div class="absolute left-1/2 top-0 bottom-0 w-0.5 bg-slate-400/60 z-10" title="Teorik Olasılık (%50)"></div>
+                                    <div id="coinTheoryLineTails" class="hidden absolute left-1/2 top-0 bottom-0 w-0.5 bg-slate-400/60 z-10" title="Teorik Olasılık (%50)"></div>
                                     <div id="tailsBar" class="bg-gradient-to-r from-orange-400 to-orange-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
                                 </div>
                             </div>
@@ -387,10 +390,13 @@
                                 <p class="text-xs text-slate-500">Olası Durumlar: <strong>{1, 2, 3, 4, 5, 6}</strong> (6 eş olasılıklı durum)</p>
                             </div>
                         </div>
-                        <span class="text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 px-3 py-1.5 rounded-xl">
+                        <span id="diceTheoryBadge" class="hidden text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 px-3 py-1.5 rounded-xl">
                             Teorik Olasılık: 1/6 (%16,7)
                         </span>
                     </div>
+
+                    <!-- Tahmin Kilidi -->
+                    <div id="dicePrediction" class="mt-3 rounded-2xl border-2 border-dashed border-indigo-300 bg-indigo-50/60 text-indigo-900 p-3 text-sm" aria-live="polite"></div>
 
                     <!-- 3B Zar Sahnesi -->
                     <div class="py-4 flex flex-col items-center justify-center bg-gradient-to-b from-indigo-50/50 to-slate-50 rounded-2xl border border-slate-100 relative overflow-hidden">
@@ -529,7 +535,7 @@
                 <div class="text-xs font-bold uppercase text-emerald-600 mb-1">Kavram 3</div>
                 <h4 class="font-bold text-slate-800 mb-1">Teorik Olasılık</h4>
                 <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    Deney yapılmadan önce tüm çıktılar eş olasılıklı olduğunda beklenen olasılıktır. Parada her yüz için <strong>1/2 (%50)</strong>, zarda her yüz için <strong>1/6 (%16,7)</strong>'dir.
+                    Deney yapılmadan önce tüm çıktılar eş olasılıklı olduğunda beklenen olasılıktır. <span id="theoryConceptValues" class="hidden">Parada her yüz için <strong>1/2 (%50)</strong>, zarda her yüz için <strong>1/6 (%16,7)</strong>'dir.</span><span id="theoryConceptLocked">Değerler, tahminini yazıp ilk deneyi yaptıktan sonra burada açılır.</span>
                 </p>
             </div>
         </section>
@@ -539,6 +545,46 @@
         // ================= DURUM DEĞİŞKENLERİ =================
         let soundEnabled = false;
         let probabilityEpoch=0,probabilityAcceptResult=()=>true;
+
+        // ================= TAHMİN KİLİDİ =================
+        // Öğrenci tahminini yazmadan atış yapılamaz; teorik olasılık ilk örneklemden (para 10, zar 12 atış) sonra açılır.
+        const PREDICTION_N={coin:10,dice:12};
+        let predictions={coin:null,dice:null},firstSample={coin:null,dice:null};
+        function predictionQuestion(kind){return kind==='coin'?'Parayı 10 kez atarsan kaç kez YAZI gelir?':'Zarı 12 kez atarsan kaç kez 1 gelir?'}
+        function renderPrediction(kind){
+            const box=document.getElementById(kind+'Prediction');if(!box)return;
+            const n=PREDICTION_N[kind],p=predictions[kind],f=firstSample[kind];
+            if(p===null){box.innerHTML=`<div class="font-bold mb-1">1. ADIM · Önce tahmin et</div><label for="${kind}PredictionInput">${predictionQuestion(kind)}</label><div class="flex gap-2 mt-2"><input id="${kind}PredictionInput" inputmode="numeric" autocomplete="off" aria-label="Tahminin" placeholder="0–${n}" class="w-24 rounded-xl border border-slate-300 px-3 py-2 text-slate-800"><button id="${kind}PredictionLock" onclick="lockPredictionFromInput('${kind}')" class="rounded-xl bg-slate-800 text-white font-bold px-4 py-2">Tahminimi kilitle</button></div><p id="${kind}PredictionError" class="mt-1 text-rose-700 font-semibold"></p>`;}
+            else if(f===null){box.innerHTML=`<div class="font-bold">🔒 Tahminin: ${n} atışta ${p} ${kind==='coin'?'YAZI':'kez 1'}</div><div>Şimdi dene. İlk ${n} atıştan sonra tahminini sonuçla karşılaştıracağız.</div>`;}
+            else{const model=kind==='coin'?'5 (10 × 1/2)':'2 (12 × 1/6)';box.innerHTML=`<div class="font-bold mb-1">Tahmin ve deney yan yana</div><div>Tahminin: <strong>${p}</strong> · İlk ${n} atışta gelen: <strong>${f}</strong> · Model beklentisi: <strong>${model}</strong></div><div class="mt-1">Neden aynı çıkmadı? Atmaya devam et: atış sayısı arttıkça oran nereye yaklaşıyor?</div>`;}
+            syncThrowButtons();
+        }
+        function syncThrowButtons(){
+            for(const kind of ['coin','dice']){const btn=document.getElementById(kind==='coin'?'btnFlipCoin':'btnRollDice');if(btn&&!(kind==='coin'?isCoinFlipping:isDiceRolling))btn.disabled=predictions[kind]===null}
+        }
+        function showTheory(){
+            const coin=firstSample.coin!==null,dice=firstSample.dice!==null;
+            const set=(id,on)=>{const el=document.getElementById(id);if(el)el.classList[on?'remove':'add']('hidden')};
+            set('coinTheoryBadge',coin);set('coinTheoryLineHeads',coin);set('coinTheoryLineTails',coin);set('diceTheoryBadge',dice);
+            set('theoryConceptValues',coin||dice);set('theoryConceptLocked',!(coin||dice));
+        }
+        function lockPrediction(kind,value){
+            if(!(kind in PREDICTION_N)||!Number.isInteger(value)||value<0||value>PREDICTION_N[kind])return false;
+            predictions[kind]=value;renderPrediction(kind);return true;
+        }
+        function lockPredictionFromInput(kind){
+            const raw=(document.getElementById(kind+'PredictionInput').value||'').trim(),n=PREDICTION_N[kind];
+            if(!/^\d+$/.test(raw)||!lockPrediction(kind,Number(raw))){document.getElementById(kind+'PredictionError').textContent=`0 ile ${n} arasında bir tam sayı yaz.`;return}
+            const btn=document.getElementById(kind==='coin'?'btnFlipCoin':'btnRollDice');if(btn)btn.focus();
+        }
+        function needsPrediction(kind){
+            if(predictions[kind]!==null)return false;
+            const err=document.getElementById(kind+'PredictionError');if(err)err.textContent='Atmadan önce tahminini yazıp kilitle.';
+            const input=document.getElementById(kind+'PredictionInput');if(input)input.focus();
+            return true;
+        }
+        function resetPrediction(kind){predictions[kind]=null;firstSample[kind]=null;renderPrediction(kind);showTheory();syncThrowButtons()}
+        function noteSample(kind,count,total){if(firstSample[kind]===null&&total===PREDICTION_N[kind]){firstSample[kind]=count;renderPrediction(kind);showTheory()}}
         let audioCtx = null;
 
         // Madeni Para Verileri
@@ -713,7 +759,7 @@
 
         // ================= MADENİ PARA ATMA FONKSİYONU =================
         function flipCoin() {
-            if (isCoinFlipping) return;
+            if (isCoinFlipping || needsPrediction('coin')) return;
             isCoinFlipping = true;
 
             const coinEl = document.getElementById('coinElement');
@@ -783,10 +829,11 @@
             coinStats.history.unshift(result);
             if (coinStats.history.length > 12) coinStats.history.pop();
             updateCoinUI();
+            noteSample('coin',coinStats.heads,coinStats.total);
         }
 
         function simulateMultipleCoins(count) {
-            if (isCoinFlipping) return;
+            if (isCoinFlipping || needsPrediction('coin')) return;
             playCoinSound('land');
             let lastRes = 'YAZI';
             for (let i = 0; i < count; i++) {
@@ -835,7 +882,8 @@
             updateCoinUI();
             const badge = document.getElementById('coinResultBadge');
             badge.className = 'px-5 py-1.5 rounded-full text-sm font-bold bg-slate-200 text-slate-700';
-            badge.textContent = 'Veriler sıfırlandı. Parayı at!';
+            badge.textContent = 'Veriler sıfırlandı. Önce tahminini yaz, sonra parayı at!';
+            resetPrediction('coin');
         }
 
         // ================= ZAR ATMA FONKSİYONU =================
@@ -868,7 +916,7 @@
         }
 
         function rollDice() {
-            if (isDiceRolling) return;
+            if (isDiceRolling || needsPrediction('dice')) return;
             isDiceRolling = true;
 
             const diceEl = document.getElementById('diceElement');
@@ -938,10 +986,11 @@
             diceStats.history.unshift(num);
             if (diceStats.history.length > 14) diceStats.history.pop();
             updateDiceUI();
+            noteSample('dice',diceStats.counts[1],diceStats.total);
         }
 
         function simulateMultipleDice(count) {
-            if (isDiceRolling) return;
+            if (isDiceRolling || needsPrediction('dice')) return;
             playDiceSound('land');
             let lastNum = 1;
             for (let i = 0; i < count; i++) {
@@ -991,7 +1040,8 @@
             }
             const badge = document.getElementById('diceResultBadge');
             badge.className = 'px-5 py-1.5 rounded-full text-sm font-bold bg-slate-200 text-slate-700';
-            badge.textContent = 'Veriler sıfırlandı. Zarı at!';
+            badge.textContent = 'Veriler sıfırlandı. Önce tahminini yaz, sonra zarı at!';
+            resetPrediction('dice');
         }
 
         // ================= İKİSİNİ BİRLİKTE AT VE GENEL SIFIRLAMA =================
@@ -1010,6 +1060,9 @@
             initDiceStatsGrid();
             updateCoinUI();
             updateDiceUI();
+            renderPrediction('coin');
+            renderPrediction('dice');
+            showTheory();
         };
     </script>
 <script src="../features/rollout/probability-entry.js?v=20261023-y18"></script></body>
