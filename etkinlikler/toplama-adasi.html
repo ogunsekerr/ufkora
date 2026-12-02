@@ -166,7 +166,7 @@
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-4 border-b-2 border-slate-100">
                 <div>
                     <h2 class="text-2xl font-bold text-blue-900 flex items-center gap-2">
-                        <i class="fa-solid fa-cubes text-blue-500"></i> Eldeli Toplama ve Basamak Atölyesi
+                        <i class="fa-solid fa-cubes text-blue-500"></i> Toplama ve Basamak Atölyesi
                     </h2>
                     <p class="text-slate-600 text-sm sm:text-base mt-1">Sağdaki <strong>Birler Basamağından</strong> başlayarak rakamları topla! Elde varsa üstteki yuvarlak kutucuğa yazmayı unutma.</p>
                 </div>
@@ -736,7 +736,7 @@
             if (allCorrect) {
                 playSuccessSound();
                 act1Solved=true;addGlobalScore(25);
-                fbText.innerHTML = `<span class="text-emerald-700 font-extrabold">🌟 Harika İş Çıkardın!</span> ${act1Data.n1} + ${act1Data.n2} = <strong>${act1Data.sum}</strong>. Eldeleri ve basamakları kusursuz topladın! (+25 Puan)`;
+                fbText.innerHTML = `<span class="text-emerald-700 font-extrabold">🌟 Harika İş Çıkardın!</span> ${act1Data.n1} + ${act1Data.n2} = <strong>${act1Data.sum}</strong>. ${act1Data.carries.some(Boolean)?'Eldeleri ve basamakları':'Basamakları'} kusursuz topladın! (+25 Puan)`;
             } else {
                 playErrorSound();
                 fbText.innerHTML = `<span class="text-rose-600 font-extrabold">Dikkat!</span> Kırmızı işaretli basamakları ve üstteki <strong>Elde</strong> kutucuklarını tekrar kontrol et.`;
@@ -990,7 +990,7 @@
                 fb.innerHTML = `<span class="text-emerald-700 font-extrabold">🕵️‍♂️ Süper Dedektif!</span> Tüm gizli rakamları doğru buldun (${act3State.n1} + ${act3State.n2} = ${act3State.sum}). +30 Puan kazandın!`;
             } else {
                 playErrorSound();
-                fb.innerHTML = `<span class="text-rose-600 font-extrabold">Bazı rakamlar hatalı!</span> Eldeli toplama kurallarına dikkat ederek tekrar dene.`;
+                fb.innerHTML = `<span class="text-rose-600 font-extrabold">Bazı rakamlar hatalı!</span> Basamak değerlerine ve eldelere dikkat ederek tekrar dene.`;
             }
         }
 
