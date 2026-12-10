@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Nunito+Sans:wght@400;700;800&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/ufkora-favicon.png"><style>/*
+VOICE: oyun salonu değil, bir okul atölyesinin tezgâhı: sakin kabuk, canlı sahne.
+IDEA: her oyun kendi dünyasının kil maketi; kabuk Ufkora'nın ortak çerçevesi.
+PICTURE: sahne (canvas) ilk ekranın yarısından fazlası; yan panel kontrol ve pano.
+COLOUR and TYPE: mat kil zemin, beş Ufkora rengi; Bricolage Grotesque / Nunito Sans / Outfit (proje tasarım sistemi).
+LAYOUT: üstte ince kabuk, ortada sahne + yan panel, altta sayı cümlesi şeridi; 760px altında üst üste.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ECE8E1,#1C1F25);--card:light-dark(#F8F6F2,#272B33);--ink:light-dark(#22252B,#ECE9E3);--mute:light-dark(#5E636B,#A9ADB4);
+--line:light-dark(#D9D3CA,#3A3F49);--mavi:#3D7BE0;--sari:#F2B92A;--yesil:#3FA968;--mor:#8A5CD1;--kirmizi:#E0564B;--acc:var(--mavi);
+--sh:0 1px 0 rgba(255,255,255,.55) inset,0 6px 16px -6px rgba(40,30,20,.28),0 2px 4px rgba(40,30,20,.10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+h1,h2,h3{font-family:"Bricolage Grotesque","Nunito Sans",sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+.num,.dots,.clock,.stars{font-family:Outfit,"Nunito Sans",sans-serif;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:0;border-radius:14px;padding:8px 14px;background:var(--card);box-shadow:var(--sh);font-weight:700}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.pri{background:var(--acc);color:#fff}
+button.ghost{background:transparent;box-shadow:none;border:2px solid var(--line)}
+button.on{outline:3px solid var(--acc)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px max(2vw,12px);background:var(--card);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:6px;color:light-dark(#0b4a3a,#cfe8d8);text-decoration:none;font:800 24px/1 'Bricolage Grotesque',Arial,sans-serif;letter-spacing:-1.2px;white-space:nowrap}
+.brand-logo{width:44px;height:auto;display:block}
+.ttl{display:flex;flex-direction:column}
+.ttl h1{font-size:clamp(20px,2.4vw,28px)}
+.ttl small{color:var(--mute);font-size:13px}
+.tools{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px}
+.tools button{font-size:14px;padding:6px 12px}
+.hud{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:8px max(2vw,12px)}
+.dots{display:flex;gap:6px}
+.dots i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;background:var(--card);box-shadow:var(--sh);border:2px solid transparent}
+.dots i.cur{border-color:var(--acc)}.dots i.done{background:var(--acc);color:#fff}
+.story{flex:1 1 260px;color:var(--mute);font-size:15px}
+.clock,.stars{font-size:15px;font-weight:600;white-space:nowrap}
+.stars b{color:var(--sari)}
+.play{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:14px;padding:0 max(2vw,12px) 10px}
+.stage{position:relative;min-height:380px;border-radius:22px;overflow:hidden;box-shadow:var(--sh);background:#cfd8c9}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.side{display:flex;flex-direction:column;gap:12px}
+.panel{background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--sh)}
+.panel h3{font-size:17px;margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.say{margin:0 max(2vw,12px) 12px;padding:12px 16px;border-radius:16px;background:var(--card);box-shadow:var(--sh);font-family:Outfit,"Nunito Sans",sans-serif;font-size:17px;min-height:50px;border-left:6px solid var(--line)}
+.say.ok{border-left-color:var(--yesil)}.say.bad{border-left-color:var(--kirmizi)}.say.info{border-left-color:var(--acc)}
+.say b{font-weight:700}
+.lock{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--sari);color:#3a2a00}
+.modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(20,18,15,.45);padding:16px;z-index:9}
+.modal.open{display:grid}
+.mcard{background:var(--card);border-radius:22px;max-width:560px;width:100%;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35);max-height:90vh;overflow:auto}
+.mcard h2{font-size:26px;margin-bottom:10px}
+.mcard p{margin:.4em 0}
+.mcard .row{margin-top:14px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pick button{min-width:52px;font-family:Outfit,sans-serif;font-size:18px}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:44px;padding:0;font-size:22px}
+.stepper output{min-width:48px;text-align:center;font:700 24px Outfit,sans-serif}
+label.sl{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
+.muted{color:var(--mute);font-size:14px}
+body.tahta{font-size:20px}
+body.tahta .top .ttl small,body.tahta .story{display:none}
+body.tahta .play{grid-template-columns:minmax(0,1fr) minmax(300px,380px)}
+body.tahta .say{font-size:24px}
+body.tahta button{font-size:19px;min-height:54px}
+@media(max-width:760px){.play,body.tahta .play{grid-template-columns:minmax(0,1fr)}.stage{min-height:min(70vw,420px)}.tools{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#coach{position:fixed;z-index:20;background:#22252B;color:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 18px 50px rgba(0,0,0,.4);font-size:16px}
+#coach p{margin:6px 0 10px}#coach .ct{font:700 12px Outfit,sans-serif;color:#F2B92A}
+#coach button{background:#3a3f49;color:#fff;box-shadow:none;font-size:14px}#coach button.pri{background:var(--acc)}#coach button.ghost{border-color:#555;background:transparent}
+#coach .cw{font:700 13px Outfit,sans-serif;color:#F2B92A;padding:0 6px}
+.coach-hi{outline:4px solid #F2B92A!important;outline-offset:3px;border-radius:14px;animation:cpulse 1.2s ease-in-out infinite}
+@keyframes cpulse{50%{outline-color:rgba(242,185,42,.35)}}
+body.tahta #coach{font-size:21px}
+:root{--acc:#8A5CD1}</style>
+<title>Gölge Müzesi</title>
+<!--META Gölge Müzesi|7. sınıf · MAT.7.4.1 Yapılar ve görünümleri · prototip|#8A5CD1-->
+<style>
+.stage{background:#1d2140}
+.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.view{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;text-align:center}
+.view svg{width:100%;height:auto;max-height:120px}
+.view b{font-size:14px}
+.view .m{font:600 12px Outfit,sans-serif;color:var(--mute)}
+.view .m.ok{color:var(--yesil)}
+.cnt{font:800 30px Outfit,sans-serif}
+.plan{display:grid;gap:4px;margin:8px auto 2px;max-width:300px}.plan button{min-height:40px;padding:0;font:700 17px Outfit,sans-serif;border-radius:10px}.plan button.z{color:var(--mute);font-weight:500}
+.camb{position:absolute;left:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px;z-index:2}.camb button{font-size:13px;padding:4px 10px;min-height:38px;background:rgba(255,255,255,.88);color:#22252b}
+.hint{position:absolute;right:12px;top:10px;color:#cfc8f0;font:600 13px Outfit,sans-serif}
+.key{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mute);margin-top:6px}
+.key i{display:inline-block;width:12px;height:12px;margin-right:4px;vertical-align:-1px;border-radius:2px}
+</style></head><body>
+<header class="top">
+ <a class="brand" href="../atolye.html?sinif=7" aria-label="Ufkora"><img class="brand-logo" src="../assets/ufkora-clay-logo.webp" alt="" width="44" height="33"><span class="brand-word">UFKORA</span></a>
+ <div class="ttl"><h1>Gölge Müzesi</h1><small>7. sınıf · MAT.7.4.1 Yapılar ve görünümleri</small></div>
+ <nav class="tools" aria-label="Oyun araçları">
+  <button id="bTour">Rehber</button><button id="bHow">Nasıl oynanır</button><button id="bMode">Atölye modu</button><button id="bBoard">Tahtada göster</button><button id="bFull">Tam ekran</button><button id="bReset">Yeniden başlat</button>
+ </nav>
+</header>
+<div class="hud"><div class="dots" id="dots"></div><div class="story" id="story"></div><div class="clock" id="clock"></div><div class="stars" id="stars"></div></div>
+
+<main class="play">
+ <section class="stage" id="stage"><canvas id="cv" aria-label="Müze salonu: eş küplerle heykel kurma alanı. Sürükleyerek döndür, ok tuşları da çalışır."></canvas><div class="camb" role="group" aria-label="Bakış açısı"><button id="vFront">Önden bak</button><button id="vSide">Sağdan bak</button><button id="vTop">Üstten bak</button><button id="vFree">Serbest</button></div><div class="hint">Sürükle: döndür · Dokun: küp</div></section>
+ <aside class="side">
+  <div class="panel"><h3 id="vTitle">Fenerlerin gölgeleri</h3><div class="views" id="views"></div>
+   <div class="key" id="key"><span><i style="background:#8A5CD1"></i>eşleşti</span><span><i style="background:#fff;border:2px dashed #E0564B"></i>eksik</span><span><i style="background:#F2B92A"></i>fazla</span></div></div>
+  <div class="panel"><h3>Heykel <span class="lock" id="lockChip">Önce tahmin</span></h3>
+   <div class="row"><span class="cnt num" id="cnt">0</span><span class="muted" id="cntL">küp</span></div>
+   <div class="row" style="margin-top:8px"><button id="bAdd" class="on">Küp ekle</button><button id="bDel">Küp sil</button><button id="bUndo">Geri al</button><button id="bClr" class="ghost">Temizle</button></div>
+   <div class="row" style="margin-top:8px" id="extra"></div>
+   <p class="muted">Sahnede bir zemine ya da küpün üstüne dokun: üstüne küp gelir. Küpün yan yüzüne dokun: yanına küp gelir. Arkada kalanlar için sahneyi döndür ya da kat planını kullan.</p>
+   <div class="plan" id="plan" aria-label="Kat planı: her karede o sütundaki küp sayısı"></div><div class="muted" style="text-align:center;font-size:12px">ön</div></div>
+ </aside>
+</main>
+<div class="say info" id="say" role="status" aria-live="polite"></div>
+<div class="modal" id="modal"><div class="mcard" id="mcard"></div></div>
+<script>/* Ufkora ortak kabuk (prototip): modal, sayı cümlesi, ilerleme, süre, tahta, tam ekran */
+const U=(()=>{
+const $=s=>document.querySelector(s);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=(x,d=1)=>{const r=Math.round(x*10**d)/10**d;return String(r).replace('.',',')};
+const pct=x=>'%'+fmt(x*100,1);
+let G=null;
+function modal(o){
+  const m=$('#modal'),c=$('#mcard');
+  c.innerHTML=`<h2></h2><div class="mb"></div><div class="row"></div>`;
+  c.querySelector('h2').textContent=o.title||'';
+  c.querySelector('.mb').innerHTML=o.body||'';
+  const r=c.querySelector('.row');
+  (o.buttons||[{t:'Tamam'}]).forEach(b=>{const e=document.createElement('button');e.textContent=b.t;if(b.cls)e.className=b.cls;
+    e.onclick=()=>{if(!b.keep)close();b.fn&&b.fn()};r.appendChild(e)});
+  m.classList.add('open');
+  {const fb=r.querySelector('.pri')||c.querySelector('button');fb&&fb.focus()}
+  if(o.after)o.after(c);
+}
+function close(){$('#modal').classList.remove('open')}
+function say(html,kind='info'){const s=$('#say');s.className='say '+kind;s.innerHTML=html}
+function dots(n,cur,res){$('#dots').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i===cur?'cur':''} ${res[i]?'done':''}" title="Bölüm ${i+1}">${i+1}</i>`).join('')}
+function stars(have,max){$('#stars').innerHTML=`<b>★</b> ${have} / ${max}`}
+function story(t){$('#story').textContent=t}
+let t0=0,acc=0,run=false,tick=null;
+const clk={start(){if(run)return;run=true;t0=performance.now();tick=tick||setInterval(draw,500)},
+ stop(){if(!run)return;acc+=performance.now()-t0;run=false},reset(){acc=0;run=false;draw()},
+ sec(){return Math.floor((acc+(run?performance.now()-t0:0))/1000)}};
+function draw(){const s=clk.sec();$('#clock').textContent=`Süre ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}
+function fit(cv){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+  cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d));
+  const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);return{ctx:x,w:r.width,h:r.height}}
+function rr(x,X,Y,W,H,R){x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()}
+function init(game){G=game;
+  $('#bHow').onclick=()=>G.how();
+  $('#bTour').onclick=()=>{if(G.workshop)G.toggleMode(),$('#bMode').textContent='Atölye modu';close();G.tour()};
+  $('#bMode').onclick=()=>{G.toggleMode();$('#bMode').textContent=G.workshop?'Oyuna dön':'Atölye modu'};
+  $('#bBoard').onclick=()=>{document.body.classList.toggle('tahta');$('#bBoard').classList.toggle('on');setTimeout(()=>G.resize&&G.resize(),50)};
+  $('#bFull').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>say('Bu görünümde tam ekran açılamıyor.','bad'))}catch(e){say('Bu görünümde tam ekran açılamıyor.','bad')}};
+  $('#bReset').onclick=()=>modal({title:'Yeniden başlat?',body:'<p>Bütün bölümler ve yıldızlar sıfırlanır.</p>',buttons:[{t:'Vazgeç',cls:'ghost'},{t:'Yeniden başlat',cls:'pri',fn:()=>{clk.reset();G.reset()}}]});
+  new ResizeObserver(()=>G.resize&&G.resize()).observe($('#stage'));
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').classList.contains('open')&&G.escOk!==false)close()});
+  draw();G.start();
+}
+function lessonEnd(q,extra=''){modal({title:'Ders sonu sorusu',body:`<p class="muted">Sınıfça tartışın; cevabı ekranda yok.</p><p style="font-size:1.15em"><b>${q}</b></p>${extra}`,buttons:[{t:'Kapat',cls:'pri'}]})}
+function tour(steps,done){let i=0,timer=null,mover=null;document.getElementById('coach')?.remove();
+ const box=document.createElement('div');box.id='coach';box.setAttribute('role','dialog');box.setAttribute('aria-label','Başlangıç rehberi');document.body.appendChild(box);
+ const clr=()=>document.querySelectorAll('.coach-hi').forEach(e=>e.classList.remove('coach-hi'));
+ const end=()=>{clearInterval(timer);clearInterval(mover);box.remove();clr();done&&done()};
+ const place=el=>{const bw=Math.min(380,innerWidth-24);box.style.width=bw+'px';const bh=box.offsetHeight;let L=(innerWidth-bw)/2,T=innerHeight-bh-12;
+  if(el&&innerWidth<=760){const r=el.getBoundingClientRect();T=(r.top+r.height/2>innerHeight/2&&r.height<innerHeight*.45)?12:innerHeight-bh-12}
+  if(el&&innerWidth>760){const r=el.getBoundingClientRect();L=Math.max(12,Math.min(innerWidth-bw-12,r.left+r.width/2-bw/2));
+   if(r.height>innerHeight*.45){T=r.top+16}else if(r.left>bw+40&&r.left>innerWidth/2){L=r.left-bw-18;T=Math.max(12,Math.min(innerHeight-bh-12,r.top+r.height/2-bh/2))}else if(r.bottom+12+bh<innerHeight)T=r.bottom+12;else T=Math.max(12,r.top-bh-12)}
+  box.style.left=L+'px';box.style.top=Math.max(8,T)+'px'};
+ const show=()=>{clearInterval(timer);clearInterval(mover);clr();if(i>=steps.length)return end();const s=steps[i],last=i===steps.length-1;
+  const el=s.el?document.querySelector(s.el):null;if(el){el.classList.add('coach-hi');el.scrollIntoView({block:innerWidth<=760?'center':'nearest'})}
+  box.innerHTML=`<div class="ct">Başlangıç rehberi · ${i+1}/${steps.length}</div><p>${s.t}</p><div class="row">${s.check?'<span class="cw">Hamle sende</span>':`<button class="pri" data-a="next">${last?(s.go||'Oyuna başla'):'Devam'}</button>`}${last?'':'<button data-a="skip">Atla</button><button class="ghost" data-a="end">Rehberi kapat</button>'}</div>`;
+  box.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const a=b.dataset.a;if(a==='end')return end();if(a==='skip'&&s.skip){clearInterval(timer);await s.skip();await sleep(250)}i++;show()});
+  place(el);mover=setInterval(()=>place(el),300);
+  if(s.check)timer=setInterval(()=>{if(s.check()){clearInterval(timer);setTimeout(()=>{if(steps[i]===s){i++;show()}},s.delay??700)}},200);
+  (box.querySelector('.pri')||box.querySelector('button'))?.focus({preventScroll:true})};
+ show();return{end}}
+const sleep=ms=>new Promise(r=>setTimeout(r,reduced?0:ms));
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+function anim(ms,fn){return new Promise(r=>{if(reduced){fn(1);return r()}const s=performance.now();const f=n=>{const t=Math.min(1,(n-s)/ms);fn(ease(t));t<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)})}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const GD=["'ın","'in","'nin","'ün","'ün","'in","'nın","'nin","'in","'un"],GT=["","'un","'nin","'un","'ın","'nin","'ın","'in","'in","'ın"];
+const gen=n=>n+(n===0?"'ın":n%100===0?"'ün":n%10?GD[n%10]:GT[(n/10|0)%10]);
+return{tour,gen,$,modal,close,say,dots,stars,story,clk,fit,rr,init,lessonEnd,sleep,anim,reduced,fmt,pct,gcd};
+})();
+</script>
+<script>
+{
+// hedef yapılar: h[y][x], y=0 ön sıra
+const LV=[
+ {h:[[1,2,1,0],[0,2,0,0],[0,1,0,0],[0,0,0,0]],goal:'min',s:'Birinci salon: kanatlı bir heykel dağılmış. Gölgelerine bakıp yeniden kur. Sahneyi sürükleyerek döndürebilirsin.'},
+ {h:[[3,1,0,1],[2,0,0,1],[1,1,1,2],[0,0,0,0]],goal:'min',s:'İkinci salon: köşe kulesi. Küp deposu az, en az küple kur.'},
+ {h:[[1,1,2,1,1],[0,0,3,0,0],[0,0,2,0,0],[1,0,1,0,1],[0,0,0,0,0]],goal:'min',s:'Üçüncü salon büyüdü: 5 × 5 zemin, uçan kuş anıtı.'},
+ {h:[[2,1,0,1,2],[1,0,0,0,1],[0,0,3,0,0],[1,0,0,0,1],[2,1,0,1,2]],goal:'min',s:'Dördüncü salon: dört kuleli kale. Gizli bir küp tasarrufu var.'},
+ {h:[[1,2,3,2,1],[0,1,2,1,0],[0,0,4,0,0],[0,1,2,1,0],[1,2,3,2,1]],goal:'min',s:'Beşinci salon: büyük çeşme. Arkada saklanan küpleri görmek için döndür.'},
+ {h:[[1,0,2,0,0,1],[0,3,0,1,0,0],[2,0,1,0,4,0],[0,1,0,2,0,1],[0,0,4,0,1,0],[1,0,0,1,0,2]],goal:'max',s:'Hazine odası, 6 × 6: müze müdürü aynı gölgeleri veren EN AĞIR heykeli istiyor.'}];
+const cv=U.$('#cv');let C,W,H;
+let L=0,res=[],starsTot=0,workshop=false,st,hover=null;
+// ---- matematik: görünümler, en az / en çok küp
+function views(h){const n=h.length;return{F:[...Array(n).keys()].map(x=>Math.max(...h.map(r=>r[x]))),G:h.map(r=>Math.max(...r)),T:h.map(r=>r.map(v=>v>0?1:0))}}
+function match(B,X,Y,M){const m=new Array(Y.length).fill(-1);const tryK=(u,seen)=>{for(let j=0;j<Y.length;j++)if(M(X[u],Y[j])&&!seen[j]){seen[j]=1;if(m[j]<0||tryK(m[j],seen)){m[j]=u;return true}}return false};
+ let c=0;for(let u=0;u<X.length;u++)if(tryK(u,[]))c++;return c}
+function solve(t){const{F,G,T}=t,n=F.length;let S=0,mx=0;for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(T[y][x]){S++;mx+=Math.min(F[x],G[y])}
+ let mn=S;new Set([...F,...G]).forEach(v=>{if(v<2)return;const X=[...F.keys()].filter(x=>F[x]===v),Y=[...G.keys()].filter(y=>G[y]===v);
+  const M=match(null,X,Y,(x,y)=>T[y][x]===1);mn+=(v-1)*(X.length+Y.length-M)});return{mn,mx}}
+const sum=h=>h.flat().reduce((a,b)=>a+b,0);
+function fresh(tgt,n,goal){const sv=tgt?solve(tgt):null;return{n,tgt,goal,sv,h:Array.from({length:n},()=>Array(n).fill(0)),undo:[],mode:1,pred:tgt?null:0,done:false,maxH:workshop?6:5}}
+// ---- serbest 3B görünüm (harici kütüphane yok: Canvas 2D ortografik izdüşüm)
+const cam={th:-0.6,ph:0.62};let polys=[];
+function resize(){({ctx:C,w:W,h:H}=U.fit(cv));draw()}
+function prj(x,y,z){const n=st.n,cx=x-n/2,cy=y-n/2,ct=Math.cos(cam.th),sn=Math.sin(cam.th),x1=cx*ct-cy*sn,y1=cx*sn+cy*ct,cp=Math.cos(cam.ph),sp=Math.sin(cam.ph);
+ return{X:x1,Y:y1*sp+z*cp,D:y1*cp-z*sp}}
+function scale(){const n=st.n,R=Math.hypot(n/2,n/2),mh=st.maxH;const hS=Math.max(2*R*Math.sin(cam.ph)+mh*Math.cos(cam.ph),mh*.5+1);return Math.min(W*.9/(2*R),H*.84/hS)}
+let SC=1,OY=0;
+function scr(p){return[W/2+p.X*SC,OY-p.Y*SC]}
+const NB=[[0,0,1,'top'],[0,-1,0,'f'],[0,1,0,'b'],[-1,0,0,'l'],[1,0,0,'r']];
+function fv(x,y,z,f){// yüz köşeleri
+ if(f==='top')return[[x,y,z+1],[x+1,y,z+1],[x+1,y+1,z+1],[x,y+1,z+1]];if(f==='f')return[[x,y,z],[x+1,y,z],[x+1,y,z+1],[x,y,z+1]];
+ if(f==='b')return[[x,y+1,z],[x+1,y+1,z],[x+1,y+1,z+1],[x,y+1,z+1]];if(f==='l')return[[x,y,z],[x,y+1,z],[x,y+1,z+1],[x,y,z+1]];return[[x+1,y,z],[x+1,y+1,z],[x+1,y+1,z+1],[x+1,y,z+1]]}
+function draw(){if(!C||!st)return;C.clearRect(0,0,W,H);
+ const g=C.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1d2140');g.addColorStop(1,'#2f2a55');C.fillStyle=g;C.fillRect(0,0,W,H);
+ [[W*.08,H*.1],[W*.92,H*.1],[W*.5,H*.04]].forEach(([x,y])=>{const r=C.createRadialGradient(x,y,2,x,y,80);r.addColorStop(0,'rgba(255,220,140,.45)');r.addColorStop(1,'rgba(255,220,140,0)');C.fillStyle=r;C.beginPath();C.arc(x,y,80,0,7);C.fill()});
+ const n=st.n,h=st.h;SC=scale();
+ // dikey ortalama
+ const mh=st.maxH;OY=H/2+(mh*Math.cos(cam.ph)*SC)/2*.9;
+ polys=[];
+ const ct=Math.cos(cam.th),sn=Math.sin(cam.th),cp=Math.cos(cam.ph),sp=Math.sin(cam.ph);
+ // görüş yönü dünya koordinatında: d=(sn*cp, ct*cp, -sp) (kameradan sahneye)
+ const d=[sn*cp,ct*cp,-sp];
+ const vis=(dx,dy,dz)=>dx*d[0]+dy*d[1]+dz*d[2]<-1e-6;
+ const poly=(pts,fill,stroke,meta)=>{const P=pts.map(q=>scr(prj(...q)));C.beginPath();P.forEach((p,i)=>i?C.lineTo(p[0],p[1]):C.moveTo(p[0],p[1]));C.closePath();C.fillStyle=fill;C.fill();if(stroke){C.strokeStyle=stroke;C.lineWidth=1;C.stroke()}if(meta)polys.push({P,meta})};
+ // zemin
+ if(sp>0.02)for(let y=0;y<n;y++)for(let x=0;x<n;x++){const hv=hover&&hover.x===x&&hover.y===y&&h[y][x]===0;poly([[x,y,0],[x+1,y,0],[x+1,y+1,0],[x,y+1,0]],hv?'#6c63a8':((x+y)%2?'#3b3870':'#45417c'),'#2a2756',{x,y,f:'floor'})}
+ // ön kenar işareti
+ if(sp>.15){const fm=scr(prj(n/2,-.6,0));C.fillStyle='#ffd98a';C.font='700 13px Outfit, sans-serif';C.textAlign='center';C.textBaseline='middle';C.fillText('ön',fm[0],fm[1])}
+ // küpler: uzaktan yakına
+ const cubes=[];for(let y=0;y<n;y++)for(let x=0;x<n;x++)for(let z=0;z<h[y][x];z++)cubes.push([x,y,z,prj(x+.5,y+.5,z+.5).D]);
+ cubes.sort((a,b)=>b[3]-a[3]);
+ const shade={top:'#b394f2',f:'#7a52c4',b:'#7a52c4',l:'#6a46b2',r:'#5d3c9f'};
+ for(const[x,y,z]of cubes){for(const[dx,dy,dz,f]of NB){if(!vis(dx,dy,dz))continue;const nx=x+dx,ny=y+dy,nz=z+dz;
+   if(nx>=0&&ny>=0&&nx<n&&ny<n&&nz<h[ny][nx]&&nz>=0)continue;
+   const hv=hover&&hover.x===x&&hover.y===y&&z===h[y][x]-1;poly(fv(x,y,z,f),hv?'#e2d6ff':shade[f],'#3f2878',{x,y,z,f})}
+ }
+}
+function inPoly(px,py,pts){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const[xi,yi]=pts[i],[xj,yj]=pts[j];if((yi>py)!==(yj>py)&&px<(xj-xi)*(py-yi)/(yj-yi)+xi)c=!c}return c}
+function hit(px,py){for(let i=polys.length-1;i>=0;i--)if(inPoly(px,py,polys[i].P))return polys[i].meta;return null}
+// bakış açısı geçişi
+async function look(th,ph){const t0=cam.th,p0=cam.ph;let dt=((th-t0+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;await U.anim(450,t=>{cam.th=t0+dt*t;cam.ph=p0+(ph-p0)*t;draw()});cam.th=th;if(th===0&&ph===0)lookedFront=true}
+// ---- görünüm SVG'leri
+function viewSVG(kind,only){const n=st.n,cur=views(st.h),t=st.tgt,mh=st.maxH;const s=18;let o='',rows,cols;
+ const cell=(cx,cy,tg,cu)=>{const X=cx*s,Y=cy*s;if(tg&&cu)return`<rect x="${X+1}" y="${Y+1}" width="${s-2}" height="${s-2}" fill="#8A5CD1"/>`;
+  if(tg)return`<rect x="${X+2}" y="${Y+2}" width="${s-4}" height="${s-4}" fill="#fff" stroke="#E0564B" stroke-width="2" stroke-dasharray="3 2"/>`;
+  if(cu)return`<rect x="${X+1}" y="${Y+1}" width="${s-2}" height="${s-2}" fill="#F2B92A"/>`;return''};
+ let bad=0;
+ if(kind==='T'){rows=n;cols=n;for(let y=0;y<n;y++)for(let x=0;x<n;x++){const tg=t?t.T[y][x]:0,cu=cur.T[y][x];if(t&&tg!==cu)bad++;o+=cell(x,n-1-y,tg,only?tg:cu)}}
+ else{const A=kind==='F'?'F':'G';rows=Math.max(mh,1);cols=n;for(let i=0;i<n;i++)for(let z=0;z<rows;z++){const tg=t?(t[A][i]>z?1:0):0,cu=cur[A][i]>z?1:0;if(t&&tg!==cu)bad++;o+=cell(i,rows-1-z,tg,only?tg:cu)}}
+ const grid=`<rect x="0" y="0" width="${cols*s}" height="${rows*s}" fill="none" stroke="#bbb" stroke-width="1"/>`;
+ return{svg:`<svg viewBox="-2 -2 ${cols*s+4} ${rows*s+4}" role="img">${grid}${o}</svg>`,bad}}
+function firstMiss(){const t=st.tgt,c=views(st.h),n=st.n;
+ for(let x=0;x<n;x++)if(t.F[x]!==c.F[x])return`Ön görünüm: soldan ${x+1}. sütun ${t.F[x]} kat olmalı, sende ${c.F[x]}.`;
+ for(let y=0;y<n;y++)if(t.G[y]!==c.G[y])return`Sağ yan görünüm: soldan ${y+1}. sütun ${t.G[y]} kat olmalı, sende ${c.G[y]}.`;
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(t.T[y][x]!==c.T[y][x])return`Üst görünüm: ${t.T[y][x]?'boş kalan bir kare dolu olmalı':'dolu bir kare boş olmalı'} (önden ${y+1}. sıra, soldan ${x+1}. kare).`;return null}
+function sync(){const locked=!workshop&&st.pred===null;U.$('#lockChip').style.display=locked?'':'none';
+ ['#bAdd','#bDel','#bUndo','#bClr'].forEach(s=>U.$(s).disabled=locked||st.done);
+ U.$('#bAdd').classList.toggle('on',st.mode===1);U.$('#bDel').classList.toggle('on',st.mode===-1);
+ const k=sum(st.h);U.$('#cnt').textContent=k;U.$('#cntL').textContent=st.tgt?`küp · tahminin: ${st.pred??'?'} · hedef: ${st.goal==='max'?'en çok':'en az'}`:'küp';
+ const names={F:'Ön',G:'Sağ yan',T:'Üst'};let allOk=!!st.tgt;
+ U.$('#views').innerHTML=['F','G','T'].map(kd=>{const v=viewSVG(kd);if(v.bad)allOk=false;return`<div class="view"><b>${names[kd]}</b>${v.svg}${st.tgt?`<span class="m ${v.bad?'':'ok'}">${v.bad?v.bad+' kare farklı':'eşleşti'}</span>`:''}</div>`}).join('');
+ U.$('#key').style.display=st.tgt?'':'none';U.$('#vTitle').textContent=st.tgt?'Fenerlerin gölgeleri (hedef ve seninki)':'Heykelinin gölgeleri';
+ U.$('#extra').innerHTML=workshop?`<button class="pri" id="bFreeze" ${k?'':'disabled'}>Gölgeleri dondur: bulmaca yap</button>`:'';
+ if(workshop&&U.$('#bFreeze'))U.$('#bFreeze').onclick=freeze;
+ const pl=U.$('#plan');pl.style.gridTemplateColumns=`repeat(${st.n},minmax(0,1fr))`;
+ pl.innerHTML=[...Array(st.n).keys()].reverse().map(y=>st.h[y].map((v,x)=>`<button data-x="${x}" data-y="${y}" class="${v?'':'z'}" ${locked||st.done?'disabled':''} aria-label="önden ${y+1}. sıra, soldan ${x+1}. kare: ${v} küp">${v}</button>`).join('')).join('');
+ pl.querySelectorAll('button').forEach(b=>b.onclick=()=>act(+b.dataset.x,+b.dataset.y));
+ U.dots(LV.length,workshop?-1:L,res.map(x=>x!=null));U.stars(starsTot,LV.length*3);return allOk}
+// ---- etkileşim
+function act(x,y){if(st.done||(!workshop&&st.pred===null))return;if(x<0||y<0||x>=st.n||y>=st.n){U.say('Zeminin dışına küp konamaz.','bad');return}const v=st.h[y][x]+st.mode;if(v<0||v>st.maxH){U.say(v<0?'Bu sütunda küp yok.':`Fener tavanı: bir sütunda en çok ${st.maxH} küp.`,'bad');return}
+ st.undo.push(JSON.stringify(st.h));st.h[y][x]=v;after()}
+function after(){draw();const ok=sync();if(!st.tgt){const c=views(st.h);U.say(`Ön: ${c.F.join('-')} · Sağ yan: ${c.G.join('-')} · ${sum(st.h)} küp`,'info');return}
+ if(!ok){U.say(firstMiss(),'info');return}win()}
+function win(){const k=sum(st.h),{mn,mx}=st.sv,best=st.goal==='max'?mx:mn,optimal=k===best;
+ if(!optimal){U.say(`Üç gölge de eşleşti! ${k} küp kullandın. Aynı gölgeler ${st.goal==='max'?'daha çok':'daha az'} küple de olur.`,'ok');
+  if(st.asked)return;st.asked=true;
+  U.modal({title:'Gölgeler eşleşti',body:`<p>Heykelin <b>${k} küp</b>. Müze müdürü ${st.goal==='max'?'aynı gölgeleri veren daha ağır':'aynı gölgeleri veren daha hafif'} bir heykel olduğunu söylüyor.</p><p class="muted">Hangi küp hiçbir gölgeyi değiştirmiyor? ${st.goal==='max'?'Hangi sütun gölgeyi bozmadan yükselebilir?':'Onu kaldırmayı dene.'}</p>`,
+   buttons:[{t:'İyileştir',cls:'pri'},{t:'Böyle bırak',fn:()=>seal(k,best)}]});return}
+ seal(k,best)}
+function seal(k,best){if(workshop&&!st.custom)return;if(st.practice){st.done=true;sync();U.say(`Üç gölge de eşleşti! ${k} küp, en az ${best}.`,'ok');return}st.done=true;U.clk.stop();sync();
+ let s=1;if(k===best)s++;if(st.pred===best)s++;if(!st.custom){res[L]=s;starsTot=res.reduce((a,b)=>a+(b||0),0);sync()}
+ U.say(`Salon açıldı! ${k} küp; ${st.goal==='max'?'en çok':'en az'} ${best} küp. Tahminin ${st.pred}.`,'ok');
+ const last=!st.custom&&L===LV.length-1;
+ U.modal({title:`Kapı açıldı ${'★'.repeat(s)}${'☆'.repeat(3-s)}`,body:`<p>Üç gölge eşleşti. Senin heykelin <b>${k}</b> küp; bu gölgeler için ${st.goal==='max'?'en çok':'en az'} <b>${best}</b> küp.</p><p class="muted">Yıldızlar: gölgeler eşleşti · ${st.goal==='max'?'en çok':'en az'} küp · tahmin tuttu</p>`,
+  buttons:st.custom?[{t:'Atölyeye dön',cls:'pri',fn:()=>{workshop=true;U.$('#bMode').textContent='Oyuna dön';st=fresh(null,7,'min');draw();sync()}}]:last?[{t:'Ders sonu sorusu',cls:'pri',fn:()=>U.lessonEnd('Aynı üç görünümü veren iki farklı yapı olabilir mi? Hazine odasında en az ve en çok küp arasındaki fark nereden geliyor?')}]:[{t:'Sonraki salon',cls:'pri',fn:()=>go(L+1)}]})}
+function askPred(){const g=st.goal==='max';let v=Math.max(1,Math.round(st.sv.mn*.7));
+ U.modal({title:'Tahmin kilidi',body:`<p>${LV[L]?.s&&!st.custom?LV[L].s:'Arkadaşının bulmacası.'}</p><div class="views" style="margin:10px 0">${[['F','Ön'],['G','Sağ yan'],['T','Üst']].map(([k,nm])=>`<div class="view"><b>${nm}</b>${viewSVG(k,true).svg}</div>`).join('')}</div><p><b>Bu gölgeleri veren heykel ${g?'en çok':'en az'} kaç küp olabilir?</b></p><div class="stepper" style="margin-top:10px"><button id="pm">−</button><output id="pv" class="num">${v}</output><button id="pp">+</button></div>`,
+  buttons:[{t:'Tahmini kilitle',cls:'pri',fn:()=>{st.pred=v;U.clk.start();sync();U.say('Kilit açıldı. Zemine dokunarak küp ekle.','info')}}],
+  after:c=>{const o=c.querySelector('#pv');c.querySelector('#pm').onclick=()=>{v=Math.max(1,v-1);o.textContent=v};c.querySelector('#pp').onclick=()=>{v=Math.min(60,v+1);o.textContent=v}}})}
+function freeze(){const t=views(st.h);workshop=false;U.$('#bMode').textContent='Atölye modu';const n=st.n;st=fresh(t,n,"min");st.maxH=6;st.custom=true;U.story('Arkadaşının bulmacası: gölgeler donduruldu.');draw();sync();askPred()}
+function go(i){L=i;const lv=LV[L];st=fresh(views(lv.h),lv.h.length,lv.goal);U.story(lv.s);draw();sync();U.say(lv.s,'info');askPred()}
+let rotated=false,lookedFront=false;
+function tour(){L=0;const h=[[1,2,0,0],[0,1,0,0],[0,0,0,0],[0,0,0,0]];st=fresh(views(h),4,'min');st.pred=4;st.practice=true;rotated=false;lookedFront=false;cam.th=-0.6;cam.ph=0.62;
+ U.story('Deneme turu: küçük heykel.');draw();sync();U.say('Deneme turu: yıldız yok.','info');
+ U.tour([
+  {el:'#views',t:'Fenerler heykelin <b>önden, sağ yandan ve üstten</b> gölgesini duvara düşürüyor. Kesik kırmızı kareler henüz <b>eksik</b> gölgeler. Bu gölgeleri veren heykeli küplerle kuracaksın.'},
+  {el:'#stage',t:'Sahneyi parmağınla ya da fareyle <b>sürükleyerek döndür</b>. Heykeli her yönden görebilirsin.',check:()=>rotated,skip:()=>{rotated=true;return look(-1.3,0.5)},delay:900},
+  {el:'.camb',t:'<b>Önden bak</b> düğmesine bas: kamera ön fenerin yerine geçer, ekranda ön görünümü görürsün.',check:()=>lookedFront,skip:()=>look(0,0),delay:1200},
+  {el:'#vFree',t:'Küp koymak için <b>Serbest</b> görünüme dön.',check:()=>cam.ph>0.3,skip:()=>look(-0.6,0.62),delay:500},
+  {el:'#plan',t:'Bu kat planı zemini üstten gösterir; alttaki sıra <b>ön</b> sıradır. Ön sıranın <b>soldan 2. karesine iki kez</b> dokun: o sütunda 2 küp olur. Sahnede bir küpe dokunarak da ekleyebilirsin.',check:()=>st.h[0][1]>=2,skip:()=>{st.h[0][1]=2;after()},delay:500},
+  {el:'#views',t:'Gölgeler mora dönmeye başladı. <b>Mor</b> eşleşen, <b>kesik kırmızı</b> eksik, <b>sarı</b> fazla gölge demek.'},
+  {el:'#stage',t:'Kalan eksikleri tamamla. Üç gölgenin altında da <b>"eşleşti"</b> yazınca kapı açılır.',check:()=>st.done,skip:()=>{st.h=[[1,2,0,0],[0,1,0,0],[0,0,0,0],[0,0,0,0]];after()},delay:900},
+  {el:'.tools',t:'Hazırsın! Gerçek salonlarda önce "en az kaç küp?" diye tahmin edeceksin; bazı salonlarda gizli bir küp tasarrufu var. <b>Rehber</b> bu turu yeniden açar.',go:'Birinci salona gir'}],()=>go(0))}
+const how=(cb,cb2)=>U.modal({title:'Nasıl oynanır',body:`<p>Fırtınada Gölge Müzesi'nin heykelleri eş küplerine ayrıldı. Bekçi Nil'in elinde yalnız üç fenerin duvara düşürdüğü gölgeler var: <b>önden, sağ yandan ve üstten</b>.</p><p>1. Önce tahmin et: bu gölgeler için en az kaç küp gerekir? (kilit)<br>2. Sahneyi parmağınla ya da fareyle sürükleyerek her yönden döndür. Önden, sağdan, üstten bak düğmeleri seni fenerin yerine götürür.<br>3. Zemine ya da küpe dokunarak küp ekle; Küp sil ile kaldır.<br>4. Panelde mor kareler eşleşen, kesik kırmızılar eksik, sarılar fazla gölgedir. Üçü eşleşince kapı açılır.</p><p class="muted">Atölye modunda 7 × 7 zeminde serbest heykel kur, "Gölgeleri dondur" ile arkadaşına bulmaca yap.</p>`,buttons:cb?[{t:'Rehberle başla',cls:'pri',fn:cb},{t:'Rehberi atla, oyna',fn:cb2}]:[{t:'Tamam',cls:'pri'}]});
+U.init({tour,start(){
+  let drag=null;
+  cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,moved:0};cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();
+   if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved+=Math.abs(dx)+Math.abs(dy);if(drag.moved>6){cam.th-=dx*.01;cam.ph=Math.max(0,Math.min(Math.PI/2,cam.ph+dy*.01));drag.x=e.clientX;drag.y=e.clientY;hover=null;rotated=true;draw();return}}
+   const m=hit(e.clientX-r.left,e.clientY-r.top),k=m?m.x+','+m.y:'';if(k!==(hover?hover.x+','+hover.y:'')){hover=m;draw()}});
+  cv.addEventListener('pointerup',e=>{const d=drag;drag=null;if(!d||d.moved>6)return;const r=cv.getBoundingClientRect(),m=hit(e.clientX-r.left,e.clientY-r.top);if(!m)return;
+   if(st.mode<0||m.f==='top'||m.f==='floor')act(m.x,m.y);else{const o={f:[0,-1],b:[0,1],l:[-1,0],r:[1,0]}[m.f];act(m.x+o[0],m.y+o[1])}});
+  addEventListener('keydown',e=>{if(document.querySelector('#modal.open'))return;if(e.key==='ArrowLeft'){cam.th+=.15;draw()}if(e.key==='ArrowRight'){cam.th-=.15;draw()}if(e.key==='ArrowUp'){cam.ph=Math.min(Math.PI/2,cam.ph+.1);draw()}if(e.key==='ArrowDown'){cam.ph=Math.max(0,cam.ph-.1);draw()}});
+  U.$('#vFront').onclick=()=>look(0,0);U.$('#vSide').onclick=()=>look(-Math.PI/2,0);U.$('#vTop').onclick=()=>look(0,Math.PI/2);U.$('#vFree').onclick=()=>look(-0.6,0.62);
+  cv.addEventListener('pointerleave',()=>{hover=null;draw()});
+  cv.addEventListener('contextmenu',e=>e.preventDefault());
+  U.$('#bAdd').onclick=()=>{st.mode=1;sync()};U.$('#bDel').onclick=()=>{st.mode=-1;sync()};
+  U.$('#bUndo').onclick=()=>{const u=st.undo.pop();if(u){st.h=JSON.parse(u);after()}};
+  U.$('#bClr').onclick=()=>{st.undo.push(JSON.stringify(st.h));st.h=st.h.map(r=>r.map(()=>0));after()};
+  resize();how(tour,()=>go(0))},resize,how,reset(){res=[];starsTot=0;workshop=false;U.$('#bMode').textContent='Atölye modu';go(0)},get workshop(){return workshop},
+ toggleMode(){workshop=!workshop;if(workshop){st=fresh(null,7,'min');U.story('Atölye: serbest heykel kur, gölgelerini izle.');draw();sync();U.say('Atölye modu: 7 × 7 zemin, 6 kata kadar, tahmin kilidi yok.','info')}else go(L)}});
+}
+</script></body></html>
