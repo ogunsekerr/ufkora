@@ -492,6 +492,78 @@ window.UFKORA_CATALOG = [
   },
   {
     "grade": 6,
+    "url": "oyun-atolyesi/sera.html",
+    "title": "Sera Planlayıcısı",
+    "desc": "Fideleri eşit sıralara artıksız dik. Her tarh bir çarpan çifti; bütün düzenleri panoya as.",
+    "tag": "6. SINIF · ÇARPANLAR VE KATLAR",
+    "type": "Oyun",
+    "topic": "Sayılar",
+    "common": false,
+    "image": "assets/activities/sera.webp",
+    "codes": [
+      "MAT.6.1.1"
+    ],
+    "outcomes": [
+      {
+        "code": "MAT.6.1.1",
+        "text": "Karşılaştığı problem durumlarında bir doğal sayının çarpan ve katlarına yönelik muhakeme yapabilme",
+        "sheet": "6.sınıf",
+        "cell": "C7"
+      }
+    ],
+    "curriculumNote": "",
+    "curriculumSource": "ilkmat2.xlsx · 1. dönem ortak yazılı konu dağılımı"
+  },
+  {
+    "grade": 6,
+    "url": "oyun-atolyesi/pide.html",
+    "title": "Paylaşım Makinesi",
+    "desc": "Makine pideleri paylaştırıyor ama kuralını söylemiyor. Tahmin et, izle, kuralı sen bul.",
+    "tag": "6. SINIF · KESİR VE BÖLME",
+    "type": "Oyun",
+    "topic": "Sayılar",
+    "common": false,
+    "image": "assets/activities/pide.webp",
+    "codes": [
+      "MAT.6.1.6"
+    ],
+    "outcomes": [
+      {
+        "code": "MAT.6.1.6",
+        "text": "Kesir ve bölme işlemi arasındaki ilişkiye yönelik tümevarımsal akıl yürütebilme",
+        "sheet": "6.sınıf",
+        "cell": "C13"
+      }
+    ],
+    "curriculumNote": "",
+    "curriculumSource": "ilkmat2.xlsx · 1. dönem ortak yazılı konu dağılımı"
+  },
+  {
+    "grade": 6,
+    "url": "oyun-atolyesi/panayir.html",
+    "title": "Panayır Müfettişi",
+    "desc": "Tezgâhların iddiasını deneyle denetle. Önce tahmin et, kanıt topla, sonra karar ver.",
+    "tag": "6. SINIF · VERİDEN OLASILIĞA",
+    "type": "Oyun",
+    "topic": "Veri ve olasılık",
+    "common": false,
+    "image": "assets/activities/panayir.webp",
+    "codes": [
+      "MAT.6.6.1"
+    ],
+    "outcomes": [
+      {
+        "code": "MAT.6.6.1",
+        "text": "Bir olayın olasılığını gözleme dayalı tahmin edebilme",
+        "sheet": "6.sınıf",
+        "cell": "C11"
+      }
+    ],
+    "curriculumNote": "",
+    "curriculumSource": "ilkmat2.xlsx · 1. dönem ortak yazılı konu dağılımı"
+  },
+  {
+    "grade": 6,
     "url": "etkinlikler/birim-kup.html",
     "title": "Birim küp stüdyosu",
     "desc": "Tüm sınıflar için ortak keşif. Küplerle bir yapı kur; ön, üst ve yan görünümlerini karşılaştır.",
@@ -537,6 +609,30 @@ window.UFKORA_CATALOG = [
     ],
     "curriculumNote": "",
     "curriculumSource": "Taslak çerçeve yıllık plan"
+  },
+  {
+    "grade": 7,
+    "url": "oyun-atolyesi/golge.html",
+    "title": "Gölge Müzesi",
+    "desc": "Üç fenerin gölgesinden heykeli eş küplerle yeniden kur. Sahneyi döndür, en az küple kapıyı aç.",
+    "tag": "7. SINIF · CİSİMLERİN GÖRÜNÜMLERİ",
+    "type": "Oyun",
+    "topic": "Geometri",
+    "common": false,
+    "image": "assets/activities/golge.webp",
+    "codes": [
+      "MAT.7.4.1"
+    ],
+    "outcomes": [
+      {
+        "code": "MAT.7.4.1",
+        "text": "Eş küplerle oluşturulan yapılar ile görünümleri arasındaki ilişkiyi çözümleyebilme",
+        "sheet": "7.sınıf",
+        "cell": "C11"
+      }
+    ],
+    "curriculumNote": "",
+    "curriculumSource": "ilkmat2.xlsx · 1. dönem ortak yazılı konu dağılımı"
   },
   {
     "grade": 7,
