@@ -499,7 +499,7 @@ window.UFKORA_CATALOG = [
     "type": "Oyun",
     "topic": "Sayılar",
     "common": false,
-    "image": "assets/activities/sera.webp",
+    "image": "assets/activities/sera.webp?v=20261211",
     "codes": [
       "MAT.6.1.1"
     ],
@@ -523,7 +523,7 @@ window.UFKORA_CATALOG = [
     "type": "Oyun",
     "topic": "Sayılar",
     "common": false,
-    "image": "assets/activities/pide.webp",
+    "image": "assets/activities/pide.webp?v=20261211",
     "codes": [
       "MAT.6.1.6"
     ],
@@ -547,7 +547,7 @@ window.UFKORA_CATALOG = [
     "type": "Oyun",
     "topic": "Veri ve olasılık",
     "common": false,
-    "image": "assets/activities/panayir.webp",
+    "image": "assets/activities/panayir.webp?v=20261211",
     "codes": [
       "MAT.6.6.1"
     ],
@@ -619,7 +619,7 @@ window.UFKORA_CATALOG = [
     "type": "Oyun",
     "topic": "Geometri",
     "common": false,
-    "image": "assets/activities/golge.webp",
+    "image": "assets/activities/golge.webp?v=20261211",
     "codes": [
       "MAT.7.4.1"
     ],
