@@ -337,7 +337,7 @@ window.UFKORA_CATALOG = [
   {
     "grade": 5,
     "url": "oyun-atolyesi/etkinlikler.html",
-    "title": "26 Etkinliklik Çalışma Bankası",
+    "title": "26 Etkinlikli Çalışma Bankası",
     "desc": "Geometrik şekiller, sayılar ve nicelikler, alan–çevre üzerine kısa çalışmalar. Kazanımlar her çalışmada yer alır.",
     "tag": "5. SINIF · ETKİNLİK BANKASI",
     "type": "Çalışma bankası",

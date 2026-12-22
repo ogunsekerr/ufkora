@@ -961,7 +961,7 @@
                 const c = counts[i];
                 const pct = total > 0 ? ((c / total) * 100).toFixed(1) : 0;
                 document.getElementById(`diceCount-${i}`).textContent = `${c} kez`;
-                document.getElementById(`diceProb-${i}`).innerHTML = total?frequencyFraction(c,total,pct):'Henüz veri yok';
+                document.getElementById(`diceProb-${i}`).innerHTML = total?frequencyFraction(c,total,String(pct).replace('.', ',')):'Henüz veri yok';
                 document.getElementById(`diceBar-${i}`).style.width = `${Math.min(100, pct * 2.2)}%`;
             }
 
