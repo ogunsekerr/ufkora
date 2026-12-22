@@ -34,3 +34,21 @@ t.run('pauseGame()');t.advance(5000);assert.equal(t.run('phase'),'fence');t.run(
 t.visibility(true);t.advance(5000);assert.equal(t.run('phase'),'fence');t.visibility(false);
 t.advance(800);assert.equal(t.run('phase'),'paint');assert.equal(t.run('remaining'),60000);
 console.log('PASS normal fence without render frames; help/background pause; task time preserved');
+
+// The quantity a task asks for stays hidden until the question is answered.
+for(const mode of ['easy','medium','hard']){
+ for(const [level,hidden] of [[0,'12 / 12'],[2,'16 / 16'],[4,'22 m'],[5,'28 m'],[7,'18 m']]){
+  t=boot(`?difficulty=${mode}`);t.run(`start(${level})`);
+  const valid=t.run(`(()=>{for(let w=1;w<=12;w++)for(let h=1;h<=7;h++){let r={x:0,y:0,w,h};if(!validate(r,LEVELS[level]))return r}return null})()`);
+  t.run(`rect=${JSON.stringify(valid)};update()`);assert.ok(!t.node('counters').innerHTML.includes(hidden),`build ${level} ${mode}`);
+  t.run(`build();for(let y=0;y<rect.h;y++)for(let x=0;x<rect.w;x++)paint({x,y});update()`);assert.ok(!t.node('counters').innerHTML.includes(hidden),`paint ${level} ${mode}`);
+  t.run('complete()');assert.ok(!t.node('counters').innerHTML.includes(hidden),`question ${level} ${mode}`);
+  t.run(`if(LEVELS[level].options)selected=LEVELS[level].correct;else $('answer').value=String(LEVELS[level].answer);verify();answerDone=true;update()`);
+ }
+}
+// "En yeşil tasarım" asks for a prediction before drawing and shows it beside the result.
+t=boot();t.run('start(6)');assert.ok(t.node('sheet').innerHTML.includes('TAHMİN ET'));
+t.node('prediction').value='20';t.node('savePrediction').onclick();assert.equal(t.run('prediction'),20);assert.equal(t.run('paused'),false);
+t.run(`rect={x:0,y:0,w:5,h:5};build();for(let y=0;y<5;y++)for(let x=0;x<5;x++)paint({x,y});complete();$('answer').value='25';verify()`);
+assert.ok(t.node('sheet').innerHTML.includes('Tahminin: <b>20 m²</b>'));
+console.log('PASS asked quantity hidden until answered (5 tasks × 3 modes); prediction before task 7');
