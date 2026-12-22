@@ -24,5 +24,7 @@ t.run('simulateMultipleCoins(9)');assert.equal(t.run('firstSample.coin'),null);a
 t.run('simulateMultipleCoins(1)');assert.equal(t.run('firstSample.coin'),t.run('coinStats.heads'));assert.ok(!t.node('coinTheoryBadge').classList.contains('hidden'),'theory shown after 10 throws');
 assert.match(t.node('coinPrediction').innerHTML,/Tahminin: <strong>7<\/strong>/);assert.match(t.node('coinPrediction').innerHTML,/Model beklentisi/);
 assert.ok(t.node('diceTheoryBadge').classList.contains('hidden'),'dice theory stays hidden until its own sample');
+assert.match(t.node('coinPrediction').innerHTML,/neden farklı çıkmış/);
+t.run("predictions.coin=firstSample.coin;renderPrediction('coin')");assert.match(t.node('coinPrediction').innerHTML,/Tahminin bu kez tuttu/);assert.doesNotMatch(t.node('coinPrediction').innerHTML,/neden farklı/);
 t.run('resetCoinData()');assert.equal(t.run('predictions.coin'),null);assert.ok(t.node('coinTheoryBadge').classList.contains('hidden'));
 console.log('PASS prediction lock: no throw before prediction, range check, theory after first 10/12 throws, comparison, reset asks again.');
