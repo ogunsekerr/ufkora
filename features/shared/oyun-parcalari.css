@@ -20,7 +20,8 @@
 .uo-tablo thead th{font-size:13px;color:#4f6459;border-bottom:1px solid #dccfb4}
 .uo-tablo small{display:block;font-weight:400;font-size:13px;color:#4f6459}
 .uo-sonuc{white-space:nowrap}
-.uo-sonuc span{display:block}
+.uo-sonuc span{display:inline-block;margin-right:8px}
+@media(min-width:561px){.uo-tablo td{white-space:nowrap}}
 .uo-tuttu{font-weight:700;color:#1b6b3c}
 .uo-olmadi{font-weight:700;color:#a5382c}
 .uo-yildiz{color:#8f5a00;letter-spacing:1px}
@@ -29,7 +30,7 @@
 .uo-kart dt{margin-top:12px;font-weight:700;color:#0a5c46}
 .uo-kart dd{margin:2px 0 0}
 .uo-kart ol{margin:0;padding-left:1.3em}
-@media(max-width:560px){.uo-pencere{padding:16px}.uo-dugmeler :is(button,a){flex:1 1 100%;justify-content:center}.uo-tablo :is(th,td){padding:7px 6px;font-size:14px}}
+@media(max-width:560px){.uo-pencere{padding:16px}.uo-dugmeler :is(button,a){flex:1 1 100%;justify-content:center}.uo-tablo :is(th,td){padding:7px 6px;font-size:14px}.uo-sonuc span{display:block;margin:0}}
 @media print{
 .uo-yazdir body>*:not(.uo-ogretmen){display:none!important}
 .uo-yazdir,.uo-yazdir body{height:auto!important;overflow:visible!important;background:#fff!important}
