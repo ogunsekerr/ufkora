@@ -50,7 +50,7 @@ if(x.codes.length){
 if(!topicMode)curriculum.append(el('span','curriculum-label','Desteklediği kazanımlar'));
 const chips=el('div','outcome-chips');x.codes.slice(0,3).forEach(code=>chips.append(el('span','outcome-code',code)));if(x.codes.length>3)chips.append(el('span','outcome-more','+'+(x.codes.length-3)));if(!topicMode)curriculum.append(chips);
 const details=el('details','outcome-details');details.append(el('summary','',x.codes.length>3?'Tüm kazanımlar ve açıklamaları ('+x.codes.length+')':'Kazanım açıklamalarını gör'));
-const list=el('ul');x.outcomes.forEach(outcome=>{const li=el('li');li.append(el('strong','outcome-code',outcome.code),el('p','',outcome.text.replace(new RegExp('^'+outcome.code.replaceAll('.','\\.')+'[.\\s]*'),'')));list.append(li)});details.append(list,el('p','curriculum-source','Kaynak: '+x.curriculumSource));curriculum.append(details);
+const list=el('ul');x.outcomes.forEach(outcome=>{const li=el('li');li.append(el('strong','outcome-code',outcome.code),el('p','',outcome.text.replace(new RegExp('^'+outcome.code.replaceAll('.','\\.')+'[.\\s]*'),'')));list.append(li)});details.append(list);curriculum.append(details);
 }
 if(x.curriculumNote)curriculum.append(el('p','curriculum-note',x.curriculumNote));
 if(topicMode){const detail=el('details','topic-content-details');detail.append(el('summary','','İçerik ve kazanımlar'));const nested=curriculum.querySelector('.outcome-details');if(nested){const summary=nested.querySelector('summary');summary.remove();nested.replaceWith(...nested.childNodes);}detail.append(curriculum);card.append(detail);}else card.append(curriculum);destination.append(card);motifObserver.observe(card);
