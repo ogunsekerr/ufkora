@@ -13,7 +13,7 @@
 | Ortak menü ve sayfa görünümü | `assets/site.js`, `assets/site.css` |
 | İletişim | `assets/contact.js`, `api/` |
 | Oyunların kendisi | `oyun-atolyesi/`, `etkinlikler/` |
-| Oyun içi kil sahneleri | `features/shared/kil-sahne.*`, `assets/oyun/`, üretimi `scripts/kil/OKU.md` |
+| Oyun içi resimli sahneler | `features/shared/oyun-sahne.*`, `assets/oyun/` |
 | Görseller / logo | `assets/activities/`, `assets/*.webp` |
 
 ## Geçişi değiştirirken
