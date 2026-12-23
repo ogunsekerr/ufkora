@@ -17,7 +17,9 @@ function uretici(dosya, bas, son, ad) {
   vm.runInContext(parcalar, c);
   c.UfkoraOyun = w.UfkoraOyun;
   vm.runInContext(kod, c);
-  return (tur) => JSON.parse(JSON.stringify(vm.runInContext(`${ad}(${tur})`, c)));
+  const f = (tur) => JSON.parse(JSON.stringify(vm.runInContext(`${ad}(${tur})`, c)));
+  f.calis = (ifade) => vm.runInContext(ifade, c);
+  return f;
 }
 
 const pide = uretici('oyun-atolyesi/pide.html', 'const YER=', 'let tur=1', 'siparisler');
@@ -34,7 +36,23 @@ for (let t = 1; t <= 200; t++) {
   assert.deepEqual([...s5.sira].sort(), [0, 1, 2, 3]);
   assert.ok(s6.a > 2 * s6.b && s6.a <= 10 && s6.a % s6.b);
   assert.ok(s7.a < s7.b && gcd(s7.a, s7.b) > 1);
+  // Bıçak: üç seçenekten tam biri dilim artırmaz; 3, 6 ve 7. bölümde o bıçak kişi sayısı değildir.
+  o.forEach((x, i) => {
+    if (!x.a) return;
+    assert.equal(new Set(x.bicak).size, 3);
+    const tam = x.bicak.filter((k) => (x.a * k) % x.b === 0);
+    assert.equal(tam.length, 1, `tur ${t}, bölüm ${i + 1}: ${x.bicak}`);
+    assert.equal(tam[0] === x.b, [0, 1, 3].includes(i));
+    assert.ok((x.a * tam[0]) / x.b <= 24, 'pay sayacın sınırında');
+    const d = pide.calis(`dagit(${x.a},${x.b},${tam[0]})`);
+    assert.ok(d.artan === 0 && d.per * x.b === d.T && d.per * x.b === x.a * tam[0]);
+    for (const k of x.bicak) { const e = pide.calis(`dagit(${x.a},${x.b},${k})`); assert.equal(e.per * x.b + e.artan, x.a * k); }
+  });
+  const [d1, d2] = s5.defter;
+  assert.ok(d1[0] < d1[1] && d2[0] > d2[1] && gcd(...d1) === 1 && gcd(...d2) === 1);
+  for (const [a, b] of s5.defter) assert.ok(!o.some((x) => x.a === a && x.b === b), 'defter satırı oyunda kesilmemiş olmalı');
   const p = (s8.b * s8.f[0]) / s8.f[1];
+  { const d = pide.calis(`dagit(${p},${s8.b},${s8.f[1]},${s8.f[0]})`); assert.ok(d.artan === 0 && d.doyan === s8.b); }
   assert.ok(Number.isInteger(p) && p >= 1 && p <= 12);
   if (t > 1) { const e = pide(t - 1); o.forEach((x, i) => { if (!x.rule) assert.notEqual(sayi(x), sayi(e[i]), `tur ${t}, bölüm ${i + 1}`); }); }
 }
@@ -64,6 +82,25 @@ for (let t = 1; t <= 200; t++) {
     lv.forEach((l, i) => assert.notDeepEqual([l.tg, l.p, l.cp], [e[i].tg, e[i].p, e[i].cp], `tur ${t}, ${l.name}`));
   }
 }
+// Kese ve kanıt gücü
+const P = (x) => panayir.calis(x);
+assert.equal(P('harcanabilir(KESE,0)'), 250);
+assert.equal(P('harcanabilir(10,5)'), 10);
+assert.equal(P('harcanabilir(60,0)'), 10);
+for (let t = 1; t <= 40; t++) for (let i = 0; i < 6; i++) {
+  let once = 1;
+  for (const n of [10, 50, 100, 250]) {
+    const y = P(`yanilma(tezgahlar(${t})[${i}],${n})`);
+    assert.ok(y > 0 && y < once, `tur ${t}, tezgâh ${i + 1}: deneme arttıkça yanılma azalmalı`); once = y;
+  }
+}
+const g = (n, i = 5) => P(`olcu(tezgahlar(1)[${i}],${n})`);
+assert.deepEqual([20, 50, 120].map((n) => g(n)), [0, 1, 2]);
+assert.ok(Math.abs(P('yanilma(tezgahlar(1)[5],100)') - 0.08) < 0.01);
+// Yanlış karara "güçlü" demek yıldızları siler; zayıf kanıtı zayıf saymak ödüllenir.
+assert.equal(P('puan(tezgahlar(1)[5],20,30,false,2).s'), 0);
+assert.equal(P('puan(tezgahlar(1)[5],20,30,false,0).s'), 2);
+assert.equal(P('puan(tezgahlar(1)[5],120,30,true,2).s'), 3);
 for (const f of ['pide', 'panayir']) {
   const h = oku(`oyun-atolyesi/${f}.html`);
   assert.ok(!/https?:\/\//.test(h), `${f}: dış adres olmamalı`);
