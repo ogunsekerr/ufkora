@@ -11,6 +11,8 @@
 .stage{background:#fffdf8}
 /* Telefonda deney düğmelerine basarken tezgâh ve grafik görünür kalır. */
 @media(max-width:760px) and (min-height:640px){.stage{position:sticky;top:6px;z-index:2}}
+/* Dar ekranda tezgâhın adı bölüm şeridinde yazar; tek etiket kalır, düzeneği örtmez. */
+@media(max-width:760px){.etiket span:first-child:not(:last-child){display:none}}
 .claim{font-size:17px;font-style:italic;margin:4px 0 8px}
 .bar{display:grid;grid-template-columns:minmax(4em,auto) minmax(40px,1fr) 7.6em;gap:8px;align-items:center;margin:5px 0;font-size:14px}
 .bar .tr{position:relative;height:22px;background:var(--bg);border-radius:8px;overflow:visible}
@@ -59,65 +61,65 @@
 <script>
 {
 const T3=1/3;
-// 1. tur sabit; sonraki turlarda hangi tezgâhın hileli olduğu, sorulan sonuç ve oranlar tura göre değişir.
-// Sıra korunur: adil para, iki zar, görünen çark, iki para, son para. ex: iddiaya ya da görünen düzeneğe göre 60 denemede beklenen.
-const ZY=['1','2','3','4','5','6'],es=n=>Array(n).fill(1/n);
-const para=(o)=>({c:'Tura da yazı da eşit şansta.',type:'coin',faces:['Tura','Yazı'],cp:[.5,.5],ex:30,q:`60 atışta ${o.tg?'Yazı':'Tura'} kaç kez gelir?`,...o,
- p:o.heavy==null?[.5,.5]:o.heavy?[1-o.oran,o.oran]:[o.oran,1-o.oran],ok:o.heavy==null});
-const zar=(o)=>({c:'Her yüz eşit şansta.',type:'die',faces:ZY,cp:es(6),ex:10,q:`60 atışta ${o.tg+1} kaç kez gelir?`,...o,
- p:o.heavy==null?es(6):ZY.map((_,i)=>i===o.heavy?.35:.13),ok:o.heavy==null});
-const RENK=['Kırmızı','Mavi','Sarı'],KES={2:'yarısı',3:'üçte biri',4:'dörtte biri',5:'beşte biri',6:'altıda biri'};
-const cark=(sec,tg)=>{const adil=sec.every(x=>Math.abs(x-T3)<.01),d=Math.round(1/sec[tg]);
- return{c:'Üç renk var, her biri eşit şansta.',name:'Renk Çarkı',type:'wheel',faces:RENK,p:sec,sec,cp:es(3),tg,ok:adil,ex:Math.round(sec[tg]*60),
- q:`Çarkın dilimlerine bak. 60 çevirmede ${RENK[tg]} kaç kez gelir?`,
- gercek:adil?'İddia doğru: üç dilim eş büyüklükte, her birinin olasılığı 1/3.':`İddia yanlış: ${RENK[tg]} dilim çarkın ${KES[d]}, olasılığı 1/${d}.`,
- s:`Renk Çarkı: "Üç renk var, her biri eşit şansta. ${RENK[tg]} gelirse kazanırsın!"`}};
-const ikiz=(dogru,tg)=>({c:dogru?'Biri tura biri yazı gelmesi yarı yarıya; iki tura ve iki yazı dörtte bir.':'Üç sonuç var, her biri 1/3 şansta.',name:'İkiz Paralar',type:'two',faces:['2 Tura','1 Tura 1 Yazı','2 Yazı'],
- p:[.25,.5,.25],cp:dogru?[.25,.5,.25]:es(3),tg,ok:dogru,ex:tg===1?30:15,q:`İki para birlikte atılıyor. 60 atışta "${['2 Tura','1 Tura 1 Yazı','2 Yazı'][tg]}" kaç kez gelir?`,
- gercek:`İddia ${dogru?'doğru':'yanlış'}: TT, TY, YT, YY dört eş sonuç var; "${['2 Tura','1 Tura 1 Yazı','2 Yazı'][tg]}" bunların ${tg===1?'ikisi, olasılığı 2/4':'biri, olasılığı 1/4'}.`,
- s:dogru?'İkiz Paralar: "Bir tura bir yazı gelmesi yarı yarıya. İki tura ya da iki yazı ise dörtte birer!"':'İkiz Paralar: "Üç sonuç var: 2 tura, 2 yazı ya da biri biri. Her biri 1/3!"'});
+// Altı tezgâh, altı ayrı düzenek. 1. tur sabit; sonraki turlarda hangi iddianın doğru olduğu, sorulan sonuç ve oranlar tura göre değişir.
+// p gerçek, cp iddia edilen olasılık; hile: iddia yanlış olsaydı beklenen olasılık. ex: iddiaya ya da görünen düzeneğe göre 60 denemede beklenen.
+const es=n=>Array(n).fill(1/n),iki=x=>[x,1-x],yz=x=>'%'+Math.round(x*100);
+const GERI='Çekilen her seferinde geri konur, karıştırılır.';
+const para=(tg,ok,o)=>{const y=['Tura','Yazı'][tg],h=tg?[1-o,o]:[o,1-o];return{name:'Bakır Para',type:'coin',faces:['Tura','Yazı'],c:'Tura da yazı da eşit şansta.',cp:[.5,.5],p:ok?[.5,.5]:h,hile:h,heavy:ok?null:tg,tg,ok,ex:30,q:`60 atışta ${y} kaç kez gelir?`,
+ s:`İlk tezgâh: Bakır Para. Sahibi "eşit şansta" diyor. Rakibi itiraz ediyor: "10 kez attım, 7 kez ${y.toLocaleLowerCase('tr')} geldi, bu para hileli!"`,
+ ek:'Rakibin 10 atışı zayıf kanıttı: adil para da 10 atışta yaklaşık %17 olasılıkla 7 ya da daha çok aynı yüzü verir.'}};
+// Çarkın dilimleri hep eşit çizilir; hile dilimde değil, gizli ağırlıktadır. Bu yüzden deneysiz anlaşılmaz.
+const RENK=['Kırmızı','Mavi','Sarı','Yeşil'];
+const cark=(tg,ok,o)=>{const h=RENK.map((_,i)=>i===tg?o:(1-o)/3);return{name:'Renkli Çark',type:'wheel',faces:RENK,sec:es(4),c:`Dört eş dilim var, ${RENK[tg]} tam %25 şansla gelir.`,cp:es(4),p:ok?es(4):h,hile:h,heavy:ok?null:tg,tg,ok,ex:15,q:`60 çevirmede ${RENK[tg]} kaç kez gelir?`,
+ gercek:ok?`İddia doğru: dilimler eş ve çark dengeli, ${RENK[tg]} gerçekten %25.`:`İddia yanlış: dilimler eşit görünüyor ama çarkın ağırlığı kaydırılmış. ${RENK[tg]} gerçekte ${yz(o)} geliyor.`,
+ s:`İkinci tezgâh: Renkli Çark. Sahibi "${RENK[tg]} dilim %25 şansla gelir" diyor. Ziyaretçiler ${RENK[tg].toLocaleLowerCase('tr')} çok sık geliyor diye fısıldaşıyor!`}};
+// Kavanoz saydamdır: 20 şekerin cil tanesi çilekli. Sayan öğrenci olasılığı deneyden önce hesaplar.
+const kavanoz=(cil,iddia)=>{const ok=cil===iddia,x=cil/20;return{name:'Şeker Kavanozu',type:'kavanoz',faces:['Çilekli','Limonlu'],cil,not:'Kavanozda 20 şeker var. '+GERI,tg:0,ok,ex:cil*3,cp:iki(iddia/20),p:iki(x),hile:iki(iddia===10?.3:.5),
+ c:ok?`Çilekli şeker çıkma şansı ${yz(x)}.`:'İki çeşit şeker var, öyleyse çilekli çıkma şansı %50.',q:'Kavanoza bak. 60 çekilişte Çilekli kaç kez gelir?',
+ gercek:`İddia ${ok?'doğru':'yanlış'}: 20 şekerin ${cil} tanesi çilekli, olasılık ${cil}/20 = ${yz(x)}.${ok?'':' İki çeşit olması, ikisinin eşit şansta olduğu anlamına gelmez.'}`,
+ s:ok?`Üçüncü tezgâh: Şeker Kavanozu. Sahibi "Çilekli çıkma şansı ${yz(x)}" diyor. Kavanoz saydam, içini görebiliyorsun.`:'Üçüncü tezgâh: Şeker Kavanozu. Sahibi "Kavanozun yarısı çilekli sayılır" diyor. Çocuklar hep limonlu çıktığından şikâyetçi!'}};
+const zar=(tg,ok,o)=>{const y=['Çift','Tek'][tg],h=tg?[1-o,o]:[o,1-o];return{name:'Şanslı Zar',type:'tekcift',faces:['Çift','Tek'],c:`${y} sayı gelme olasılığı %50.`,cp:[.5,.5],p:ok?[.5,.5]:h,hile:h,heavy:ok?null:tg,tg,ok,ex:30,q:`60 atışta ${y} sayı kaç kez gelir?`,
+ s:`Dördüncü tezgâh: Şanslı Zar. Sahibi "${y} gelme şansı %50" diyor. Bir oyuncu üst üste 4 kez ${['tek','çift'][tg]} atınca hile olduğunu söyledi.`,
+ ek:`Üst üste 4 kez ${['tek','çift'][tg]} gelmesi adil zarda da olur: 4 atışta olasılığı 1/16, yaklaşık %6.`}};
+const ORAN={.2:'Her 5 ördekten 1 tanesi',.25:'Her 4 ördekten 1 tanesi',.3:'Her 10 ördekten 3 tanesi',.4:'Her 5 biletten 2 tanesi',.5:'Her 2 biletten 1 tanesi',.6:'Her 5 biletten 3 tanesi'};
+const havuz=(c,ok,o)=>({name:'Ördek Havuzu',type:'ordek',faces:['Altın Ördek','Sarı Ördek'],not:'Ördekler suda aynı görünür, altın olanı kaldırınca anlarsın. '+GERI,c:`${ORAN[c]} altın, yani şansın ${yz(c)}.`,cp:iki(c),p:iki(ok?c:o),hile:iki(o),tg:0,ok,ex:Math.round(c*60),q:'60 çekilişte Altın Ördek kaç kez gelir?',
+ gercek:ok?`İddia doğru: altın ördek oranı gerçekten ${yz(c)}.`:`İddia yanlış: altın ördek oranı yalnız ${yz(o)}, söylenen ${yz(c)} değil.`,
+ s:`Beşinci tezgâh: Ördek Havuzu. Sahibi "${ORAN[c]} altın" diyor. Ama kimse altın ördek bulamadığını söylüyor!`});
+const kutu=(c,ok,o)=>({name:'Gizemli Kutu',type:'kutu',faces:['Ödüllü','Boş'],not:'Kutunun içi görünmez. '+GERI,c:`${ORAN[c].replace('ördekten','biletten')} ödüllü, yani şansın ${yz(c)}.`,cp:iki(c),p:iki(ok?c:o),hile:iki(o),tg:0,ok,ex:Math.round(c*60),q:'60 çekilişte Ödüllü bilet kaç kez gelir?',
+ gercek:ok?`İddia doğru: ödüllü bilet oranı gerçekten ${yz(c)}.`:`İddia yanlış: ödüllü bilet oranı ${yz(o)}, söylenen ${yz(c)} değil.`,
+ s:`Son tezgâh: Gizemli Kutu. Sahibi "Ödüllü bilet oranı ${yz(c)}" diyor. Son jetonlarını dikkatli kullan!`});
+// Her turda altı iddianın tam üçü doğrudur; hepsine aynı kararı vermek işe yaramaz.
+const DOGRU=['100101','010110','101001','011010','100110','001101'];
 function tezgahlar(tur){
- const r=UfkoraOyun.rng('panayir',tur);
- let t1=0,z1=5,z2=5,h1=null,h2=5,c=[[.5,.25,.25],2],k=[false,1],h6=0,o6=.64;
- if(tur>1){
-  t1=(tur+1)%2;z1=(tur+4)%6;z2=(z1+1+tur%4)%6;
-  if(r()<.5){h1=z1;h2=null}else{h1=null;h2=z2}
-  // Sonraki üç tezgâhtan birinin iddiası doğrudur; hepsine "yanlış" demek işe yaramaz.
-  const adil=(tur+Math.floor(tur/3))%3;
-  c=adil===0?[es(3),tur%3]:[[[.25,.25,.5],1],[[.25,.5,.25],0],[[.4,.4,.2],2],[[.2,.4,.4],0],[[.5,T3,1/6],2]][tur%5];
-  k=[adil===1,tur%3];
-  h6=adil===2?null:r.tam(0,1);o6=[.64,.66,.68][tur%3]}
- return[
- para({name:'Bakır Para',tg:t1,heavy:null,s:`İlk tezgâh: Bakır Para. Sahibi "eşit şansta" diyor. Rakibi itiraz ediyor: "10 kez attım, 7 kez ${t1?'yazı':'tura'} geldi, bu para hileli!"`,
-  ek:'Rakibin 10 atışı zayıf kanıttı: adil para da 10 atışta yaklaşık %17 olasılıkla 7 ya da daha çok aynı yüzü verir.'}),
- zar({name:'Kırmızı Zar',tg:z1,heavy:h1,s:`Kırmızı Zar tezgâhı: "Her yüz eşit şansta, ${z1+1} atana çay bizden!"`}),
- zar({name:'Mavi Zar',tg:z2,heavy:h2,s:'Mavi Zar tezgâhında kuyruk var. Sahibi aynı sözü söylüyor: "Her yüz eşit."'}),
- cark(...c),ikiz(...k),
- para({c:'Tamamen adil: tura da yazı da eşit.',name:'Gümüş Para',tg:h6??t1,heavy:h6,oran:o6,s:'Son tezgâh: parlak bir Gümüş Para. Sahibi çok emin: "Tamamen adil."'})]}
+ const d=[...DOGRU[(tur-1)%6]].map(x=>x==='1'),don=l=>l[(tur-1)%l.length];
+ return[para((tur-1)%2,d[0],don([.64,.66,.68])),cark((tur-1)%4,d[1],don([.44,.42,.46])),
+  d[2]?kavanoz(...don([[10,10],[8,8],[5,5],[12,12],[4,4]])):kavanoz(don([6,4,7,5]),10),
+  zar((tur-1)%2,d[3],don([.66,.64,.68])),havuz(...(([c,o])=>[c,d[4],o])(don([[.2,.08],[.25,.1],[.3,.14]]))),kutu(...(([c,o])=>[c,d[5],o])(don([[.4,.24],[.5,.34],[.3,.16],[.6,.42]])))]}
 // Bütün panayır için tek kese. Her tezgâhta en az EN_AZ deneme yapılır; ileriki tezgâhların payı kilitlidir.
 const KESE=300,EN_AZ=10;
 const harcanabilir=(kese,bolum)=>Math.max(0,kese-EN_AZ*(5-bolum));
 // Kanıt gücü: iddia ile olası hile arasında karar veren biri n denemede ne sıklıkla yanılır? (binom, ortadaki eşik)
-const HILE={coin:[.64,.36],die:[.35,.13,.13,.13,.13,.13],wheel:[.5,.25,.25]};
-function ikiOran(l){const alt=l.ok?(l.type==='two'?es(3):HILE[l.type]):l.p;let f=0;l.cp.forEach((x,i)=>{if(Math.abs(x-alt[i])>Math.abs(l.cp[f]-alt[f]))f=i});return[l.cp[f],alt[f]]}
+function ikiOran(l){const alt=l.ok?l.hile:l.p;let f=0;l.cp.forEach((x,i)=>{if(Math.abs(x-alt[i])>Math.abs(l.cp[f]-alt[f]))f=i});return[l.cp[f],alt[f]]}
 function yanilma(l,n){const[p0,p1]=ikiOran(l),esik=(p0+p1)/2*n;
  const alti=p=>{let q=n*Math.log(1-p),t=0;for(let k=0;k<=n;k++){if(k)q+=Math.log((n-k+1)/k)+Math.log(p/(1-p));if(k<esik-1e-9)t+=Math.exp(q);else if(k<=esik+1e-9)t+=Math.exp(q)/2}return t};
  const kucuk=Math.min(p0,p1),buyuk=Math.max(p0,p1);return(1-alti(kucuk)+alti(buyuk))/2}
 const GUC=['zayıf','orta','güçlü'];
 const olcu=(l,n)=>{const y=yanilma(l,n);return y>.2?0:y>.1?1:2};
-// Düzenek görünüyorsa (çark, iki para) hesap da güçlü kanıttır.
-const acik=l=>l.type==='wheel'||l.type==='two';
+// Düzenek görünüyorsa (saydam kavanoz) hesap da güçlü kanıttır.
+const acik=l=>l.type==='kavanoz';
 const gucUygun=(l,n,g)=>g===olcu(l,n)||acik(l)&&g===2;
 // Yıldız: tahmin ±3 · doğru karar · kanıt gücünü doğru ölçme. Yanlış karara "güçlü" demek tezgâhın bütün yıldızlarını siler.
 function puan(lv,n,pred,dogru,g){const yakin=Math.abs(pred-lv.ex)<=3,uygun=gucUygun(lv,n,g);return{yakin,uygun,s:!dogru&&g===2?0:(yakin?1:0)+(dogru?1:0)+(uygun?1:0)}}
 let tur=1,LV=tezgahlar(1);
-const kayit=UfkoraOyun.kayit('panayir'),SURUM=2;
-// Resimlerdeki yerler, 1344×756 özgün piksellerle. odak: görünür kalması gereken nokta, tezgah: tezgâh üstünün alt çizgisi.
-const G={en:1344,boy:756,odak:{para:[672,372],cark:[700,392]},tezgah:634,
+const kayit=UfkoraOyun.kayit('panayir'),SURUM=3;
+// Resimlerdeki yerler, 1344×756 özgün piksellerle. odak: görünür kalması gereken nokta, x ve taban: düzeneğin tezgâhtaki yeri, muhur: karar mührü.
+const SAHNE={coin:'para',die:'zar',tekcift:'zar',wheel:'cark',kavanoz:'kavanoz',ordek:'ordek',kutu:'kutu'};
+const G={en:1344,boy:756,yer:{para:{odak:[672,372],x:690,taban:634,muhur:[985,350]},zar:{odak:[672,372],x:668,taban:634,muhur:[905,350]},cark:{odak:[700,392],muhur:[1060,330]},
+  kavanoz:{odak:[700,400],x:790,taban:662,muhur:[1060,330]},ordek:{odak:[644,400],x:600,taban:676,muhur:[250,330]},kutu:{odak:[672,372],x:672,taban:634,muhur:[985,350]}},
  cark:{x:814,y:431,rx:130,ry:140,gx:808,gy:430,gr:30,ibre:[[792,260],[821,260],[813,297],[809,302],[802,302],[799,297]]}};
 // Çarkın ibresi tam tepede değil, resimde biraz soldadır.
 const IBRE=-Math.PI/2-.066;
-const K=UfkoraSahne('../assets/oyun/panayir/',['para-tezgahi','cark-tezgahi','para','zar','disk'],'20261224',()=>draw());
+const K=UfkoraSahne('../assets/oyun/panayir/',[...new Set(Object.values(SAHNE))].map(a=>a+'-tezgahi').concat('para','zar','disk','kavanoz','cilekli','limonlu','havuz','ordek','altin-ordek','gizemli-kutu'),'20261225',()=>draw());
 const cv=U.$('#cv');let C,W,H;
 let L=0,res=[],notlar=[],starsTot=0,kese=KESE,workshop=false,st,busy=false;
 function fresh(lv){return{lv,pred:null,n:0,cnt:lv.faces.map(()=>0),hist:[],face:null,ang:0,don:null,done:false,revealed:false}}
@@ -128,7 +130,7 @@ function resize(){({ctx:C,w:W,h:H}=U.fit(cv));draw()}
 function coin(x,y,r,kare,gumus,golgeY){const k=((kare%16)+16)%16;K.golge(C,x,golgeY,r*.95,r*.2,.4);
  if(K.kare(C,'para',k+(gumus?16:0),8,4,x-r*1.157,y-r*1.157,r*2.315,r*2.315))return;
  C.fillStyle=gumus?'#d5dbe0':'#d98841';C.beginPath();C.arc(x,y,r,0,7);C.fill();C.fillStyle='#4a2810';C.font=`800 ${r}px Bricolage Grotesque, sans-serif`;C.textAlign='center';C.textBaseline='middle';C.fillText(k>4&&k<12?'Y':'T',x,y)}
-const zarRenk=()=>workshop?2:st.lv.name==='Mavi Zar'?1:0,CR=['#E2584C','#4F8BD6','#F2CB4A'];
+const zarRenk=()=>workshop?2:0,CR=['#E2584C','#4F8BD6','#F2CB4A','#6DB37C'];
 // Resimdeki çarkın yüzü, tezgâhın gerçek dilimleriyle yeniden boyanır; göbek ve ibre resimden geri konur.
 function wheel(R){const lv=st.lv,k=G.cark,{X,Y,o}=R;
  C.save();C.translate(X(k.x),Y(k.y));C.scale(k.rx*o/100,k.ry*o/100);C.beginPath();C.arc(0,0,100,0,7);C.clip();if(!K.ciz(C,'disk',-101,-101,202,202)){C.fillStyle='#fff';C.fillRect(-101,-101,202,202)}
@@ -137,27 +139,46 @@ function wheel(R){const lv=st.lv,k=G.cark,{X,Y,o}=R;
  const g=C.createRadialGradient(0,0,80,0,0,100);g.addColorStop(0,'rgba(70,35,10,0)');g.addColorStop(1,'rgba(70,35,10,.28)');C.fillStyle=g;C.fillRect(-101,-101,202,202);C.restore();
  const geri=yol=>{C.save();C.beginPath();yol();C.clip();K.ciz(C,'cark-tezgahi',X(0),Y(0),G.en*o,G.boy*o);C.restore()};
  geri(()=>C.arc(X(k.gx),Y(k.gy),k.gr*o,0,7));geri(()=>{k.ibre.forEach(([x,y],i)=>i?C.lineTo(X(x),Y(y)):C.moveTo(X(x),Y(y)));C.closePath()})}
-// st.don: süren atış {t, kare[]}; t 0–1. Para ve zar tezgâhın üstünde, sahibinin önünde durur.
-function nesne(R){const lv=st.lv,d=st.don,o=R.o,ustu=R.Y(G.tezgah),cx=R.X(690),zip=d?Math.sin(d.t*Math.PI)*110*o:0;
- if(lv.type==='coin'){const r=Math.max(74*o,34);coin(cx,ustu-r*.98-zip,r,d?d.kare[0]:st.face===1?8:0,lv.name==='Gümüş Para',ustu)}
- if(lv.type==='two'){const f=st.face??0,r=Math.max(66*o,30),x=r*1.14;coin(cx-x,ustu-r*.98-zip,r,d?d.kare[0]:f===2?8:0,false,ustu);coin(cx+x,ustu-r*.98-zip*.75,r,d?d.kare[1]:f===0?0:8,false,ustu)}
- if(lv.type==='die'){const s=Math.max(172*o,78),y=ustu-s*.93-zip,v=d&&d.t<.93?Math.floor(d.t*13)*5%6:st.face??5;K.golge(C,cx,ustu-s*.04,s*.5,s*.12,.45);
-  if(!K.kare(C,'zar',zarRenk()*6+v,6,3,cx-s/2,y,s,s,d?(1-d.t)*5:0)){C.fillStyle=['#E2513F','#2F6FD0','#8453C6'][zarRenk()];U.rr(C,cx-s*.35,y+s*.15,s*.7,s*.7,12);C.fill();C.fillStyle='#fff';C.font='800 28px Nunito Sans, sans-serif';C.textAlign='center';C.textBaseline='middle';C.fillText(v+1,cx,y+s/2)}}
- if(lv.type==='wheel')wheel(R)}
+// Saydam kavanozdaki 20 şekerin dizilişi; hangi yerlerin çilekli olduğu karışık ama sabittir.
+const SEKER_SIRA=[7,2,13,18,10,4,15,0,11,17,6,9,1,19,14,3,12,8,16,5];
+function sekerler(cx,taban,w){const u=w/6.7,r=.66*u;for(let i=0;i<20;i++){const sat=Math.floor(i/4),x=(i%4-1.5)*1.42+(sat%2?.36:-.36),z=.72+sat*1.12,ad=SEKER_SIRA[i]<st.lv.cil?'cilekli':'limonlu',o=st.don?Math.sin(st.don.t*22+i)*.12*(1-st.don.t):0;
+  if(!K.ciz(C,ad,cx+(x+o)*u-r*1.12,taban-(z+Math.abs(o))*u-r*1.12,r*2.24,r*2.24,{don:(SEKER_SIRA[i]%5-2)*.25})){C.fillStyle=ad==='cilekli'?'#e0455a':'#f6ce3c';C.beginPath();C.arc(cx+x*u,taban-z*u,r,0,7);C.fill()}}}
+// st.don: süren atış {t, kare[]}; t 0–1. Düzenek tezgâhın üstünde durur, son çekilen önünde görünür.
+function nesne(R){const lv=st.lv,d=st.don,o=R.o,g=G.yer[SAHNE[lv.type]],ustu=R.Y(g.taban||0),cx=R.X(g.x||0),zip=d?Math.sin(d.t*Math.PI)*110*o:0,f=d?null:st.face;
+ if(lv.type==='wheel')return wheel(R);
+ if(lv.type==='coin'){const r=Math.max(74*o,34);return coin(cx,ustu-r*.98-zip,r,d?d.kare[0]:st.face===1?8:0,false,ustu)}
+ if(lv.type==='die'||lv.type==='tekcift'){const s=Math.max(172*o,78),y=ustu-s*.93-zip,v=d&&d.t<.93?Math.floor(d.t*13)*5%6:st.yuz??(lv.type==='die'?st.face:null)??5;
+  // Satıcının avcundaki paraların yerini iki küçük zar alır.
+  if(lv.type==='tekcift')[[472,488,1],[512,472,3]].forEach(([x,q,k])=>K.kare(C,'zar',k,6,3,R.X(x)-34*o,R.Y(q)-34*o,68*o,68*o,k===1?-.25:.2));
+  K.golge(C,cx,ustu-s*.04,s*.5,s*.12,.45);
+  if(!K.kare(C,'zar',zarRenk()*6+v,6,3,cx-s/2,y,s,s,d?(1-d.t)*5:0)){C.fillStyle=['#E2513F','#2F6FD0','#8453C6'][zarRenk()];U.rr(C,cx-s*.35,y+s*.15,s*.7,s*.7,12);C.fill();C.fillStyle='#fff';C.font='800 28px Nunito Sans, sans-serif';C.textAlign='center';C.textBaseline='middle';C.fillText(v+1,cx,y+s/2)}return}
+ if(lv.type==='kavanoz'){const w=Math.max(290*o,118),h=w*651/480;K.golge(C,cx,ustu-3,w*.56,w*.09,.5);C.fillStyle='rgba(240,250,246,.2)';U.rr(C,cx-w*.48,ustu-h*.8,w*.96,h*.79,w*.09);C.fill();sekerler(cx,ustu-w*.02,w);
+  C.save();C.globalAlpha=.34;K.bolum(C,'kavanoz',[0,.18,1,1],cx-w/2,ustu-h*.82,w,h*.82);C.restore();K.bolum(C,'kavanoz',[0,0,1,.181],cx-w/2,ustu-h,w,h*.181);
+  C.fillStyle='rgba(255,255,255,.4)';U.rr(C,cx-w*.41,ustu-h*.68,w*.045,h*.46,w*.02);C.fill();
+  if(f!=null){const r=Math.max(50*o,22),x=cx-w*.5-r*1.25;K.golge(C,x,ustu+r*.1,r,r*.22,.45);K.ciz(C,f?'limonlu':'cilekli',x-r*1.12,ustu-r*1.95,r*2.24,r*2.24)}return}
+ if(lv.type==='ordek'){const w=Math.max(500*o,205),h=w*430/800,y=ustu-h,q=w*.19,yer=[[-.2,.16],[.05,.12],[.27,.19],[-.3,.33],[-.02,.36],[.22,.4]];K.golge(C,cx,ustu-h*.06,w*.52,h*.16,.45);
+  if(!K.ciz(C,'havuz',cx-w/2,y,w,h)){C.fillStyle='#4fb0c6';C.beginPath();C.ellipse(cx,y+h*.4,w/2,h*.36,0,0,7);C.fill()}
+  yer.forEach(([a,b],i)=>{const s=d?Math.sin(d.t*14+i*1.7)*q*.12:0,x=cx+a*w+s,yy=y+b*h+Math.abs(s)*.3;C.fillStyle='rgba(20,90,110,.28)';C.beginPath();C.ellipse(x,yy+q*.2,q*.5,q*.12,0,0,7);C.fill();K.ciz(C,'ordek',x-q/2,yy-q*.58,q,q*.81)});
+  if(f!=null){const b=q*1.75,x=cx-b*.1,yy=y-b*.52;C.save();C.shadowColor=f?'rgba(0,0,0,.35)':'rgba(255,214,90,.95)';C.shadowBlur=f?10:24;K.ciz(C,f?'ordek':'altin-ordek',x-b/2,yy-b*.4,b,b*.81);C.restore()}return}
+ // Gizemli Kutu: bilet yarıktan yükselir.
+ {const w=Math.max(300*o,122),h=w*482/520,y=ustu-h,ty=y+h*.13,bw=w*.46,bh=w*.3,k=d?Math.abs(Math.sin(d.t*Math.PI*3)):f!=null?1:0;K.golge(C,cx,ustu-3,w*.56,w*.09,.5);
+  if(!K.ciz(C,'gizemli-kutu',cx-w/2,y,w,h)){C.fillStyle='#7a5aa8';C.fillRect(cx-w/2,y,w,h)}
+  if(k>0){C.save();C.beginPath();C.rect(cx-w,0,2*w,ty);C.clip();const by=ty-bh*k,od=f===0;C.fillStyle=od?'#f7cc63':'#fffdf8';C.strokeStyle=od?'#a86a00':'#8a7a5c';C.lineWidth=2;U.rr(C,cx-bw/2,by,bw,bh+8,6);C.fill();C.stroke();
+   if(f!=null){C.fillStyle=od?'#5a3600':'#4b4334';C.textAlign='center';C.textBaseline='middle';C.font=`800 ${bh*(od?.32:.42)}px Nunito Sans, sans-serif`;C.fillText(od?'★ ÖDÜL':'BOŞ',cx,by+bh*.52)}C.restore()}}}
 // Etiketler tuvalin üstünde gerçek yazıdır; yalnız değişince yenilenir.
 let sonEtiket='';
 function etiket(...L){const h=L.filter(Boolean).map(([t,c])=>`<span class="${c||''}">${t}</span>`).join('');if(h!==sonEtiket)U.$('#etiket').innerHTML=sonEtiket=h}
 // Resmi sahneye sığdırır: geniş ekranda kenardan kenara, dar ekranda tezgâha yaklaşarak.
-function yerlestir(ad,sh){const[fx,fy]=G.odak[ad],o=Math.max(W/(W<640?1000:G.en),sh/G.boy),sin=(v,b,B)=>Math.min(0,Math.max(b-B*o,v)),x=sin(W/2-fx*o,W,G.en),y=sin(sh/2-fy*o,sh,G.boy);return{o,X:v=>x+v*o,Y:v=>y+v*o}}
+function yerlestir(ad,sh){const[fx,fy]=G.yer[ad].odak,o=Math.max(W/(W<640?1000:G.en),sh/G.boy),sin=(v,b,B)=>Math.min(0,Math.max(b-B*o,v)),x=sin(W/2-fx*o,W,G.en),y=sin(sh/2-fy*o,sh,G.boy);return{o,X:v=>x+v*o,Y:v=>y+v*o}}
 function draw(){
  if(!C||!st)return;const lv=st.lv;C.clearRect(0,0,W,H);
- const sh=Math.round(H*(W<560?.57:.6)),ad=lv.type==='wheel'?'cark':'para',R=yerlestir(ad,sh);
+ const sh=Math.round(H*(W<560?.57:.6)),ad=SAHNE[lv.type],R=yerlestir(ad,sh);
  etiket([workshop?'Atölye tezgâhı':lv.practice?'Deneme turu':`Tezgâh ${L+1}: ${lv.name}`],st.parti&&!busy&&[`Son ${st.parti[0]} denemede ${st.parti[1]} kez "${lv.faces[lv.tg]}"`]);
  C.save();C.beginPath();C.rect(0,0,W,sh);C.clip();
  if(!K.ciz(C,ad+'-tezgahi',R.X(0),R.Y(0),G.en*R.o,G.boy*R.o)){C.fillStyle='#e9d9b4';C.fillRect(0,0,W,sh);C.fillStyle='#a9692f';C.fillRect(0,R.Y(590),W,sh)}
  nesne(R);
  // karar mührü
- if(st.done&&!workshop){const m=st.muhur??1,o=1+(1-m)*1.6,r=Math.max(74*R.o,36);C.save();C.globalAlpha=Math.min(1,m*1.5);C.translate(Math.min(W-r*1.3,R.X(ad==='cark'?1060:985)),R.Y(ad==='cark'?330:350));C.rotate(-.2);C.scale(o,o);C.textAlign='center';C.textBaseline='middle';
+ if(st.done&&!workshop){const m=st.muhur??1,o=1+(1-m)*1.6,r=Math.max(74*R.o,36);C.save();C.globalAlpha=Math.min(1,m*1.5);C.translate(Math.max(r*1.3,Math.min(W-r*1.3,R.X(G.yer[ad].muhur[0]))),R.Y(G.yer[ad].muhur[1]));C.rotate(-.2);C.scale(o,o);C.textAlign='center';C.textBaseline='middle';
   C.fillStyle='#fffdf8';C.beginPath();C.arc(0,0,r*1.12,0,7);C.fill();const k=lv.ok?'#1a5348':'#a53422';C.strokeStyle=k;C.lineWidth=r*.09;C.beginPath();C.arc(0,0,r,0,7);C.stroke();C.lineWidth=r*.04;C.beginPath();C.arc(0,0,r*.84,0,7);C.stroke();
   C.fillStyle=k;C.font=`800 ${r*.36}px Nunito Sans, sans-serif`;C.fillText('İDDİA',0,-r*.2);C.fillText(lv.ok?'DOĞRU':'YANLIŞ',0,r*.23);C.restore()}
  C.restore();
@@ -182,7 +203,7 @@ function bars(){const lv=st.lv;U.$('#bars').innerHTML=lv.faces.map((f,i)=>{const
  U.$('#lgT').hidden=!(st.revealed||workshop);U.$('#lgT').previousElementSibling.previousElementSibling.hidden=workshop;U.$('#lgT').previousElementSibling.hidden=workshop}
 function sync(){const lv=st.lv,locked=!workshop&&st.pred===null,left=harcanabilir(kese,L),bitti=st.done;
  U.$('#lockChip').style.display=locked?'':'none';
- U.$('#pStand').innerHTML=workshop?`<h3>Atölye: gizli ayarı sen yap</h3>${wsCtl()}`:`<h3>${lv.practice?'Deneme turu':'Tezgâh '+(L+1)}: ${lv.name}</h3><p class="claim">"${lv.c}"</p>${lv.practice?'<p class="muted">Denemede jeton harcanmaz.</p>':`<div class="row"><img class="jeton" src="../assets/oyun/panayir/jeton.webp?v=20261223" alt=""><span class="jet num">${kese}</span><span class="muted">jeton kaldı${L<5?`, bu keseyle ${5-L} tezgâh daha var`:', son tezgâh'}</span></div><div class="kese" role="img" aria-label="${KESE} jetondan ${kese} kaldı"><i style="width:${kese/KESE*100}%"></i></div>`}${st.pred!=null?`<p class="muted">Tahminin: 60 denemede ${st.pred} kez "${lv.faces[lv.tg]}"</p>`:''}`;
+ U.$('#pStand').innerHTML=workshop?`<h3>Atölye: gizli ayarı sen yap</h3>${wsCtl()}`:`<h3>${lv.practice?'Deneme turu':'Tezgâh '+(L+1)}: ${lv.name}</h3><p class="claim">"${lv.c}"</p>${lv.not?`<p class="muted">${lv.not}</p>`:''}${lv.practice?'<p class="muted">Denemede jeton harcanmaz.</p>':`<div class="row"><img class="jeton" src="../assets/oyun/panayir/jeton.webp?v=20261223" alt=""><span class="jet num">${kese}</span><span class="muted">jeton kaldı${L<5?`, bu keseyle ${5-L} tezgâh daha var`:', son tezgâh'}</span></div><div class="kese" role="img" aria-label="${KESE} jetondan ${kese} kaldı"><i style="width:${kese/KESE*100}%"></i></div>`}${st.pred!=null?`<p class="muted">Tahminin: 60 denemede ${st.pred} kez "${lv.faces[lv.tg]}"</p>`:''}`;
  const opts=workshop?[1,10,100,1000]:[1,10,50];
  U.$('#tryBtns').innerHTML=opts.map(k=>`<button data-k="${k}" ${locked||busy||bitti||(!workshop&&!lv.practice&&k>left)?'disabled':''}>${k} deneme</button>`).join('');
  U.$('#tryBtns').querySelectorAll('button').forEach(b=>b.onclick=()=>trial(+b.dataset.k));
@@ -196,8 +217,8 @@ async function trial(k){busy=true;sync();const lv=st.lv,s=st,O=Array.from({lengt
  const ekle=t=>{const n=k===1?(t>=1?1:0):Math.round(k*t);while(i<n)add(O[i++])};
  if(lv.type==='wheel'){const before=lv.sec.slice(0,o).reduce((a,b)=>a+b,0),tgt=IBRE-(before+(.08+Math.random()*.84)*lv.sec[o])*Math.PI*2,a0=s.ang,a1=tgt-Math.PI*2*(4+Math.ceil((a0-tgt)/(Math.PI*2)));
   await U.anim(1100,t=>{s.ang=a0+(a1-a0)*t;ekle(t);draw()});s.ang=((a1%(2*Math.PI))+2*Math.PI)%(2*Math.PI)}
- else{const y=f=>lv.type==='two'?[f===2?8:0,f===0?0:8]:[f===1?8:0],A=y(s.face??0),B=y(o),tur=k===1?3:5;
-  if(lv.type==='die')s.face=o;
+ else{const y=f=>[f===1?8:0],A=y(s.face??0),B=y(o),tur=k===1?3:5;
+  s.yuz=lv.type==='tekcift'?[1,0][o]+2*Math.floor(Math.random()*3):null;if(lv.type==='die')s.face=o;
   await U.anim(k===1?750:1100,t=>{s.don=t<1?{t,kare:A.map((a,j)=>Math.round(a+(tur*16+B[j]-a)*t))}:null;ekle(t);draw();if(k>1)bars()});s.don=null}
  s.face=o;ekle(1);s.parti=[k,O.filter(x=>x===lv.tg).length];
  if(!workshop&&!lv.practice){kese-=k;kaydet()}busy=false;
@@ -207,7 +228,7 @@ async function trial(k){busy=true;sync();const lv=st.lv,s=st,O=Array.from({lengt
 function add(o){st.cnt[o]++;st.n++;st.hist.push([st.n,st.cnt[st.lv.tg]/st.n]);if(st.hist.length>800)st.hist=st.hist.filter((_,i)=>i%2===1)}
 // ------- karar
 function verdict(said){const lv=st.lv;if(lv.practice)return deneme(said);
- if(!said&&(lv.type==='coin'||lv.type==='die')){U.modal({title:'Hangi sonuç fazla geliyor?',esc:true,body:'<p>Hileyi raporlamak için ağır basan sonucu yaz.</p><div class="pick" id="pk"></div>',buttons:[{t:'Vazgeç',cls:'ghost'}],after:c=>{
+ if(!said&&['coin','wheel','tekcift'].includes(lv.type)){U.modal({title:'Hangi sonuç fazla geliyor?',esc:true,body:'<p>Hileyi raporlamak için ağır basan sonucu yaz.</p><div class="pick" id="pk"></div>',buttons:[{t:'Vazgeç',cls:'ghost'}],after:c=>{
   c.querySelector('#pk').innerHTML=lv.faces.map((f,i)=>`<button data-i="${i}">${f}</button>`).join('');
   c.querySelectorAll('#pk button').forEach(b=>b.onclick=()=>gucSor(false,+b.dataset.i))}});return}
  gucSor(said,null)}
@@ -221,12 +242,12 @@ function judge(said,face,g){U.close();const lv=st.lv,t=lv.tg,dogru=said===lv.ok&
  const mine=`${st.cnt[t]}/${st.n} ≈ ${U.pct(st.cnt[t]/st.n)}`,truth=lv.gercek||(lv.ok?'İddia doğru: tezgâh adil.':`İddia yanlış: ${lv.faces[lv.heavy]} fazla geliyor (gerçek olasılık ${U.pct(lv.p[lv.heavy])}).`);
  const y=Math.max(1,Math.round(yanilma(lv,st.n)*100)),o=olcu(lv,st.n);
  // Veri de aynı yanlışı mı gösteriyordu? Öyleyse yöntem değil, şans yanılttı.
- const yuz=lv.heavy??face??t,[p0,p1]=lv.heavy!=null?[lv.cp[yuz],lv.p[yuz]]:[lv.cp[yuz],HILE[lv.type]?Math.max(...HILE[lv.type]):lv.cp[yuz]],or=st.cnt[yuz]/st.n;
+ const yuz=lv.heavy??face??t,p0=lv.cp[yuz],p1=lv.ok?(face!=null?Math.max(...lv.hile):lv.hile[yuz]):lv.p[yuz],or=st.cnt[yuz]/st.n;
  const sans=!dogru&&!acik(lv)&&(said?Math.abs(or-p0)<Math.abs(or-p1):lv.ok&&Math.abs(or-p1)<Math.abs(or-p0));
  const neden=dogru?'':sans?'<p><b>Yöntemin doğruydu, bu kez şans yanılttı.</b> Verin gerçekten senin kararını gösteriyordu; daha çok deneme bu riski azaltır.</p>':`<p>${acik(lv)?'Bu tezgâhta düzenek görünüyordu: olasılığı deneyden önce hesaplayabilirsin.':'Verine yeniden bak: oranın gerçek olasılığa daha yakındı.'}</p>`;
  const guc=acik(lv)&&g===2?'Düzeneği görüp hesaplayabildiğin için kanıtın güçlü sayılır.':`${st.n} denemeyle böyle bir kararı veren 100 müfettişten yaklaşık ${y} tanesi yanılırdı: kanıt <b>${GUC[o]}</b>. Sen "${GUC[g]}" dedin.`;
  res[L]=s;starsTot=res.reduce((a,b)=>a+(b||0),0);const asil=Math.round(lv.p[t]*60);
- notlar[L]={ad:lv.name,tahmin:`${lv.faces[t]}: ${st.pred}`,gercek:`beklenen ${lv.ex}`,tuttu:yakin,yildiz:s,yildizEnCok:3,not:`${dogru?'Karar doğru':'Karar yanlış'}, ${st.n} jeton, ${acik(lv)&&g===2?'hesapla güçlü kanıt':`kanıt ${GUC[o]}`}.${asil!==lv.ex?` Hileyle yaklaşık ${asil} geliyor.`:''}`};
+ notlar[L]={ad:lv.name,tahmin:`${lv.faces[t]}: ${st.pred}`,gercek:`beklenen ${lv.ex}`,tuttu:yakin,yildiz:s,yildizEnCok:3,not:`${dogru?'Karar doğru':'Karar yanlış'}, ${st.n} jeton, ${acik(lv)&&g===2?'hesapla güçlü kanıt':`kanıt ${GUC[o]}`}.${asil!==lv.ex?` Gerçek orana göre yaklaşık ${asil} gelir.`:''}`};
  sync();draw();kaydet(L+1);if(!U.reduced){const s=st;U.anim(420,t=>{if(s===st){s.muhur=t;draw()}})}
  U.say(`${dogru?'Doğru mühür!':'Usta itiraz etti.'} Seninki ${mine}. ${truth}`,dogru?'ok':'bad');
  const last=L===LV.length-1,sonuc=()=>U.modal({title:`${dogru?'Tezgâh mühürlendi':'Usta Müfettiş itiraz etti'} ${'★'.repeat(s)}${'☆'.repeat(3-s)}`,
@@ -270,7 +291,7 @@ function wsCtl(){const lab=ws.type==='coin'?'P(Tura)':ws.type==='die'?'P(6)':'K�
  return`<div class="row">${['coin','die','wheel'].map(t=>`<button data-t="${t}" class="${ws.type===t?'on':''}">${{coin:'Para',die:'Zar',wheel:'Çark'}[t]}</button>`).join('')}</div><label class="sl" style="margin-top:8px">${lab}: <b class="num">${U.pct(ws.bias)}</b><input type="range" id="wb" min="5" max="95" value="${Math.round(ws.bias*100)}"></label><p class="muted">Gerçek olasılığı sen belirle, 1000 denemede oran nereye yerleşiyor izle.</p>`}
 function wsBind(){U.$('#pStand').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{ws.type=b.dataset.t;ws.bias=ws.type==='die'?1/6:ws.type==='wheel'?.5:.5;st=fresh(wsLevel());st.pred=0;sync();draw()});
  const r=U.$('#wb');if(r)r.onchange=e=>{ws.bias=e.target.value/100;st=fresh(wsLevel());st.pred=0;sync();draw()}}
-function go(i,ara){L=i;const lv=LV[L];if(lv.type==='wheel')lv.sec=lv.p;st=fresh(lv);const suruyor=araYukle(ara);U.story(lv.s);sync();draw();U.say(lv.s,'info');if(suruyor)U.clk.start();else askPred()}
+function go(i,ara){L=i;const lv=LV[L];st=fresh(lv);const suruyor=araYukle(ara);U.story(lv.s);sync();draw();U.say(lv.s,'info');if(suruyor)U.clk.start();else askPred()}
 function tour(){const lv={c:'Tura da yazı da eşit şansta.',name:'Deneme Parası',type:'coin',faces:['Tura','Yazı'],p:[.5,.5],cp:[.5,.5],tg:0,ok:true,ex:30,practice:true};
  st=fresh(lv);st.pred=30;U.story('Deneme turu: Deneme Parası.');sync();draw();U.say('Deneme turu: yıldız yok, jeton harcanmaz.','info');
  U.tour([
@@ -288,11 +309,11 @@ const teacher={oyun:'Panayır Müfettişi',
  sure:'Bir ders saati için planlandı: 5 dk giriş, 25 dk oyun, 10 dk tartışma. Sınıfta henüz ölçülmedi.',
  hazirlik:'Akıllı tahtada tek ekran ya da iki öğrenciye bir cihaz. Aynı turda bütün cihazlarda tezgâhlar aynıdır, ama deneylerin sonucu her cihazda farklı çıkar. Bu fark tartışmanın malzemesidir.',
  giris:'Bir parayı 10 kez attık, 7 kez tura geldi. Bu para hileli mi? Emin olmak için ne yaparsın?',
- akis:['Rehberi birlikte açın ve “1 deneme” ile “50 deneme” arasındaki farkı grafikte gösterin.','Başlamadan önce sorun: 300 jetonu altı tezgâha nasıl bölersiniz? Planı deftere yazdırın.','İlk iki tezgâh: herkes tahminini önce deftere yazar, sonra kilitler. “Sınıf sonuçlarını ekle” ile grupların denemelerini birleştirin.','Renk Çarkı ve İkiz Paralar: deneye başlamadan önce düzeneğe bakıp gerekçe isteyin. Burada az jeton yeter.','Son tezgâhta kimin kaç jetonu kaldığını karşılaştırın ve planları yeniden konuşun.'],
- yanilgi:'“Üç sonuç varsa her birinin olasılığı 1/3’tür.” Çarkta dilim büyüklükleri, iki parada ise TY ile YT’nin ayrı sonuçlar olması bunu bozar. İkinci yanılgı: az denemede çıkan oranı kesin kanıt saymak.',
+ akis:['Rehberi birlikte açın ve “1 deneme” ile “50 deneme” arasındaki farkı grafikte gösterin.','Başlamadan önce sorun: 300 jetonu altı tezgâha nasıl bölersiniz? Planı deftere yazdırın.','Bakır Para ve Renkli Çark: herkes tahminini önce deftere yazar, sonra kilitler. “Sınıf sonuçlarını ekle” ile grupların denemelerini birleştirin.','Şeker Kavanozu: deneye başlamadan önce şekerleri saydırıp olasılığı hesaplatın. Burada az jeton yeter. Renkli Çarkta ise dilimler eşit görünür ama hile olabilir; ikisini karşılaştırın.','Son tezgâhta kimin kaç jetonu kaldığını karşılaştırın ve planları yeniden konuşun.'],
+ yanilgi:'“İki çeşit varsa her birinin olasılığı 1/2’dir.” Kavanozda çileklilerin sayısı limonlulardan azsa bu bozulur. İkinci yanılgı: az denemede çıkan oranı kesin kanıt saymak.',
  bakis:'Öğrenci jetonunu eşit mi dağıtıyor, yoksa belirsiz tezgâha mı saklıyor? Kanıtına “güçlü” derken deneme sayısını mı, yalnız kendi hissini mi kullanıyor?',
  kapanis:'Hangi tezgâha en çok jeton ayırdın, neden? Aynı 300 jetonla yeniden başlasan neyi değiştirirdin?',
- cevap:'Tek bir doğru plan yok; gerekçe aranır. Çarkta ve iki parada düzenek görünür, az deneme yeter. Parada hile küçükse çok deneme gerekir: 20 atışta yaklaşık dört karardan biri, 100 atışta yaklaşık on ikide biri yanlış çıkar.'};
+ cevap:'Tek bir doğru plan yok; gerekçe aranır. Kavanozda düzenek görünür, az deneme yeter. Çarkta, ördekte ve kutuda gizli oran ancak denemeyle anlaşılır. Parada hile küçükse çok deneme gerekir: 20 atışta yaklaşık dört karardan biri, 100 atışta yaklaşık on ikide biri yanlış çıkar.'};
 U.init({tour,teacher,get busy(){return busy},start(){if(innerWidth<=760)U.$('#vNote').parentElement.after(U.$('#say'));else U.$('.play').append(U.$('#say'));U.$('#vT').onclick=()=>verdict(true);U.$('#vF').onclick=()=>verdict(false);resize();
   const k=oku();if(!k)return how(tour,()=>go(0));
   if(L>=LV.length){L=LV.length-1;st=fresh(LV[L]);st.done=true;L=LV.length;sync();draw();return bitir()}

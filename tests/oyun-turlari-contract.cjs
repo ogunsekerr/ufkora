@@ -70,14 +70,16 @@ for (let t = 1; t <= 200; t++) {
     assert.equal(l.ok, l.p.every((x, i) => Math.abs(x - l.cp[i]) < 1e-9), `${t} ${l.name}: iddia ve gerçek`);
     assert.ok(l.tg >= 0 && l.tg < l.faces.length);
     if (l.heavy != null) assert.equal(l.p[l.heavy], Math.max(...l.p));
-    // Beklenen tahmin: görünen düzenekte gerçek olasılık, para ve zarda iddia.
-    const taban = l.type === 'wheel' || l.type === 'two' ? l.p : l.cp;
+    // Beklenen tahmin: içi görünen kavanozda gerçek olasılık, ötekilerde iddia.
+    const taban = l.type === 'kavanoz' ? l.p : l.cp;
     assert.equal(l.ex, Math.round(taban[l.tg] * 60), `${t} ${l.name}: beklenen`);
     assert.ok(!/undefined|NaN/.test(JSON.stringify(l)), l.name);
   }
-  assert.equal(lv[1].ok, !lv[2].ok, 'iki zardan tam biri hileli');
+  assert.equal(new Set(lv.map((l) => l.type)).size, 6, 'altı tezgâhın düzeneği farklı');
+  assert.equal(lv.filter((l) => l.ok).length, 3, 'iddiaların tam yarısı doğru');
+  assert.equal(lv[2].p[0], lv[2].cil / 20);
+  assert.ok(lv[1].sec.every((x) => x === 0.25), 'çarkın dilimleri eş çizilir');
   if (t > 1) {
-    assert.equal(lv.slice(3).filter((l) => l.ok).length, 1);
     const e = panayir(t - 1);
     lv.forEach((l, i) => assert.notDeepEqual([l.tg, l.p, l.cp], [e[i].tg, e[i].p, e[i].cp], `tur ${t}, ${l.name}`));
   }
@@ -94,13 +96,13 @@ for (let t = 1; t <= 40; t++) for (let i = 0; i < 6; i++) {
     assert.ok(y > 0 && y < once, `tur ${t}, tezgâh ${i + 1}: deneme arttıkça yanılma azalmalı`); once = y;
   }
 }
-const g = (n, i = 5) => P(`olcu(tezgahlar(1)[${i}],${n})`);
+const g = (n, i = 0) => P(`olcu(tezgahlar(1)[${i}],${n})`);
 assert.deepEqual([20, 50, 120].map((n) => g(n)), [0, 1, 2]);
-assert.ok(Math.abs(P('yanilma(tezgahlar(1)[5],100)') - 0.08) < 0.01);
+assert.ok(Math.abs(P('yanilma(tezgahlar(1)[0],100)') - 0.08) < 0.01);
 // Yanlış karara "güçlü" demek yıldızları siler; zayıf kanıtı zayıf saymak ödüllenir.
-assert.equal(P('puan(tezgahlar(1)[5],20,30,false,2).s'), 0);
-assert.equal(P('puan(tezgahlar(1)[5],20,30,false,0).s'), 2);
-assert.equal(P('puan(tezgahlar(1)[5],120,30,true,2).s'), 3);
+assert.equal(P('puan(tezgahlar(1)[0],20,30,false,2).s'), 0);
+assert.equal(P('puan(tezgahlar(1)[0],20,30,false,0).s'), 2);
+assert.equal(P('puan(tezgahlar(1)[0],120,30,true,2).s'), 3);
 for (const f of ['pide', 'panayir']) {
   const h = oku(`oyun-atolyesi/${f}.html`);
   assert.ok(!/https?:\/\//.test(h), `${f}: dış adres olmamalı`);
