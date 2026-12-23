@@ -189,14 +189,20 @@ return{tour,gen,$,modal,close,say,dots,stars,story,clk,fit,rr,init,lessonEnd,sle
 </script>
 <script>
 {
-const LV=[
- {n:12,s:'İlk sabah: arabada 12 fide var. Her düzen panoya asılmalı.'},
- {n:18,s:'Pazarcı Yusuf 18 fidelik araba yolladı.'},
- {n:16,s:'16 fide geldi. Bu sayıda tuhaf bir tarh saklı.'},
- {n:13,s:'13 fide. Defne, "Bu sayı inatçıdır" diyor.'},
- {n:36,s:'Bayram siparişi: 36 fide!'},
- {n:24,s:'Okul bahçesi için 24 fide.'},
- {pick:[26,28,30,31],need:4,s:'Pazar günü 4 müşteri gelecek, her biri başka düzende tarh istiyor. Hangi arabayı alırsın?'}];
+// Her tur aynı zorluk sırasını yeni sayılarla kurar. 1. tur (round 0) sınıfça ortak başlangıçtır.
+const POOL={three:[12,20,28],three2:[18,32,45,50],square:[16,9,25],prime:[13,17,11,19,23],many:[36,48,60],four:[24,42,54],
+ pick:[[26,28,30,31],[38,40,41,44],[52,53,55,56]]};
+function levelsFor(round){const at=k=>POOL[k][round%POOL[k].length];
+ const [a,b,c,d,e,f]=['three','three2','square','prime','many','four'].map(at);
+ return[
+ {n:a,s:`İlk sabah: arabada ${a} fide var. Her düzen panoya asılmalı.`},
+ {n:b,s:`Pazarcı Yusuf ${b} fidelik araba yolladı.`},
+ {n:c,s:`${c} fide geldi. Bu sayıda tuhaf bir tarh saklı.`},
+ {n:d,s:`${d} fide. Defne, "Bu sayı inatçıdır" diyor.`},
+ {n:e,s:`Bayram siparişi: ${e} fide!`},
+ {n:f,s:`Okul bahçesi için ${f} fide.`},
+ {pick:at('pick'),need:4,s:'Pazar günü 4 müşteri gelecek, her biri başka düzende tarh istiyor. Hangi arabayı alırsın?'}]}
+let round=0,LV=levelsFor(0);
 const pairs=n=>{const r=[];for(let a=1;a*a<=n;a++)if(n%a===0)r.push([a,n/a]);return r};
 const cv=U.$('#cv');let C,W,H;
 let L=0,res=[],starsTot=0,workshop=false;
@@ -293,7 +299,8 @@ function done(){
  res[L]=s;starsTot=res.reduce((a,b)=>a+(b||0),0);sync();
  const line=lv.pick?`${U.gen(n)} ${all.length} düzeni var: ${all.map(p=>p.join(' × ')).join(', ')}.`
   :`Tahminin ${st.pred}, gerçek ${all.length}: ${all.map(p=>p.join(' × ')).join(', ')}.`;
- const note=n===16?'<p>16 = 4 × 4: kare tarh! Çifti kendisi olan çarpan, düzen sayısını tek yapar.</p>':n===13?'<p>13 yalnız 1 × 13 tarhına sığar. Böyle sayılara asal sayı denir.</p>':'';
+ const k=Math.sqrt(n);
+ const note=Number.isInteger(k)?`<p>${n} = ${k} × ${k}: kare tarh! ${k} kendisiyle eşleşir; bu yüzden ${U.gen(n)} çarpan sayısı tektir: ${all.length*2-1}.</p>`:all.length===1?`<p>${n} yalnız 1 × ${n} tarhına sığar. Böyle sayılara asal sayı denir.</p>`:'';
  const last=L===LV.length-1;
  U.modal({title:`Pano tamam! ${'★'.repeat(s)}${'☆'.repeat(3-s)}`,body:`<p>${line}</p>${note}<p class="muted">Yıldızlar: pano tamam · ${lv.pick?'ilk arabada doğru seçim':'tahmin tuttu'} · en çok 1 boşa damla</p>`,
   buttons:last?[{t:'Ders sonu sorusu',cls:'pri',fn:()=>U.lessonEnd('36 fidenin düzenlerini ararken 6 sıradan sonra neden durabiliriz? 13 fide neden tek düzene sığar?')}]:[{t:'Sonraki araba',cls:'pri',fn:()=>go(L+1)}]});
