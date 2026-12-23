@@ -159,7 +159,7 @@ function nesne(R){const lv=st.lv,d=st.don,o=R.o,g=G.yer[SAHNE[lv.type]],ustu=R.Y
  if(lv.type==='ordek'){const w=Math.max(500*o,205),h=w*430/800,y=ustu-h,q=w*.19,yer=[[-.2,.16],[.05,.12],[.27,.19],[-.3,.33],[-.02,.36],[.22,.4]];K.golge(C,cx,ustu-h*.06,w*.52,h*.16,.45);
   if(!K.ciz(C,'havuz',cx-w/2,y,w,h)){C.fillStyle='#4fb0c6';C.beginPath();C.ellipse(cx,y+h*.4,w/2,h*.36,0,0,7);C.fill()}
   yer.forEach(([a,b],i)=>{const s=d?Math.sin(d.t*14+i*1.7)*q*.12:0,x=cx+a*w+s,yy=y+b*h+Math.abs(s)*.3;C.fillStyle='rgba(20,90,110,.28)';C.beginPath();C.ellipse(x,yy+q*.2,q*.5,q*.12,0,0,7);C.fill();K.ciz(C,'ordek',x-q/2,yy-q*.58,q,q*.81)});
-  if(f!=null){const b=q*1.75,x=cx-b*.1,yy=y-b*.52;C.save();C.shadowColor=f?'rgba(0,0,0,.35)':'rgba(255,214,90,.95)';C.shadowBlur=f?10:24;K.ciz(C,f?'ordek':'altin-ordek',x-b/2,yy-b*.4,b,b*.81);C.restore()}return}
+  if(f!=null){const b=q*1.75,x=cx-b*.1,yy=Math.max(y-b*.52,W<640?34+b*.42:0);C.save();C.shadowColor=f?'rgba(0,0,0,.35)':'rgba(255,214,90,.95)';C.shadowBlur=f?10:24;K.ciz(C,f?'ordek':'altin-ordek',x-b/2,yy-b*.4,b,b*.81);C.restore()}return}
  // Gizemli Kutu: bilet yarıktan yükselir.
  {const w=Math.max(300*o,122),h=w*482/520,y=ustu-h,ty=y+h*.13,bw=w*.46,bh=w*.3,k=d?Math.abs(Math.sin(d.t*Math.PI*3)):f!=null?1:0;K.golge(C,cx,ustu-3,w*.56,w*.09,.5);
   if(!K.ciz(C,'gizemli-kutu',cx-w/2,y,w,h)){C.fillStyle='#7a5aa8';C.fillRect(cx-w/2,y,w,h)}
