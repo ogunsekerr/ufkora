@@ -15,7 +15,7 @@
 </style></head><body>
 <header class="top">
  <a class="brand" href="../atolye.html?sinif=6" aria-label="Ufkora"><img class="brand-logo" src="../assets/ufkora-clay-logo.webp" alt="" width="44" height="33"><span class="brand-word">UFKORA</span></a>
- <div class="ttl"><h1>Sera Planlayıcısı</h1><small>6. sınıf · MAT.6.1.1 Çarpanlar ve katlar</small></div>
+ <div class="ttl"><h1>Sera Planlayıcısı</h1><small>6. sınıf · Çarpanlar ve katlar</small></div>
  <nav class="tools" aria-label="Oyun araçları">
   <button id="bTour">Rehber</button><button id="bHow">Nasıl oynanır</button><button id="bMode">Atölye modu</button><button id="bBoard">Tahtada göster</button><button id="bFull">Tam ekran</button><button id="bReset">Yeniden başlat</button>
  </nav>
@@ -165,7 +165,7 @@ function done(){
  const line=lv.pick?`${U.gen(n)} ${all.length} düzeni var: ${all.map(p=>p.join(' × ')).join(', ')}.`
   :`Tahminin ${st.pred}, gerçek ${all.length}: ${all.map(p=>p.join(' × ')).join(', ')}.`;
  const k=Math.sqrt(n);
- const note=Number.isInteger(k)?`<p>${n} = ${k} × ${k}: kare tarh! ${k} kendisiyle eşleşir; bu yüzden ${U.gen(n)} çarpan sayısı tektir: ${all.length*2-1}.</p>`:all.length===1?`<p>${n} yalnız 1 × ${n} tarhına sığar. Böyle sayılara asal sayı denir.</p>`:'';
+ const note=Number.isInteger(k)?`<p>${n} = ${k} × ${k}: kare tarh! ${k} kendisiyle eşleşir; bu yüzden ${U.gen(n)} çarpan sayısı tektir: ${all.length*2-1}.</p>`:all.length===1?`<p>${n} yalnız 1 × ${n} tarhına sığar. 1'den büyük olup yalnız 1 × kendisi düzenine sığan sayılara asal sayı denir.</p>`:'';
  U.modal({title:`Pano tamam! ${'★'.repeat(s)}${'☆'.repeat(3-s)}`,body:`<p>${line}</p>${note}<p class="muted">Yıldızlar: pano tamam · ${lv.pick?'ilk arabada doğru seçim':'tahmin tuttu'} · en çok 1 boşa damla</p>`,
   buttons:last?[{t:'Oyun sonu',cls:'pri',fn:finale}]:[{t:'Sonraki araba',cls:'pri',fn:()=>go(L+1)}]});
 }

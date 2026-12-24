@@ -34,7 +34,7 @@
 </style></head><body>
 <header class="top">
  <a class="brand" href="../atolye.html?sinif=6" aria-label="Ufkora"><img class="brand-logo" src="../assets/ufkora-clay-logo.webp" alt="" width="44" height="33"><span class="brand-word">UFKORA</span></a>
- <div class="ttl"><h1>Panayır Müfettişi</h1><small>6. sınıf · MAT.6.6.1 Deneysel olasılık</small></div>
+ <div class="ttl"><h1>Panayır Müfettişi</h1><small>6. sınıf · Deneysel olasılık</small></div>
  <nav class="tools" aria-label="Oyun araçları">
   <button id="bTour">Rehber</button><button id="bHow">Nasıl oynanır</button><button id="bMode">Atölye modu</button><button id="bBoard">Tahtada göster</button><button id="bFull">Tam ekran</button><button id="bReset">Yeniden başlat</button>
  </nav>
@@ -247,11 +247,11 @@ function judge(said,face,g){U.close();const lv=st.lv,t=lv.tg,dogru=said===lv.ok&
  const neden=dogru?'':sans?'<p><b>Yöntemin doğruydu, bu kez şans yanılttı.</b> Verin gerçekten senin kararını gösteriyordu; daha çok deneme bu riski azaltır.</p>':`<p>${acik(lv)?'Bu tezgâhta düzenek görünüyordu: olasılığı deneyden önce hesaplayabilirsin.':'Verine yeniden bak: oranın gerçek olasılığa daha yakındı.'}</p>`;
  const guc=acik(lv)&&g===2?'Düzeneği görüp hesaplayabildiğin için kanıtın güçlü sayılır.':`${st.n} denemeyle böyle bir kararı veren 100 müfettişten yaklaşık ${y} tanesi yanılırdı: kanıt <b>${GUC[o]}</b>. Sen "${GUC[g]}" dedin.`;
  res[L]=s;starsTot=res.reduce((a,b)=>a+(b||0),0);const asil=Math.round(lv.p[t]*60);
- notlar[L]={ad:lv.name,tahmin:`${lv.faces[t]}: ${st.pred}`,gercek:`beklenen ${lv.ex}`,tuttu:yakin,yildiz:s,yildizEnCok:3,not:`${dogru?'Karar doğru':'Karar yanlış'}, ${st.n} jeton, ${acik(lv)&&g===2?'hesapla güçlü kanıt':`kanıt ${GUC[o]}`}.${asil!==lv.ex?` Gerçek orana göre yaklaşık ${asil} gelir.`:''}`};
+ notlar[L]={ad:lv.name,tahmin:`${lv.faces[t]}: ${st.pred}`,gercek:`${acik(lv)?'düzeneğe':'iddiaya'} göre ${lv.ex}`,tuttu:yakin,yildiz:s,yildizEnCok:3,not:`${dogru?'Karar doğru':'Karar yanlış'}, ${st.n} jeton, ${acik(lv)&&g===2?'hesapla güçlü kanıt':`kanıt ${GUC[o]}`}.${asil!==lv.ex?` Gerçek orana göre yaklaşık ${asil} gelir.`:''}`};
  sync();draw();kaydet(L+1);if(!U.reduced){const s=st;U.anim(420,t=>{if(s===st){s.muhur=t;draw()}})}
  U.say(`${dogru?'Doğru mühür!':'Usta itiraz etti.'} Seninki ${mine}. ${truth}`,dogru?'ok':'bad');
  const last=L===LV.length-1,sonuc=()=>U.modal({title:`${dogru?'Tezgâh mühürlendi':'Usta Müfettiş itiraz etti'} ${'★'.repeat(s)}${'☆'.repeat(3-s)}`,
-  body:`<p>${truth}</p>${neden}<p>Senin denemelerin: <b>${mine}</b><br>${guc}</p>${lv.ek?`<p>${lv.ek}</p>`:''}<p class="muted">Yıldızlar: tahmin ±3 içinde (beklenen ${lv.ex})${yakin?' ✓':''} · doğru karar${dogru?' ✓':''} · kanıt gücünü doğru ölçme${uygun?' ✓':''}${!dogru&&g===2?'. Yanlış karara güçlü kanıt dediğin için yıldız gitti.':''}</p>`,
+  body:`<p>${truth}</p>${neden}<p>Senin denemelerin: <b>${mine}</b><br>${guc}</p>${lv.ek?`<p>${lv.ek}</p>`:''}<p class="muted">Yıldızlar: tahmin ±3 içinde (${acik(lv)?'düzeneğe':'iddiaya'} göre beklenen ${lv.ex}${asil!==lv.ex?`, gerçekte yaklaşık ${asil}`:''})${yakin?' ✓':''} · doğru karar${dogru?' ✓':''} · kanıt gücünü doğru ölçme${uygun?' ✓':''}${!dogru&&g===2?'. Yanlış karara güçlü kanıt dediğin için yıldız gitti.':''}</p>`,
   buttons:[last?{t:'Sonuçlarımı gör',cls:'pri',fn:bitir}:{t:'Sonraki tezgâh',cls:'pri',fn:()=>go(L+1)},{t:'Sınıf sonuçlarını ekle',keep:true,fn:()=>sinif(sonuc)}]});
  busy=true;setTimeout(()=>{busy=false;sonuc()},U.reduced?0:1100)}
 // Sınıf kesesi: başka grupların aynı tezgâhtaki sonuçları birleşir. Yalnız ekranda durur, kaydedilmez.

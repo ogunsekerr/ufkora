@@ -11,7 +11,7 @@ window.UFKORA_CATALOG = [
     "image": "assets/activities/toplama.webp",
     "codes": [],
     "outcomes": [],
-    "curriculumNote": "Doğal sayılarla toplama ve basamak değeri. 4. sınıf kodu kaynak taslakta yer almıyor.",
+    "curriculumNote": "Doğal sayılarla toplama ve basamak değeri.",
     "curriculumSource": null
   },
   {
