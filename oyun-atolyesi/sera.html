@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="../assets/ufkora-favicon.png">
-<link rel="stylesheet" href="../features/shared/oyun-parcalari.css"><link rel="stylesheet" href="../features/shared/oyun-kabugu.css">
+<link rel="stylesheet" href="../features/shared/oyun-parcalari.css?v=20261224-ogr"><link rel="stylesheet" href="../features/shared/oyun-kabugu.css">
 <style>:root{--acc:#2f7d4d}</style>
 <title>Sera Planlayıcısı — Ufkora</title>
 <style>
@@ -38,7 +38,9 @@
 </main>
 <div class="say info" id="say" role="status" aria-live="polite"></div>
 <div class="modal" id="modal"><div class="mcard" id="mcard"></div></div>
-<script src="../features/shared/oyun-parcalari.js"></script>
+<script src="../features/ogretmen/kartlar.js?v=20261224-ogr"></script>
+<script src="../features/ogretmen/sonuc-kodu.js?v=20261224-ogr"></script>
+<script src="../features/shared/oyun-parcalari.js?v=20261224-ogr"></script>
 <script src="../features/shared/oyun-kabugu.js"></script>
 <script>
 {
@@ -170,7 +172,7 @@ function done(){
   buttons:last?[{t:'Oyun sonu',cls:'pri',fn:finale}]:[{t:'Sonraki araba',cls:'pri',fn:()=>go(L+1)}]});
 }
 function finale(){const five=LV[4].n,prime=LV[3].n,limit=Math.floor(Math.sqrt(five));
- UfkoraOyun.bitis({baslik:'Sera panosu doldu!',yildiz:starsTot,enCok:LV.length*3,
+ UfkoraOyun.bitis({baslik:'Sera panosu doldu!',kod:UfkoraKod.oyundan('sera',round+1,LV,log),yildiz:starsTot,enCok:LV.length*3,
   satirlar:log.map((x,i)=>x&&{...x,yildiz:res[i]||0,yildizEnCok:3}).filter(Boolean),
   soru:`${five} fidenin düzenlerini ararken ${limit} sıradan sonra neden durabiliriz? ${prime} fide neden tek düzene sığar?`,
   tekrar:newRound,siradaki:{ad:'Paylaşım Makinesi',url:'pide.html'},atolye:'../atolye.html?sinif=6'})}
@@ -208,16 +210,7 @@ U.init({start(){U.$('#rm').onclick=()=>setR(st.r-1);U.$('#rp').onclick=()=>setR(
    UfkoraOyun.devam({satir:`${round+1}. tur, bölüm ${L+1} / ${LV.length}. Şu ana kadar ${starsTot} yıldız topladın.`,devam:()=>go(L),bastan:restart})}
   else how(tour,()=>go(0))},
  resize,how,get busy(){return busy},
- teacher:{oyun:'Sera Planlayıcısı',
-  kazanim:'6. sınıf · MAT.6.1.1. Bir doğal sayının çarpanları ve katları üzerine muhakeme.',
-  sure:'Bir ders: 5 dk giriş, 25 dk oyun, 10 dk konuşma (öneri).',
-  hazirlik:'Tahtada ya da ikili gruplarla oynanır. Aynı turdaki herkes aynı sayıları görür; bitirenler yeni sayılarla sonraki tura geçer.',
-  giris:'“12 sandalyeyi eşit sıralara kaç farklı biçimde dizebiliriz? 13 sandalyeyi?”',
-  akis:['Rehberi tahtada birlikte oynayın. 2 × 3 ile 3 × 2 aynı tarh sayılır.','Her bölümde önce tahmin söyletin, sonra diktirin.','İlk üç bölümden sonra durun: “Çarpanları kaçırmadan nasıl ararız?”','Kare sayı ve asal sayı bölümlerinden sonra panoları karşılaştırın.','Pazar günü bölümünde arabayı neden seçtiklerini söyletin.'],
-  yanilgi:'“Sayı büyüdükçe çarpanı da artar.” 13 fidenin 1, 12 fidenin 3 düzeni vardır. İkinci yanılgı: her sıra sayısını sona kadar denemek gerektiğini sanmak. Çarpanlar çift gelir; çiftler yer değiştirmeye başlayınca arama biter.',
-  bakis:'Öğrenci sıra sayılarını rastgele mi deniyor, 1’den başlayıp sırayla mı? Bulduğu çarpandan eşini hesaplıyor mu?',
-  kapanis:'“36 fidenin bütün düzenlerini yaz. 6 sıradan sonra neden durabilirsin?”',
-  cevap:'1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6. 6 × 6’dan sonra gelen her çarpanın eşi 6’dan küçüktür ve o çift zaten yazılmıştır.'},
+ teacher:UfkoraKartlar.sera,
  tour,reset(){workshop=false;U.$('#bMode').textContent='Atölye modu';restart()},
  get workshop(){return workshop},
  toggleMode(){workshop=!workshop;if(workshop){U.clk.stop();st={n:24,pred:0,found:[],r:1,drops:5,fails:0,planted:null,anim:1};U.story('Atölye: sayıyı sen seç, düzenleri keşfet.');sync();draw();U.say('Atölye modu: ceza ve tahmin kilidi yok.','info')}else go(L)}});

@@ -3,7 +3,8 @@
 
    const kayit = UfkoraOyun.kayit('pide');  kayit.oku() / kayit.yaz(nesne) / kayit.sil()
    UfkoraOyun.devam({satir, devam: fn, bastan: fn})
-   UfkoraOyun.bitis({yildiz, enCok, satirlar: [{ad, tahmin, gercek, tuttu, yildiz, not}], soru, tekrar: fn, siradaki: {ad, url}, atolye: url})
+   UfkoraOyun.bitis({yildiz, enCok, satirlar: [{ad, tahmin, gercek, tuttu, yildiz, not}], soru, tekrar: fn, siradaki: {ad, url}, atolye: url, kod: isteğe bağlı sonuç kodu})
+   UfkoraOyun.kodSatiri('K7M4RTA') -> kod ve kopyalama düğmesi (kod yoksa null); kodun kendisi features/ogretmen/sonuc-kodu.js içinde üretilir
    UfkoraOyun.kart({oyun, kazanim, sure, hazirlik, giris, akis: [], yanilgi, bakis, kapanis, cevap})
    const r = UfkoraOyun.rng('pide', tur);  r() / r.tam(a, b) / r.sec(dizi) / r.karistir(dizi)
    Metin alanları düz metindir; HTML yorumlanmaz. */
@@ -101,6 +102,30 @@
     return s;
   }
 
+  // Öğrencinin öğretmenine söyleyeceği sonuç kodu. Kod verilmezse satır hiç çıkmaz.
+  function kodSatiri(kod) {
+    if (!kod) return null;
+    const yazi = kod.length > 4 ? `${kod.slice(0, 3)} ${kod.slice(3)}` : kod;
+    const kap = el('div', 'uo-kod'), k = el('output', '', yazi), b = el('button', '', 'Kopyala'), ad = el('span', '', 'Öğretmenine bu kodu ver');
+    ad.id = 'uo-kod-adi';
+    k.setAttribute('aria-labelledby', ad.id);
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Kodu kopyala');
+    b.onclick = async () => {
+      let oldu = false;
+      try { await navigator.clipboard.writeText(yazi); oldu = true; } catch {
+        const s = getSelection(), r = document.createRange();
+        r.selectNodeContents(k); s.removeAllRanges(); s.addRange(r);
+        try { oldu = document.execCommand('copy'); } catch { /* kod seçili kalır */ }
+      }
+      b.textContent = oldu ? 'Kopyalandı' : 'Kodu elle yaz';
+      b.setAttribute('aria-label', oldu ? 'Kod kopyalandı' : 'Kopyalanamadı, kodu elle yaz');
+      setTimeout(() => { b.textContent = 'Kopyala'; b.setAttribute('aria-label', 'Kodu kopyala'); }, 2500);
+    };
+    kap.append(ad, k, b);
+    return kap;
+  }
+
   function bitis(o) {
     const satirlar = o.satirlar || [];
     const tahminli = satirlar.filter((s) => typeof s.tuttu === 'boolean');
@@ -111,6 +136,8 @@
     ozet.append(y);
     if (tahminli.length) ozet.append(el('p', '', `${tahminli.length} tahminden ${tutan} tanesi tuttu.`));
     const govde = [ozet];
+    const kod = kodSatiri(o.kod);
+    if (kod) govde.push(kod);
     if (satirlar.length) {
       const kap = el('div', 'uo-tablo');
       kap.tabIndex = 0;
@@ -175,5 +202,5 @@
     });
   }
 
-  window.UfkoraOyun = { kayit, rng, devam, bitis, kart, kapat };
+  window.UfkoraOyun = { kayit, rng, devam, bitis, kodSatiri, kart, kapat };
 })();

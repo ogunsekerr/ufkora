@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="../assets/ufkora-favicon.png">
-<link rel="stylesheet" href="../features/shared/oyun-parcalari.css?v=20261223">
+<link rel="stylesheet" href="../features/shared/oyun-parcalari.css?v=20261224-ogr">
 <link rel="stylesheet" href="../features/shared/oyun-kabugu.css?v=20261223">
 <link rel="stylesheet" href="../features/shared/oyun-sahne.css?v=20261224">
 <title>Paylaşım Makinesi</title>
@@ -49,7 +49,9 @@
 </main>
 <div class="say info" id="say" role="status" aria-live="polite"></div>
 <div class="modal" id="modal"><div class="mcard" id="mcard"></div></div>
-<script src="../features/shared/oyun-parcalari.js?v=20261223"></script>
+<script src="../features/ogretmen/kartlar.js?v=20261224-ogr"></script>
+<script src="../features/ogretmen/sonuc-kodu.js?v=20261224-ogr"></script>
+<script src="../features/shared/oyun-parcalari.js?v=20261224-ogr"></script>
 <script src="../features/shared/oyun-kabugu.js?v=20261224"></script>
 <script src="../features/shared/oyun-sahne.js?v=20261224"></script>
 <script>
@@ -268,7 +270,7 @@ function kaydet(bolum=L){kayit.yaz({s:SURUM,tur,bolum,res,notlar,log,sure:U.clk.
 function oku(){const k=kayit.oku();if(!k||k.s!==SURUM||!Number.isInteger(k.tur)||k.tur<1||!Number.isInteger(k.bolum)||k.bolum<0||k.bolum>R.length||!Array.isArray(k.res)||!Array.isArray(k.notlar)||!Array.isArray(k.log))return false;
  tur=k.tur;R=siparisler(tur);L=k.bolum;res=k.res;notlar=k.notlar;log=k.log;starsTot=res.reduce((a,b)=>a+(b||0),0);U.clk.reset(Number(k.sure)||0);return true}
 function bitir(){U.clk.stop();U.say('Bütün siparişler tamam. Sonuçların kayıtlı.','ok');
- UfkoraOyun.bitis({baslik:'Fırın kapandı, makine çözüldü!',yildiz:starsTot,enCok:R.length*3,satirlar:notlar.map((n,i)=>({...n,yildiz:res[i],yildizEnCok:3})),
+ UfkoraOyun.bitis({baslik:'Fırın kapandı, makine çözüldü!',kod:UfkoraKod.oyundan('pide',tur,R,notlar),yildiz:starsTot,enCok:R.length*3,satirlar:notlar.map((n,i)=>({...n,yildiz:res[i],yildizEnCok:3})),
   soru:teacher.kapanis,tekrar:()=>yeniTur(tur+1),siradaki:{ad:'Panayır Müfettişi',url:'panayir.html'},atolye:'../atolye.html?sinif=6'})}
 function yeniTur(t){tur=t;R=siparisler(t);res=[];notlar=[];starsTot=0;log=[];workshop=false;U.$('#bMode').textContent='Atölye modu';U.clk.reset();go(0);kaydet(0)}
 function go(i){L=i;st=fresh(R[L]);U.story(R[L].s);U.say(R[L].s,'info');sync();draw()}
@@ -282,16 +284,7 @@ function tour(){st=fresh({a:2,b:4,bicak:[2,3,5],practice:true});const eski=log.s
   {el:'#log',t:'Her sipariş <b>kayıt defterine</b> yazılır. Birkaç siparişten sonra makinenin kuralını bu defterden sen bulacaksın.'},
   {el:'.tools',t:'Hazırsın! Denk kesirler de doğru sayılır (1/2 yerine 2/4). <b>Atölye modu</b>nda pide, kişi ve dilim sayısını serbestçe değiştir.',go:'Siparişe geç'}],()=>{log=eski;if(L>=R.length)bitir();else go(L)})}
 const how=(cb,cb2)=>U.modal({title:'Nasıl oynanır',body:`<img class="mkapak" src="../assets/oyun/pide/kapak.webp?v=20261224" alt=""><p>Fırıncı Sumru'nun <b>Paylaşım Makinesi</b> pideleri çocuklara eşit dağıtır. Kaç dilime kesileceğine sen karar verirsin.</p><p>1. Tahmin et: bir kişiye 1 pideden az mı, çok mu düşer?<br>2. Bıçağı seç. Hiç dilim artmamalı.<br>3. Tabağa bak, kişi başı payı kesirle yaz.</p><p>Birkaç siparişten sonra makinenin kuralını sen yazacaksın.</p><p class="muted">Denk kesirler de kabul: 4/6 yerine 2/3 olur.</p>`,buttons:cb?[{t:'Rehberle başla',cls:'pri',fn:cb},{t:'Rehberi atla, oyna',fn:cb2}]:[{t:'Tamam',cls:'pri'}]});
-const teacher={oyun:'Paylaşım Makinesi',
- kazanim:'MAT.6.1.6 Kesir ve bölme işlemi arasındaki ilişkiye yönelik tümevarımsal akıl yürütebilme (6. sınıf).',
- sure:'Bir ders saati için planlandı: 5 dk giriş, 25 dk oyun, 10 dk tartışma. Sınıfta henüz ölçülmedi.',
- hazirlik:'Akıllı tahtada tek ekran ya da iki öğrenciye bir cihaz. Tahtada “Tahtada göster” düğmesi yazıları büyütür. Aynı turdaki bütün cihazlarda sayılar aynıdır.',
- giris:'4 pideyi 6 arkadaş eşit paylaşacak. Her pideyi 4 dilime kesersek ne olur? 3 dilime kesersek?',
- akis:['Rehberi birlikte açın: 2 pide, 4 kişi. Bıçağı seçmeden önce kaç dilim çıkacağını sorun.','1–4. siparişler: önce herkes bıçağını ve gerekçesini deftere yazar, sonra makine çalışır.','5. bölüm: öğrenciler hiç kesilmemiş iki siparişi defterdeki düzene bakarak tamamlar, sonra kuralı kendi cümleleriyle söyler.','6–7. bölümler: kişi sayısı kadar dilim kesen bıçak yoktur. “Başka hangi dilim sayısı artıksız olur?” diye sorun.','Son bölümde işlem ters döner; kişi başı pay bilinir, pide sayısı aranır.'],
- yanilgi:'“Pideyi hep kişi sayısı kadar dilime kesmek gerekir.” 4 pide 6 kişide 3 dilim de yeter: 2/3 ile 4/6 aynı paydır. İkinci yanılgı: bölmede hep büyük sayı küçüğe bölünür; bu yüzden 3 pide 4 kişi için 4 ÷ 3 yazılabilir.',
- bakis:'Öğrenci bıçağı deneyerek mi seçiyor, yoksa toplam dilim sayısının kişi sayısına bölünüp bölünmediğini önceden mi hesaplıyor? Paydayı tabaktaki dilimden değil, bir pidenin dilim sayısından mı alıyor?',
- kapanis:'4 pide 6 kişiye 3 dilimle de 6 dilimle de artıksız paylaşılır. Kişi başı pay neden değişmez?',
- cevap:'3 dilimde herkes 2 dilim alır: 2/3. 6 dilimde herkes 4 dilim alır: 4/6. Dilimler yarı büyüklüktedir ama iki katı alınır, 4/6 = 2/3. İkisi de 4 ÷ 6’dır.'};
+const teacher=UfkoraKartlar.pide;
 const atolyeSt=()=>{const s=fresh({a:3,b:4});s.k=4;return s};
 U.init({tour,teacher,get busy(){return busy},start(){if(innerWidth<=760)U.$('#pIn').after(U.$('#say'));else U.$('.play').append(U.$('#say'));resize();
   if(!oku())return how(tour,()=>go(0));

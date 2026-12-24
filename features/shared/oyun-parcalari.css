@@ -13,6 +13,12 @@
 .uo-dugmeler :is(button,a):focus-visible,.uo-tablo:focus-visible{outline:3px solid #d98a1c;outline-offset:2px}
 .uo-ozet{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px}
 .uo-toplam b{font:600 34px/1.1 'Bricolage Grotesque',sans-serif;color:#8f5a00}
+.uo-kod{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:10px;padding:10px 10px 10px 16px;border-radius:14px;background:#063e32;color:#fff3de;text-align:left}
+.uo-kod span{font:400 16px/1.4 'Nunito Sans',system-ui,sans-serif}
+.uo-kod output{margin-left:auto;font:600 28px/1.2 'Bricolage Grotesque',sans-serif;letter-spacing:.06em;white-space:nowrap;color:#f5dc89;user-select:all}
+.uo-kod button{min-width:118px;min-height:44px;padding:8px 14px;border:2px solid #fff3de;border-radius:12px;background:transparent;color:#fff3de;font:700 16px/1.25 'Nunito Sans',system-ui,sans-serif;cursor:pointer}
+.uo-kod button:focus-visible{outline:3px solid #f5dc89;outline-offset:2px}
+@media(max-width:560px){.uo-kod output{margin-left:0;flex:1}}
 .uo-tablo{overflow-x:auto;margin-top:10px;border:1px solid #dccfb4;border-radius:14px;background:#fffbf3}
 .uo-tablo table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
 .uo-tablo :is(th,td){padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #eadfc9}

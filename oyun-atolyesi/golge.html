@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="../assets/ufkora-favicon.png">
-<link rel="stylesheet" href="../features/shared/oyun-parcalari.css?v=20261223">
+<link rel="stylesheet" href="../features/shared/oyun-parcalari.css?v=20261224-ogr">
 <link rel="stylesheet" href="../features/shared/oyun-kabugu.css?v=20261223">
 <title>Gölge Müzesi — Ufkora</title>
 <meta name="description" content="Üç fenerin gölgesinden heykeli eş küplerle yeniden kur. Önce tahmin et, döndür, en az küple kapıyı aç. 7. sınıf yapılar ve görünümleri oyunu.">
@@ -47,7 +47,9 @@
 </main>
 <div class="say info" id="say" role="status" aria-live="polite"></div>
 <div class="modal" id="modal"><div class="mcard" id="mcard"></div></div>
-<script src="../features/shared/oyun-parcalari.js?v=20261223"></script>
+<script src="../features/ogretmen/kartlar.js?v=20261224-ogr"></script>
+<script src="../features/ogretmen/sonuc-kodu.js?v=20261224-ogr"></script>
+<script src="../features/shared/oyun-parcalari.js?v=20261224-ogr"></script>
 <script src="../features/shared/oyun-kabugu.js?v=20261223"></script>
 <script>
 {
@@ -173,7 +175,7 @@ function kaydet(bolum=L){kayit.yaz({tur,bolum,res,notlar,sure:U.clk.sec()})}
 function oku(){const k=kayit.oku();if(!k||!Number.isInteger(k.tur)||k.tur<1||!Number.isInteger(k.bolum)||k.bolum<0||k.bolum>LV.length||!Array.isArray(k.res)||!Array.isArray(k.notlar))return null;
  tur=k.tur;LV=salonlar(tur);L=k.bolum;res=k.res;notlar=k.notlar;starsTot=res.reduce((a,b)=>a+(b||0),0);U.clk.reset(Number(k.sure)||0);return k}
 function bitir(){U.clk.stop();U.say('Bütün salonlar açıldı. Sonuçların kayıtlı.','ok');
- UfkoraOyun.bitis({baslik:'Müze yeniden açıldı!',yildiz:starsTot,enCok:LV.length*3,satirlar:notlar,soru:teacher.kapanis,
+ UfkoraOyun.bitis({baslik:'Müze yeniden açıldı!',kod:UfkoraKod.oyundan('golge',tur,LV,notlar),yildiz:starsTot,enCok:LV.length*3,satirlar:notlar,soru:teacher.kapanis,
   tekrar:()=>yeniTur(tur+1),siradaki:{ad:'Aynanın Diğer Tarafı',url:'../etkinlikler/yansima.html'},atolye:'../atolye.html?sinif=7'})}
 function yeniTur(t){tur=t;LV=salonlar(t);res=[];notlar=[];starsTot=0;workshop=false;U.$('#bMode').textContent='Atölye modu';U.clk.reset();L=0;kaydet(0);go(0)}
 function askPred(){const g=st.goal==='max';let v=null;
@@ -195,16 +197,7 @@ function tour(){const h=[[1,2,0,0],[0,1,0,0],[0,0,0,0],[0,0,0,0]];st=fresh(views
   {el:'#stage',t:'Kalan eksikleri tamamla. Üç gölgenin altında da <b>"eşleşti"</b> yazınca kapı açılır.',check:()=>st.done,skip:()=>{st.h=[[1,2,0,0],[0,1,0,0],[0,0,0,0],[0,0,0,0]];after()},delay:900},
   {el:'.tools',t:'Hazırsın! Gerçek salonlarda önce "en az kaç küp?" diye tahmin edeceksin; bazı salonlarda gizli bir küp tasarrufu var. <b>Rehber</b> bu turu yeniden açar.',go:'Salona gir'}],()=>L>=LV.length?bitir():go(L))}
 const how=(cb,cb2)=>U.modal({title:'Nasıl oynanır',body:`<p>Fırtınada Gölge Müzesi'nin heykelleri eş küplerine ayrıldı. Bekçi Nil'in elinde yalnız üç fenerin duvara düşürdüğü gölgeler var: <b>önden, sağ yandan ve üstten</b>.</p><p>1. Önce tahmin et: bu gölgeler için en az kaç küp gerekir? (kilit)<br>2. Sahneyi parmağınla ya da fareyle sürükleyerek her yönden döndür. Önden, sağdan, üstten bak düğmeleri seni fenerin yerine götürür.<br>3. Zemine ya da küpe dokunarak küp ekle; Küp sil ile kaldır.<br>4. Panelde mor kareler eşleşen, kesik kırmızılar eksik, sarılar fazla gölgedir. Üçü eşleşince kapı açılır.</p><p class="muted">Atölye modunda 7 × 7 zeminde serbest heykel kur, "Gölgeleri dondur" ile arkadaşına bulmaca yap.</p>`,buttons:cb?[{t:'Rehberle başla',cls:'pri',fn:cb},{t:'Rehberi atla, oyna',fn:cb2}]:[{t:'Tamam',cls:'pri'}]});
-const teacher={oyun:'Gölge Müzesi',
- kazanim:'MAT.7.4.1 Eş küplerle oluşturulan yapılar ile görünümleri arasındaki ilişkiyi çözümleyebilme (7. sınıf).',
- sure:'Bir ders saati için planlandı: 5 dk giriş, 25 dk oyun, 10 dk tartışma. Sınıfta henüz ölçülmedi.',
- hazirlik:'Akıllı tahtada tek ekran ya da iki öğrenciye bir cihaz. Varsa her gruba 10–15 eş küp. Aynı turda bütün cihazlarda salonlar aynıdır.',
- giris:'Bir yapıya yalnız önden, sağdan ve üstten bakabiliyorsunuz. Kaç küpten yapıldığını kesin olarak söyleyebilir misiniz?',
- akis:['Rehberi birlikte açın; “Önden bak” düğmesiyle sahnenin ön görünüme nasıl dönüştüğünü gösterin.','Birinci salon: herkes en az küp sayısını önce deftere yazar, sonra kilitler.','Farklı heykellerle kapıyı açan iki grubu yan yana getirin. Gölgeler aynı, yapılar neden farklı?','Dördüncü salon: “Hangi küpü kaldırsam hiçbir gölge değişmez?” diye sorun.','Son salonda soru tersine döner: gölgeyi bozmadan en çok kaç küp eklenebilir?'],
- yanilgi:'“Üç görünüm yapıyı tek başına belirler.” Aynı üç görünümü veren, küp sayısı farklı yapılar olabilir. İkinci yanılgı: ön ve yan görünümdeki kareleri toplayıp küp sayısı saymak.',
- bakis:'Öğrenci bir sütunun yüksekliğini hem ön hem yan görünümle birlikte mi belirliyor, yoksa yalnız birine mi bakıyor? Üst görünümü zemin planı olarak kullanıyor mu?',
- kapanis:'Aynı üç görünümü veren iki farklı yapı olabilir mi? Son salonda en az ve en çok küp arasındaki fark nereden geliyor?',
- cevap:'Evet, olabilir. Her satır ve sütunda en yüksek kulenin bir kez bulunması yeter; ötekiler 1 küpe kadar inebilir. En çok küpte ise her kule, kendi ön ve yan sınırlarının küçüğüne kadar yükselir. Fark, gölgede görünmeyen bu küplerden gelir.'};
+const teacher=UfkoraKartlar.golge;
 U.init({tour,teacher,start(){
   let drag=null;
   cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,moved:0};cv.setPointerCapture(e.pointerId)});

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="../assets/ufkora-favicon.png">
-<link rel="stylesheet" href="../features/shared/oyun-parcalari.css?v=20261223">
+<link rel="stylesheet" href="../features/shared/oyun-parcalari.css?v=20261224-ogr">
 <link rel="stylesheet" href="../features/shared/oyun-kabugu.css?v=20261223">
 <link rel="stylesheet" href="../features/shared/oyun-sahne.css?v=20261224">
 <title>Panayır Müfettişi</title>
@@ -55,7 +55,9 @@
 </main>
 <div class="say info" id="say" role="status" aria-live="polite"></div>
 <div class="modal" id="modal"><div class="mcard" id="mcard"></div></div>
-<script src="../features/shared/oyun-parcalari.js?v=20261223"></script>
+<script src="../features/ogretmen/kartlar.js?v=20261224-ogr"></script>
+<script src="../features/ogretmen/sonuc-kodu.js?v=20261224-ogr"></script>
+<script src="../features/shared/oyun-parcalari.js?v=20261224-ogr"></script>
 <script src="../features/shared/oyun-kabugu.js?v=20261224"></script>
 <script src="../features/shared/oyun-sahne.js?v=20261224"></script>
 <script>
@@ -277,7 +279,7 @@ function oku(){const k=kayit.oku();if(!k||k.s!==SURUM||!Number.isInteger(k.tur)|
 function araYukle(a){if(!a||!Number.isInteger(a.pred)||!Array.isArray(a.cnt)||a.cnt.length!==st.lv.faces.length||!a.cnt.every(x=>Number.isInteger(x)&&x>=0)||!Array.isArray(a.hist))return false;
  st.pred=a.pred;st.cnt=a.cnt;st.n=a.cnt.reduce((x,y)=>x+y,0);st.hist=a.hist.filter(h=>Array.isArray(h)&&h.length===2);return true}
 function bitir(){U.clk.stop();U.say('Bütün tezgâhlar mühürlendi. Sonuçların kayıtlı.','ok');
- UfkoraOyun.bitis({baslik:'Panayır denetimi tamam!',yildiz:starsTot,enCok:LV.length*3,satirlar:notlar,
+ UfkoraOyun.bitis({baslik:'Panayır denetimi tamam!',kod:UfkoraKod.oyundan('panayir',tur,LV,notlar),yildiz:starsTot,enCok:LV.length*3,satirlar:notlar,
   soru:teacher.kapanis,
   tekrar:()=>yeniTur(tur+1),siradaki:{ad:'Sera Planlayıcısı',url:'sera.html'},atolye:'../atolye.html?sinif=6'})}
 function yeniTur(t){tur=t;LV=tezgahlar(t);res=[];notlar=[];starsTot=0;kese=KESE;workshop=false;U.$('#bMode').textContent='Atölye modu';U.clk.reset();st=fresh(LV[0]);L=0;kaydet(0);go(0)}
@@ -304,16 +306,7 @@ function tour(){const lv={c:'Tura da yazı da eşit şansta.',name:'Deneme Paras
   {el:'#verdict',t:'Kanıtına bak ve karar ver: <b>İddia doğru</b> mu, <b>yanlış</b> mı?',check:()=>st.judged,skip:()=>deneme(true),delay:1200},
   {el:'.tools',t:'Hazırsın! Gerçek panayırda <b>altı tezgâh için tek kesen</b> var: 300 jeton. Nerede çok, nerede az deneme yapacağına sen karar ver. <b>Atölye modu</b>nda gizli olasılığı sen ayarlarsın, <b>Rehber</b> bu turu yeniden açar.',go:'Tezgâha geç'}],()=>{if(L>=LV.length)return bitir();const k=kayit.oku();go(L,k&&k.bolum===L?k.ara:null)})}
 const how=(cb,cb2)=>U.modal({title:'Nasıl oynanır',body:`<img class="mkapak" src="../assets/oyun/panayir/kapak.webp?v=20261224" alt=""><p>Kasabaya panayır geldi. Sen genç bir <b>müfettişsin</b>. Her tezgâh sahibi oyununun adil olduğunu ya da bir olasılık söylüyor. Doğru mu?</p><p>1. Önce tahmin et: 60 denemede o sonuç kaç kez gelir? (kilit)<br>2. Deney yap: 1 deneme 1 jeton. Altı tezgâh için <b>toplam 300 jetonun</b> var.<br>3. Karar ver ve kanıtının gücünü yaz: zayıf, orta, güçlü.</p><p>Karar bir kez verilir. Yanlış karara güçlü kanıt dersen o tezgâhın yıldızları gider. Jeton kazanılmaz, yalnız harcanır.</p><p class="muted">Atölye modunda gizli olasılığı sen ayarlarsın.</p>`,buttons:cb?[{t:'Rehberle başla',cls:'pri',fn:cb},{t:'Rehberi atla, oyna',fn:cb2}]:[{t:'Tamam',cls:'pri'}]});
-const teacher={oyun:'Panayır Müfettişi',
- kazanim:'MAT.6.6.1 Bir olayın olasılığını gözleme dayalı tahmin edebilme (6. sınıf).',
- sure:'Bir ders saati için planlandı: 5 dk giriş, 25 dk oyun, 10 dk tartışma. Sınıfta henüz ölçülmedi.',
- hazirlik:'Akıllı tahtada tek ekran ya da iki öğrenciye bir cihaz. Aynı turda bütün cihazlarda tezgâhlar aynıdır, ama deneylerin sonucu her cihazda farklı çıkar. Bu fark tartışmanın malzemesidir.',
- giris:'Bir parayı 10 kez attık, 7 kez tura geldi. Bu para hileli mi? Emin olmak için ne yaparsın?',
- akis:['Rehberi birlikte açın ve “1 deneme” ile “50 deneme” arasındaki farkı grafikte gösterin.','Başlamadan önce sorun: 300 jetonu altı tezgâha nasıl bölersiniz? Planı deftere yazdırın.','Bakır Para ve Renkli Çark: herkes tahminini önce deftere yazar, sonra kilitler. “Sınıf sonuçlarını ekle” ile grupların denemelerini birleştirin.','Şeker Kavanozu: deneye başlamadan önce şekerleri saydırıp olasılığı hesaplatın. Burada az jeton yeter. Renkli Çarkta ise dilimler eşit görünür ama hile olabilir; ikisini karşılaştırın.','Son tezgâhta kimin kaç jetonu kaldığını karşılaştırın ve planları yeniden konuşun.'],
- yanilgi:'“İki çeşit varsa her birinin olasılığı 1/2’dir.” Kavanozda çileklilerin sayısı limonlulardan azsa bu bozulur. İkinci yanılgı: az denemede çıkan oranı kesin kanıt saymak.',
- bakis:'Öğrenci jetonunu eşit mi dağıtıyor, yoksa belirsiz tezgâha mı saklıyor? Kanıtına “güçlü” derken deneme sayısını mı, yalnız kendi hissini mi kullanıyor?',
- kapanis:'Hangi tezgâha en çok jeton ayırdın, neden? Aynı 300 jetonla yeniden başlasan neyi değiştirirdin?',
- cevap:'Tek bir doğru plan yok; gerekçe aranır. Kavanozda düzenek görünür, az deneme yeter. Çarkta, ördekte ve kutuda gizli oran ancak denemeyle anlaşılır. Parada hile küçükse çok deneme gerekir: 20 atışta yaklaşık dört karardan biri, 100 atışta yaklaşık on ikide biri yanlış çıkar.'};
+const teacher=UfkoraKartlar.panayir;
 U.init({tour,teacher,get busy(){return busy},start(){if(innerWidth<=760)U.$('#vNote').parentElement.after(U.$('#say'));else U.$('.play').append(U.$('#say'));U.$('#vT').onclick=()=>verdict(true);U.$('#vF').onclick=()=>verdict(false);resize();
   const k=oku();if(!k)return how(tour,()=>go(0));
   if(L>=LV.length){L=LV.length-1;st=fresh(LV[L]);st.done=true;L=LV.length;sync();draw();return bitir()}
