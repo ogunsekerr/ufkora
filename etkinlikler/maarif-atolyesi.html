@@ -4,10 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <title>Maarif Simülasyon Üssü — Ufkora</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/vendor/fonts/etkinlik.css">
     <style>
         /* Fallback ve Temel Tasarım Kuralları (CDN gecikmesine karşı tam koruma) */
         :root {
@@ -83,7 +80,7 @@
             z-index: 100;
         }
     </style>
-<link rel="stylesheet" href="/assets/typography.css"><link rel="icon" type="image/png" href="/assets/ufkora-favicon.png"><link rel="stylesheet" href="/assets/mobile.css"><link rel="stylesheet" href="../features/rollout/content-entry.css?v=20261023-y12"><link rel="stylesheet" href="../features/rollout/maarif-entry.css?v=20261023-y12"><script src="../features/rollout/active-clock.js?v=20261023-y12"></script><script src="../features/rollout/maarif-model.js?v=20261023-y12"></script></head>
+<link rel="stylesheet" href="/assets/typography.css"><link rel="icon" type="image/png" href="/assets/ufkora-favicon.png"><link rel="stylesheet" href="/assets/mobile.css"><link rel="stylesheet" href="../features/rollout/content-entry.css?v=20261023-y12"><link rel="stylesheet" href="../features/rollout/maarif-entry.css?v=20261023-y12"><script src="../features/rollout/active-clock.js?v=20261023-y12"></script><script src="../features/rollout/maarif-model.js?v=20261023-y12"></script><link rel="stylesheet" href="../assets/vendor/tailwind/etkinlikler.css"></head>
 <body class="ufkora-activity activity-maarif-atolyesi flex flex-col justify-between p-2 sm:p-4 min-h-screen"><a href="/" style="display:block;padding:12px 20px;background:#f5f4ec;color:#285c4e;font:600 14px Arial">← Ufkora’ya dön</a>
 
     <!-- Kutlama Konfeti Canvas -->
@@ -1433,9 +1430,24 @@
                 poolEl.appendChild(btn);
             });
 
-            const fullStr = m.millions + m.thousands + m.ones;
-            renderXrayRow(fullStr);
-            renderVaultQuestion(fullStr, m.askPlaceIdx);
+            lockXray();
+        }
+
+        // Sayı, öğrenci bölükleri doğru kurana kadar görünmez.
+        function lockXray() {
+            const row = document.getElementById('xrayDigitsRow');
+            row.innerHTML = '';
+            for (let i = 0; i < 9; i++) {
+                const btn = document.createElement('button');
+                btn.className = "py-2.5 rounded-xl bg-slate-900 border-2 border-slate-600 text-slate-400 font-display text-xl sm:text-2xl font-black";
+                btn.innerText = '?';
+                btn.disabled = true;
+                row.appendChild(btn);
+            }
+            document.getElementById('xrayPlaceTitle').innerText = 'Basamak Analizi';
+            document.getElementById('xrayMathFormula').innerText = 'Önce bölükleri doğru kur';
+            document.getElementById('vaultQuestionText').innerText = 'Soru, bölükleri onaylayınca açılır.';
+            document.getElementById('vaultOptionsGrid').innerHTML = '';
         }
 
         function selectPeriodSlot(slot) {
@@ -1458,6 +1470,9 @@
             }
             if (p.millions === c.millions && p.thousands === c.thousands && p.ones === c.ones) {
                 missionAwards.add("cargo-period");addStars(50);
+                const fullStr = c.millions + c.thousands + c.ones;
+                renderXrayRow(fullStr);
+                renderVaultQuestion(fullStr, c.askPlaceIdx);
                 showFeedback(true, "Konteynerler Doğru Yüklendi! 🚢", `Harika! <b>${c.millions} • ${c.thousands} • ${c.ones}</b> sayısını yer tutucu sıfırlara dikkat ederek doğru kurdun.`);
             } else {
                 showFeedback(false, "Yer Tutucu Sıfırlara Dikkat!", `Senin dizilimin: <b>${p.millions} • ${p.thousands} • ${p.ones}</b>.<br>Okunmayan basamaklarda sıfırın yerine dikkat ederek tekrar dene!`);
@@ -1476,7 +1491,8 @@
                 btn.onclick = () => inspectDigitXray(parseInt(ch, 10), placeIdx);
                 row.appendChild(btn);
             });
-            inspectDigitXray(parseInt(fullStr[0], 10), 8);
+            document.getElementById('xrayPlaceTitle').innerText = 'Basamak Analizi';
+            document.getElementById('xrayMathFormula').innerText = 'Rakama dokunarak inceleyin';
         }
 
         function inspectDigitXray(digit, placeIdx) {
@@ -1944,5 +1960,5 @@
             generatePotionRecipe();
         });
     </script>
-<script src="../features/rollout/maarif-entry.js?v=20261023-y12"></script></body>
+<script src="../features/rollout/maarif-entry.js?v=20261224"></script></body>
 </html>

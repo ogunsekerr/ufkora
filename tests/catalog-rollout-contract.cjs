@@ -38,3 +38,9 @@ for(const [g,count,color]of [[4,2,'coral'],[6,5,'green'],[7,3,'blue'],[8,1,'purp
 const invalid=boot(9);assert(invalid.doc.body.classList.contains('invalid-grade'));
 const queue=JSON.parse(fs.readFileSync('docs/design/T59-rollout-backlog.json'));assert.equal(queue.units.length,47);assert.equal(new Set(queue.units.flatMap(u=>u.tasks.map(t=>t.id))).size,282);
 console.log('PASS grades 4/6/7/8: counts, colors, URLs, topic/type/search/empty/reset, cards fallback and independent rollback; 47 queues/282 unique tasks. DOM simulation only.');
+// Biten oyunlar her sınıfta, iki görünümde de, sırasıyla en başta.
+for(const [g,titles]of [[5,['Bahçe Mimarı','Işık Rotası','Çember Tamircisi','Sayı Kargo']],[6,['Paylaşım Makinesi','Sera Planlayıcısı','Panayır Müfettişi']],[7,['Gölge Müzesi']]]){
+ const t=boot(g),order=()=>t.all().filter(n=>n.tagName==='h3'||(n.tagName==='h2'&&n.className!=='topic-row-title')).map(n=>n.textContent).slice(0,titles.length);
+ assert.deepEqual(order(),titles);const v=t.get('.catalog-primary').children[0].children[1];v.value='cards';v.events.change();assert.deepEqual(order(),titles);
+}
+console.log('PASS finished games lead grades 5, 6 and 7 in both views.');
