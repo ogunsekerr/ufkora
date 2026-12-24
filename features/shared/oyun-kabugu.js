@@ -21,7 +21,8 @@ function modal(o){
 }
 function close(){$('#modal').classList.remove('open')}
 function say(html,kind='info'){const s=$('#say');s.className='say '+kind;s.innerHTML=html}
-function dots(n,cur,res){$('#dots').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i===cur?'cur':''} ${res[i]?'done':''}" ${i===cur?'aria-current="step"':''} role="listitem" aria-label="Bölüm ${i+1}${res[i]?', bitti':''}">${i+1}</i>`).join('')}
+// adlar verilirse bölüm numarasının yanında adı da yazılır (oyun-sahne.css şeridi).
+function dots(n,cur,res,adlar){$('#dots').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i===cur?'cur':''} ${res[i]?'done':''}" ${i===cur?'aria-current="step"':''} role="listitem" aria-label="Bölüm ${i+1}${adlar?`: ${adlar[i]}`:''}${res[i]?', bitti':''}">${adlar?`<b>${i+1}</b><em>${adlar[i]}</em>`:i+1}</i>`).join('')}
 function stars(have,max){$('#stars').innerHTML=`<b>★</b> ${have} / ${max}`}
 function story(t){$('#story').textContent=t}
 let t0=0,acc=0,run=false,tick=null;

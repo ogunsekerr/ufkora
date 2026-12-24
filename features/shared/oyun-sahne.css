@@ -1,0 +1,56 @@
+/* Resimli oyun sahnesi görünümü: oyun-kabugu.css'ten sonra yüklenir.
+   Krem kartlar, koyu yeşil şerit, basılan düğmeler, adı yazılı bölüm şeridi. Kullananlar: pide, panayir. */
+:root{--bg:#e7efea;--card:#fffdf8;--krem2:#faf4e6;--line:#e3d3b2;--koyu:#0b2722;--ana:#123d35;--orman:#1a5348;--mute:#4b635b;--ink:#0f2f29;--altin:#e5a024;
+--sh:0 1px 2px rgba(11,39,34,.06),0 10px 26px -14px rgba(11,39,34,.28)}
+body{background:linear-gradient(135deg,#e5efe9 0%,#e7efea 55%,#f1ead8 100%) fixed}
+.top{padding-block:8px;border-bottom:1px solid #1a5348}
+.ttl h1{color:#fffdf8;font-size:clamp(19px,1.9vw,24px)}
+.tools button{border-radius:12px;background:#123d35;border-color:#2b6558}
+.tools button:hover{background:#1a5348}
+.tools #bMenu{background:#faf4e6;color:var(--koyu);border-color:#faf4e6}
+/* Bölüm şeridi: numara ve ad. Dar ekranda yalnız sıradaki bölümün adı görünür. */
+.hud{background:var(--card);border-bottom:1px solid #ece0c6;margin-bottom:12px;padding-block:7px;gap:6px 16px}
+.dots{flex:1 1 auto;flex-wrap:wrap;gap:6px}
+.dots i,.dots i:is(.cur,.done){width:auto;height:auto;min-height:32px;display:inline-flex;align-items:center;gap:7px;padding:3px 12px 3px 4px;border:1px solid var(--line);border-radius:99px;background:var(--krem2);color:var(--ink);box-shadow:none;font-weight:700;font-size:13px}
+.dots i b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line);font-size:12.5px;font-weight:800}
+.dots i.done b{background:var(--orman);color:#fff;border-color:var(--orman)}
+.dots i.cur{background:var(--ana);color:#fffdf8;border-color:var(--ana)}
+.dots i.cur b{background:#f7cc63;color:#3a2600;border-color:#f7cc63}
+.story{display:none}
+.stars b{color:#8f5a00}
+.brand{min-height:44px}
+#go{width:100%;font-size:17px}
+.play{gap:16px}
+.stage{border-radius:24px;border:1px solid var(--line);box-shadow:var(--sh);background:#8fae9b}
+.panel{border:1px solid #ece0c6;border-radius:22px;padding:16px}
+.panel h3{font-size:19px}
+.lock{background:#fdf0c9;border:1px solid #edcf86;color:#6b4300;font-size:12.5px;vertical-align:2px}
+.say{border:1px solid #ece0c6;border-left:6px solid var(--orman);border-radius:18px}
+/* Basılan düğme: altındaki kenar, basınca kaybolur. */
+.play button,.mcard button{border-radius:14px;background:#fffdf8;border:1px solid var(--line);box-shadow:0 4px 0 #e3d3b2;transition:transform .08s,box-shadow .08s}
+.play button:active:not(:disabled),.mcard button:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 #e3d3b2}
+.play button.pri,.mcard button.pri{background:var(--altin);border-color:#c8861a;color:#2b1a00;box-shadow:0 4px 0 #b06f10}
+.play button.pri:disabled{background:#f3dfb2;border-color:#e6cd96;color:#6d5a33;box-shadow:0 4px 0 #e6cd96;opacity:1}
+.play button.on{outline:0;background:#fdf0c9;border-color:var(--altin);box-shadow:0 0 0 2px var(--altin),0 4px 0 2px #b06f10}
+.play button.on:focus-visible{outline:3px solid var(--orman);outline-offset:4px}
+.mcard{border-radius:26px}
+.mcard button.ghost{background:transparent;border:2px solid var(--line);box-shadow:none}
+.mkapak{display:block;width:100%;margin:0 0 12px;aspect-ratio:16/8;object-fit:cover;border-radius:18px}
+.stepper output{border:2px solid var(--line);border-radius:12px;background:#fff;color:#a53422;padding:2px 6px}
+/* Sahne üstündeki bilgi etiketleri */
+.etiket{position:absolute;left:12px;top:12px;right:12px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none;z-index:1}
+.etiket span{padding:4px 12px;border-radius:99px;background:rgba(255,253,248,.95);color:var(--ink);font:800 14px/1.4 "Nunito Sans",sans-serif;box-shadow:0 2px 6px rgba(11,39,34,.2)}
+.etiket span+span{background:rgba(11,39,34,.9);color:#fdf0c9}
+.etiket span.artti{background:#a53422;color:#fff}.etiket span.tamam{background:#1a5348;color:#fff}
+body.tahta .etiket span{font-size:20px}
+@media(max-width:1180px){.dots i:not(.cur) em{display:none}.dots i:not(.cur){padding:3px}}
+.dots em{font-style:normal}
+@media(min-width:761px){.play{grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr) minmax(300px,390px)}
+.stage{position:sticky;top:8px;align-self:start;height:var(--sahne,max(380px,min(58vw,calc(100dvh - 214px))))}
+.side{grid-column:2;grid-row:1/3}.play>.say{grid-column:1;align-self:start;margin:0;position:sticky;bottom:8px;z-index:3}}
+@media(max-width:760px){.hud{margin-bottom:8px}.etiket{left:8px;top:8px;right:8px}.etiket span{font-size:12.5px;padding:3px 10px}.stage{border-radius:18px}}
+@media(max-width:400px){.dots{gap:4px}.dots i:not(.cur){padding:1px;min-height:28px}}
+@media(prefers-reduced-motion:reduce){.play button:active:not(:disabled),.mcard button:active:not(:disabled){transform:none}}
+/* Telefon: logo ve oyun adı tek satırda, sahneye yer kalır. */
+@media(max-width:760px){.top{flex-wrap:nowrap;gap:10px}.tools.acik{width:auto}.top:has(.tools.acik){flex-wrap:wrap}.top:has(.tools.acik) .tools{width:100%}.brand-word{display:none}.ttl{order:0;width:auto;flex:1}.ttl small{font-size:12px;line-height:1.25}.hud{gap:4px 12px}}
+@media(max-width:360px){.fb{gap:8px 6px}.fb .stepper{gap:3px}.fb .stepper button{width:40px}.fb .stepper output{min-width:36px;font-size:20px}}
