@@ -1,4 +1,4 @@
-/* Beş oyunun ders kartları: tek kaynak. Oyunlardaki "Öğretmen kartı" ve ogretmen.html buradan okur.
+/* Sekiz oyunun ders kartları: tek kaynak. Oyunlardaki "Öğretmen kartı" ve ogretmen.html buradan okur.
    Metinler düz metindir. bolumler: yalnız tahmin yapılan bölümler, sırası sonuc-kodu.js ile aynıdır;
    soru: o bölümde tahmin tutmadıysa sınıfa sorulacak soru, bütün turlarda geçerlidir.
    yanilgi: o bölümde ayırt edilebilen yanılgının anahtarı (yanilgilar içinde). */
@@ -125,6 +125,57 @@
       yanilgilar: {
         toplam: { ad: 'Görünümlerdeki kareleri toplamak', acik: 'Küp sayısının, ön ve yan görünümdeki karelerin toplamı olarak tahmin edilmesi.', soru: 'Tek bir küpün önden ve yandan görünümünü çizin. Toplam kaç kare var, kaç küp var?' },
       },
+    },
+    isik: {
+      oyun:'Işık Rotası',kazanim:'MAT.5.3.3 · MAT.5.3.4. Açıölçerle açı ölçme; bütünler açı ilişkisinden bilinmeyen açıyı bulma (5. sınıf).',
+      sure:'Yaklaşık 20 dk oyun, 10 dk konuşma (öneri).',hazirlik:'Tahtada ya da ikili gruplarla oynanır. Aynı turda herkes aynı açıları görür.',
+      giris:'“Bu açı 90°’den büyük mü, küçük mü? Ölçmeden nasıl anlarız?”',
+      akis:['İlk görevi tahtada birlikte oynayın. Önce herkes tahminini söylesin.','İlk üç görevde ölçmeden önce dar mı geniş mi olduğunu sorun.','Son iki görevde 180°’ye tamamlamayı deftere yazdırın.','Sonuç ekranında en çok şaşan tahmini konuşun.'],
+      yanilgi:'Açıölçerin öbür ölçeğini okumak: 40° yerine 140° demek. Dar ve geniş açı ayrımı bu hatayı yakalatır.',
+      bakis:'Öğrenci sıfırı hangi koldan başlatıyor? Okuduğu sayıyı tahminiyle karşılaştırıyor mu?',
+      kapanis:'“Bir açı 65°. Bütünleri kaç derecedir? Dar mı, geniş mi?”',cevap:'180° − 65° = 115°. Geniş açıdır.',
+      sinif: 5, dosya: 'oyun-atolyesi/kesif.html?oyun=isik', gorsel: 'assets/activities/isik.webp', ders: 'Yaklaşık 30 dk',
+      bolumler: [
+        { no: 1, ad: 'Gözle tahmin: dar açı', soru: 'Hedefin açısı 90°’den küçük mü, büyük mü? 45°’ye mi, 90°’ye mi daha yakın?' },
+        { no: 2, ad: 'Gözle tahmin: geniş açı', soru: '90° ile 180°’nin tam ortası kaç derecedir? Hedef bu ortanın hangi yanında?' },
+        { no: 3, ad: 'Açıölçeri okuma', soru: 'Açıölçerde iki sıra sayı var. Hangisini okudunuz, neden onu seçtiniz?' },
+        { no: 4, ad: 'Bütünler açı: dar', soru: 'Verilen açı ile aradığımız açı yan yana gelince kaç derece eder? Öyleyse aradığımız açı nasıl bulunur?' },
+        { no: 5, ad: 'Bütünler açı: geniş', soru: 'Verilen açı dar. Bütünleri neden geniş olmak zorunda?' },
+      ],
+    },
+    cember: {
+      oyun:'Çember Tamircisi',kazanim:'MAT.5.3.1 · MAT.5.3.2. Pergelle çember çizme; merkez, yarıçap ve çap ilişkisini açıklama (5. sınıf).',
+      sure:'Yaklaşık 20 dk oyun, 10 dk konuşma (öneri).',hazirlik:'Varsa her öğrenciye pergel ve cetvel. Aynı turda herkes aynı ölçüleri görür.',
+      giris:'“Bir ipin ucunu sabit tutup öbür ucunu döndürürsem hangi şekil çıkar?”',
+      akis:['İlk görevi tahtada birlikte oynayın.','Her görevde önce tahmini söyletin, sonra çizdirin.','Çap verilen görevlerde pergeli kaç cm açacaklarını deftere yazdırın.','Aynı ölçülerden birini gerçek pergelle çizdirin.'],
+      yanilgi:'Pergeli çap kadar açmak. Çapı 8 cm olan çember için açıklık 8 değil 4 cm’dir.',
+      bakis:'Öğrenci verilen ölçünün çap mı yarıçap mı olduğunu okuyor mu?',
+      kapanis:'“Çapı 10 cm olan çember için pergeli kaç cm açarsın? Neden?”',cevap:'5 cm. Pergelin açıklığı yarıçaptır; yarıçap çapın yarısıdır.',
+      sinif: 5, dosya: 'oyun-atolyesi/kesif.html?oyun=cember', gorsel: 'assets/activities/cember.webp', ders: 'Yaklaşık 30 dk',
+      bolumler: [
+        { no: 1, ad: 'Yarıçaptan çapa', soru: 'Merkezden kenara giden yol yarıçap. Kenardan merkeze uğrayıp karşı kenara giden yol kaç yarıçaptır?' },
+        { no: 2, ad: 'Yeni yarıçap', soru: 'Yarıçapı 4 cm olan bir çemberin çapını çizin. Çap kaç cm?' },
+        { no: 3, ad: 'Yarıçap değişince', soru: 'Yarıçap 1 cm uzarsa çap kaç cm uzar? Neden?' },
+        { no: 4, ad: 'Çaptan yarıçapa', soru: 'Soruda verilen ölçü çap mı, yarıçap mı? Pergelin açıklığı hangisidir?' },
+        { no: 5, ad: 'Yine çap', soru: 'Çapı 8 cm olan çember isteniyor. Pergeli 8 cm açarsak çizdiğimiz çemberin çapı kaç cm olur?' },
+      ],
+    },
+    kargo: {
+      oyun:'Sayı Kargo',kazanim:'MAT.5.1.1. Çok basamaklı sayıları bölüklerinden yararlanarak okuma ve yazma (5. sınıf).',
+      sure:'Yaklaşık 20 dk oyun, 10 dk konuşma (öneri).',hazirlik:'Tahtada ya da ikili gruplarla oynanır. Aynı turda herkes aynı sayıları görür.',
+      giris:'“Beş milyon yirmi” sayısını yazarken kaç sıfır gerekir?',
+      akis:['İlk görevi tahtada birlikte oynayın.','Her sayıyı önce sesli okutun, sonra basamak sayısını tahmin ettirin.','“Bin” söylenmeyen ikinci görevde durun: Binler bölüğüne ne yazılır?','Sonuç ekranından sonra her öğrenci bir sayı söylesin, arkadaşı yazsın.'],
+      yanilgi:'Okunmayan bölüğü atlamak: “üç milyon seksen beş” yerine 385 ya da 3 085 yazmak.',
+      bakis:'Öğrenci boş kalan basamaklara sıfır koyuyor mu? Milyonlar dışındaki bölükleri üç basamaklı yazıyor mu?',
+      kapanis:'“Kırk milyon altı bin dokuz” sayısını yaz.',cevap:'40 006 009.',
+      sinif: 5, dosya: 'oyun-atolyesi/kesif.html?oyun=kargo', gorsel: 'assets/activities/kargo.webp', ders: 'Yaklaşık 30 dk',
+      bolumler: [
+        { no: 1, ad: 'Üç bölük', soru: '“Yirmi dört milyon” diye başlayan bir sayıda milyonlardan sonra kaç basamak gelir?' },
+        { no: 2, ad: 'Okunmayan bölük', soru: '“Üç milyon seksen beş” derken “bin” demedik. Binler bölüğüne ne yazarız?' },
+        { no: 3, ad: 'Üç basamaklı milyonlar', soru: '“Yüz iki milyon” kaç basamakla başlar? Sayının tamamı kaç basamaklı olur?' },
+        { no: 4, ad: 'Aynı rakam, farklı bölük', soru: '“Sekiz milyon sekiz bin sekiz” sayısında 8’lerin arasına neden sıfır yazarız?' },
+        { no: 5, ad: 'Sondaki sıfırlar', soru: '“Yetmiş milyon dokuz yüz bin iki” sayısının birler bölüğüne yalnız 2 yazarsak ne olur?' },
+      ],
     },
   };
 })();

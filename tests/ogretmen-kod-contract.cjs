@@ -11,23 +11,23 @@ for (const p of ['features/shared/oyun-parcalari.js', 'features/ogretmen/kartlar
 const { UfkoraKod: K, UfkoraKartlar: kartlar } = w;
 const duz = (x) => JSON.parse(JSON.stringify(x));
 
-// ---- kartlar: beş oyun, zorunlu alanlar, bölümler kodla aynı sırada
-assert.deepEqual(Object.keys(kartlar).sort(), ['bahce', 'golge', 'panayir', 'pide', 'sera']);
+// ---- kartlar: sekiz oyun, zorunlu alanlar, bölümler kodla aynı sırada
+assert.deepEqual(Object.keys(kartlar).sort(), ['bahce', 'cember', 'golge', 'isik', 'kargo', 'panayir', 'pide', 'sera']);
 assert.deepEqual(duz(K.oyunlar.map((o) => o.id)).sort(), Object.keys(kartlar).sort());
 for (const o of K.oyunlar) {
   const k = kartlar[o.id];
   for (const alan of ['oyun', 'kazanim', 'sure', 'hazirlik', 'giris', 'yanilgi', 'bakis', 'kapanis', 'cevap', 'ders']) assert.ok(typeof k[alan] === 'string' && k[alan].length > 5, `${o.id}.${alan}`);
   assert.ok(k.akis.length >= 4 && k.akis.every((a) => a.length > 20));
-  assert.ok(fs.existsSync(path.join(kok, k.dosya)) && fs.existsSync(path.join(kok, k.gorsel)));
+  assert.ok(fs.existsSync(path.join(kok, k.dosya.split('?')[0])) && fs.existsSync(path.join(kok, k.gorsel)));
   assert.deepEqual(duz(k.bolumler.map((b) => b.no)), duz(o.bolum), `${o.id}: bölümler`);
   k.bolumler.forEach((b, i) => {
     assert.ok(b.ad && b.soru.includes('?'), `${o.id} ${b.no}: soru`);
     assert.equal(Boolean(b.yanilgi), o.secenek[i] === 4, `${o.id} ${b.no}: yanılgı yalnız ayırt edilebiliyorsa`);
     if (b.yanilgi) { const y = k.yanilgilar[b.yanilgi]; assert.ok(y.ad && y.acik && y.soru.includes('?')); }
   });
-  const html = oku(k.dosya);
+  const html = oku(k.dosya.split('?')[0]);
   assert.ok(html.includes('features/ogretmen/kartlar.js') && html.includes('features/ogretmen/sonuc-kodu.js'), `${o.id}: tek kaynak bağlı`);
-  assert.ok(html.includes(`UfkoraKartlar.${o.id}`) && html.includes(`UfkoraKod.oyundan('${o.id}'`), `${o.id}: kart ve kod`);
+  assert.ok(html.includes(`UfkoraKartlar.${o.id}`) && (html.includes(`UfkoraKod.oyundan('${o.id}'`) || html.includes('UfkoraKod.oyundan(mode,')), `${o.id}: kart ve kod`);
   assert.ok(!html.includes(k.kapanis.replace(/[“”]/g, '')), `${o.id}: kart metni oyunda yinelenmemeli`);
 }
 

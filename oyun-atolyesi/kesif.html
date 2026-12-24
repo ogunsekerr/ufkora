@@ -70,6 +70,8 @@ body.tahta .verilen{font-size:30px}body.tahta .gorev{font-size:22px}
 <dialog class="uo-pencere" id="help" aria-labelledby="helpTitle"><h2 id="helpTitle"></h2><p id="helpText"></p><div class="uo-dugmeler"><button type="button" class="uo-ana" id="close">Oyuna dön</button></div></dialog>
 <dialog class="uo-pencere" id="again" aria-labelledby="againTitle"><h2 id="againTitle">Yeniden başlat?</h2><p>Yıldızların silinir. Aynı sayılarla baştan başlarsın.</p><div class="uo-dugmeler"><button type="button" id="again-no">Vazgeç</button><button type="button" class="uo-ana" id="again-yes">Yeniden başlat</button></div></dialog>
 <script src="../features/shared/oyun-parcalari.js?v=20261223"></script>
+<script src="../features/ogretmen/kartlar.js?v=20261225"></script>
+<script src="../features/ogretmen/sonuc-kodu.js?v=20261225"></script>
 <script src="../features/kesif/sayilar.js?v=20261224"></script>
 <script>
 'use strict';
@@ -83,37 +85,19 @@ const defs={
   support:['Açıölçer tahminden sonra hep açılır.','Son iki görevde açıölçer kapalı başlar.','Açıölçerde daha az sayı yazar.'],
   check:'Işığı gönder',next:{ad:'Çember Tamircisi',url:'kesif.html?oyun=cember'},end:'Bütün hedefler aydınlandı!',
   soru:()=>'İki açı bütünler olsun. Biri 90°’den büyükse öbürü neden 90°’den küçük olur?',
-  kart:{oyun:'Işık Rotası',kazanim:'MAT.5.3.3 · MAT.5.3.4. Açıölçerle açı ölçme; bütünler açı ilişkisinden bilinmeyen açıyı bulma (5. sınıf).',
-   sure:'Yaklaşık 20 dk oyun, 10 dk konuşma (öneri).',hazirlik:'Tahtada ya da ikili gruplarla oynanır. Aynı turda herkes aynı açıları görür.',
-   giris:'“Bu açı 90°’den büyük mü, küçük mü? Ölçmeden nasıl anlarız?”',
-   akis:['İlk görevi tahtada birlikte oynayın. Önce herkes tahminini söylesin.','İlk üç görevde ölçmeden önce dar mı geniş mi olduğunu sorun.','Son iki görevde 180°’ye tamamlamayı deftere yazdırın.','Sonuç ekranında en çok şaşan tahmini konuşun.'],
-   yanilgi:'Açıölçerin öbür ölçeğini okumak: 40° yerine 140° demek. Dar ve geniş açı ayrımı bu hatayı yakalatır.',
-   bakis:'Öğrenci sıfırı hangi koldan başlatıyor? Okuduğu sayıyı tahminiyle karşılaştırıyor mu?',
-   kapanis:'“Bir açı 65°. Bütünleri kaç derecedir? Dar mı, geniş mi?”',cevap:'180° − 65° = 115°. Geniş açıdır.'}},
+  kart:window.UfkoraKartlar.isik},
  cember:{title:'Çember Tamircisi',topic:'Çember',goal:'Pergeli ayarla, çemberi tamamla.',
   help:'Önce soruyu yanıtla. Sonra pergeli aç ve turuncu ucu merkezin çevresinde sürükle. “Pergeli döndür” düğmesi de çizer. Açıklığı değiştirirsen çizim silinir.',
   support:['İlk yanlışta ipucu gelir.','İkinci yanlışta ipucu gelir.','İpucu gelmez.'],
   check:'Çemberi kontrol et',next:{ad:'Sayı Kargo',url:'kesif.html?oyun=kargo'},end:'Bütün tekerlekler tamam!',
   soru:()=>'Çap neden her zaman yarıçapın iki katıdır?',
-  kart:{oyun:'Çember Tamircisi',kazanim:'MAT.5.3.1 · MAT.5.3.2. Pergelle çember çizme; merkez, yarıçap ve çap ilişkisini açıklama (5. sınıf).',
-   sure:'Yaklaşık 20 dk oyun, 10 dk konuşma (öneri).',hazirlik:'Varsa her öğrenciye pergel ve cetvel. Aynı turda herkes aynı ölçüleri görür.',
-   giris:'“Bir ipin ucunu sabit tutup öbür ucunu döndürürsem hangi şekil çıkar?”',
-   akis:['İlk görevi tahtada birlikte oynayın.','Her görevde önce tahmini söyletin, sonra çizdirin.','Çap verilen görevlerde pergeli kaç cm açacaklarını deftere yazdırın.','Aynı ölçülerden birini gerçek pergelle çizdirin.'],
-   yanilgi:'Pergeli çap kadar açmak. Çapı 8 cm olan çember için açıklık 8 değil 4 cm’dir.',
-   bakis:'Öğrenci verilen ölçünün çap mı yarıçap mı olduğunu okuyor mu?',
-   kapanis:'“Çapı 10 cm olan çember için pergeli kaç cm açarsın? Neden?”',cevap:'5 cm. Pergelin açıklığı yarıçaptır; yarıçap çapın yarısıdır.'}},
+  kart:window.UfkoraKartlar.cember},
  kargo:{title:'Sayı Kargo',topic:'Bölükler',goal:'Kasaları yerleştir, sayıyı oluştur.',
   help:'Önce sayının kaç basamaklı olduğunu tahmin et. Sonra kasayı seç, yuvaya dokun. Kasayı sürükleyebilirsin de. Dolu yuvaya dokunursan kasa geri çıkar.',
   support:['İlk yanlışta ipucu gelir.','İkinci yanlışta ipucu gelir.','İpucu gelmez.'],
   check:'Kargoyu gönder',next:{ad:'Bahçe Mimarı',url:'bahce.html'},end:'Bütün kargolar yola çıktı!',
   soru:()=>`“${data[1].words}” sayısını yazarken sıfırları koymazsak ne olur?`,
-  kart:{oyun:'Sayı Kargo',kazanim:'MAT.5.1.1. Çok basamaklı sayıları bölüklerinden yararlanarak okuma ve yazma (5. sınıf).',
-   sure:'Yaklaşık 20 dk oyun, 10 dk konuşma (öneri).',hazirlik:'Tahtada ya da ikili gruplarla oynanır. Aynı turda herkes aynı sayıları görür.',
-   giris:'“Beş milyon yirmi” sayısını yazarken kaç sıfır gerekir?',
-   akis:['İlk görevi tahtada birlikte oynayın.','Her sayıyı önce sesli okutun, sonra basamak sayısını tahmin ettirin.','“Bin” söylenmeyen ikinci görevde durun: Binler bölüğüne ne yazılır?','Sonuç ekranından sonra her öğrenci bir sayı söylesin, arkadaşı yazsın.'],
-   yanilgi:'Okunmayan bölüğü atlamak: “üç milyon seksen beş” yerine 385 ya da 3 085 yazmak.',
-   bakis:'Öğrenci boş kalan basamaklara sıfır koyuyor mu? Milyonlar dışındaki bölükleri üç basamaklı yazıyor mu?',
-   kapanis:'“Kırk milyon altı bin dokuz” sayısını yaz.',cevap:'40 006 009.'}}
+  kart:window.UfkoraKartlar.kargo}
 };
 const def=defs[mode],labels=['Milyonlar','Binler','Birler'],MAX=3;
 const kayit=window.UfkoraOyun.kayit(mode);
@@ -252,7 +236,7 @@ function show(oyunda){$('entry').hidden=oyunda;$('hud').hidden=$('play').hidden=
 function finish(){
  started=false;complete=true;round=count()-1;
  show(true);reset();complete=true;sync();message('Bütün görevler bitti.');
- window.UfkoraOyun.bitis({baslik:def.end,yildiz:starsTotal(),enCok:count()*MAX,satirlar:rows,soru:def.soru(),tekrar:()=>startRound(tur+1),siradaki:def.next,atolye:'../atolye.html?sinif=5'});
+ window.UfkoraOyun.bitis({baslik:def.end,kod:window.UfkoraKod.oyundan(mode,tur,data,rows),yildiz:starsTotal(),enCok:count()*MAX,satirlar:rows,soru:def.soru(),tekrar:()=>startRound(tur+1),siradaki:def.next,atolye:'../atolye.html?sinif=5'});
 }
 function startRound(n){tur=n;data=window.UfkoraKesif[mode](tur);round=0;res=[];rows=[];guess=null;attempts=0;play();save()}
 function play(){started=true;show(true);reset();if(locked())$('guess-value').focus()}

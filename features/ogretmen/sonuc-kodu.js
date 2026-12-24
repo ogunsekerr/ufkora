@@ -21,8 +21,11 @@
     { id: 'sera', bolum: [1, 2, 3, 4, 5, 6, 7], secenek: [3, 3, 3, 3, 3, 3, 3] },
     { id: 'panayir', bolum: [1, 2, 3, 4, 5, 6], secenek: [3, 3, 4, 3, 4, 4] },
     { id: 'golge', bolum: [1, 2, 3, 4, 5, 6], secenek: [4, 4, 4, 4, 4, 4] },
+    { id: 'isik', bolum: [1, 2, 3, 4, 5], secenek: [3, 3, 3, 3, 3] },
+    { id: 'cember', bolum: [1, 2, 3, 4, 5], secenek: [3, 3, 3, 3, 3] },
+    { id: 'kargo', bolum: [1, 2, 3, 4, 5], secenek: [3, 3, 3, 3, 3] },
   ];
-  const TUR_BOYU = 65536; // bir turun ayrılmış yeri; beş oyun bunun yarısından azını kullanır
+  const TUR_BOYU = 65536; // bir turun ayrılmış yeri; oyunların hepsi bunun yarısından azını kullanır
   const EN_COK_TUR = Math.floor(N / TUR_BOYU);
   let bas = 0;
   OYUNLAR.forEach((o) => { o.bas = bas; o.boy = o.secenek.reduce((a, b) => a * b, 1); bas += o.boy; });

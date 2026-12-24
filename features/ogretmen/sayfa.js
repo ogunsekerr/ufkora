@@ -61,7 +61,7 @@
       const hepsi = Object.entries(kartlar).filter(([, k]) => k.sinif === n);
       return el('section', { class: `sinif-grubu s${n}`, 'aria-labelledby': `s${n}` }, el('h3', { id: `s${n}`, class: 'sekme' }, `${n}. sınıf`),
         el('ul', {}, hepsi.map(([id, k]) => el('li', { class: 'oyun' }, el('img', { src: k.gorsel, alt: '', width: 768, height: 512, loading: 'lazy' }),
-          el('div', {}, el('h4', {}, k.oyun), el('p', {}, k.kazanim), el('p', { class: 'soluk' }, `${k.ders} · 5 dk giriş, 25 dk oyun, 10 dk konuşma`)),
+          el('div', {}, el('h4', {}, k.oyun), el('p', {}, k.kazanim), el('p', { class: 'soluk' }, k.sure.startsWith('Yaklaşık') ? '20 dk oyun, 10 dk konuşma' : `${k.ders} · 5 dk giriş, 25 dk oyun, 10 dk konuşma`)),
           el('div', { class: 'dugmeler' }, el('a', { class: 'dugme koyu', href: `#kart/${id}`, 'aria-label': `${k.oyun} ders kartını aç` }, 'Ders kartını aç'), el('a', { class: 'dugme', href: k.dosya, 'aria-label': `${k.oyun} oyununu aç` }, 'Oyunu aç'))))));
     });
     $('#oyunlar').replaceChildren(...liste);
