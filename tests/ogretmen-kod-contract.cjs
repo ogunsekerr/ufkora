@@ -7,7 +7,7 @@ const kok = path.join(__dirname, '..');
 const oku = (p) => fs.readFileSync(path.join(kok, p), 'utf8');
 const w = {};
 const c = vm.createContext({ window: w });
-for (const p of ['features/shared/oyun-parcalari.js', 'features/ogretmen/kartlar.js', 'features/ogretmen/sonuc-kodu.js']) vm.runInContext(oku(p), c);
+for (const p of ['features/shared/oyun-parcalari.js', 'features/ogretmen/kartlar.js', 'features/ogretmen/sonuc-kodu.js', 'features/ogretmen/sinif.js']) vm.runInContext(oku(p), c);
 const { UfkoraKod: K, UfkoraKartlar: kartlar } = w;
 const duz = (x) => JSON.parse(JSON.stringify(x));
 
@@ -133,5 +133,24 @@ for (let tur = 1; tur <= K.EN_COK_TUR; tur++) {
 assert.ok(say.panayir);
 assert.deepEqual(duz(K.durumlar('sera', [], [{ tuttu: true }, { tuttu: false }, null])), [1, 2, 0, 0, 0, 0, 0]);
 assert.equal(K.oyundan('pide', 1, null, null), null, 'bozuk kayıt oyunu durdurmaz');
+
+// ---- sınıf özeti
+const S = w.UfkoraSinif, o6 = S.ornek();
+assert.ok(o6.ornek && o6.sonuclar.every((s) => s.kart <= o6.sayi));
+assert.deepEqual(duz(S.gruplar(o6).map((g) => [g.anahtar, g.satirlar.length])), [['pide-1', 20], ['panayir-1', 14]]);
+{
+  const g = S.gruplar(o6)[0], z = S.ozet(g, o6.sayi);
+  for (const b of z.bolumler) assert.equal(b.tuttu + b.tutmadi + b.bos, g.satirlar.length);
+  assert.ok(z.enCok.no === 7 && z.cogu && z.yanilgilar[0].anahtar === 'ters');
+  assert.equal(S.ozet(g, 60).cogu, false, '"Sınıfın çoğu" kart sayısına göre söylenir');
+}
+const sn = { id: 'a1', ad: '6-B', sayi: 3, sonuclar: [] }, k1 = K.oku(K.yaz('sera', 1, [2, 1, 1, 1, 1, 1, 0])), k2 = K.oku(K.yaz('sera', 2, [1, 1, 1, 1, 1, 1, 1]));
+assert.equal(S.ekle(sn, 1, k1), null); S.ekle(sn, 2, k1); S.ekle(sn, 1, k2);
+assert.equal(S.gruplar(sn).length, 2, 'turlar ayrı özetlenir');
+assert.equal(S.ozet(S.gruplar(sn)[0], 3).bolumler[6].bos, 2, 'yapılmamış tahmin yanlış sayılmaz');
+assert.equal(S.ekle(sn, 1, k1).kod, k1.kod, 'aynı kart, oyun ve tur yenilenir');
+assert.deepEqual(duz(S.temizle({ v: 1, siniflar: [sn] })), [duz(sn)]);
+assert.equal(S.temizle({ v: 1, siniflar: [null, 3, { id: '<b>', ad: 'x', sayi: 2, sonuclar: [] }, { id: 'b', ad: 'x', sayi: 900, sonuclar: [] }] }).length, 0);
+assert.deepEqual(duz(S.temizle(null)), []);
 
 console.log(`PASS 5 kart; ${toplam} kod gidiş dönüş; ${tek} tek, ${cift} çift karakter hatası ve ${yer} yer değiştirme: hepsi yakalandı; rastgele 7 karakterin ${gecen}/${DENEME} tanesi geçerli çıktı`);

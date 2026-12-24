@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#024332"><title>Öğretmenler için — Ufkora</title>
+<meta name="description" content="Beş matematik oyununun ders kartları ve sınıf sonuçları: derse hazırlan, öğrencilerin tahminlerini gör, derste ne soracağını seç.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ufkora">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Öğretmenler için — Ufkora">
+<meta property="og:description" content="Beş matematik oyununun ders kartları ve sınıf sonuçları: derse hazırlan, öğrencilerin tahminlerini gör, derste ne soracağını seç.">
+<meta property="og:url" content="https://www.ufkora.com/ogretmen.html">
+<meta property="og:image" content="https://www.ufkora.com/assets/ufkora-paylasim.jpg?v=71">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kâğıttan bir matematik dünyası: açık bir kitabın üzerinde dağlar, açıölçer köprü, küpler ve uçurtma. Matematiği keşfet, oynayarak anlamlandır.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.ufkora.com/ogretmen.html">
+<link rel="icon" type="image/png" href="/assets/ufkora-favicon.png">
+<link rel="preload" as="font" href="features/showcase/brico.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="features/ogretmen/ogretmen.css?v=20261224"></head>
+<body><a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust"><div class="ic mast"><a class="marka" href="/"><img src="/assets/ufkora-clay-logo.webp" alt="" width="58" height="44">UFKORA</a>
+<button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false">Menü</button>
+<nav id="main-nav" aria-label="Ana menü"><a href="#hazirlik">Derse hazırlan</a><a href="#siniflar">Sınıf sonuçları</a><a href="oyun-atolyesi/etkinlikler.html">Çalışma Bankası</a><a href="/">Ana sayfa</a></nav></div>
+<div class="ic kapak"><div><h1>Dersi hazırla.<br><span>Tahminleri birlikte konuş.</span></h1>
+<p>Öğrenci önce tahmin eder, sonra dener. Oyunun sonunda bir kod görür. Kodları buraya yazınca sınıfın nerede yanıldığını ve derste ne sorabileceğini görürsün.</p>
+<div class="dugmeler"><a class="dugme acik" href="#sinif/ornek">Örnek sınıfı aç</a><a class="dugme cizgi" href="#hazirlik">Ders kartlarına bak</a></div></div>
+<ol class="adimlar"><li><b>Kartı oku, oyunu aç</b><span>Giriş sorusu, akış ve beklenen yanılgı kartta.</span></li><li><b>Öğrenci oyunu bitirir</b><span>Sonuç ekranında kısa bir kod çıkar.</span><span class="kod-ornek" aria-hidden="true">Öğretmenine bu kodu ver <i id="ornek-kod"></i></span></li><li><b>Kodu kart numarasına yaz</b><span>Tablo ve sınıfa sorulacak soru hemen çıkar.</span></li></ol></div></header>
+<main id="icerik">
+<section id="hazirlik" class="ic bolum" aria-labelledby="hazirlik-b"><h2 id="hazirlik-b">Derse hazırlan</h2><p class="alt">Beş oyunun ders kartı. Her kart tek sayfa yazdırılır.</p><div id="oyunlar"></div></section>
+<section id="siniflar" class="sonuclar" aria-labelledby="siniflar-b"><div class="ic bolum" id="sinif-alani"></div></section>
+<noscript><p class="ic bolum">Bu sayfa için JavaScript gerekir. Oyunlara <a href="atolye.html?sinif=6">sınıf atölyesinden</a> ulaşabilirsin.</p></noscript>
+</main>
+<footer class="son"><div class="ic"><a href="/">UFKORA</a><a href="oyun-atolyesi/etkinlikler.html">Çalışma Bankası</a><a href="/#iletisim">Ogün’e yaz</a></div></footer>
+<script src="assets/site.js"></script>
+<script src="features/ogretmen/kartlar.js?v=20261224-ogr"></script>
+<script src="features/ogretmen/sonuc-kodu.js?v=20261224-ogr"></script>
+<script src="features/ogretmen/sinif.js?v=20261224"></script>
+<script src="features/ogretmen/sayfa.js?v=20261224"></script>
+</body></html>
