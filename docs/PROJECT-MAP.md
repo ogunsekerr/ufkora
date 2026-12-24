@@ -13,6 +13,8 @@
 | Ortak menü ve sayfa görünümü | `assets/site.js`, `assets/site.css` |
 | İletişim | `assets/contact.js`, `api/` |
 | Oyunların kendisi | `oyun-atolyesi/`, `etkinlikler/` |
+| Işık Rotası, Çember Tamircisi, Sayı Kargo sayıları | `features/kesif/sayilar.js`, `oyun-atolyesi/kesif.html` |
+| Yazı tipi, simge, Tailwind ve three.js yerel kopyaları | `assets/vendor/OKU.md` |
 | Oyun içi resimli sahneler | `features/shared/oyun-sahne.*`, `assets/oyun/` |
 | Görseller / logo | `assets/activities/`, `assets/*.webp` |
 
