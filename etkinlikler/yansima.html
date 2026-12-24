@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>7. Sınıf Yansıma ve Simetri Laboratuvarı</title>
+  <title>Aynanın Diğer Tarafı — Ufkora</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -127,8 +127,8 @@
           <button data-obj="NUM_52" class="obj-btn px-2 py-1.5 rounded-xl border border-pink-200 bg-pink-50/70 hover:border-pink-400 font-bold text-pink-700 flex items-center justify-center gap-1 transition text-xs">
             <span class="font-mono font-bold">52</span> <span>Sayısı</span>
           </button>
-          <button data-obj="MORPA" class="obj-btn px-2 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50/70 hover:border-indigo-400 font-bold text-indigo-800 flex items-center justify-center gap-1 transition text-xs">
-            <span>🔲</span> <span>MORPA</span>
+          <button data-obj="ROMA" class="obj-btn px-2 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50/70 hover:border-indigo-400 font-bold text-indigo-800 flex items-center justify-center gap-1 transition text-xs">
+            <span>🔲</span> <span>ROMA</span>
           </button>
           <button data-obj="Z" class="obj-btn px-2 py-1.5 rounded-xl border border-slate-200 hover:border-slate-300 font-medium text-slate-700 flex items-center justify-center gap-1 transition text-xs">
             <span class="font-serif font-bold text-sm">Z</span> <span>Harfi</span>
@@ -668,26 +668,23 @@
       return polys;
     }
 
-    function generateSafeMorpaPolygons(axis) {
+    function generateSafeRomaPolygons(axis) {
       const polys = [];
       const letterWidth = 2, letterHeight = 4, spacing = 1;
-      const totalW = 5 * letterWidth + 4 * spacing;
+      const totalW = 4 * letterWidth + 3 * spacing;
       const layout = getSafeLayoutBox(axis, totalW, letterHeight);
       let curX = layout.startX;
       const by = layout.startY;
       const letterFill = 'rgba(79, 70, 229, 0.2)', letterStroke = '#4338ca', letterLineWidth = 2.5;
 
-      // M
-      polys.push({ points: [{ x: curX, y: by }, { x: curX, y: by + 4 }, { x: curX + 0.5, y: by + 4 }, { x: curX + 1.0, y: by + 1.8 }, { x: curX + 1.5, y: by + 4 }, { x: curX + 2.0, y: by + 4 }, { x: curX + 2.0, y: by }, { x: curX + 1.5, y: by }, { x: curX + 1.5, y: by + 2.6 }, { x: curX + 1.0, y: by + 1.0 }, { x: curX + 0.5, y: by + 2.6 }, { x: curX + 0.5, y: by }], fill: letterFill, stroke: letterStroke, lineWidth: letterLineWidth });
+      // R
+      polys.push({ contours: [[{ x: curX, y: by }, { x: curX, y: by + 4 }, { x: curX + 2.0, y: by + 4 }, { x: curX + 2.0, y: by + 2.1 }, { x: curX + 1.2, y: by + 2.1 }, { x: curX + 2.0, y: by }, { x: curX + 1.35, y: by }, { x: curX + 0.75, y: by + 1.8 }, { x: curX + 0.5, y: by + 1.8 }, { x: curX + 0.5, y: by }], [{ x: curX + 0.5, y: by + 2.5 }, { x: curX + 1.5, y: by + 2.5 }, { x: curX + 1.5, y: by + 3.4 }, { x: curX + 0.5, y: by + 3.4 }]], fill: letterFill, stroke: letterStroke, lineWidth: letterLineWidth });
       curX += letterWidth + spacing;
       // O
       polys.push({ contours: [[{ x: curX, y: by }, { x: curX, y: by + 4 }, { x: curX + 2, y: by + 4 }, { x: curX + 2, y: by }], [{ x: curX + 0.5, y: by + 0.9 }, { x: curX + 1.5, y: by + 0.9 }, { x: curX + 1.5, y: by + 3.1 }, { x: curX + 0.5, y: by + 3.1 }]], fill: letterFill, stroke: letterStroke, lineWidth: letterLineWidth });
       curX += letterWidth + spacing;
-      // R
-      polys.push({ contours: [[{ x: curX, y: by }, { x: curX, y: by + 4 }, { x: curX + 2.0, y: by + 4 }, { x: curX + 2.0, y: by + 2.1 }, { x: curX + 1.2, y: by + 2.1 }, { x: curX + 2.0, y: by }, { x: curX + 1.35, y: by }, { x: curX + 0.75, y: by + 1.8 }, { x: curX + 0.5, y: by + 1.8 }, { x: curX + 0.5, y: by }], [{ x: curX + 0.5, y: by + 2.5 }, { x: curX + 1.5, y: by + 2.5 }, { x: curX + 1.5, y: by + 3.4 }, { x: curX + 0.5, y: by + 3.4 }]], fill: letterFill, stroke: letterStroke, lineWidth: letterLineWidth });
-      curX += letterWidth + spacing;
-      // P
-      polys.push({ contours: [[{ x: curX, y: by }, { x: curX, y: by + 4 }, { x: curX + 2.0, y: by + 4 }, { x: curX + 2.0, y: by + 1.9 }, { x: curX + 0.5, y: by + 1.9 }, { x: curX + 0.5, y: by }], [{ x: curX + 0.5, y: by + 2.4 }, { x: curX + 1.5, y: by + 2.4 }, { x: curX + 1.5, y: by + 3.4 }, { x: curX + 0.5, y: by + 3.4 }]], fill: letterFill, stroke: letterStroke, lineWidth: letterLineWidth });
+      // M
+      polys.push({ points: [{ x: curX, y: by }, { x: curX, y: by + 4 }, { x: curX + 0.5, y: by + 4 }, { x: curX + 1.0, y: by + 1.8 }, { x: curX + 1.5, y: by + 4 }, { x: curX + 2.0, y: by + 4 }, { x: curX + 2.0, y: by }, { x: curX + 1.5, y: by }, { x: curX + 1.5, y: by + 2.6 }, { x: curX + 1.0, y: by + 1.0 }, { x: curX + 0.5, y: by + 2.6 }, { x: curX + 0.5, y: by }], fill: letterFill, stroke: letterStroke, lineWidth: letterLineWidth });
       curX += letterWidth + spacing;
       // A
       polys.push({ contours: [[{ x: curX, y: by }, { x: curX + 0.6, y: by + 4 }, { x: curX + 1.4, y: by + 4 }, { x: curX + 2.0, y: by }, { x: curX + 1.4, y: by }, { x: curX + 1.2, y: by + 1.2 }, { x: curX + 0.8, y: by + 1.2 }, { x: curX + 0.6, y: by }], [{ x: curX + 0.85, y: by + 1.7 }, { x: curX + 1.15, y: by + 1.7 }, { x: curX + 1.0, y: by + 3.1 }]], fill: letterFill, stroke: letterStroke, lineWidth: letterLineWidth });
@@ -757,7 +754,7 @@
       origin.x = w / 2;
       origin.y = h / 2;
 
-      const targetExtentX = (currentObject === 'CLOCK' || currentObject === 'MORPA') ? 14 : 9;
+      const targetExtentX = (currentObject === 'CLOCK' || currentObject === 'ROMA') ? 14 : 9;
       const targetExtentY = 7;
       const unitX = Math.floor(w / (targetExtentX * 2 + 2));
       const unitY = Math.floor(h / (targetExtentY * 2 + 2));
@@ -1110,8 +1107,8 @@
         currentPolys = generateSafeNumberPolygons('82', currentAxis);
       } else if (currentObject === 'NUM_52') {
         currentPolys = generateSafeNumberPolygons('52', currentAxis);
-      } else if (currentObject === 'MORPA') {
-        currentPolys = generateSafeMorpaPolygons(currentAxis);
+      } else if (currentObject === 'ROMA') {
+        currentPolys = generateSafeRomaPolygons(currentAxis);
       } else if (currentObject === 'Z') {
         currentPolys.push({ points: transformSafeTemplate(tplZ, currentAxis), fill: 'rgba(79, 70, 229, 0.2)', stroke: '#4338ca', lineWidth: 2.5 });
       } else if (currentObject === 'E') {
