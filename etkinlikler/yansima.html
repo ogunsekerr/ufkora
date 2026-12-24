@@ -1201,6 +1201,31 @@
       ctx.restore();
     }
 
+    // Noktaları ikişer kare arayla dizer; hiçbiri kendi doğru yerine 3 kareden yakın başlamaz.
+    function waitingPoints(targets, axis) {
+      const n = targets.length, cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols), limit = GRID_EXTENT - 1;
+      const inside = p => Math.abs(p.x) <= limit && Math.abs(p.y) <= limit &&
+        (axis === 'vertical' ? p.x > 0 : axis === 'horizontal' ? p.y < 0 : p.x > p.y);
+      const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+      const list = [];
+      for (let x0 = -limit; x0 <= limit; x0++) for (let y0 = -limit; y0 <= limit; y0++) {
+        const tray = targets.map((_, i) => {
+          const r = Math.floor(i / cols), c = i % cols;
+          return { x: x0 + 2 * (r % 2 ? cols - 1 - c : c), y: y0 + 2 * (rows - 1 - r) };
+        });
+        if (!tray.every(inside)) continue;
+        const free = Math.min(...tray.map(p => Math.min(...targets.map(t => dist(p, t)))));
+        for (let k = 0; k < n; k++) {
+          const pts = targets.map((_, i) => tray[(i + k) % n]);
+          list.push({ pts, own: Math.min(...pts.map((p, i) => dist(p, targets[i]))), free });
+        }
+      }
+      const far = list.filter(c => c.own >= 3), clear = far.filter(c => c.free >= 2);
+      const pool = clear.length ? clear : far.length ? far : list.sort((a, b) => b.own - a.own).slice(0, 1);
+      const pick = pool[Math.floor(Math.random() * pool.length)].pts;
+      return targets.map((t, i) => ({ x: pick[i].x, y: pick[i].y, label: t.label }));
+    }
+
     function generateActivityQuestion() {
       activityAwarded = false;
       activityChecked = false;
@@ -1268,44 +1293,8 @@
       // 2. Doğru simetri noktalarını hesapla
       const trueTargets = actOrigPoints.map(p => reflect(p, activityAxis));
 
-      // 3. Öğrencinin taşıyacağı noktaları (turuncu) başlangıçta rastgele farklı bir bekleme alanına koy
-      // Böylece şekil asla cevabın üzerinde veya aynı yerde başlamaz; öğrenci her seferinde kareleri sayarak taşımak zorunda kalır
-      let dispX = 0, dispY = 0;
-      if (activityAxis === 'vertical') {
-        // Karşı tarafta ama doğru cevaptan 2-4 kare farklı bir yerde ve rastgele yukarı/aşağı kaymış
-        dispX = (Math.random() > 0.5 ? 2 : -2);
-        dispY = Math.floor(Math.random() * 5) - 2; // -2, -1, 0, 1, 2
-      } else if (activityAxis === 'horizontal') {
-        dispX = Math.floor(Math.random() * 5) - 2;
-        dispY = (Math.random() > 0.5 ? 2 : -2);
-      } else {
-        dispX = (Math.random() > 0.5 ? 2 : -2);
-        dispY = (Math.random() > 0.5 ? -2 : 2);
-      }
-
-      // Noktaları hem ötelenmiş hem de hafif dağınık şekilde hazırla
-      actStudentPoints = trueTargets.map((p, idx) => {
-        const jitterX = ((idx % 2 === 0) ? 1 : -1) * (idx > 1 ? 1 : 0);
-        const jitterY = ((idx % 3 === 0) ? -1 : 1) * (idx > 0 ? 1 : 0);
-        
-        let targetX = p.x + dispX + jitterX;
-        let targetY = p.y + dispY + jitterY;
-
-        // Izgara sınırlarında tut
-        targetX = Math.max(-GRID_EXTENT + 1, Math.min(GRID_EXTENT - 1, targetX));
-        targetY = Math.max(-GRID_EXTENT + 1, Math.min(GRID_EXTENT - 1, targetY));
-
-        // Şans eseri doğru noktayla birebir çakışırsa 1 birim kaydır
-        if (targetX === p.x && targetY === p.y) {
-          targetX = Math.min(GRID_EXTENT - 1, targetX + 1);
-        }
-
-        return {
-          x: targetX,
-          y: targetY,
-          label: p.label
-        };
-      });
+      // 3. Öğrencinin taşıyacağı noktalar (turuncu) aynanın öbür yanında, kendi yerlerinden uzakta bekler
+      actStudentPoints = waitingPoints(trueTargets, activityAxis);
 
       activityResults = actStudentPoints.map(() => false);
       tipContent.textContent = `🎯 ${activityShape} şeklinin köşe noktalarını tutup d doğrusuna göre tam simetriğine yerleştir!`;

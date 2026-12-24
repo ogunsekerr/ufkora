@@ -1,4 +1,6 @@
 .geometry-entry[hidden],.geometry-session[hidden]{display:none}
+/* Tailwind'in flex sınıfı hidden özniteliğini eziyordu. */
+.quiz-option-btn[hidden]{display:none!important}
 body[data-geometry-stage=entry] :is(#tab-explore,#tab-game,#activity1,#activity2,#activity3){display:none!important}
 body:is(.activity-cokgen,.activity-aci-ustasi) .hidden{display:none!important}
 .geometry-entry h2{font-family:'Bricolage Grotesque',sans-serif}
