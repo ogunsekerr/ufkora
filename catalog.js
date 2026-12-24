@@ -190,6 +190,7 @@ window.UFKORA_CATALOG = [
     "desc": "Dikdörtgenlerde alan ve çevre ilişkilerini 8 görevle keşfet.",
     "tag": "5. SINIF · OYUN",
     "type": "Oyun",
+    "featured": 1,
     "topic": "Geometri",
     "common": false,
     "image": "assets/activities/bahce.webp",
@@ -238,13 +239,14 @@ window.UFKORA_CATALOG = [
       "imageAlt": "Oyun hamurundan mavi ışık kaynağı, ortada sarı çerçeveli ayna ve sağda kırmızı hedef.",
       "imageWidth": 768,
       "imageHeight": 512,
-      "howTo": "Hedef yönünü açıölçerden oku. Kaydırıcı veya +/− düğmeleriyle vericiyi çevir, ardından ışığı gönder.",
-      "example": "İlk hedef 40° yönünde. Vericiyi 40° yapıp ışığı gönder. Son görevlerde bütünler açıları kullan.",
+      "howTo": "Önce hedefin açısını tahmin et. Sonra açıölçerden oku, vericiyi çevir ve ışığı gönder.",
+      "example": "Hedef 30° yönündeyse vericiyi 30° yap ve ışığı gönder. Son görevlerde bütünler açıları kullan.",
       "durationLabel": "Süre seçilebilir · 5 görev"
     },
     "desc": "Açıölçer okuma ve bütünler açı hesabıyla ışığı hedefe yönlendir.",
     "tag": "5. SINIF · OYUN",
     "type": "Oyun",
+    "featured": 2,
     "topic": "Geometri",
     "common": false,
     "image": "assets/activities/isik.webp",
@@ -276,6 +278,7 @@ window.UFKORA_CATALOG = [
     "desc": "Merkez, yarıçap ve sabit pergel açıklığını deneyerek öğren.",
     "tag": "5. SINIF · OYUN",
     "type": "Oyun",
+    "featured": 3,
     "topic": "Geometri",
     "common": false,
     "image": "assets/activities/cember.webp",
@@ -310,13 +313,14 @@ window.UFKORA_CATALOG = [
       "imageAlt": "Oyun hamurundan bir kargo bandında kırmızı, mavi ve sarı kasalara ayrılmış küpler.",
       "imageWidth": 768,
       "imageHeight": 512,
-      "howTo": "Önce bir kasayı seç, sonra milyonlar, binler veya birler yuvasına yerleştir. Kargoyu göndererek kontrol et.",
-      "example": "24 006 305 için 24 → Milyonlar, 006 → Binler, 305 → Birler. Sıfırları koru.",
+      "howTo": "Önce sayının kaç basamaklı olduğunu tahmin et. Sonra kasaları yuvalara yerleştir ve kargoyu gönder.",
+      "example": "12 050 400 için 12 → Milyonlar, 050 → Binler, 400 → Birler. Sıfırları koru.",
       "durationLabel": "Süre seçilebilir · 5 görev"
     },
     "desc": "Milyonlar, binler ve birler bölüklerini yerleştirerek sayıları oluştur.",
     "tag": "5. SINIF · OYUN",
     "type": "Oyun",
+    "featured": 4,
     "topic": "Sayılar",
     "common": false,
     "image": "assets/activities/kargo.webp",
@@ -492,35 +496,12 @@ window.UFKORA_CATALOG = [
   },
   {
     "grade": 6,
-    "url": "oyun-atolyesi/sera.html",
-    "title": "Sera Planlayıcısı",
-    "desc": "Fideleri eşit sıralara artıksız dik. Her tarh bir çarpan çifti; bütün düzenleri panoya as.",
-    "tag": "6. SINIF · ÇARPANLAR VE KATLAR",
-    "type": "Oyun",
-    "topic": "Sayılar",
-    "common": false,
-    "image": "assets/activities/sera.webp?v=20261211",
-    "codes": [
-      "MAT.6.1.1"
-    ],
-    "outcomes": [
-      {
-        "code": "MAT.6.1.1",
-        "text": "Karşılaştığı problem durumlarında bir doğal sayının çarpan ve katlarına yönelik muhakeme yapabilme",
-        "sheet": "6.sınıf",
-        "cell": "C7"
-      }
-    ],
-    "curriculumNote": "",
-    "curriculumSource": "ilkmat2.xlsx · 1. dönem ortak yazılı konu dağılımı"
-  },
-  {
-    "grade": 6,
     "url": "oyun-atolyesi/pide.html",
     "title": "Paylaşım Makinesi",
     "desc": "Makine pideleri paylaştırıyor ama kuralını söylemiyor. Tahmin et, izle, kuralı sen bul.",
     "tag": "6. SINIF · KESİR VE BÖLME",
     "type": "Oyun",
+    "featured": 1,
     "topic": "Sayılar",
     "common": false,
     "image": "assets/activities/pide.webp?v=20261211",
@@ -540,11 +521,37 @@ window.UFKORA_CATALOG = [
   },
   {
     "grade": 6,
+    "url": "oyun-atolyesi/sera.html",
+    "title": "Sera Planlayıcısı",
+    "desc": "Fideleri eşit sıralara artıksız dik. Her tarh bir çarpan çifti; bütün düzenleri panoya as.",
+    "tag": "6. SINIF · ÇARPANLAR VE KATLAR",
+    "type": "Oyun",
+    "featured": 2,
+    "topic": "Sayılar",
+    "common": false,
+    "image": "assets/activities/sera.webp?v=20261211",
+    "codes": [
+      "MAT.6.1.1"
+    ],
+    "outcomes": [
+      {
+        "code": "MAT.6.1.1",
+        "text": "Karşılaştığı problem durumlarında bir doğal sayının çarpan ve katlarına yönelik muhakeme yapabilme",
+        "sheet": "6.sınıf",
+        "cell": "C7"
+      }
+    ],
+    "curriculumNote": "",
+    "curriculumSource": "ilkmat2.xlsx · 1. dönem ortak yazılı konu dağılımı"
+  },
+  {
+    "grade": 6,
     "url": "oyun-atolyesi/panayir.html",
     "title": "Panayır Müfettişi",
     "desc": "Tezgâhların iddiasını deneyle denetle. Önce tahmin et, kanıt topla, sonra karar ver.",
     "tag": "6. SINIF · VERİDEN OLASILIĞA",
     "type": "Oyun",
+    "featured": 3,
     "topic": "Veri ve olasılık",
     "common": false,
     "image": "assets/activities/panayir.webp?v=20261211",
@@ -617,6 +624,7 @@ window.UFKORA_CATALOG = [
     "desc": "Üç fenerin gölgesinden heykeli eş küplerle yeniden kur. Sahneyi döndür, en az küple kapıyı aç.",
     "tag": "7. SINIF · CİSİMLERİN GÖRÜNÜMLERİ",
     "type": "Oyun",
+    "featured": 1,
     "topic": "Geometri",
     "common": false,
     "image": "assets/activities/golge.webp?v=20261211",
