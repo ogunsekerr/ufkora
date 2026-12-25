@@ -18,6 +18,7 @@
   async function yukle() {
     const d = await sor('durum'), yeni = JSON.stringify(d);
     if (yeni === ham) return false;
+    if (ben && ben.eposta !== d.ogretmen.eposta) { location.reload(); return false; } // başka sekmede hesap değişti
     ham = yeni; ben = d.ogretmen; siniflar = d.siniflar.map(S.coz);
     return true;
   }
@@ -77,19 +78,20 @@
     const baska = (t, ad) => dugme(ad, () => girisCiz(t), { class: 'baglanti' });
     const eposta = () => alan('E-posta', { name: 'eposta', type: 'email', autocomplete: 'email', maxlength: 200 });
     const sifre = (yeni) => alan(yeni ? 'Şifre belirle' : 'Şifre', { name: 'sifre', type: 'password', autocomplete: yeni ? 'new-password' : 'current-password', minlength: yeni ? 8 : null, maxlength: 200 }, yeni && 'En az 8 karakter');
-    const gir = (islem) => async (v) => { await sor(islem, v); await iceri(); };
+    const gir = (islem) => async (v) => { await sor(islem, { ...v, kalsin: Boolean(v.kalsin) }); haberVer(); await iceri(); };
+    const kalsin = () => el('label', { class: 'kutucuk' }, el('input', { type: 'checkbox', name: 'kalsin' }), el('span', {}, 'Bu bilgisayarda açık kalsın', el('small', {}, 'Okulun ortak bilgisayarında işaretleme.')));
     const EKRAN = {
       yenile: () => [el('h2', {}, 'Yeni şifre belirle'), form({ class: 'yeni' }, async (v) => { await sor('sifreYenile', { ...v, anahtar: yenile[1] }); history.replaceState(null, '', location.pathname); await iceri(); }, sifre(true), gonder('Şifreyi kaydet'))],
-      giris: () => [el('h2', {}, 'Giriş yap'), form({ class: 'yeni' }, gir('giris'), eposta(), sifre(false), gonder('Giriş yap')), el('p', { class: 'alt-bag' }, baska('unuttum', 'Şifremi unuttum'), baska('kayit', 'Hesabım yok, kayıt ol'))],
+      giris: () => [el('h2', {}, 'Giriş yap'), form({ class: 'yeni' }, gir('giris'), eposta(), sifre(false), kalsin(), gonder('Giriş yap')), el('p', { class: 'alt-bag' }, baska('unuttum', 'Şifremi unuttum'), baska('kayit', 'Hesabım yok, kayıt ol'))],
       unuttum: () => [el('h2', {}, 'Şifreni yenile'), form({ class: 'yeni' }, async (v, f) => { await sor('sifreIste', v); f.replaceWith(el('p', { role: 'status' }, 'Bu adresle bir hesap varsa bağlantı gönderdik. E-postanı aç; bağlantı bir saat geçerli.')); }, eposta(), gonder('Bağlantı gönder')), el('p', { class: 'alt-bag' }, baska('giris', 'Girişe dön'))],
-      kayit: () => [el('h2', {}, 'Ücretsiz öğretmen hesabı aç'), form({ class: 'yeni' }, gir('kayit'), alan('Adın ve soyadın', { name: 'ad', autocomplete: 'name', minlength: 2, maxlength: 80 }), alan('Okulun (isteğe bağlı)', { name: 'okul', autocomplete: 'organization', maxlength: 120, required: false }), eposta(), sifre(true), gonder('Kayıt ol')), el('p', { class: 'alt-bag' }, baska('giris', 'Hesabım var, giriş yap'))],
+      kayit: () => [el('h2', {}, 'Ücretsiz öğretmen hesabı aç'), form({ class: 'yeni' }, gir('kayit'), alan('Adın ve soyadın', { name: 'ad', autocomplete: 'name', minlength: 2, maxlength: 80 }), alan('Okulun (isteğe bağlı)', { name: 'okul', autocomplete: 'organization', maxlength: 120, required: false }), eposta(), sifre(true), kalsin(), gonder('Kayıt ol')), el('p', { class: 'alt-bag' }, baska('giris', 'Hesabım var, giriş yap'))],
     };
     $('#giris').replaceChildren(...EKRAN[yenile ? 'yenile' : tur || 'kayit']());
     if (tur) $('#giris input').focus();
   }
   function hesap() {
     pencere('kucuk-pencere', (kapat) => [el('h2', { id: 'pencere-b' }, 'Hesabım'), el('p', {}, el('b', {}, ben.ad), ben.okul && ` · ${ben.okul}`), el('p', { class: 'soluk' }, ben.eposta),
-      el('details', {}, el('summary', {}, 'Hesabımı sil'), form({ class: 'yeni' }, async (v) => { await sor('hesapSil', v); disari(); }, el('p', {}, 'Hesabın, bütün sınıfların ve sonuçlar kalıcı olarak silinir.'), alan('Şifren', { name: 'sifre', type: 'password', autocomplete: 'current-password' }), el('button', { class: 'dugme tehlike dolu' }, 'Kalıcı olarak sil'))),
+      el('details', {}, el('summary', {}, 'Hesabımı sil'), form({ class: 'yeni' }, async (v) => { await sor('hesapSil', v); haberVer(); disari(); }, el('p', {}, 'Hesabın, bütün sınıfların ve sonuçlar kalıcı olarak silinir.'), alan('Şifren', { name: 'sifre', type: 'password', autocomplete: 'current-password' }), el('button', { class: 'dugme tehlike dolu' }, 'Kalıcı olarak sil'))),
       el('div', { class: 'dugmeler' }, dugme('Kapat', kapat))]);
   }
   // Kapı: hesap yoksa öğretmen bölümleri hiç çizilmez.
@@ -100,8 +102,13 @@
     $('#icerik').hidden = !ben; $('#ic-menu').hidden = !ben;
     if (ben) { $('#giris').replaceChildren(); $('#selam').textContent = `Merhaba ${ben.ad.split(' ')[0]}`; oyunListesi(); return; }
     $('#sinif-alani').replaceChildren(); $('#oyunlar').replaceChildren();
-    girisCiz();
+    girisCiz(location.hash === '#giris' ? 'giris' : null);
   }
+  // Çıkış ya da hesap değişikliği öbür sekmelerdeki sınıfları da hemen kapatır; geri tuşu eski ekranı göstermez.
+  const HABER = 'ufkora-ogretmen-oturum';
+  function haberVer() { try { localStorage.setItem(HABER, String(Date.now())); } catch { /* depolama kapalı */ } }
+  addEventListener('storage', (e) => { if (e.key === HABER) location.reload(); });
+  addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
   function disari() { ben = null; ham = ''; siniflar = []; acikSinif = null; history.replaceState(null, '', location.pathname); ekran(); }
   async function iceri() { await yukle(); ekran(); git(true); }
 
@@ -121,7 +128,7 @@
   const bolumAdi = (b) => (/^\d+\. /.test(b.ad) ? b.ad : `${b.no}. ${b.ad}`);
   const grupAdi = (g) => `${kartlar[g.oyun].oyun}, ${g.tur}. tur`;
   function sinifCiz(s) {
-    const sec = secim[s.id] = secim[s.id] || {}, sekmeler = [['kazanim', 'Kazanımlar'], ['oyun', 'Oyun sonuçları'], ...(s.ornek ? [] : [['odev', 'Ödevler'], ['davet', 'Davet ve öğrenciler']])];
+    const sec = secim[s.id] = secim[s.id] || {}, sekmeler = [['kazanim', 'Kazanımlar'], ['oyun', 'Oyun sonuçları'], ...(s.ornek ? [] : [['odev', 'Oyun gönder'], ['davet', 'Davet ve öğrenciler']])];
     if (!sec.sekme) sec.sekme = s.sonuclar.length ? 'kazanim' : 'davet';
     return [
       el('a', { class: 'geri', href: '#siniflar' }, '← Sınıflarıma dön'),
@@ -132,8 +139,8 @@
       ...{ kazanim: kazanimCiz, oyun: oyunCiz, odev: odevCiz, davet: davetCiz }[sec.sekme](s, sec),
     ];
   }
-  const bos = (s) => el('div', { class: 'kagit bos-sinif' }, el('h3', {}, 'Henüz sonuç yok'), el('p', {}, 'Oyunu sınıfta açtır ya da ödev ver. Bir öğrenci oyunu bitirince sonucu kendiliğinden buraya düşer.'),
-    el('div', { class: 'dugmeler' }, dugme('Ödev ver', () => { secim[s.id].sekme = 'odev'; ciz('#odev-oyun'); }, { class: 'dugme koyu' })));
+  const bos = (s) => el('div', { class: 'kagit bos-sinif' }, el('h3', {}, 'Henüz sonuç yok'), el('p', {}, 'Öğrencilerine oyun gönder ya da oyunu sınıfta açtır. Bir öğrenci oyunu bitirince sonucu kendiliğinden buraya düşer.'),
+    el('div', { class: 'dugmeler' }, dugme('Oyun gönder', () => { secim[s.id].sekme = 'odev'; ciz('#odev-bas'); }, { class: 'dugme koyu' })));
 
   // ---- kazanımlar
   const etiket = (d) => (d ? el('span', { class: `anlama ${d}` }, el('i', { 'aria-hidden': 'true' }, ANLAMA[d][0]), ANLAMA[d][1]) : el('span', { class: 'soluk' }, 'Yeterli tahmin yok'));
@@ -209,24 +216,20 @@
   // ---- ödevler
   function odevCiz(s) {
     const bugun = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-    const oyunlar = [5, 6, 7].map((n) => el('optgroup', { label: `${n}. sınıf` }, Object.entries(kartlar).filter(([, k]) => k.sinif === n).map(([id, k]) => el('option', { value: id }, k.oyun))));
+    const oyunlar = [5, 6, 7].map((n) => el('fieldset', { class: 'oyun-sec' }, el('legend', {}, `${n}. sınıf`), Object.entries(kartlar).filter(([, k]) => k.sinif === n).map(([id, k]) => el('label', { class: 'kutucuk' }, el('input', { type: 'checkbox', name: 'oyun', value: id }), el('span', {}, k.oyun)))));
     const satir = (o) => {
       const ad = kartlar[o.oyun].oyun, eksik = s.katilan.filter((n) => !o.yapan.includes(n));
       return el('li', {}, el('div', {}, el('h3', {}, ad), el('p', { class: 'soluk' }, o.son ? `Son gün ${gun(o.son)}` : 'Son gün yok'), el('p', {}, `${o.yapan.length} öğrenci yaptı${o.gec.length ? `, geç yapan: ${noListesi(o.gec)}` : ''}.`), eksik.length > 0 && el('p', {}, `Yapmayan: ${noListesi(eksik)}.`)),
-        dugme('Sil', () => onay('Ödev silinsin mi?', 'Ödev listeden kalkar. Öğrencilerin oyun sonuçları kalır.', 'Evet, sil', 'odevSil', { id: s.id, odev: o.id }), { class: 'dugme kucuk', 'aria-label': `${ad} ödevini sil` }));
+        dugme('Sil', () => onay('Gönderilen oyun silinsin mi?', 'Oyun, öğrencilerin ödev listesinden kalkar. Öğrencilerin oyun sonuçları kalır.', 'Evet, sil', 'odevSil', { id: s.id, odev: o.id }), { class: 'dugme kucuk', 'aria-label': `${ad} ödevini sil` }));
     };
-    return [el('div', { class: 'iki' }, s.odevler.length ? el('ul', { class: 'sinif-listesi' }, s.odevler.map(satir)) : el('p', { class: 'ilk-adim' }, 'Henüz ödev yok. Verdiğin ödev, katılan öğrencilerin sayfasında hemen görünür; evden de yapılabilir.'),
-      form({ class: 'kagit yeni' }, async (v) => { await yap('odevVer', { id: s.id, oyun: v.oyun, son: v.son || null }); ciz('#odev-oyun'); }, el('h3', {}, 'Ödev ver'), el('label', {}, 'Oyun', el('select', { name: 'oyun', id: 'odev-oyun', required: true }, oyunlar)), alan('Son gün (isteğe bağlı)', { name: 'son', type: 'date', min: bugun, required: false }), gonder('Ödevi ver')))];
+    return [el('div', { class: 'iki' }, s.odevler.length ? el('ul', { class: 'sinif-listesi' }, s.odevler.map(satir)) : el('p', { class: 'ilk-adim' }, 'Henüz oyun göndermedin. Gönderdiğin oyunlar, sınıfa katılan öğrencilerin sayfasında hemen görünür; evden de oynanabilir.'),
+      form({ class: 'kagit yeni' }, async (v, f) => { await yap('odevVer', { id: s.id, oyunlar: new FormData(f).getAll('oyun'), son: v.son || null }); ciz('#odev-bas'); }, el('h3', { id: 'odev-bas', tabindex: '-1' }, 'Öğrencilere oyun gönder'), el('p', { class: 'soluk' }, 'İstediğin kadar oyun seç.'), oyunlar, alan('Son gün (isteğe bağlı)', { name: 'son', type: 'date', min: bugun, required: false }), gonder('Seçilenleri gönder')))];
   }
 
   // ---- davet ve öğrenciler
-  // Vercel önizlemesi korumalıdır: öğretmen bağlantısındaki ?paylas= anahtarı davete de eklenir ki öğrenci Vercel girişine düşmesin.
+  // Vercel önizlemesi korumalıdır: assets/site.js'in sakladığı ?paylas= anahtarı davete eklenir ki öğrenci Vercel girişine düşmesin.
   // Canlı adreste anahtar hiç okunmaz; davet yalnız /katil.html?kod=... olur.
-  const paylas = (() => {
-    if (!location.hostname.endsWith('.vercel.app')) return '';
-    const a = 'ufkora-onizleme-paylas', yeni = new URLSearchParams(location.search).get('paylas');
-    try { if (yeni) localStorage.setItem(a, yeni); return yeni || localStorage.getItem(a) || ''; } catch { return yeni || ''; }
-  })();
+  const paylas = (() => { try { return location.hostname.endsWith('.vercel.app') ? localStorage.getItem('ufkora-onizleme-paylas') || '' : ''; } catch { return ''; } })();
   const davetAdresi = (s) => `${location.origin}/katil.html?kod=${s.kod}${paylas && `&_vercel_share=${encodeURIComponent(paylas)}`}`;
   function qr(s) {
     const q = window.qrcode(0, 'M'), ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), yol = document.createElementNS(ns, 'path');
@@ -299,7 +302,7 @@
   }
   setInterval(tazele, 30000);
   document.addEventListener('visibilitychange', tazele);
-  $('#cikis').onclick = async () => { try { await sor('cikis'); disari(); } catch (h) { bildir(h.message); } };
+  $('#cikis').onclick = async () => { try { await sor('cikis'); haberVer(); disari(); } catch (h) { bildir(h.message); } };
   $('#hesap').onclick = hesap;
 
   iceri().catch((h) => { ekran(); if (h.durum !== 401) bildir(h.message); });

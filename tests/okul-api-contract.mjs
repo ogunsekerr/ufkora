@@ -43,7 +43,7 @@ red(await ayse('sinifAc', { ad: ' ', sayi: 24 }), 400); red(await ayse('sinifAc'
 const { id } = tamam(await ayse('sinifAc', { ad: '6-A', sayi: 5 }));
 let s = tamam(await ayse('durum')).siniflar[0];
 assert.match(s.kod, /^[1-9]\d{5}$/);
-for (const [i, v] of Object.entries({ sinifDuzenle: { ad: 'x', sayi: 5 }, sinifSil: {}, kodYenile: {}, katilimAyarla: { acik: false }, numaraBosalt: { no: 1 }, odevVer: { oyun: 'pide' }, odevSil: { odev: '1' }, sonucYaz: { no: 1, kod: Kod.yaz('sera', 1, [1, 1, 1, 1, 1, 1, 1]) }, sonucSil: { no: 1, oyun: 'sera', tur: 1 } })) red(await can(i, { id, ...v }), 404);
+for (const [i, v] of Object.entries({ sinifDuzenle: { ad: 'x', sayi: 5 }, sinifSil: {}, kodYenile: {}, katilimAyarla: { acik: false }, numaraBosalt: { no: 1 }, odevVer: { oyunlar: ['pide'] }, odevSil: { odev: '1' }, sonucYaz: { no: 1, kod: Kod.yaz('sera', 1, [1, 1, 1, 1, 1, 1, 1]) }, sonucSil: { no: 1, oyun: 'sera', tur: 1 } })) red(await can(i, { id, ...v }), 404);
 assert.equal(tamam(await can('durum')).siniflar.length, 0);
 // ---- katılım
 const ali = kisi(`okul-${ek}`), ece = kisi(`okul-${ek}`), tablet = kisi(`okul-${ek}`);
@@ -56,8 +56,19 @@ assert.deepEqual(tamam(await tablet('sinifBak', { kod: s.kod })).dolu, [1, 2]);
 red(await ali('durum'), 401); // öğrenci öğretmen ekranını göremez
 red(await tablet('sonucGonder', { kod: Kod.yaz('sera', 1, [1, 1, 1, 1, 1, 1, 1]) }), 401);
 // ---- ödev ve sonuç
-red(await ayse('odevVer', { id, oyun: 'yok' }), 400); red(await ayse('odevVer', { id, oyun: 'pide', son: '2020-01-01' }), 400); red(await ayse('odevVer', { id, oyun: 'pide', son: '2099-02-31' }), 400);
-tamam(await ayse('odevVer', { id, oyun: 'pide', son: '2099-01-31' }));
+red(await ayse('odevVer', { id, oyunlar: ['yok'] }), 400); red(await ayse('odevVer', { id, oyunlar: ['pide'], son: '2020-01-01' }), 400); red(await ayse('odevVer', { id, oyunlar: ['pide'], son: '2099-02-31' }), 400);
+tamam(await ayse('odevVer', { id, oyunlar: ['pide'], son: '2099-01-31' }));
+// birden çok oyun birlikte gider; biri geçersizse hiçbiri gitmez
+red(await ayse('odevVer', { id, oyunlar: [] }), 400); red(await ayse('odevVer', { id, oyunlar: ['golge', 'yok'] }), 400);
+{
+  const { id: iki } = tamam(await ayse('sinifAc', { ad: 'Çoklu', sayi: 5 }));
+  tamam(await ayse('odevVer', { id: iki, oyunlar: ['golge', 'isik', 'golge'] }));
+  assert.deepEqual(tamam(await ayse('durum')).siniflar.find((s) => s.id === iki).odevler.map((o) => o.oyun).sort(), ['golge', 'isik']);
+  // sahiplik: başka öğretmenin listesinde sınıf, ödev ya da kod görünmez
+  const c = JSON.stringify(tamam(await can('durum')).siniflar);
+  assert.ok(!c.includes(iki) && !c.includes(id) && !c.includes('Çoklu'));
+  tamam(await ayse('sinifSil', { id: iki }));
+}
 assert.equal(tamam(await ali('ogrenciDurum')).odevler[0].yapti, false);
 const ilk = Kod.yaz('pide', 1, [2, 1, 0, 1, 1, 0, 1]), sonra = Kod.yaz('pide', 1, [1, 1, 1, 1, 1, 3, 1]);
 red(await ali('sonucGonder', { kod: 'AAAAAAA' }), 400);

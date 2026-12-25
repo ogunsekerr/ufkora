@@ -239,3 +239,6 @@ button.no{cursor:pointer}.no.dolu{background:var(--tuttu);border-color:#7dbb8d;c
 .tahta-ic p{font-size:22px}.tahta-adres{font-weight:700;overflow-wrap:anywhere;margin-bottom:24px}.tahta-ic .tahta-kod{font-size:clamp(48px,8vw,104px)}
 @media(max-width:600px){.davet,.tahta-ic{grid-template-columns:minmax(0,1fr);gap:18px}.davet .qr,.tahta-ic .qr{max-width:260px;margin-inline:auto}.giris-kutu{padding:20px 18px}.tahta{padding:20px}.sekmeler .dugme{flex:1 1 40%}.iceride .selam-satiri{font-size:21px}}
 @media print{.selam-satiri,.uyari,.elle{display:none!important}.kazanimlar{gap:4mm;margin-top:4mm}.kazanimlar li{break-inside:avoid}.anlama{font-size:9pt;padding:.4mm 1.6mm}}
+
+.kutucuk{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font-weight:600}.kutucuk input{flex:none;width:22px;height:22px;min-height:0;margin:0;accent-color:#0b5a46}.kutucuk small{display:block}
+.oyun-sec{margin:0;padding:0;border:0;min-width:0}.oyun-sec legend{padding:0;font:600 18px var(--baslik)}

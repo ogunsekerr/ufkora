@@ -94,6 +94,8 @@ body:not(.v71) .intro h1 span:after{content:'';position:absolute;left:0;bottom:0
 #atolye{animation:appear .45s .12s both}
 .sun:not(.done) .cue{animation:float 2.8s ease-in-out infinite}
 }
+.mast nav .ogretmen-gir,.ogretmen-kayit{padding:.55em 1.1em;border-radius:12px;background:#ffcc46;color:#153b30}
+.ogretmen-yol{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:1.4em}.ogretmen-yol a{display:inline-flex;align-items:center;min-height:44px}.teaching .ogretmen-kayit{text-decoration:none}
 @media(max-width:760px) or (max-aspect-ratio:1/1){
 .cover{aspect-ratio:auto;display:flex;flex-direction:column}
 .mast{padding:18px 5%}
