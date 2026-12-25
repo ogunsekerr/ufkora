@@ -340,6 +340,31 @@ window.UFKORA_CATALOG = [
   },
   {
     "grade": 5,
+    "url": "oyun-atolyesi/cit-kosusu.html",
+    "title": "Çit Koşusu",
+    "desc": "Tahtada iki takım ya da bilgisayara karşı yarış. Ağılı çiz, köpek çevresini koşsun; aynı alanı kısa çevreyle kapatan öne geçer.",
+    "tag": "5. SINIF · ALAN VE ÇEVRE YARIŞI",
+    "type": "Oyun",
+    "featured": 5,
+    "topic": "Geometri",
+    "common": false,
+    "image": "assets/activities/cit-kosusu.webp",
+    "codes": [
+      "MAT.5.4.3"
+    ],
+    "outcomes": [
+      {
+        "code": "MAT.5.4.3",
+        "text": "Kenar uzunlukları doğal sayı olan bir dikdörtgenin alanının ölçüsü verildiğinde çevre uzunluğunu, çevre uzunluğu verildiğinde alanını yorumlayabilme",
+        "sheet": "5.Sınıf",
+        "cell": "F26"
+      }
+    ],
+    "curriculumNote": "",
+    "curriculumSource": "Taslak çerçeve yıllık plan"
+  },
+  {
+    "grade": 5,
     "url": "oyun-atolyesi/etkinlikler.html",
     "title": "26 Etkinlikli Çalışma Bankası",
     "desc": "Geometrik şekiller, sayılar ve nicelikler, alan–çevre üzerine kısa çalışmalar. Kazanımlar her çalışmada yer alır.",
@@ -564,6 +589,31 @@ window.UFKORA_CATALOG = [
         "text": "Bir olayın olasılığını gözleme dayalı tahmin edebilme",
         "sheet": "6.sınıf",
         "cell": "C11"
+      }
+    ],
+    "curriculumNote": "",
+    "curriculumSource": "ilkmat2.xlsx · 1. dönem ortak yazılı konu dağılımı"
+  },
+  {
+    "grade": 6,
+    "url": "oyun-atolyesi/keci-gecidi.html",
+    "title": "Keçi Geçidi",
+    "desc": "Tahtada iki takım ya da bilgisayara karşı yarış. Keçine tek bir sıçrama boyu seç; çanlara basıp kıyıya tam varan en büyük boy kazandırır.",
+    "tag": "6. SINIF · ÇARPAN VE KAT YARIŞI",
+    "type": "Oyun",
+    "featured": 4,
+    "topic": "Sayılar",
+    "common": false,
+    "image": "assets/activities/keci-gecidi.webp",
+    "codes": [
+      "MAT.6.1.1"
+    ],
+    "outcomes": [
+      {
+        "code": "MAT.6.1.1",
+        "text": "Karşılaştığı problem durumlarında bir doğal sayının çarpan ve katlarına yönelik muhakeme yapabilme",
+        "sheet": "6.sınıf",
+        "cell": "C7"
       }
     ],
     "curriculumNote": "",
