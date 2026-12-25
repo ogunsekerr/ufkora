@@ -23,7 +23,7 @@
 | Oyunların kendisi | `oyun-atolyesi/`, `etkinlikler/` |
 | Işık Rotası, Çember Tamircisi, Sayı Kargo sayıları | `features/kesif/sayilar.js`, `oyun-atolyesi/kesif.html` |
 | Yarış oyunları (iki takım / bilgisayara karşı): düzen, süre, rakip, rehber | `features/yaris/kabuk.*` |
-| Keçi Geçidi, Çit Koşusu: matematik ve çizim | `features/yaris/keci-gecidi.*`, `features/yaris/cit-kosusu.*`, `assets/oyun/yaris/` |
+| Keçi Geçidi, Çit Koşusu, Şerbetçi Yarışı, Rüzgâr Torbaları, Vinç Yarışı: matematik ve çizim | `features/yaris/<oyun>.*`, `assets/oyun/yaris/` |
 | Yazı tipi, simge, Tailwind ve three.js yerel kopyaları | `assets/vendor/OKU.md` |
 | Oyun içi resimli sahneler | `features/shared/oyun-sahne.*`, `assets/oyun/` |
 | Görseller / logo | `assets/activities/`, `assets/*.webp` |

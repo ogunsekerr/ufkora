@@ -65,7 +65,7 @@ function kur(el,s){
    el.querySelectorAll('[data-k]').forEach(b=>b.classList.remove('denendi'));sec(0);
    q('.gorev').innerHTML=`Tek boy seç. ${t.canlar.length>1?'Çanlar':'Çan'} ${t.canlar.map(n).join(', ')}.${t.yosun?` Yosun ${n(t.yosun)}.`:''} Kıyı ${n(t.N)}.`;
    svg.setAttribute('aria-label',`0 ile ${t.N} arası numaralı taşlar. Çan: ${t.canlar.join(', ')}.${t.yosun?` Yosunlu taş: ${t.yosun}.`:''}`);
-   s.soyle('Keçi hep aynı boyda sıçrar. Kaçar kaçar gitsin?');ciz()},
+   s.soyle('Bir boy seç, sonra Sıçra.');ciz()},
   sec,git:x=>mesgul||k.bitti?is:(is=sicrat(x)),bos:()=>is,boyut:()=>k.t&&ciz(),
   async bot(t,z){
    const g=gecenler(t),en=g[g.length-1],yanlis=boylar.filter(b=>t.N%b===0&&!g.includes(b)&&b>1);
@@ -129,20 +129,20 @@ function kur(el,s){
 
 const REH={N:18,canlar:[12],yosun:0,en:6};
 window.OYUN={id:'kervan',geri:'../atolye.html?sinif=6',kapak:'../assets/activities/keci-gecidi.webp?v=20261225',ad:'Keçi Geçidi',alt:'6. sınıf · MAT.6.1.1',
- slogan:'Keçine tek bir sıçrama boyu seç. Boy büyüdükçe yol kısalır, yeter ki çanlar geride kalmasın.',
- nasil:['1 ile 12 arasında bir sıçrama boyu seç ve Sıçra düğmesine bas. Keçi hep o boyda gider.',
-  'Keçi her çana basmalı ve son taşta tam karşı kıyıya çıkmalı. Çanı atlarsa ya da kıyıyı aşarsa suya düşer, baştan başlar.',
-  'Her sıçrama aynı süreyi alır. Az sıçrayan erken varır.','Zor yarışta yosunlu taş da var. Keçi ona basarsa kayar, küçük boylar artık güvenli değildir.'],
+ slogan:'Tek bir sıçrama boyu seç. Büyük boy hızlıdır ama çan atlamamalı.',
+ nasil:['1 ile 12 arasında bir boy seç, Sıçra\'ya bas. Keçi hep o boyda sıçrar.',
+  'Bütün çanlara basmalı ve kıyıya tam varmalı. Yoksa suya düşer.',
+  'Az sıçrayan erken varır.','Zor yarışta yosunlu taşa basan kayar.'],
  tas:r=>`<svg viewBox="-.5 -1 1 1">${keciIc(r,1)}</svg>`,
  turlar,kur,_ic:{yol,gecenler},
  ogretmen:{kazanim:'Karşılaştığı problem durumlarında bir doğal sayının çarpan ve katlarına yönelik muhakeme yapabilme.',
-  matematik:'Keçi, seçilen boyun katlarına basar. Boy; kıyı sayısının ve bütün çan sayılarının ortak çarpanı olmalı. En hızlı yol, bu ortak çarpanların tuşlarda bulunan en büyüğüdür.',
-  yanilgi:'Yalnız kıyı sayısının çarpanını düşünüp çanları unutmak. Çarpan ile katı karıştırmak da görülür. Zor yarışta küçük boyun her zaman güvenli olduğu sanılır.',
-  soru:'Kıyı 36, çan 24 olsaydı hangi boylar çalışırdı? En hızlısını bütün boyları denemeden nasıl bulursun?'},
+  matematik:'Keçi boyun katlarına basar. Boy, kıyı ve çan sayılarının ortak çarpanı olmalı. En hızlısı, tuşlardaki en büyük ortak çarpan.',
+  yanilgi:'Yalnız kıyı sayısını düşünüp çanları unutmak, çarpan ile katı karıştırmak.',
+  soru:'Kıyı 36, çan 24 olsaydı en hızlı boy kaç olurdu? Nasıl buldun?'},
  rehber:{tur:REH,adimlar:[
-  {t:'Keçi 18 numaralı kıyıya çıkacak. Yolda 12 numaralı taştaki çana da basmalı.',el:'.sahne'},
-  {t:'Önce şunu gör: 9 seç ve Sıçra düğmesine bas. 18, 9\'un katı. Peki ya çan?',el:'.kumanda',kontrol:k=>k.bitti||k.deneme>0,atla:async k=>{await k.bos();if(!k.deneme){k.sec(9);await k.git(9)}}},
-  {t:'Çan geride kaldı. Şimdi hem 12\'yi hem 18\'i bölen bir boy seç.',el:'.tuslar',kontrol:k=>k.bitti||k.secili>1&&k.gecenler(k.t).includes(k.secili),atla:async k=>{await k.bos();if(!k.bitti)k.sec(6)}},
-  {t:'Sıçra düğmesine bas. Büyük boy, az sıçrama demek.',el:'.git',kontrol:k=>k.bitti,atla:async k=>{await k.bos();if(!k.bitti){k.sec(6);await k.git(6)}}},
-  {t:'Yarışta iki taraf aynı taşlarda koşar. Önce düşün, sonra en büyük uygun boyu seç.'}]}};
+  {t:'Keçi 18\'e varacak, yolda 12\'deki çana da basmalı.',el:'.sahne'},
+  {t:'9 seç, Sıçra\'ya bas. 18, 9\'un katı. Peki ya çan?',el:'.kumanda',kontrol:k=>k.bitti||k.deneme>0,atla:async k=>{await k.bos();if(!k.deneme){k.sec(9);await k.git(9)}}},
+  {t:'Çanı atladı. Hem 12\'yi hem 18\'i bölen bir boy seç.',el:'.tuslar',kontrol:k=>k.bitti||k.secili>1&&k.gecenler(k.t).includes(k.secili),atla:async k=>{await k.bos();if(!k.bitti)k.sec(6)}},
+  {t:'Sıçra\'ya bas.',el:'.git',kontrol:k=>k.bitti,atla:async k=>{await k.bos();if(!k.bitti){k.sec(6);await k.git(6)}}},
+  {t:'Yarışta en büyük uygun boy kazandırır.'}]}};
 })();

@@ -621,6 +621,56 @@ window.UFKORA_CATALOG = [
   },
   {
     "grade": 6,
+    "url": "oyun-atolyesi/serbetci-yarisi.html",
+    "title": "Şerbetçi Yarışı",
+    "desc": "Tahtada iki takım ya da bilgisayara karşı yarış. Şerbeti bardaklara eşit paylaştır, sürahide hiç kalmasın.",
+    "tag": "6. SINIF · KESİR VE BÖLME YARIŞI",
+    "type": "Oyun",
+    "featured": 5,
+    "topic": "Sayılar",
+    "common": false,
+    "image": "assets/activities/serbetci-yarisi.webp",
+    "codes": [
+      "MAT.6.1.6"
+    ],
+    "outcomes": [
+      {
+        "code": "MAT.6.1.6",
+        "text": "Kesir ve bölme işlemi arasındaki ilişkiye yönelik tümevarımsal akıl yürütebilme",
+        "sheet": "6.sınıf",
+        "cell": "C13"
+      }
+    ],
+    "curriculumNote": "",
+    "curriculumSource": "ilkmat2.xlsx · 1. dönem ortak yazılı konu dağılımı"
+  },
+  {
+    "grade": 6,
+    "url": "oyun-atolyesi/ruzgar-torbalari.html",
+    "title": "Rüzgâr Torbaları",
+    "desc": "Tahtada iki takım ya da bilgisayara karşı yarış. Torbaların içi gizli; çeteleye bak, en çok rüzgâr veren torbayı bul.",
+    "tag": "6. SINIF · OLASILIK YARIŞI",
+    "type": "Oyun",
+    "featured": 6,
+    "topic": "Veri ve olasılık",
+    "common": false,
+    "image": "assets/activities/ruzgar-torbalari.webp",
+    "codes": [
+      "MAT.6.6.1"
+    ],
+    "outcomes": [
+      {
+        "code": "MAT.6.6.1",
+        "text": "Bir olayın olasılığını gözleme dayalı tahmin edebilme",
+        "sheet": "6.sınıf",
+        "cell": "C11"
+      }
+    ],
+    "curriculumNote": "",
+    "curriculumSource": "ilkmat2.xlsx · 1. dönem ortak yazılı konu dağılımı"
+  },
+  {
+    "grade": 6,
     "url": "etkinlikler/birim-kup.html",
     "title": "Birim küp stüdyosu",
     "desc": "Tüm sınıflar için ortak keşif. Küplerle bir yapı kur; ön, üst ve yan görünümlerini karşılaştır.",
@@ -678,6 +728,31 @@ window.UFKORA_CATALOG = [
     "topic": "Geometri",
     "common": false,
     "image": "assets/activities/golge.webp?v=20261211",
+    "codes": [
+      "MAT.7.4.1"
+    ],
+    "outcomes": [
+      {
+        "code": "MAT.7.4.1",
+        "text": "Eş küplerle oluşturulan yapılar ile görünümleri arasındaki ilişkiyi çözümleyebilme",
+        "sheet": "7.sınıf",
+        "cell": "C11"
+      }
+    ],
+    "curriculumNote": "",
+    "curriculumSource": "ilkmat2.xlsx · 1. dönem ortak yazılı konu dağılımı"
+  },
+  {
+    "grade": 7,
+    "url": "oyun-atolyesi/vinc-yarisi.html",
+    "title": "Vinç Yarışı",
+    "desc": "Tahtada iki takım ya da bilgisayara karşı yarış. Önden, sağdan ve üstten planları oku, yapıyı az küple kur.",
+    "tag": "7. SINIF · YAPI VE GÖRÜNÜM YARIŞI",
+    "type": "Oyun",
+    "featured": 2,
+    "topic": "Geometri",
+    "common": false,
+    "image": "assets/activities/vinc-yarisi.webp",
     "codes": [
       "MAT.7.4.1"
     ],
