@@ -55,7 +55,7 @@
                 </div>
                 <div>
                     <h1 class="text-xl sm:text-2xl font-bold text-slate-800 tracking-tight">Açı Ustası Atölyesi</h1>
-                    <p class="text-xs sm:text-sm text-slate-500 font-semibold">İnteraktif Konu Anlatımı & Sınırsız Soru Çözümü</p>
+                    <p class="text-xs sm:text-sm text-slate-500 font-semibold">Açı oku, hesapla, hedefi vur</p>
                 </div>
             </div>
 
@@ -63,15 +63,15 @@
             <div class="flex flex-wrap bg-slate-100 p-1.5 rounded-2xl border border-slate-200 gap-1.5 order-3 lg:order-2 w-full lg:w-auto justify-center">
                 <button id="tabBtn1" onclick="switchActivity(1)" class="tab-active flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all">
                     <i class="fa-solid fa-ruler-combined"></i>
-                    <span>1. Etkinlik: İletki Okuma</span>
+                    <span>İletki Okuma</span>
                 </button>
                 <button id="tabBtn2" onclick="switchActivity(2)" class="text-slate-600 hover:bg-white/60 flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all">
                     <i class="fa-solid fa-magnifying-glass-chart"></i>
-                    <span>2. Etkinlik: Özdeş & Bilinmeyen Açılar</span>
+                    <span>Bilinmeyen Açılar</span>
                 </button>
                 <button id="tabBtn3" onclick="switchActivity(3)" class="text-slate-600 hover:bg-white/60 flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all">
                     <i class="fa-solid fa-bullseye text-rose-500"></i>
-                    <span>3. Etkinlik: Balon Patlatma Oyunu</span>
+                    <span>Balon Patlatma</span>
                 </button>
             </div>
 
@@ -115,8 +115,8 @@
                     
                     <div class="space-y-3 text-sm leading-relaxed text-slate-600">
                         <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-                            <p class="font-bold text-slate-800 mb-1"><i class="fa-solid fa-1 text-indigo-600 mr-1.5"></i> Altın Kural: Sıfırı (0°) Bul!</p>
-                            <p>Açının kollarından biri <strong class="text-slate-800">0° çizgisinin</strong> üzerindedir. Hangi 0°'dan başlıyorsak o sıradaki sayıları takip ederiz!</p>
+                            <p class="font-bold text-slate-800 mb-1"><i class="fa-solid fa-1 text-indigo-600 mr-1.5"></i> Önce 0°'yi bul</p>
+                            <p>Açının bir kolu <strong class="text-slate-800">0° çizgisinin</strong> üzerindedir. O 0°'nin sırasındaki sayıları oku.</p>
                         </div>
 
                         <div class="p-3 rounded-2xl bg-blue-50/80 border border-blue-200">
@@ -124,7 +124,7 @@
                                 <span class="w-3 h-3 rounded-full bg-blue-600 inline-block"></span>
                                 Sağ Koldan Başlıyorsa → İÇ ÖLÇEK
                             </div>
-                            <p class="text-xs text-blue-900/80">Başlangıç kolu <strong>sağ taraftaki 0°</strong>'ın üzerindeyse <strong class="underline">MAVİ (İÇ)</strong> sayıları okuruz.</p>
+                            <p class="text-xs text-blue-900/80"><strong class="underline">MAVİ</strong> sayıları oku.</p>
                         </div>
 
                         <div class="p-3 rounded-2xl bg-rose-50/80 border border-rose-200">
@@ -132,15 +132,15 @@
                                 <span class="w-3 h-3 rounded-full bg-rose-600 inline-block"></span>
                                 Sol Koldan Başlıyorsa → DIŞ ÖLÇEK
                             </div>
-                            <p class="text-xs text-rose-900/80">Başlangıç kolu <strong>sol taraftaki 0°</strong>'ın üzerindeyse <strong class="underline">KIRMIZI (DIŞ)</strong> sayıları okuruz.</p>
+                            <p class="text-xs text-rose-900/80"><strong class="underline">KIRMIZI</strong> sayıları oku.</p>
                         </div>
 
                         <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
-                            <p class="font-bold text-amber-900 mb-1"><i class="fa-solid fa-check-double text-amber-600 mr-1"></i> Sağlama Yöntemi (Kontrol Et!):</p>
+                            <p class="font-bold text-amber-900 mb-1"><i class="fa-solid fa-check-double text-amber-600 mr-1"></i> Kontrol et</p>
                             <ul class="text-xs text-amber-900/90 space-y-1 list-disc list-inside">
-                                <li>Açı kolları birbirine yakınsa <strong>Dar Açıdır (&lt;90°)</strong>. (Örn: 130° olamaz, 50°'dir!)</li>
-                                <li>Açı kolları açık/yayvansa <strong>Geniş Açıdır (&gt;90°)</strong>.</li>
-                                <li>Aradaki açı sorulursa: Büyük sayıdan küçük sayıyı çıkar!</li>
+                                <li>Dar açı <strong>90°'den küçüktür</strong>: 130° olamaz, 50°'dir.</li>
+                                <li>Geniş açı <strong>90°'den büyüktür</strong>.</li>
+                                <li>İki kol da 0°'de değilse büyük sayıdan küçüğü çıkar.</li>
                             </ul>
                         </div>
                     </div>
@@ -269,7 +269,7 @@
                                 <i class="fa-solid fa-clone text-indigo-600 mr-1"></i> Özdeş (Eş) Açı Nedir?
                             </p>
                             <p class="text-xs text-indigo-950/80 leading-relaxed">
-                                Ölçüleri (dereceleri) birbirine <strong>tamamen eşit</strong> olan açılara <strong>eş (özdeş) açılar</strong> denir. Sorularda içinde <strong>aynı sembol</strong> (nokta <span class="font-bold">•</span>, tek çizgi <span class="font-bold">|</span>, çift yay vb.) olan açılar birbirine eşittir! Birini bulursan diğerini de bulmuş olursun!
+                                Ölçüleri eşit olan açılardır. Şekilde <strong>aynı sembolle</strong> (<span class="font-bold">•</span>) gösterilir.
                             </p>
                         </div>
 
@@ -348,7 +348,7 @@
                         </div>
                         <div id="identicalLegend" class="mt-2 px-3.5 py-1.5 bg-amber-50 border border-amber-200 rounded-full text-xs font-bold text-amber-900 flex items-center gap-2">
                             <i class="fa-solid fa-circle-info text-amber-500"></i>
-                            <span id="identicalLegendText">Aynı renk ve sembole (•) sahip açılar birbirine özdeştir (eşittir)!</span>
+                            <span id="identicalLegendText">Aynı işaretli (•) açılar eşittir.</span>
                         </div>
                     </div>
 
@@ -359,7 +359,7 @@
                         <div class="space-y-2">
                             <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Çözüm İpucu & Adımlar</p>
                             <div id="aHintBox" class="text-sm font-semibold text-slate-700 bg-white p-3.5 rounded-xl border border-slate-200 min-h-[72px] flex items-center">
-                                İpucuna ihtiyacın olursa aşağıdaki butona tıklayabilirsin!
+                                Takılırsan adımları aç.
                             </div>
                             <button onclick="showAngleStepHint()" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1.5 px-2 py-1">
                                 <i class="fa-solid fa-lightbulb text-amber-500"></i> Adım Adım Nasıl Çözülür Göster
@@ -406,9 +406,9 @@
                         <span class="bg-rose-100 text-rose-700 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Oyun Rehberi</span>
                         <i class="fa-solid fa-bullseye text-rose-500 text-xl"></i>
                     </div>
-                    <h2 class="text-lg font-bold text-slate-800 mb-2">Açı Okçusu: Balon Avı! 🎈</h2>
+                    <h2 class="text-lg font-bold text-slate-800 mb-2">Açı Okçusu 🎈</h2>
                     <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
-                        Verilen göreve göre <strong>yayın açısını sağa veya sola çevirerek</strong> hedefi tam 12'den vur! İster doğrudan ekran üzerindeki oku fareyle/parmağınla sürükle, ister aşağıdaki hassas butonları kullan.
+                        Oku sürükleyerek ya da düğmelerle <strong>istenen açıya çevir</strong>, balonu vur.
                     </p>
 
                     <div class="space-y-2.5 text-xs">
@@ -416,21 +416,21 @@
                             <div class="font-extrabold flex items-center gap-1.5 mb-0.5">
                                 <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> Sağdaki 0°'dan (İç Ölçek - Mavi)
                             </div>
-                            <p>Görev <strong>"Sağdaki 0°'dan"</strong> diyorsa, sağ yatay çizgiden başlayıp <strong>MAVİ</strong> sayıları takip ederek oku sola doğru kaldır.</p>
+                            <p>Sağdan başla, <strong>MAVİ</strong> sayıları oku.</p>
                         </div>
 
                         <div class="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900">
                             <div class="font-extrabold flex items-center gap-1.5 mb-0.5">
                                 <span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span> Soldaki 0°'dan (Dış Ölçek - Kırmızı)
                             </div>
-                            <p>Görev <strong>"Soldaki 0°'dan"</strong> diyorsa, sol yatay çizgiden başlayıp <strong>KIRMIZI</strong> sayıları takip ederek oku sağa doğru kaldır.</p>
+                            <p>Soldan başla, <strong>KIRMIZI</strong> sayıları oku.</p>
                         </div>
 
                         <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900">
                             <div class="font-extrabold flex items-center gap-1.5 mb-0.5">
-                                <i class="fa-solid fa-calculator text-amber-600"></i> Hesapla ve Vur Modu!
+                                <i class="fa-solid fa-calculator text-amber-600"></i> Hesapla ve vur
                             </div>
-                            <p>Önce sorudaki <strong>özdeş (eş), dik (90°) veya doğru (180°) açı</strong> ipucunu kullanarak hedef derecesini hesapla, sonra oku o açıya çevirip fırlat!</p>
+                            <p>Önce hedef açıyı <strong>hesapla</strong>, sonra oku o açıya çevir.</p>
                         </div>
                     </div>
                 </div>
@@ -438,11 +438,11 @@
                 <!-- Game Mode Selector Card -->
                 <div class="bg-white rounded-3xl p-5 border border-slate-200 card-shadow">
                     <h3 class="font-bold text-slate-800 mb-3 flex items-center gap-2">
-                        <i class="fa-solid fa-gamepad text-rose-600"></i> Oyun Modu Seçimi (Bol Örnek)
+                        <i class="fa-solid fa-gamepad text-rose-600"></i> Görev türü
                     </h3>
                     <div class="grid grid-cols-1 gap-2">
                         <button onclick="setGameMode('all')" id="gMode_all" class="g-mode-btn bg-indigo-600 text-white font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl text-left flex items-center justify-between transition">
-                            <span><i class="fa-solid fa-shuffle mr-2"></i>Karışık Görevler (Tüm Modlar)</span>
+                            <span><i class="fa-solid fa-shuffle mr-2"></i>Karışık</span>
                             <i class="fa-solid fa-check"></i>
                         </button>
                         <button onclick="setGameMode('inner')" id="gMode_inner" class="g-mode-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl text-left flex items-center justify-between transition">
@@ -452,10 +452,10 @@
                             <span><i class="fa-solid fa-arrow-left text-rose-600 mr-2"></i>Soldaki 0° (Dış Ölçek - Kırmızı)</span>
                         </button>
                         <button onclick="setGameMode('calculate')" id="gMode_calculate" class="g-mode-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl text-left flex items-center justify-between transition">
-                            <span><i class="fa-solid fa-brain text-amber-600 mr-2"></i>Hesapla & Balonu Vur (Özdeş/Tümler/Bütünler)</span>
+                            <span><i class="fa-solid fa-brain text-amber-600 mr-2"></i>Hesapla ve vur</span>
                         </button>
                         <button onclick="setGameMode('multi')" id="gMode_multi" class="g-mode-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl text-left flex items-center justify-between transition">
-                            <span><i class="fa-solid fa-burst text-purple-600 mr-2"></i>3'lü Balon Avı (Sırayla Patlat!)</span>
+                            <span><i class="fa-solid fa-burst text-purple-600 mr-2"></i>Üç balon, sırayla</span>
                         </button>
                     </div>
 
@@ -543,7 +543,7 @@
 
                         <div class="text-[11px] font-bold text-slate-500 mt-1 flex items-center gap-1.5">
                             <i class="fa-solid fa-hand-pointer text-indigo-500"></i>
-                            <span>İpucu: İletki üzerindeki oku parmağınla/fareyle tutup <strong>sağa-sola çevirebilirsin</strong>!</span>
+                            <span>Oku sürükleyerek çevir.</span>
                         </div>
                     </div>
 
@@ -553,7 +553,7 @@
                             <div class="flex items-center gap-2">
                                 <span class="w-6 h-6 rounded-full bg-indigo-600 text-white font-black text-xs flex items-center justify-center">1</span>
                                 <h3 class="text-xs sm:text-sm font-extrabold text-indigo-950 uppercase tracking-wide">
-                                    1. Adım: Hedeflenen Açının Türünü İşaretle <span class="text-rose-600">(Seçmeden Ok Atılmaz!)</span>
+                                    Açının türünü seç
                                 </h3>
                             </div>
                             <span id="angleTypeStatusBadge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">
@@ -582,7 +582,7 @@
                         <div class="flex items-center gap-2 mb-1">
                             <span class="w-6 h-6 rounded-full bg-rose-600 text-white font-black text-xs flex items-center justify-center">2</span>
                             <h3 class="text-xs sm:text-sm font-extrabold text-slate-800 uppercase tracking-wide">
-                                2. Adım: Oku Doğru Açıya Çevir ve Fırlat!
+                                Oku çevir ve fırlat
                             </h3>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
@@ -1050,7 +1050,7 @@
 
             if (isNaN(inputVal)) {
                 fb.className = 'mt-4 p-4 rounded-2xl border-2 bg-amber-50 border-amber-300 text-amber-900 font-bold text-sm';
-                fb.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-2"></i>Lütfen kutucuğa bir derece yaz veya aşağıdaki şıklardan birine tıkla!`;
+                fb.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-2"></i>Bir derece yaz ya da seç.`;
                 return;
             }
 
@@ -1064,11 +1064,11 @@
                 }
                 let explanation = '';
                 if (mode === 'right') {
-                    explanation = `Başlangıç kolu sağdaki 0°'da olduğu için <strong>İç Ölçeği (Mavi)</strong> okuduk ve <strong>${answer}°</strong> bulduk.`;
+                    explanation = `Kol sağdaki 0°'de: <strong>mavi (iç) ölçek</strong>, <strong>${answer}°</strong>.`;
                 } else if (mode === 'left') {
-                    explanation = `Başlangıç kolu soldaki 0°'da olduğu için <strong>Dış Ölçeği (Kırmızı)</strong> okuduk ve <strong>${answer}°</strong> bulduk.`;
+                    explanation = `Kol soldaki 0°'de: <strong>kırmızı (dış) ölçek</strong>, <strong>${answer}°</strong>.`;
                 } else {
-                    explanation = `İki kol arasındaki farkı hesapladık: <strong>${endDegRight}° - ${startDegRight}° = ${answer}°</strong>.`;
+                    explanation = `İki kolun farkı: <strong>${endDegRight}° - ${startDegRight}° = ${answer}°</strong>.`;
                 }
 
                 fb.className = 'mt-4 p-4 rounded-2xl border-2 bg-emerald-50 border-emerald-300 text-emerald-900';
@@ -1079,7 +1079,7 @@
                                 <i class="fa-solid fa-check"></i>
                             </div>
                             <div>
-                                <h4 class="font-extrabold text-base">Harika! Doğru Cevap: ${answer}° 🎉</h4>
+                                <h4 class="font-extrabold text-base">Doğru: ${answer}° 🎉</h4>
                                 <p class="text-xs sm:text-sm mt-0.5">${explanation}</p>
                             </div>
                         </div>
@@ -1100,13 +1100,13 @@
                     const angleKind = answer < 90 ? 'DAR AÇI (90°\'den küçük)' : 'GENİŞ AÇI (90°\'den büyük)';
                     trapDiagnostic = `
                         <div class="mt-2 p-3 bg-white rounded-xl border border-rose-200 text-xs sm:text-sm text-slate-700">
-                            <p class="font-extrabold text-rose-700 mb-1"><i class="fa-solid fa-bell mr-1"></i> Dikkat! İç ve Dış Ölçeği Karıştırdın!</p>
-                            <p>Sen <strong>${wrongScaleName}</strong> ölçekteki <strong>${inputVal}°</strong> sayısını okudun. Ama açının sıfır kolu diğer tarafta olduğu için <strong>${rightScaleName}</strong> ölçeği okumalısın!</p>
-                            <p class="mt-1 font-bold text-indigo-700">💡 İpucu: Şekildeki açıya dikkatli bak, bu bir ${angleKind}. Bu yüzden ${inputVal}° olamaz!</p>
+                            <p class="font-extrabold text-rose-700 mb-1"><i class="fa-solid fa-bell mr-1"></i> İç ve dış ölçek karıştı</p>
+                            <p><strong>${wrongScaleName}</strong> ölçekteki <strong>${inputVal}°</strong>'yi okudun. Sıfır kolu öbür tarafta: <strong>${rightScaleName}</strong> ölçeği oku.</p>
+                            <p class="mt-1 font-bold text-indigo-700">Bu bir ${angleKind}, ${inputVal}° olamaz.</p>
                         </div>
                     `;
                 } else {
-                    trapDiagnostic = `<p class="text-xs sm:text-sm mt-1">Tekrar deneyelim! "Bana Adım Adım İpucu Ver" butonuna basarak hangi ölçeğe bakman gerektiğini görebilirsin.</p>`;
+                    trapDiagnostic = `<p class="text-xs sm:text-sm mt-1">Tekrar dene. Takılırsan ipucunu aç.</p>`;
                 }
 
                 fb.className = 'mt-4 p-4 rounded-2xl border-2 bg-rose-50 border-rose-300 text-rose-900';
@@ -1301,7 +1301,7 @@
             document.getElementById('aQuestionText').innerHTML = qData.questionText;
             document.getElementById('aAnswerInput').value = '';
             document.getElementById('aFeedbackBox').classList.add('hidden');
-            document.getElementById('aHintBox').innerHTML = `İpucuna ihtiyacın olursa aşağıdaki <strong>"Adım Adım Nasıl Çözülür Göster"</strong> butonuna tıklayabilirsin!`;
+            document.getElementById('aHintBox').innerHTML = `Takılırsan adımları aç.`;
 
             const quickContainer = document.getElementById('aQuickChoices');
             quickContainer.innerHTML = '';
@@ -1478,7 +1478,7 @@
 
             if (isNaN(inputVal)) {
                 fb.className = 'mt-4 p-4 rounded-2xl border-2 bg-amber-50 border-amber-300 text-amber-900 font-bold text-sm';
-                fb.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-2"></i>Lütfen bulduğun açıyı kutucuğa yaz veya şıklardan birini seç!`;
+                fb.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-2"></i>Bir derece yaz ya da seç.`;
                 return;
             }
 
@@ -1497,7 +1497,7 @@
                                 <i class="fa-solid fa-trophy"></i>
                             </div>
                             <div>
-                                <h4 class="font-extrabold text-base">Süpersin! x = ${currentAQuestion.answer}° Doğru! 👏</h4>
+                                <h4 class="font-extrabold text-base">Doğru: x = ${currentAQuestion.answer}° 👏</h4>
                                 <div class="text-xs sm:text-sm mt-1 space-y-0.5 text-emerald-950/90">
                                     ${currentAQuestion.hintSteps.map(s => `<p>${s}</p>`).join('')}
                                 </div>
@@ -1520,8 +1520,8 @@
                             <i class="fa-solid fa-rotate-left"></i>
                         </div>
                         <div>
-                            <h4 class="font-extrabold text-base">${inputVal}° doğru değil, ama çok yaklaştın!</h4>
-                            <p class="text-xs sm:text-sm mt-1">Yukarıdaki <strong>Çözüm İpucu & Adımlar</strong> kutusuna senin için çözüm yolunu açtım. Adımları takip ederek işlemi tekrar yapalım!</p>
+                            <h4 class="font-extrabold text-base">${inputVal}° değil.</h4>
+                            <p class="text-xs sm:text-sm mt-1">Çözüm adımları yukarıda açıldı. İzle, yeniden dene.</p>
                         </div>
                     </div>
                 `;
@@ -1662,23 +1662,23 @@
                 playFeedbackSound(true);
                 clickedBtn.className = 'angle-type-btn bg-emerald-50 text-emerald-900 border-2 border-emerald-500 rounded-xl p-2.5 flex flex-col items-center justify-center gap-1 transition shadow-md ring-2 ring-emerald-200';
                 badge.className = 'text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300';
-                badge.innerHTML = `<i class="fa-solid fa-lock-open mr-1"></i> Açı Türü Doğru (${typeNames[typeKey]})! Şimdi Oku Çevir ve Fırlat!`;
+                badge.innerHTML = `<i class="fa-solid fa-lock-open mr-1"></i> ${typeNames[typeKey]}: doğru`;
 
                 fb.classList.remove('hidden');
                 fb.className = 'mt-4 p-3.5 rounded-2xl border-2 bg-emerald-50 border-emerald-300 text-emerald-900 text-xs sm:text-sm font-bold';
-                fb.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1.5 text-base"></i> Harika! Hedef açının <strong>${typeNames[typeKey]}</strong> olduğunu doğru buldun! Şimdi 2. Adımda oku <strong>${currentStep.measuredDeg}°</strong> olacak şekilde çevirip <strong>OKU FIRLAT</strong> butonuna basabilirsin!`;
+                fb.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1.5 text-base"></i> Açı türü doğru. Şimdi oku çevir ve fırlat.`;
             } else {
                 isAngleTypeVerified = false;
                 playFeedbackSound(false);
                 clickedBtn.className = 'angle-type-btn bg-rose-50 text-rose-900 border-2 border-rose-500 rounded-xl p-2.5 flex flex-col items-center justify-center gap-1 transition shadow-sm';
                 badge.className = 'text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-300';
-                badge.innerHTML = `<i class="fa-solid fa-xmark mr-1"></i> Yanlış Açı Türü! Tekrar Dene!`;
+                badge.innerHTML = `<i class="fa-solid fa-xmark mr-1"></i> Tekrar dene`;
 
                 fb.classList.remove('hidden');
                 fb.className = 'mt-4 p-3.5 rounded-2xl border-2 bg-rose-50 border-rose-300 text-rose-900 text-xs sm:text-sm';
                 fb.innerHTML = `
-                    <div class="font-extrabold mb-1"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Dikkat! Açı Türü "${typeNames[typeKey]}" Değil!</div>
-                    <p>Hedeflenen açımız <strong>${currentStep.measuredDeg}°</strong>. Hatırla: 90°'den küçükse <strong>Dar Açı</strong>, tam 90° ise <strong>Dik Açı</strong>, 90°'den büyükse <strong>Geniş Açı</strong> olur. Doğru açı türünü seçmeden ok fırlatılamaz!</p>
+                    <div class="font-extrabold mb-1"><i class="fa-solid fa-triangle-exclamation mr-1"></i> ${typeNames[typeKey]} değil</div>
+                    <p>Hedef açıyı 90° ile karşılaştır: küçükse <strong>dar</strong>, eşitse <strong>dik</strong>, büyükse <strong>geniş</strong>.</p>
                 `;
             }
         }
@@ -1706,14 +1706,14 @@
                 measuredDeg = candidates[Math.floor(Math.random() * candidates.length)] || 45;
                 angleRight = measuredDeg;
                 scaleDir = 'inner';
-                prompt = `<strong>${stepIndex + 1}. Balon Hedefi:</strong> Yayı <strong>SAĞDAKİ 0° çizgisinden (Mavi İç Ölçek)</strong> başlayarak <span class="text-blue-600 font-black text-xl">${measuredDeg}°</span> olacak şekilde çevir, açı türünü seç ve balonu patlat!`;
+                prompt = `<strong>${stepIndex + 1}. balon:</strong> <strong>Sağdaki 0°'den (mavi)</strong> başla, oku <span class="text-blue-600 font-black text-xl">${measuredDeg}°</span> açıya çevir.`;
                 hint = `🔵 <strong>İpucu:</strong> "Sağdaki 0°" dediği için <strong>MAVİ (İç)</strong> ölçekteki <strong>${measuredDeg}°</strong> çizgisine nişan almalısın. (${measuredDeg < 90 ? 'Dar Açı' : (measuredDeg === 90 ? 'Dik Açı' : 'Geniş Açı')})`;
             } else if (stepType === 'outer') {
                 const candidates = allAngles.filter(a => isAngleFree(180 - a));
                 measuredDeg = candidates[Math.floor(Math.random() * candidates.length)] || 50;
                 angleRight = 180 - measuredDeg;
                 scaleDir = 'outer';
-                prompt = `<strong>${stepIndex + 1}. Balon Hedefi:</strong> Yayı <strong>SOLDAKİ 0° çizgisinden (Kırmızı Dış Ölçek)</strong> başlayarak <span class="text-rose-600 font-black text-xl">${measuredDeg}°</span> olacak şekilde çevir, açı türünü seç ve balonu patlat!`;
+                prompt = `<strong>${stepIndex + 1}. balon:</strong> <strong>Soldaki 0°'den (kırmızı)</strong> başla, oku <span class="text-rose-600 font-black text-xl">${measuredDeg}°</span> açıya çevir.`;
                 hint = `🔴 <strong>İpucu:</strong> "Soldaki 0°" dediği için <strong>KIRMIZI (Dış)</strong> ölçekteki <strong>${measuredDeg}°</strong> (yani mavi ölçekte ${angleRight}°) hizasına nişan almalısın!`;
             } else {
                 // 'calculate' mode
@@ -1726,31 +1726,31 @@
                     const opts = [35, 40, 45, 50, 55, 65, 70].filter(a => isAngleFree(a));
                     measuredDeg = opts[Math.floor(Math.random() * opts.length)] || 50;
                     const known = 180 - 2 * measuredDeg;
-                    prompt = `<strong>${stepIndex + 1}. Balon Hedefi (Hesapla & Vur):</strong> Doğru açıda (180°) <strong>${known}°</strong> ve <strong>iki özdeş (•) açı</strong> vardır. Özdeş açılardan <strong>birini</strong> hesapla, türünü seç ve <strong>Sağdaki 0°'dan (Mavi)</strong> vur!`;
+                    prompt = `<strong>${stepIndex + 1}. balon:</strong> Doğru açıda (180°) <strong>${known}°</strong> ve <strong>iki özdeş (•) açı</strong> vardır. <strong>Birini</strong> hesapla ve <strong>sağdaki 0°'den (mavi)</strong> vur.`;
                     hint = `🧮 <strong>Hesaplama:</strong> 180° - ${known}° = ${180 - known}°. İki özdeş açıya böl: <strong>${180 - known}° ÷ 2 = ${measuredDeg}°</strong>! Mavi ölçekte <strong>${measuredDeg}°</strong>'ye nişan al!`;
                 } else if (cType === 'identical_right') {
                     const opts = [25, 30, 35, 40].filter(a => isAngleFree(a));
                     measuredDeg = opts[Math.floor(Math.random() * opts.length)] || 30;
                     const known = 90 - 2 * measuredDeg;
-                    prompt = `<strong>${stepIndex + 1}. Balon Hedefi (Hesapla & Vur):</strong> Dik açıda (90°) <strong>${known}°</strong> ve <strong>iki özdeş (•) açı</strong> vardır. Özdeş açılardan <strong>birini</strong> hesapla, türünü seç ve <strong>Sağdaki 0°'dan (Mavi)</strong> vur!`;
+                    prompt = `<strong>${stepIndex + 1}. balon:</strong> Dik açıda (90°) <strong>${known}°</strong> ve <strong>iki özdeş (•) açı</strong> vardır. <strong>Birini</strong> hesapla ve <strong>sağdaki 0°'den (mavi)</strong> vur.`;
                     hint = `🧮 <strong>Hesaplama:</strong> 90° - ${known}° = ${90 - known}°. İki eş açıya böl: <strong>${90 - known}° ÷ 2 = ${measuredDeg}°</strong>! Mavi ölçekte <strong>${measuredDeg}°</strong>'ye nişan al!`;
                 } else if (cType === 'complementary') {
                     const opts = [20, 25, 30, 35, 40, 50, 55, 60, 65, 70].filter(a => isAngleFree(90 - a));
                     const given = opts[Math.floor(Math.random() * opts.length)] || 35;
                     measuredDeg = 90 - given;
-                    prompt = `<strong>${stepIndex + 1}. Balon Hedefi (Hesapla & Vur):</strong> Toplamları <strong>dik açı (90°)</strong> olan iki açıdan biri <strong>${given}°</strong> ise diğer açıyı hesapla, türünü seç ve <strong>Sağdaki 0°'dan (Mavi)</strong> vur!`;
+                    prompt = `<strong>${stepIndex + 1}. balon:</strong> Toplamları <strong>dik açı (90°)</strong> olan iki açıdan biri <strong>${given}°</strong> ise ötekini hesapla ve <strong>sağdaki 0°'den (mavi)</strong> vur.`;
                     hint = `🧮 <strong>Hesaplama:</strong> 90° - ${given}° = <strong>${measuredDeg}°</strong>! Mavi ölçekte <strong>${measuredDeg}°</strong>'ye nişan al!`;
                 } else if (cType === 'supplementary') {
                     const opts = [40, 50, 60, 65, 70, 75, 110, 120, 130, 140].filter(a => isAngleFree(180 - a));
                     const given = opts[Math.floor(Math.random() * opts.length)] || 60;
                     measuredDeg = 180 - given;
-                    prompt = `<strong>${stepIndex + 1}. Balon Hedefi (Hesapla & Vur):</strong> Doğru açı (180°) üzerindeki iki komşu açıdan biri <strong>${given}°</strong> ise diğerini hesapla, türünü seç ve <strong>Sağdaki 0°'dan (Mavi)</strong> vur!`;
+                    prompt = `<strong>${stepIndex + 1}. balon:</strong> Doğru açı (180°) üzerindeki iki komşu açıdan biri <strong>${given}°</strong> ise ötekini hesapla ve <strong>sağdaki 0°'den (mavi)</strong> vur.`;
                     hint = `🧮 <strong>Hesaplama:</strong> 180° - ${given}° = <strong>${measuredDeg}°</strong>! Mavi ölçekte <strong>${measuredDeg}°</strong>'ye nişan al!`;
                 } else {
                     const opts = [25, 30, 35, 40, 45, 55, 60, 65].filter(a => isAngleFree(a * 2));
                     const onePart = opts[Math.floor(Math.random() * opts.length)] || 45;
                     measuredDeg = onePart * 2;
-                    prompt = `<strong>${stepIndex + 1}. Balon Hedefi (Hesapla & Vur):</strong> Birbirine <strong>özdeş (eş)</strong> iki komşu açıdan biri <strong>${onePart}°</strong> ise ikisinin <strong>toplamını</strong> hesapla, türünü seç ve <strong>Sağdaki 0°'dan (Mavi)</strong> vur!`;
+                    prompt = `<strong>${stepIndex + 1}. balon:</strong> Birbirine <strong>özdeş (eş)</strong> iki komşu açıdan biri <strong>${onePart}°</strong> ise ikisinin <strong>toplamını</strong> hesapla ve <strong>sağdaki 0°'den (mavi)</strong> vur.`;
                     hint = `🧮 <strong>Hesaplama:</strong> Özdeş iki açının toplamı: <strong>${onePart}° + ${onePart}° = ${measuredDeg}°</strong>! Mavi ölçekte <strong>${measuredDeg}°</strong>'ye nişan al!`;
                 }
                 angleRight = measuredDeg;
@@ -2091,8 +2091,8 @@
                             <i class="fa-solid fa-lock"></i>
                         </div>
                         <div>
-                            <h4 class="font-extrabold text-base">Önce 1. Adımda Açı Türünü Seçmelisin! 🔒</h4>
-                            <p class="text-xs sm:text-sm mt-1">Hedeflenen açının <strong>Dar Açı mı, Dik Açı mı, Geniş Açı mı</strong> olduğunu yukarıdaki kutulardan işaretlemeden ok fırlatılamaz!</p>
+                            <h4 class="font-extrabold text-base">Önce açı türünü seç 🔒</h4>
+                            <p class="text-xs sm:text-sm mt-1">Dar mı, dik mi, geniş mi?</p>
                         </div>
                     </div>
                 `;
@@ -2109,8 +2109,8 @@
                             <i class="fa-solid fa-triangle-exclamation"></i>
                         </div>
                         <div>
-                            <h4 class="font-extrabold text-base">Açı Türü Yanlış Seçildiği İçin Ok Atılamadı! ❌</h4>
-                            <p class="text-xs sm:text-sm mt-1">Hedefimiz <strong>${currentStep.measuredDeg}°</strong>. Lütfen önce 1. Adımda doğru açı türünü (Dar / Dik / Geniş) işaretle!</p>
+                            <h4 class="font-extrabold text-base">Açı türü yanlış</h4>
+                            <p class="text-xs sm:text-sm mt-1">Hedef açıyı 90° ile karşılaştır, türünü yeniden seç.</p>
                         </div>
                     </div>
                 `;
@@ -2137,8 +2137,8 @@
                                 <i class="fa-solid fa-compass"></i>
                             </div>
                             <div>
-                                <h4 class="font-extrabold text-base">Ok Fırlatılmadı! İç ve Dış Ölçeği Karıştırdın! ⚠️</h4>
-                                <p class="text-xs sm:text-sm mt-1">Açı türünü <strong>${typeNames[expectedType]}</strong> olarak doğru seçtin ama oku ters taraftaki ölçeğe çevirdin! Görevde <strong>${rightScaleText}</strong> üzerinden <strong>${currentStep.measuredDeg}°</strong> istendiğine dikkat et!</p>
+                                <h4 class="font-extrabold text-base">İç ve dış ölçek karıştı ⚠️</h4>
+                                <p class="text-xs sm:text-sm mt-1">Açıyı <strong>${rightScaleText}</strong> üzerinden oku.</p>
                             </div>
                         </div>
                     `;
@@ -2151,8 +2151,8 @@
                                 <i class="fa-solid fa-ban"></i>
                             </div>
                             <div>
-                                <h4 class="font-extrabold text-base">Açı Doğru Değil, Ok Fırlatılmadı! (Şu anki Açı: Mavi ${shotAngle}° | Kırmızı ${180 - shotAngle}°)</h4>
-                                <p class="text-xs sm:text-sm mt-1">Hedef açıya <strong>${diff}°</strong> uzaktasın. Önce oku doğru açıya (${currentStep.scaleDir === 'inner' ? 'Mavi ' + currentStep.measuredDeg + '°' : 'Kırmızı ' + currentStep.measuredDeg + '°'}) çevir, doğru olduğunda ok fırlayacak!</p>
+                                <h4 class="font-extrabold text-base">Ok şu an mavide ${shotAngle}°, kırmızıda ${180 - shotAngle}° gösteriyor</h4>
+                                <p class="text-xs sm:text-sm mt-1">Hedefe <strong>${diff}°</strong> uzaktasın.</p>
                                 <div class="mt-2 p-2.5 bg-white rounded-xl border border-rose-200 text-xs text-slate-700">${currentGMission.hintHTML}</div>
                             </div>
                         </div>
@@ -2221,8 +2221,8 @@
                             <i class="fa-solid fa-burst"></i>
                         </div>
                         <div>
-                            <h4 class="font-extrabold text-base">Tam İsabet! ${poppedNum}. Balon Patladı! 🎈💥</h4>
-                            <p class="text-xs sm:text-sm mt-0.5">Şimdi sırada <strong>${nextIdx + 1}. Balon</strong> var! Önce yeni açının <strong>Dar / Dik / Geniş</strong> türünü seç, sonra oku çevirip patlat!</p>
+                            <h4 class="font-extrabold text-base">${poppedNum}. balon patladı! 🎈</h4>
+                            <p class="text-xs sm:text-sm mt-0.5">Sırada <strong>${nextIdx + 1}. balon</strong> var.</p>
                         </div>
                     </div>
                 `;
@@ -2240,12 +2240,12 @@
                                 <i class="fa-solid fa-trophy"></i>
                             </div>
                             <div>
-                                <h4 class="font-extrabold text-base">Muhteşem! 3 Balonun 3'ünü de Patlattın! 🎉🎈🎈🎈</h4>
-                                <p class="text-xs sm:text-sm mt-0.5">Farklı açılarda <strong>yeni 3 balon</strong> için düğmeye bas.</p>
+                                <h4 class="font-extrabold text-base">Üç balonu da patlattın! 🎉</h4>
+                                <p class="text-xs sm:text-sm mt-0.5">Yeni balonlar için düğmeye bas.</p>
                             </div>
                         </div>
                         <button onclick="generateBalloonMission()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-xl text-sm transition shadow-sm">
-                            Hemen Yeni 3 Balon Gelsin <i class="fa-solid fa-arrow-right ml-1"></i>
+                            Yeni 3 balon <i class="fa-solid fa-arrow-right ml-1"></i>
                         </button>
                     </div>
                 `;

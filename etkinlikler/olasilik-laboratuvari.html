@@ -203,7 +203,7 @@
                 </div>
                 <div>
                     <span class="text-xs font-bold uppercase tracking-wider bg-amber-400 text-indigo-950 px-2.5 py-0.5 rounded-full">6. Sınıf Matematik</span>
-                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mt-0.5">Veriden Olasılığa: Deney Laboratuvarı</h1>
+                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mt-0.5">Para ve Zar Laboratuvarı</h1>
                 </div>
             </div>
 
@@ -238,7 +238,7 @@
             <!-- Hızlı Bilgi Kutusu -->
             <div class="flex items-center gap-2 text-xs sm:text-sm bg-indigo-50 text-indigo-800 px-3.5 py-2 rounded-xl border border-indigo-100">
                 <i class="fa-solid fa-lightbulb text-amber-500 text-base"></i>
-                <span><strong>İpucu:</strong> Çok sayıda denemede göreli sıklıklar teorik olasılık çevresinde dengelenme eğilimi gösterir; her yeni atışta daha yakın olması gerekmez.</span>
+                <span>Atış sayısı arttıkça oranlar genellikle teorik olasılığa yaklaşır.</span>
             </div>
         </div>
 
@@ -501,13 +501,13 @@
                     <i class="fa-solid fa-wand-magic-sparkles"></i>
                 </div>
                 <div>
-                    <h3 class="font-bold text-base sm:text-lg">İkisini Aynı Anda Atmaya Ne Dersin?</h3>
-                    <p class="text-xs sm:text-sm text-emerald-50">Tek tıklamayla hem madeni parayı hem de zarı havaya fırlat!</p>
+                    <h3 class="font-bold text-base sm:text-lg">İkisini birlikte at</h3>
+                    <p class="text-xs sm:text-sm text-emerald-50">Para ve zar aynı anda atılır.</p>
                 </div>
             </div>
             <button onclick="throwBoth()" class="w-full sm:w-auto bg-white text-emerald-800 hover:bg-emerald-50 font-bold px-6 py-3 rounded-xl shadow transition flex items-center justify-center gap-2 shrink-0">
                 <i class="fa-solid fa-play"></i>
-                <span>İKİSİNİ BİRLİKTE AT!</span>
+                <span>Birlikte at</span>
             </button>
         </div>
 
@@ -517,14 +517,14 @@
                 <div class="text-xs font-bold uppercase text-indigo-600 mb-1">Kavram 1</div>
                 <h4 class="font-bold text-slate-800 mb-1">Deney ve Çıktı Nedir?</h4>
                 <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    Parayı veya zarı havaya atma işlemine <strong>deney</strong>, elde edebileceğimiz her bir sonuca (örneğin <em>Tura</em> gelmesi veya <em>4</em> gelmesi) <strong>çıktı</strong> denir.
+                    Parayı ya da zarı atmak <strong>deneydir</strong>. <em>Tura</em> ya da <em>4</em> gelmesi bir <strong>çıktıdır</strong>.
                 </p>
             </div>
             <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
                 <div class="text-xs font-bold uppercase text-amber-600 mb-1">Kavram 2</div>
                 <h4 class="font-bold text-slate-800 mb-1">Deneysel Olasılık</h4>
                 <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    Bir olayın gerçekleşme sayısının (sıklığının), yapılan toplam deneme sayısına oranıdır:
+                    Bir sonucun gelme sayısının bütün atışlara oranıdır:
                     <span class="block mt-1.5 font-semibold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-lg text-center">
                         İstenen Durum Sayısı / Toplam Atış Sayısı
                     </span>
@@ -534,7 +534,7 @@
                 <div class="text-xs font-bold uppercase text-emerald-600 mb-1">Kavram 3</div>
                 <h4 class="font-bold text-slate-800 mb-1">Teorik Olasılık</h4>
                 <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    Deney yapılmadan önce tüm çıktılar eş olasılıklı olduğunda beklenen olasılıktır. <span id="theoryConceptValues" class="hidden">Parada her yüz için <strong>1/2 (%50)</strong>, zarda her yüz için <strong>1/6 (%16,7)</strong>'dir.</span><span id="theoryConceptLocked">Değerler, tahminini yazıp ilk deneyi yaptıktan sonra burada açılır.</span>
+                    Deney yapmadan, çıktılar eş olasılıklıyken hesaplanan olasılıktır. <span id="theoryConceptValues" class="hidden">Parada her yüz için <strong>1/2 (%50)</strong>, zarda her yüz için <strong>1/6 (%16,7)</strong>'dir.</span><span id="theoryConceptLocked">Değerler ilk deneyden sonra açılır.</span>
                 </p>
             </div>
         </section>
@@ -554,8 +554,8 @@
             const box=document.getElementById(kind+'Prediction');if(!box)return;
             const n=PREDICTION_N[kind],p=predictions[kind],f=firstSample[kind];
             if(p===null){box.innerHTML=`<div class="font-bold mb-1">1. ADIM · Önce tahmin et</div><label for="${kind}PredictionInput">${predictionQuestion(kind)}</label><div class="flex gap-2 mt-2"><input id="${kind}PredictionInput" inputmode="numeric" autocomplete="off" aria-label="Tahminin" placeholder="0–${n}" class="w-24 rounded-xl border border-slate-300 px-3 py-2 text-slate-800"><button id="${kind}PredictionLock" onclick="lockPredictionFromInput('${kind}')" class="rounded-xl bg-slate-800 text-white font-bold px-4 py-2">Tahminimi kilitle</button></div><p id="${kind}PredictionError" class="mt-1 text-rose-700 font-semibold"></p>`;}
-            else if(f===null){box.innerHTML=`<div class="font-bold">🔒 Tahminin: ${n} atışta ${p} ${kind==='coin'?'YAZI':'kez 1'}</div><div>Şimdi dene. İlk ${n} atıştan sonra tahminini sonuçla karşılaştıracağız.</div>`;}
-            else{const model=kind==='coin'?'5 (10 × 1/2)':'2 (12 × 1/6)';box.innerHTML=`<div class="font-bold mb-1">Tahmin ve deney yan yana</div><div>Tahminin: <strong>${p}</strong> · İlk ${n} atışta gelen: <strong>${f}</strong> · Model beklentisi: <strong>${model}</strong></div><div class="mt-1">${p===f?`Tahminin bu kez tuttu. Verileri sıfırlayıp yeniden ${n} kez atsan yine aynı sayı mı gelir?`:'Tahminin ile sonuç neden farklı çıkmış olabilir?'} Atmaya devam et: atış sayısı arttıkça oran nereye yaklaşıyor?</div>`;}
+            else if(f===null){box.innerHTML=`<div class="font-bold">🔒 Tahminin: ${n} atışta ${p} ${kind==='coin'?'YAZI':'kez 1'}</div><div>Şimdi ${n} kez at.</div>`;}
+            else{const model=kind==='coin'?'5 (10 × 1/2)':'2 (12 × 1/6)';box.innerHTML=`<div class="font-bold mb-1">Tahmin ve sonuç</div><div>Tahminin: <strong>${p}</strong> · İlk ${n} atışta gelen: <strong>${f}</strong> · Model beklentisi: <strong>${model}</strong></div><div class="mt-1">${p===f?`Tahminin bu kez tuttu. Yeniden ${n} kez atsan yine aynı mı gelir?`:'Sonuç neden farklı çıkmış olabilir?'} Atmaya devam et: oran nereye yaklaşıyor?</div>`;}
             syncThrowButtons();
         }
         function syncThrowButtons(){
@@ -1064,5 +1064,5 @@
             showTheory();
         };
     </script>
-<script src="../features/rollout/probability-entry.js?v=20261023-y18"></script></body>
+<script src="../features/rollout/probability-entry.js?v=20261225"></script></body>
 </html>

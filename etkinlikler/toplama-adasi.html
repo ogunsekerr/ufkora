@@ -167,7 +167,7 @@
                     <h2 class="text-2xl font-bold text-blue-900 flex items-center gap-2">
                         <i class="fa-solid fa-cubes text-blue-500"></i> Toplama ve Basamak Atölyesi
                     </h2>
-                    <p class="text-slate-600 text-sm sm:text-base mt-1">Sağdaki <strong>Birler Basamağından</strong> başlayarak rakamları topla! Elde varsa üstteki yuvarlak kutucuğa yazmayı unutma.</p>
+                    <p class="text-slate-600 text-sm sm:text-base mt-1"><strong>Birler basamağından</strong> başla. Eldeyi üstteki yuvarlak kutuya yaz.</p>
                 </div>
                 <button onclick="generateAct1Problem()" class="bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold px-4 py-2.5 rounded-xl flex items-center gap-2 btn-3d shrink-0">
                     <i class="fa-solid fa-rotate"></i> Yeni İşlem
@@ -245,10 +245,10 @@
                             <div class="w-10 h-10 rounded-xl bg-blue-500 text-white flex items-center justify-center text-xl shrink-0">
                                 <i class="fa-solid fa-robot"></i>
                             </div>
-                            <h3 class="font-bold text-lg">Matematik Robotu Diyor ki:</h3>
+                            <h3 class="font-bold text-lg">Sıradaki adım</h3>
                         </div>
                         <p id="act1-feedback-text" class="text-sm sm:text-base leading-relaxed">
-                            Toplama işlemine her zaman <strong>en sağdaki Birler Basamağından</strong> başlarız. Toplam 10 veya 10'dan büyükse, birlikleri sonuca yazar, onluğu komşu basamağa <strong>ELDE</strong> olarak göndeririz!
+                            Toplam 10 ya da daha büyükse birlikleri sonuca yaz, onluğu komşu basamağa <strong>elde</strong> olarak ekle.
                         </p>
                     </div>
 
@@ -271,7 +271,7 @@
                     <h2 class="text-2xl font-bold text-purple-900 flex items-center gap-2">
                         <i class="fa-solid fa-user-secret text-purple-600"></i> Gizli Şifre Bulmaca
                     </h2>
-                    <p class="text-slate-600 text-sm sm:text-base mt-1">Toplama işlemlerini çöz, çıkan sonuçların eşleştiği harfleri bularak <strong>Gizli Kelimeyi</strong> ortaya çıkar!</p>
+                    <p class="text-slate-600 text-sm sm:text-base mt-1">Toplamları bul, eşleşen harflerle <strong>gizli kelimeyi</strong> yaz.</p>
                 </div>
                 <button onclick="initCipherPuzzle()" class="bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold px-4 py-2.5 rounded-xl flex items-center gap-2 btn-3d shrink-0">
                     <i class="fa-solid fa-shuffle"></i> Yeni Bulmaca
@@ -311,7 +311,7 @@
                     <!-- JS ile şifre kutuları -->
                 </div>
                 <div id="cipher-celebration" class="hidden mt-4 p-4 bg-emerald-100 border-2 border-emerald-400 text-emerald-900 rounded-2xl font-bold text-lg animate-pop">
-                    🎉 Tebrikler! Gizli Şifreyi Başarıyla Çözdün ve +50 Puan Kazandın!
+                    🎉 Şifreyi çözdün! +50 puan
                 </div>
             </div>
         </section>
@@ -323,7 +323,7 @@
                     <h2 class="text-2xl font-bold text-emerald-900 flex items-center gap-2">
                         <i class="fa-solid fa-magnifying-glass text-emerald-600"></i> Kayıp Rakamlar Dedektifi
                     </h2>
-                    <p class="text-slate-600 text-sm sm:text-base mt-1">Toplama işleminde yıldız (<i class="fa-solid fa-star text-amber-500"></i>), üçgen (<i class="fa-solid fa-play fa-rotate-270 text-rose-500"></i>) ve kare (<i class="fa-solid fa-square text-blue-500"></i>) yerine gelmesi gereken rakamları bul!</p>
+                    <p class="text-slate-600 text-sm sm:text-base mt-1">Yıldız (<i class="fa-solid fa-star text-amber-500"></i>), üçgen (<i class="fa-solid fa-play fa-rotate-270 text-rose-500"></i>) ve kare (<i class="fa-solid fa-square text-blue-500"></i>) yerine gelen rakamları bul.</p>
                 </div>
                 <button onclick="generateAct3Problem()" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-bold px-4 py-2.5 rounded-xl flex items-center gap-2 btn-3d shrink-0">
                     <i class="fa-solid fa-wand-magic-sparkles"></i> Yeni Gizem
@@ -359,7 +359,7 @@
                     </div>
 
                     <div id="act3-feedback" class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-emerald-950 text-sm sm:text-base font-semibold">
-                        💡 <strong>İpucu:</strong> Birler basamağından başlayarak hangi iki rakamın toplamının alttaki sonucu verdiğini düşün. Elde olup olmadığına dikkat et!
+                        💡 <strong>İpucu:</strong> Birler basamağından başla. Elde var mı, bak.
                     </div>
                 </div>
             </div>
@@ -370,10 +370,10 @@
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-4 border-b-2 border-slate-100">
                 <div>
                     <h2 class="text-2xl font-bold text-amber-900 flex items-center gap-2">
-                        <i class="fa-solid fa-scale-balanced text-amber-500"></i> İki Toplama İşleminde Verilmeyen Rakamları Bulma
+                        <i class="fa-solid fa-scale-balanced text-amber-500"></i> İki İşlemde Eksik Rakamlar
                     </h2>
                     <p class="text-slate-600 text-sm sm:text-base mt-1">
-                        Yan yana verilen <strong>1. İşlem</strong> ve <strong>2. İşlem</strong> içindeki verilmeyen rakamları kutucuklara yaz. Ardından alttaki <strong>Bonus Görevi</strong> tamamla!
+                        İki işlemdeki eksik rakamları yaz, sonra alttaki <strong>bonus soruyu</strong> çöz.
                     </p>
                 </div>
                 <button onclick="generateAct4Problem()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold px-4 py-2.5 rounded-xl flex items-center gap-2 btn-3d shrink-0">
@@ -422,9 +422,9 @@
                             <i class="fa-solid fa-calculator"></i>
                         </div>
                         <div>
-                            <div class="text-xs font-extrabold uppercase text-indigo-500">Bonus Bağlantı Sorusu</div>
+                            <div class="text-xs font-extrabold uppercase text-indigo-500">Bonus soru</div>
                             <div id="act4-bonus-question" class="text-sm sm:text-base font-bold text-slate-800">
-                                1. ve 2. işlemde bulduğun tüm verilmeyen rakamların toplamı kaçtır?
+                                Bulduğun bütün rakamların toplamı kaçtır?
                             </div>
                         </div>
                     </div>
@@ -445,7 +445,7 @@
             <div id="act4-feedback" class="mt-4 bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 text-amber-950 text-sm sm:text-base font-semibold flex items-center gap-3">
                 <i class="fa-solid fa-circle-info text-amber-500 text-xl shrink-0"></i>
                 <span id="act4-feedback-text">
-                    Her iki toplama işleminde de <strong>Birler Basamağından (en sağdan)</strong> başlayarak renkli kutulara gelmesi gereken rakamları doğrudan kutuların içine yaz!
+                    <strong>Birler basamağından</strong> başla, eksik rakamları renkli kutulara yaz.
                 </span>
             </div>
         </section>
@@ -458,9 +458,9 @@
                 <div class="w-24 h-24 rounded-3xl bg-gradient-to-tr from-rose-500 to-amber-500 text-white text-5xl flex items-center justify-center mx-auto mb-6 shadow-xl animate-bounce">
                     <i class="fa-solid fa-trophy"></i>
                 </div>
-                <h2 class="text-3xl font-bold text-rose-950 mb-3">Süreli Toplama Şampiyonası!</h2>
+                <h2 class="text-3xl font-bold text-rose-950 mb-3">Toplama Yarışması</h2>
                 <p class="text-slate-600 mb-6 text-base sm:text-lg">
-                    Seçtiğin süreyle veya süresiz olarak 4. sınıf seviyesinde dört basamaklı toplama işlemlerini, tahmin ve problem sorularını çöz! Arka arkaya doğru cevaplar vererek <strong>Kombo Çarpanı</strong> kazan!
+                    Toplama sorularını çöz. Arka arkaya doğru cevaplar puanını artırır.
                 </p>
 
                 <!-- Zorluk Seçimi -->
@@ -691,7 +691,7 @@
             `;
 
             document.getElementById('act1-feedback-text').innerHTML = `
-                Haydi başlayalım! Önce <strong>Birler Basamağındaki</strong> <span class="text-blue-600 font-bold">${d1[0]} + ${d2[0]}</span> işlemini yap.
+                Önce <strong>birler basamağındaki</strong> <span class="text-blue-600 font-bold">${d1[0]} + ${d2[0]}</span> işlemini yap.
             `;
         }
 
@@ -735,10 +735,10 @@
             if (allCorrect) {
                 playSuccessSound();
                 act1Solved=true;addGlobalScore(25);
-                fbText.innerHTML = `<span class="text-emerald-700 font-extrabold">🌟 Harika İş Çıkardın!</span> ${act1Data.n1} + ${act1Data.n2} = <strong>${act1Data.sum}</strong>. ${act1Data.carries.some(Boolean)?'Eldeleri ve basamakları':'Basamakları'} kusursuz topladın! (+25 Puan)`;
+                fbText.innerHTML = `<span class="text-emerald-700 font-extrabold">🌟 Doğru!</span> ${act1Data.n1} + ${act1Data.n2} = <strong>${act1Data.sum}</strong>. +25 puan`;
             } else {
                 playErrorSound();
-                fbText.innerHTML = `<span class="text-rose-600 font-extrabold">Dikkat!</span> Kırmızı işaretli basamakları ve üstteki <strong>Elde</strong> kutucuklarını tekrar kontrol et.`;
+                fbText.innerHTML = `<span class="text-rose-600 font-extrabold">Dikkat!</span> Kırmızı basamakları ve <strong>elde</strong> kutularını kontrol et.`;
             }
         }
 
@@ -961,7 +961,7 @@
             `).join('');
 
             document.getElementById('act3-feedback').innerHTML = `
-                💡 <strong>Dedektif İpucu:</strong> Önce en sağdaki <strong>Birler basamağından</strong> Yıldız (<i class="fa-solid fa-star text-amber-500"></i>) sembolünü bularak başla!
+                💡 <strong>İpucu:</strong> Önce <strong>birler basamağındaki</strong> yıldızı (<i class="fa-solid fa-star text-amber-500"></i>) bul.
             `;
         }
 
@@ -986,10 +986,10 @@
             if (allOk) {
                 playSuccessSound();
                 act3Solved=true;addGlobalScore(30);
-                fb.innerHTML = `<span class="text-emerald-700 font-extrabold">🕵️‍♂️ Süper Dedektif!</span> Tüm gizli rakamları doğru buldun (${act3State.n1} + ${act3State.n2} = ${act3State.sum}). +30 Puan kazandın!`;
+                fb.innerHTML = `<span class="text-emerald-700 font-extrabold">Doğru!</span> ${act3State.n1} + ${act3State.n2} = ${act3State.sum}. +30 puan`;
             } else {
                 playErrorSound();
-                fb.innerHTML = `<span class="text-rose-600 font-extrabold">Bazı rakamlar hatalı!</span> Basamak değerlerine ve eldelere dikkat ederek tekrar dene.`;
+                fb.innerHTML = `<span class="text-rose-600 font-extrabold">Kırmızı rakamlar yanlış.</span> Eldeleri kontrol et.`;
             }
         }
 
@@ -998,7 +998,7 @@
                 const inp = document.getElementById(`act3-inp-${i}`);
                 if (wholeAnswer(inp.value) !== act3State.hidden[i].answer) {
                     inp.value = act3State.hidden[i].answer;
-                    document.getElementById('act3-feedback').innerHTML = `🔍 <strong>${act3State.hidden[i].meta.name}</strong> sembolünün değeri <strong>${act3State.hidden[i].answer}</strong> olarak açıldı!`;
+                    document.getElementById('act3-feedback').innerHTML = `🔍 <strong>${act3State.hidden[i].meta.name}</strong> = <strong>${act3State.hidden[i].answer}</strong>`;
                     break;
                 }
             }
@@ -1097,7 +1097,7 @@
 
             if (bonusMode === 'sumAll') {
                 bonusExpected = ansA + ansB + ansC + ansD + ansE + ansF;
-                bonusText = `İki işlemdeki tüm verilmeyen rakamların toplamı (<strong>A + B + C + D + E + F</strong>) kaçtır?`;
+                bonusText = `Bütün eksik rakamların toplamı (<strong>A + B + C + D + E + F</strong>) kaçtır?`;
             } else {
                 bonusExpected = (ansA + ansB) + (ansD + ansE);
                 bonusText = `Birler ve onlar tarafındaki dört gizli rakamın toplamı (<strong>A + B + D + E</strong>) kaçtır?`;
@@ -1114,7 +1114,7 @@
             bonusInp.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
 
             document.getElementById('act4-feedback-text').innerHTML = `
-                Her iki toplama işleminde de <strong>Birler Basamağından (en sağdan)</strong> başlayarak A, B, C ve D, E, F kutularına gelmesi gereken rakamları yaz!
+                <strong>Birler basamağından</strong> başla, A, B, C ve D, E, F kutularını doldur.
             `;
         }
 
@@ -1155,13 +1155,13 @@
             if (allDigitsCorrect && bonusCorrect) {
                 playSuccessSound();
                 act4Solved=true;addGlobalScore(40);
-                fbText.innerHTML = `<span class="text-emerald-700 font-extrabold">🏆 Muhteşem İkili Dedektif!</span> Hem 1. İşlem (${act4State.prob1.n1} + ${act4State.prob1.n2} = ${act4State.prob1.sum}) hem de 2. İşlem (${act4State.prob2.n1} + ${act4State.prob2.n2} = ${act4State.prob2.sum}) kusursuz çözüldü! (+40 Puan)`;
+                fbText.innerHTML = `<span class="text-emerald-700 font-extrabold">🏆 İkisi de doğru!</span> ${act4State.prob1.n1} + ${act4State.prob1.n2} = ${act4State.prob1.sum}, ${act4State.prob2.n1} + ${act4State.prob2.n2} = ${act4State.prob2.sum}. +40 puan`;
             } else if (allDigitsCorrect && !bonusCorrect) {
                 playErrorSound();
-                fbText.innerHTML = `<span class="text-indigo-700 font-extrabold">Harika!</span> İki işlemdeki tüm verilmeyen rakamları doğru buldun, şimdi sadece <strong>Bonus Bağlantı Sorusundaki</strong> toplamı düzelt!`;
+                fbText.innerHTML = `<span class="text-indigo-700 font-extrabold">Rakamlar doğru.</span> Şimdi <strong>bonus sorudaki</strong> toplamı düzelt.`;
             } else {
                 playErrorSound();
-                fbText.innerHTML = `<span class="text-rose-600 font-extrabold">Dikkat!</span> Kırmızı ile işaretlenen kutucukları kontrol et. Bir önceki basamaktan <strong>1 elde</strong> gelip gelmediğine dikkat etmelisin!`;
+                fbText.innerHTML = `<span class="text-rose-600 font-extrabold">Dikkat!</span> Kırmızı kutuları kontrol et. Önceki basamaktan <strong>elde</strong> geliyor mu?`;
             }
         }
 
@@ -1174,7 +1174,7 @@
                     inp.value = expected;
                     inp.classList.remove('border-rose-500', 'bg-rose-100');
                     inp.classList.add('border-emerald-500', 'bg-emerald-100');
-                    document.getElementById('act4-feedback-text').innerHTML = `💡 <strong>İpucu:</strong> <strong>${label}</strong> kutucuğuna gelmesi gereken rakam <strong>${expected}</strong> olarak yerleştirildi!`;
+                    document.getElementById('act4-feedback-text').innerHTML = `💡 <strong>İpucu:</strong> <strong>${label}</strong> = <strong>${expected}</strong>`;
                     return;
                 }
             }
@@ -1182,7 +1182,7 @@
             const bonusInp = document.getElementById('act4-bonus-input');
             if (wholeAnswer(bonusInp.value) !== act4State.bonusExpected) {
                 bonusInp.value = act4State.bonusExpected;
-                document.getElementById('act4-feedback-text').innerHTML = `💡 <strong>Bonus İpucu:</strong> Bulduğun rakamların toplamı <strong>${act4State.bonusExpected}</strong> yapıyor!`;
+                document.getElementById('act4-feedback-text').innerHTML = `💡 <strong>Bonus İpucu:</strong> Rakamların toplamı <strong>${act4State.bonusExpected}</strong>.`;
             }
         }
 
@@ -1325,11 +1325,11 @@
 
             const titleEl = document.getElementById('quiz-end-title');
             if (quizCorrect >= 12) {
-                titleEl.textContent = '🌟 Efsanevi Matematik Dehası!';
+                titleEl.textContent = '🌟 Çok iyi!';
             } else if (quizCorrect >= 7) {
-                titleEl.textContent = '🚀 Harika Toplama Ustası!';
+                titleEl.textContent = '🚀 İyi gidiyorsun!';
             } else {
-                titleEl.textContent = '💪 Güzel Çaba! Tekrar Deneyerek Rekorunu Kır!';
+                titleEl.textContent = '💪 Tekrar dene, rekorunu geç.';
             }
         }
 

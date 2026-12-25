@@ -53,13 +53,13 @@ const POOL={three:[12,20,28],three2:[18,32,45,50],square:[16,9,25],prime:[13,17,
 function levelsFor(round){const at=k=>POOL[k][round%POOL[k].length];
  const [a,b,c,d,e,f]=['three','three2','square','prime','many','four'].map(at);
  return[
- {n:a,s:`İlk sabah: arabada ${a} fide var. Her düzen panoya asılmalı.`},
- {n:b,s:`Pazarcı Yusuf ${b} fidelik araba yolladı.`},
- {n:c,s:`${c} fide geldi. Bu sayıda tuhaf bir tarh saklı.`},
- {n:d,s:`${d} fide. Defne, "Bu sayı inatçıdır" diyor.`},
- {n:e,s:`Bayram siparişi: ${e} fide!`},
+ {n:a,s:`${a} fide geldi. Bütün düzenleri bul.`},
+ {n:b,s:`${b} fide geldi. Bütün düzenleri bul.`},
+ {n:c,s:`${c} fide geldi. Düzenlerden biri ötekilere benzemiyor.`},
+ {n:d,s:`${d} fide geldi. Bu sayı biraz inatçı.`},
+ {n:e,s:`Büyük sipariş: ${e} fide.`},
  {n:f,s:`Okul bahçesi için ${f} fide.`},
- {pick:at('pick'),need:4,s:'Pazar günü 4 müşteri gelecek, her biri başka düzende tarh istiyor. Hangi arabayı alırsın?'}]}
+ {pick:at('pick'),need:4,s:'4 müşteri var, her biri başka bir düzen istiyor. Hangi arabayı alırsın?'}]}
 let round=0,LV=levelsFor(0);
 const pairs=n=>{const r=[];for(let a=1;a*a<=n;a++)if(n%a===0)r.push([a,n/a]);return r};
 const cv=U.$('#cv');let C,W,H;
@@ -82,7 +82,7 @@ function sync(){
  U.$('#bDone').style.display=workshop?'none':'';
  U.$('#rSl').max=Math.max(1,st.n);U.$('#rSl').value=st.r;U.$('#rOut').textContent=st.r;
  const lv=LV[L];
- U.$('#pOrder').innerHTML=workshop?`<h3>Atölye: serbest sera</h3><label class="sl">Fide sayısı <b class="big num" id="wn">${st.n}</b><input type="range" id="wSl" min="2" max="60" value="${st.n}"></label><p class="muted">Ceza yok. Bir sayının bütün tarh düzenlerini bul, şeritte çarpanları izle.</p>`
+ U.$('#pOrder').innerHTML=workshop?`<h3>Atölye: serbest sera</h3><label class="sl">Fide sayısı <b class="big num" id="wn">${st.n}</b><input type="range" id="wSl" min="2" max="60" value="${st.n}"></label><p class="muted">Bir sayının bütün düzenlerini bul, şeritte çarpanları izle.</p>`
  :`<h3>${st.practice?'Deneme turu':(round?`${round+1}. tur · `:'')+'Bölüm '+(L+1)}: Fide arabası</h3><div class="row"><span class="big num">${st.n||'?'}</span><span class="muted">fide</span></div><div class="row" style="margin-top:6px"><span class="muted">Su</span><span class="drops" aria-label="${st.drops} damla su">${'●'.repeat(st.drops)}${'○'.repeat(5-st.drops)}</span></div>${st.pred!==null&&!lv.pick?`<p class="muted">Tahminin: ${st.pred} düzen</p>`:''}`;
  if(workshop){U.$('#wSl').oninput=e=>{st.n=+e.target.value;st.found=[];st.r=1;st.planted=null;sync();draw()}}
  const pano=U.$('#pano');
@@ -144,8 +144,8 @@ async function plant(){
   U.say(`${n} fide ${r} sıraya: ${r} × ${q} = ${r*q}, <b>${rem} fide açıkta kaldı</b>. ${r}, ${U.gen(n)} çarpanı değil.`,'bad');
  }else{
   const a=Math.min(r,q),b=Math.max(r,q),dup=st.found.some(p=>p[0]===a&&p[1]===b);
-  if(dup)U.say(`${r} × ${q} = ${n}: bu tarh panoda zaten var (${a} × ${b}, çevrilmiş hâli).${r>q?` Sıra sayısı sıra uzunluğunu geçti (${r} > ${q}); bundan sonra hep çevrilmiş tarhlar çıkar.`:''}`,'info');
-  else{st.found.push([a,b]);st.found.sort((x,y)=>x[0]-y[0]);U.say(`<b>${r} × ${q} = ${n}</b>. Artıksız! ${r} ve ${q}, ${U.gen(n)} çarpanları. Panoya asıldı.`,'ok')}
+  if(dup)U.say(`${r} × ${q} = ${n}: bu düzen panoda var (${a} × ${b}).${r>q?' Bundan sonra hep çevrilmiş düzenler çıkar.':''}`,'info');
+  else{st.found.push([a,b]);st.found.sort((x,y)=>x[0]-y[0]);U.say(`<b>${r} × ${q} = ${n}</b>. Fide artmadı: ${r} ve ${q}, ${U.gen(n)} çarpanları.`,'ok')}
  }
  sync();
  }finally{busy=false}
@@ -156,13 +156,13 @@ function done(){
  if(st.found.length<all.length){
   st.fails++;st.drops=Math.max(0,st.drops-1);
   const lo=st.found.map(p=>p[0]);
-  U.say(`Panoda ${st.found.length} düzen var; müfettiş bir eksik buldu. İpucu: çarpanlar çift çift gelir (${lo.length?lo.map(a=>`${a} ↔ ${n/a}`).join(', '):'1 ↔ '+n}). Arada denemediğin bir sıra sayısı var mı?`,'bad');sync();return}
+  U.say(`Panoda ${st.found.length} düzen var, eksik kaldı. Çarpanlar çift çift gelir (${lo.length?lo.map(a=>`${a} ↔ ${n/a}`).join(', '):'1 ↔ '+n}). Denemediğin bir sıra sayısı var mı?`,'bad');sync();return}
  if(st.practice){st.boardDone=true;U.say(`Pano tamam! ${U.gen(n)} bütün düzenleri: ${all.map(p=>p.join(' × ')).join(', ')}.`,'ok');return}
  if(lv.pick&&all.length<lv.need){st.pickTries++;U.say(`${n} fide ile yalnız ${all.length} farklı düzen var; ${lv.need} müşteriye yetmez.`,'bad');setTimeout(()=>{if(!workshop&&!st.practice)pickCart()},900);return}
  U.clk.stop();
  let s=1;if(lv.pick?st.pickTries===0:st.pred===all.length)s++;if(st.fails<=1)s++;
  res[L]=s;starsTot=res.reduce((a,b)=>a+(b||0),0);
- log[L]=lv.pick?{ad:'Pazar günü',tahmin:`${st.firstPick} fide`,gercek:`${n} fide`,tuttu:st.pickTries===0}:{ad:`${n} fide`,tahmin:`${st.pred} düzen`,gercek:`${all.length} düzen`,tuttu:st.pred===all.length};
+ log[L]=lv.pick?{ad:'Araba seçimi',tahmin:`${st.firstPick} fide`,gercek:`${n} fide`,tuttu:st.pickTries===0}:{ad:`${n} fide`,tahmin:`${st.pred} düzen`,gercek:`${all.length} düzen`,tuttu:st.pred===all.length};
  const last=L===LV.length-1;kayit.yaz({round,L:last?L:L+1,res,log,sn:U.clk.sec()});sync();
  const line=lv.pick?`${U.gen(n)} ${all.length} düzeni var: ${all.map(p=>p.join(' × ')).join(', ')}.`
   :`Tahminin ${st.pred}, gerçek ${all.length}: ${all.map(p=>p.join(' × ')).join(', ')}.`;
@@ -179,29 +179,29 @@ function finale(){const five=LV[4].n,prime=LV[3].n,limit=Math.floor(Math.sqrt(fi
 function restart(){res=[];log=[];starsTot=0;U.clk.reset();go(0)}
 function newRound(){setRound(round+1);restart()}
 function askPred(){
- U.modal({title:'Tahmin kilidi',body:`<p>Arabada <b class="num">${st.n}</b> fide var. Hepsi artıksız dikilecek, her düzen bir kez sayılacak (3 × 4 ile 4 × 3 aynı tarh).</p><p><b>Panoya kaç farklı tarh düzeni asılır sence?</b></p><div class="pick" id="pk"></div>`,buttons:[],after:c=>{
+ U.modal({title:'Tahmin kilidi',body:`<p><b class="num">${st.n}</b> fide eşit sıralara dikilecek, hiç artmayacak. 3 × 4 ile 4 × 3 aynı düzen sayılır.</p><p><b>Kaç farklı düzen çıkar?</b></p><div class="pick" id="pk"></div>`,buttons:[],after:c=>{
   c.querySelector('#pk').innerHTML=[1,2,3,4,5,6,7].map(i=>`<button data-v="${i}">${i}</button>`).join('');
-  c.querySelectorAll('#pk button').forEach(b=>b.onclick=()=>{st.pred=+b.dataset.v;U.close();U.clk.start();sync();U.say('Kilit açıldı. Sıra sayısını seç ve tarhı dik. Artan fide su kaybettirir.','info')})}});
+  c.querySelectorAll('#pk button').forEach(b=>b.onclick=()=>{st.pred=+b.dataset.v;U.close();U.clk.start();sync();U.say('Sıra sayısını seç, tarhı dik. Fide artarsa 1 damla su gider.','info')})}});
 }
 function pickCart(){const lv=LV[L];
- U.modal({title:'Araba seç',body:`<p>${lv.s}</p><p class="muted">Seçtiğin arabanın bütün düzenlerini panoya asarak kanıtlayacaksın.</p><div class="pick" id="pk"></div>`,buttons:[],after:c=>{
+ U.modal({title:'Araba seç',body:`<p>${lv.s}</p><p class="muted">Sonra bu sayının bütün düzenlerini bul.</p><div class="pick" id="pk"></div>`,buttons:[],after:c=>{
   c.querySelector('#pk').innerHTML=lv.pick.map(i=>`<button data-v="${i}">${i} fide</button>`).join('');
-  c.querySelectorAll('#pk button').forEach(b=>b.onclick=()=>{st.n=+b.dataset.v;st.firstPick=st.firstPick||st.n;st.found=[];st.r=1;st.planted=null;st.pred=0;U.close();U.clk.start();sync();draw();U.say(`${st.n} fidelik araba geldi. Şimdi en az ${lv.need} düzen bul.`,'info')})}});
+  c.querySelectorAll('#pk button').forEach(b=>b.onclick=()=>{st.n=+b.dataset.v;st.firstPick=st.firstPick||st.n;st.found=[];st.r=1;st.planted=null;st.pred=0;U.close();U.clk.start();sync();draw();U.say(`${st.n} fidenin bütün düzenlerini bul.`,'info')})}});
 }
-function go(i){L=i;st=fresh();save();U.story(LV[L].s);sync();draw();U.say(LV[L].s,'info');LV[L].pick?pickCart():askPred()}
-function tour(){const back=L;U.clk.stop();st={n:6,pred:2,found:[],r:1,drops:5,fails:0,planted:null,anim:1,practice:true};U.story('Deneme turu: 6 fide.');sync();draw();U.say('Deneme turu: yıldız yok, rahatça dene.','info');
+function go(i){L=i;st=fresh();save();U.story(LV[L].s);sync();draw();U.say(LV[L].pick?'Bir araba seç.':'Önce tahmin et.','info');LV[L].pick?pickCart():askPred()}
+function tour(){const back=L;U.clk.stop();st={n:6,pred:2,found:[],r:1,drops:5,fails:0,planted:null,anim:1,practice:true};U.story('Deneme turu: 6 fide.');sync();draw();U.say('Deneme turu: yıldız yok.','info');
  U.tour([
-  {el:'#pOrder',t:'Bahçıvan Defne\'nin arabasında <b>6 fide</b> var. Görevin: fideleri <b>eşit sıralara, hiç fide artmadan</b> dikmek. Her farklı düzen panoya asılır.'},
-  {el:'#pOrder',t:'Gerçek bölümlerde önce "kaç farklı düzen olur?" diye <b>tahmin</b> edersin; tahmin etmeden tarh açılmaz. Bu denemede tahmin 2 olarak kilitlendi.'},
+  {el:'#pOrder',t:'<b>6 fide</b> var. Onları <b>eşit sıralara, hiç artmadan</b> dik. Her farklı düzen panoya yazılır.'},
+  {el:'#pOrder',t:'Bölümlerde önce kaç farklı düzen olacağını <b>tahmin</b> edersin. Bu denemede tahminin 2.'},
   {el:'#rp',t:'<b>+</b> düğmesine basarak sıra sayısını <b>4</b> yap.',check:()=>st.r===4,skip:()=>setR(4),delay:300},
-  {el:'#bPlant',t:'Şimdi <b>Tarhı dik</b> düğmesine bas ve ne olacağını izle.',check:()=>st.planted&&st.r===4,skip:()=>plant()},
-  {el:'#stage',t:'6 fide 4 sıraya eşit bölünmedi: <b>2 fide açıkta kaldı</b> ve 1 damla su gitti. Demek ki 4, 6\'nın çarpanı değil.'},
+  {el:'#bPlant',t:'Şimdi <b>Tarhı dik</b> düğmesine bas.',check:()=>st.planted&&st.r===4,skip:()=>plant()},
+  {el:'#stage',t:'<b>2 fide açıkta kaldı</b>, 1 damla su gitti. Demek ki 4, 6\'nın çarpanı değil.'},
   {el:'#rSl',t:'Kaydırıcıyla sıra sayısını <b>2</b> yap ve <b>Tarhı dik</b>.',check:()=>st.found.some(p=>p[0]===2),skip:async()=>{setR(2);await plant()}},
-  {el:'#pano',t:'Artıksız oldu! <b>2 × 3 = 6</b> panoya asıldı. 3 sıra denersen aynı tarhın çevrilmiş hâlini bulursun, panoya yeniden asılmaz.'},
+  {el:'#pano',t:'<b>2 × 3 = 6</b> panoda. 3 × 2 aynı düzenin çevrilmiş hâlidir, yeniden yazılmaz.'},
   {el:'#rSl',t:'6 fidenin <b>bir düzeni daha</b> var. Bul ve dik.',check:()=>st.found.length>=2,skip:async()=>{setR(1);await plant()}},
-  {el:'#bDone',t:'Bütün düzenleri bulduğuna eminsen <b>Pano tamam</b> de. Eksik varsa müfettiş su keser.',check:()=>st.boardDone,skip:()=>done()},
-  {el:'.tools',t:'Hazırsın! Üstteki <b>Atölye modu</b> ile istediğin sayıyı dene, <b>Tahtada göster</b> ile yazıları büyüt. <b>Rehber</b> bu turu yeniden açar.',go:'Oyuna başla'}],()=>go(back))}
-const how=(cb,cb2)=>U.modal({title:'Nasıl oynanır',body:`<p>Bahçıvan Defne'nin serasına her sabah bir fide arabası gelir. Fideler <b>eşit sıralara, artıksız</b> dikilmeli. Her farklı tarh düzeni sera panosuna asılır.</p><p>1. Önce kaç düzen olacağını tahmin et (kilit).<br>2. Sıra sayısını seç, <b>Tarhı dik</b>. Artan fide olursa 1 damla su gider.<br>3. Bütün düzenleri bulduğunu düşününce <b>Pano tamam</b> de. Eksik varsa yine su gider.</p><p class="muted">Atölye modunda 2–60 arası her sayıyı cezasız dene. Tahtada göster yazıları büyütür.</p>`,buttons:cb?[{t:'Rehberle başla',cls:'pri',fn:cb},{t:'Rehberi atla, oyna',fn:cb2}]:[{t:'Tamam',cls:'pri'}]});
+  {el:'#bDone',t:'Bütün düzenleri bulduysan <b>Pano tamam</b> de. Eksik varsa su gider.',check:()=>st.boardDone,skip:()=>done()},
+  {el:'.tools',t:'Hazırsın! <b>Rehber</b> bu turu yeniden açar.',go:'Oyuna başla'}],()=>go(back))}
+const how=(cb,cb2)=>U.modal({title:'Nasıl oynanır',body:`<p>Fideleri <b>eşit sıralara, hiç artmadan</b> dik. Bir sayının bütün düzenlerini bul.</p><p>1. Kaç düzen çıkacağını tahmin et.<br>2. Sıra sayısını seç, <b>Tarhı dik</b>.<br>3. Hepsini bulunca <b>Pano tamam</b> de.</p><p class="muted">Fide artarsa ya da düzen eksik kalırsa 1 damla su gider.</p>`,buttons:cb?[{t:'Rehberle başla',cls:'pri',fn:cb},{t:'Rehberi atla, oyna',fn:cb2}]:[{t:'Tamam',cls:'pri'}]});
 U.init({start(){U.$('#rm').onclick=()=>setR(st.r-1);U.$('#rp').onclick=()=>setR(st.r+1);U.$('#rSl').oninput=e=>setR(+e.target.value);
   U.$('#bPlant').onclick=plant;U.$('#bDone').onclick=done;
   const k=kayit.oku(),ok=restore(k);st=fresh();resize();sync();
@@ -213,6 +213,6 @@ U.init({start(){U.$('#rm').onclick=()=>setR(st.r-1);U.$('#rp').onclick=()=>setR(
  teacher:UfkoraKartlar.sera,
  tour,reset(){workshop=false;U.$('#bMode').textContent='Atölye modu';restart()},
  get workshop(){return workshop},
- toggleMode(){workshop=!workshop;if(workshop){U.clk.stop();st={n:24,pred:0,found:[],r:1,drops:5,fails:0,planted:null,anim:1};U.story('Atölye: sayıyı sen seç, düzenleri keşfet.');sync();draw();U.say('Atölye modu: ceza ve tahmin kilidi yok.','info')}else go(L)}});
+ toggleMode(){workshop=!workshop;if(workshop){U.clk.stop();st={n:24,pred:0,found:[],r:1,drops:5,fails:0,planted:null,anim:1};U.story('Atölye: sayıyı sen seç.');sync();draw();U.say('Atölye modu: ceza ve tahmin kilidi yok.','info')}else go(L)}});
 }
 </script></body></html>

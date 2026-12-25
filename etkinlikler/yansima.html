@@ -213,8 +213,8 @@
         <div class="flex items-center gap-2">
           <span class="text-xl">✍️</span>
           <div>
-            <h2 class="text-sm font-extrabold text-emerald-950">Öğrenci Etkinliği: Yansımayı Sen Taşı & Çiz!</h2>
-            <p class="text-xs text-emerald-700">Mavi orijinal şeklin aynadaki yansımasını oluşturmak için turuncu köşe noktalarını tutup karşıdaki doğru karelere sürükle.</p>
+            <h2 class="text-sm font-extrabold text-emerald-950">Yansımayı sen kur</h2>
+            <p class="text-xs text-emerald-700">Turuncu noktaları mavi şeklin yansımasına sürükle.</p>
           </div>
         </div>
 
@@ -298,19 +298,19 @@
       <div class="flex flex-wrap items-center gap-3">
         <label class="inline-flex items-center gap-1.5 cursor-pointer font-medium text-amber-800 bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-200">
           <input type="checkbox" id="chkAutoHide" checked class="rounded text-amber-600 focus:ring-amber-500 w-4 h-4">
-          <span>🙈 Şekil değişince karşıyı boş bırak (Tahmin et)</span>
+          <span>Önce tahmin et, yansıma gizli kalsın</span>
         </label>
         <label class="inline-flex items-center gap-1.5 cursor-pointer font-medium">
           <input type="checkbox" id="chkDistance" checked class="rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4">
-          <span>📏 Dik İzdüşüm ve Eşit Uzaklık Çentikleri (|AB| = |BC|)</span>
+          <span>Eşit uzaklıkları göster</span>
         </label>
         <label class="inline-flex items-center gap-1.5 cursor-pointer font-medium">
           <input type="checkbox" id="chkCounts" checked class="rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4">
-          <span>🔢 Aynaya Olan Kare Sayılarını Yaz</span>
+          <span>Kare sayılarını yaz</span>
         </label>
         <label class="inline-flex items-center gap-1.5 cursor-pointer font-medium">
           <input type="checkbox" id="chkTrail" checked class="rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4">
-          <span>✨ Katlanma Geçiş İzi</span>
+          <span>Katlanma izini göster</span>
         </label>
       </div>
 
@@ -327,7 +327,7 @@
       
       <!-- İpucu Rozeti -->
       <div id="canvasTip" class="absolute bottom-3 left-3 bg-slate-900/85 backdrop-blur text-white text-xs px-3 py-1.5 rounded-xl pointer-events-none transition-opacity duration-300 flex items-center gap-1.5 shadow">
-        <span>💡</span> <span id="tipContent">İpucu: Her noktanın d simetri doğrusuna olan dik uzaklığı ile görüntüsünün uzaklığı eşittir!</span>
+        <span>💡</span> <span id="tipContent">Bir nokta ile görüntüsü d doğrusuna eşit uzaklıktadır.</span>
       </div>
     </main>
 
@@ -340,7 +340,7 @@
           <div>
             <div class="text-xs font-bold text-rose-950" id="ruleTitle">Simetri Doğrusu Dik Ortalar</div>
             <p class="text-[11px] text-rose-800 leading-snug mt-0.5" id="ruleDesc">
-              Simetri doğrusu (d), şeklin her noktasını görüntüsüyle birleştiren doğru parçasını <strong>dik ortalar: |AB| = |BC|</strong>.
+              Simetri doğrusu, her noktayı görüntüsüyle birleştiren doğru parçasını <strong>dik ortalar: |AB| = |BC|</strong>.
             </p>
           </div>
         </div>
@@ -348,9 +348,9 @@
         <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-3 flex items-start gap-2.5">
           <div class="text-2xl">📐</div>
           <div>
-            <div class="text-xs font-bold text-emerald-950">Eşlik Korunur (Boyut & Açı Aynı)</div>
+            <div class="text-xs font-bold text-emerald-950">Görüntü eştir</div>
             <p class="text-[11px] text-emerald-800 leading-snug mt-0.5">
-              Yansıma sonucunda şeklin <strong>kenar uzunlukları ve açıları değişmez</strong>; görüntü orijinal şekil ile eştir.
+              <strong>Kenar uzunlukları ve açılar değişmez.</strong>
             </p>
           </div>
         </div>
@@ -358,9 +358,9 @@
         <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-3 flex items-start gap-2.5">
           <div class="text-2xl">🪞</div>
           <div>
-            <div class="text-xs font-bold text-indigo-950">Yön Ters Döner (Ayna Görüntüsü)</div>
+            <div class="text-xs font-bold text-indigo-950">Yön ters döner</div>
             <p class="text-[11px] text-indigo-800 leading-snug mt-0.5">
-              Aynaya bakan birinin sağ elinin aynada sol el görünmesi gibi, şeklin <strong>yönü terslenir</strong>.
+              Sağ elin aynada <strong>sol el</strong> gibi görünür.
             </p>
           </div>
         </div>
@@ -1197,7 +1197,7 @@
       ctx.font = 'bold 12px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('✨ Karşı taraf boş! Tahmin et & görmek için tıkla 👁️', bx + badgeW / 2, by + badgeH / 2);
+      ctx.fillText('Tahmin et, sonra görmek için tıkla', bx + badgeW / 2, by + badgeH / 2);
       ctx.restore();
     }
 
@@ -1297,7 +1297,7 @@
       actStudentPoints = waitingPoints(trueTargets, activityAxis);
 
       activityResults = actStudentPoints.map(() => false);
-      tipContent.textContent = `🎯 ${activityShape} şeklinin köşe noktalarını tutup d doğrusuna göre tam simetriğine yerleştir!`;
+      tipContent.textContent = `Köşeleri d doğrusuna göre simetrik yerlerine taşı.`;
       render();
     }
 
@@ -1321,11 +1321,11 @@
         activityScoreText.textContent = `${activityScore} Doğru`;
         actFeedback.className = 'text-xs font-bold rounded-xl p-2.5 bg-emerald-100 border border-emerald-300 text-emerald-950 flex items-center gap-2';
         window.UfkoraReflectionSession?.completed();
-        actFeedback.innerHTML = '✓ <strong>MÜKEMMEL!</strong> Tüm köşe noktalarını simetri doğrusuna dik ve tam eşit uzaklığa (|AB| = |BC|) yerleştirdin!';
+        actFeedback.innerHTML = '✓ <strong>Doğru!</strong> Bütün köşeler simetri doğrusuna eşit uzaklıkta.';
       } else {
         const wrongCount = activityResults.filter(r => !r).length;
         actFeedback.className = 'text-xs font-bold rounded-xl p-2.5 bg-rose-50 border border-rose-300 text-rose-950 flex items-center gap-2';
-        actFeedback.innerHTML = `⚠️ <strong>${wrongCount} köşe yanlış yerde!</strong> Kırmızı ile işaretli noktaların d doğrusuna dik uzaklığını kare kare sayarak tekrar dene. (İstersen İpucu butonuna basabilirsin)`;
+        actFeedback.innerHTML = `⚠️ <strong>${wrongCount} köşe yanlış yerde.</strong> Kırmızı noktaların d doğrusuna uzaklığını kare sayarak bul.`;
       }
       render();
     }
@@ -1336,7 +1336,7 @@
       tabBtnActivity.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5';
       panelLab.classList.remove('hidden');
       panelActivity.classList.add('hidden');
-      tipContent.textContent = 'İpucu: Her noktanın d simetri doğrusuna olan dik uzaklığı ile görüntüsünün uzaklığı eşittir!';
+      tipContent.textContent = 'Bir nokta ile görüntüsü d doğrusuna eşit uzaklıktadır.';
       render();
     });
 
@@ -1500,11 +1500,11 @@
       if (currentAxis === 'vertical') {
         ruleIcon.textContent = 'd';
         ruleTitle.textContent = 'Dikey Simetri Doğrusu';
-        ruleDesc.innerHTML = 'Dikey simetri doğrusu (d), şeklin her noktasını görüntüsüyle birleştiren doğru parçasını <strong>dik ortalar: |AB| = |BC|</strong>.';
+        ruleDesc.innerHTML = 'Simetri doğrusu, her noktayı görüntüsüyle birleştiren doğru parçasını <strong>dik ortalar: |AB| = |BC|</strong>.';
       } else if (currentAxis === 'horizontal') {
         ruleIcon.textContent = 'd';
         ruleTitle.textContent = 'Yatay Simetri Doğrusu';
-        ruleDesc.innerHTML = 'Yatay simetri doğrusu (d), şekli üst ve alt parçalara ayırır; dik izdüşümde <strong>|AB| = |BC|</strong> korunur.';
+        ruleDesc.innerHTML = 'Simetri doğrusu, her noktayı görüntüsüyle birleştiren doğru parçasını <strong>dik ortalar: |AB| = |BC|</strong>.';
       } else if (currentAxis === 'diagonal') {
         ruleIcon.textContent = 'd';
         ruleTitle.textContent = 'Eğik Simetri Doğrusu';
@@ -1686,5 +1686,5 @@
       document.addEventListener('DOMContentLoaded', init);
     }
   </script>
-<a href="/" style="position:fixed;bottom:12px;left:12px;z-index:99999;background:#285c4e;color:white;padding:10px 15px;border-radius:8px;font:13px Arial;text-decoration:none;box-shadow:0 2px 10px #0002">← Ufkora</a><script src="../features/rollout/spatial-reflection.js?v=20261023-y20"></script></body>
+<a href="/" style="position:fixed;bottom:12px;left:12px;z-index:99999;background:#285c4e;color:white;padding:10px 15px;border-radius:8px;font:13px Arial;text-decoration:none;box-shadow:0 2px 10px #0002">← Ufkora</a><script src="../features/rollout/spatial-reflection.js?v=20261225"></script></body>
 </html>

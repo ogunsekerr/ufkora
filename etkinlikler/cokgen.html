@@ -89,7 +89,7 @@
           </div>
           <h2 class="text-xl font-bold text-slate-800">Çokgen İnceleme Stüdyosu</h2>
           <p class="text-xs text-slate-500 mt-0.5">
-            Kenar sayısını artırın; çokgenin köşelerini, kenarlarını ve çembere dönüşümünü izleyin!
+            Kenar sayısını artır, şeklin nasıl değiştiğini izle.
           </p>
         </div>
 
@@ -141,32 +141,32 @@
           
           <label class="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 cursor-pointer border border-transparent hover:border-slate-200 transition">
             <input type="checkbox" id="chk-vertices" checked class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 accent-indigo-600">
-            <span class="text-xs font-bold text-slate-700">Köşeleri Renkli Göster (Köşe Noktaları)</span>
+            <span class="text-xs font-bold text-slate-700">Köşeleri göster</span>
           </label>
 
           <label class="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 cursor-pointer border border-transparent hover:border-slate-200 transition">
             <input type="checkbox" id="chk-labels" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 accent-indigo-600">
-            <span class="text-xs font-bold text-slate-700">Köşe Harflerini / Sayılarını Yaz</span>
+            <span class="text-xs font-bold text-slate-700">Köşe harflerini yaz</span>
           </label>
 
           <label class="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 cursor-pointer border border-transparent hover:border-slate-200 transition">
             <input type="checkbox" id="chk-diagonals" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 accent-indigo-600">
-            <span class="text-xs font-bold text-indigo-600">Köşegen Ağı (Desenini Çiz) ✨</span>
+            <span class="text-xs font-bold text-indigo-600">Köşegenleri çiz</span>
           </label>
 
           <label class="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 cursor-pointer border border-transparent hover:border-slate-200 transition">
             <input type="checkbox" id="chk-circle-hint" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 accent-indigo-600">
-            <span class="text-xs font-bold text-amber-600">Dış Çemberi Karşılaştır (Sır Perdesi)</span>
+            <span class="text-xs font-bold text-amber-600">Dış çemberle karşılaştır</span>
           </label>
         </div>
 
         <!-- 5. Sınıf Merak Köşesi -->
         <div class="bg-amber-50 rounded-2xl p-3.5 border border-amber-200/80 text-amber-900 text-xs leading-relaxed">
           <p class="font-bold flex items-center gap-1.5 mb-1 text-amber-800">
-            <span>💡</span> Öğretmenin Sırrı:
+            <span>💡</span> Düşün
           </p>
           <p>
-            "Çocuklar, kenar sayısını 15'ten 40'a ve 50'ye doğru çıkardığınızda çokgen neye benziyor? Evet, bir <strong>çembere</strong> benziyor ama unutmayın; büyüteçle baksak bile her kenarı minicik birer <strong>düz doğru parçasıdır</strong>!"
+            Kenar sayısını 50 yap. Şekil çembere benziyor. Peki <strong>çember mi</strong>? Kenarlarına yakından bak.
           </p>
         </div>
 
@@ -205,7 +205,7 @@
             
             <!-- Bilgi Notu Float -->
             <div class="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-600 shadow-sm pointer-events-none">
-              🖱️ Parmağınızla veya fareyle çevirebilirsiniz
+              Sürükleyerek çevir
             </div>
           </div>
 
@@ -231,7 +231,7 @@
 
           <!-- 5. Sınıf Kural Hatırlatma -->
           <div class="w-full mt-3 p-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs text-slate-600 flex items-center justify-between">
-            <span>📌 <strong>Temel Kural:</strong> Tüm çokgenlerde <em>Kenar Sayısı = Köşe Sayısı = İç Açı Sayısı</em>dır!</span>
+            <span>📌 <strong>Temel Kural:</strong> Her çokgende <em>kenar sayısı = köşe sayısı = iç açı sayısı</em>.</span>
             <span class="font-bold text-indigo-600 hidden sm:inline">15-gen = 15 Kenar, 15 Köşe</span>
           </div>
 
@@ -249,13 +249,13 @@
         <div class="flex flex-col md:flex-row items-center justify-between gap-4">
           <div>
             <div class="inline-flex items-center gap-1.5 bg-rose-50 text-rose-700 text-xs font-bold px-3 py-1 rounded-full mb-1">
-              <span>🚀 Sınırsız Çokgen Motoru</span>
+              <span>Kendi çokgenin</span>
             </div>
             <h2 class="text-xl sm:text-2xl font-bold text-slate-800">
-              Kaç-Gen Görmek İstiyorsan Hemen Yaz!
+              Kaç kenarlı olsun?
             </h2>
             <p class="text-xs sm:text-sm text-slate-500">
-              İster 17, ister 25, ister 100-gen... Sayıyı yazın, anında çizilsin ve mikroskopla inceleyin!
+              Sayıyı yaz, çizilsin. + ile yakından bak.
             </p>
           </div>
 
@@ -310,18 +310,18 @@
             <canvas id="custom-canvas" class="w-full h-full block"></canvas>
             
             <div id="zoom-hint" class="absolute top-3 right-3 bg-amber-100/90 text-amber-900 text-[11px] font-bold px-2.5 py-1 rounded-lg border border-amber-200 pointer-events-none">
-              🔍 Mikroskop Modu Mevcut
+              🔍 + ile yakınlaştır
             </div>
           </div>
 
           <!-- Canlı Çokgen Bilgi Kutucuğu -->
           <div id="custom-detail-box" class="w-full mt-4 p-3 bg-indigo-50/70 border border-indigo-100 rounded-2xl text-xs text-indigo-950 flex flex-col gap-1">
             <div class="font-bold flex items-center justify-between">
-              <span id="custom-info-header">24-gen'in Geometri Kimliği:</span>
+              <span id="custom-info-header">24-gen</span>
               <span class="text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">Kapalı Düzlemsel Şekil</span>
             </div>
             <p id="custom-info-body">
-              Bu şeklin tam 24 köşesi ve 24 kenarı vardır. Kenar sayısı çok fazla olduğu için uzaktan neredeyse bir madeni para gibi yuvarlak görünür!
+              24 kenarı, 24 köşesi ve 24 iç açısı var.
             </p>
           </div>
         </div>
@@ -776,17 +776,17 @@
     function updateCustomDescriptions(n) {
       document.getElementById('custom-display-title').textContent = `${getPolygonName(n)} (${n}-gen)`;
       document.getElementById('custom-edge-note').textContent = `${n} Kenar & ${n} Köşe (Doğru parçalarından oluşur)`;
-      document.getElementById('custom-info-header').textContent = `${n}-gen'in 5. Sınıf Geometri Kimliği:`;
+      document.getElementById('custom-info-header').textContent = `${n}-gen`;
 
       const oneInterior = (((n - 2) * 180) / n).toFixed(1);
       
       let comment = "";
       if (n >= 15 && n < 30) {
-        comment = `Harika bir seçim! ${n}-gen'in tam ${n} köşesi ve ${n} düz kenarı vardır. Her bir iç açısı yaklaşık ${oneInterior}° dir. Açılar 180°'ye yaklaştıkça kenarlar sanki eğrilmiş gibi görünür ama yaklaştığınızda düz olduğunu görebilirsiniz!`;
+        comment = `${n} kenarı, ${n} köşesi ve ${n} iç açısı var. Bir iç açısı yaklaşık ${oneInterior}°.`;
       } else if (n >= 30) {
-        comment = `Vay canına! Tam ${n} kenarlı devasa bir çokgen! Gözümüz bunu neredeyse bir çember gibi algılar. "+" butonuna basıp mikroskopla yakınlaştırarak köşelerdeki düz kenar kırılmalarını inceleyebilirsiniz!`;
+        comment = `${n} kenarı, ${n} köşesi ve ${n} iç açısı var. Çember gibi görünüyor; + ile yaklaşınca düz kenarları görürsün.`;
       } else {
-        comment = `Klasik bir çokgen! ${n} kenarı, ${n} köşesi ve ${n} iç açısı bulunur.`;
+        comment = `${n} kenarı, ${n} köşesi ve ${n} iç açısı var.`;
       }
 
       document.getElementById('custom-info-body').textContent = comment;
@@ -861,7 +861,7 @@
         question: "15 kenarı olan bir düzgün çokgenin toplam kaç tane köşesi vardır?",
         options: ["13 köşe", "15 köşe", "17 köşe", "30 köşe"],
         correct: 1,
-        hint: "Unutma! Çokgenlerde Kenar Sayısı = Köşe Sayısıdır!"
+        hint: "Çokgenlerde kenar sayısı köşe sayısına eşittir."
       },
       {
         question: "18-gen çizmek isteyen Elif, ardışık kaç tane doğru parçasını birleştirmelidir?",
@@ -878,7 +878,7 @@
           "En az 3 kenarının bulunması"
         ],
         correct: 2,
-        hint: "Çokgenlerin kenarları ASLA eğri olamaz, düz doğru parçası olmalıdır!"
+        hint: "Çokgenin kenarları doğru parçasıdır, eğri olamaz."
       },
       {
         question: "20 köşesi olan bir çokgenin kaç tane iç açısı vardır?",
@@ -890,7 +890,7 @@
         question: "Kenar sayısı 15'ten 60'a ve 100'e doğru arttırıldığında çokgen uzaktan hangi geometrik şekle benzer?",
         options: ["Kare", "Çember (Daire)", "Üçgen", "Yıldız"],
         correct: 1,
-        hint: "Kenarlar çoğaldıkça ve küçüldükçe şekil çemberimsi bir hal alır!"
+        hint: "Kenarlar çoğaldıkça şekil çembere benzer."
       },
       {
         question: "Bir 16-genin ardışık olmayan iki köşesini birleştiren doğru parçasına ne ad verilir?",
@@ -967,7 +967,7 @@
         buttons[chosenIdx].classList.add('bg-emerald-500', 'border-emerald-300', 'text-white');
         
         feedback.className = "p-3 rounded-2xl text-xs sm:text-sm font-bold text-center bg-emerald-500/25 border border-emerald-400 text-emerald-100";
-        feedback.innerHTML = `🎉 Harika Doğru Cevap! ${q.hint}`;
+        feedback.innerHTML = `✓ Doğru. ${q.hint}`;
       } else {
         playTone('wrong');
         buttons[chosenIdx].classList.remove('bg-white/15');
@@ -975,7 +975,7 @@
         buttons[q.correct].classList.add('bg-emerald-500', 'border-emerald-300', 'text-white');
 
         feedback.className = "p-3 rounded-2xl text-xs sm:text-sm font-bold text-center bg-rose-500/25 border border-rose-400 text-rose-100";
-        feedback.innerHTML = `💡 İpucu: ${q.hint}`;
+        feedback.innerHTML = `✗ Yanlış. ${q.hint}`;
       }
 
       feedback.classList.remove('hidden');
@@ -1000,8 +1000,7 @@
         card.innerHTML = `
           <div class="text-center py-6">
             <span class="text-5xl block mb-2">🎉🎖️</span>
-            <h3 class="font-fun text-2xl font-bold text-amber-300 mb-1">Tebrikler Çokgen Dedektifi!</h3>
-            <p class="text-indigo-100 text-sm mb-4">5. Sınıf Çokgenler Bilgi Yarışmasını Başarıyla Tamamladın.</p>
+            <h3 class="font-fun text-2xl font-bold text-amber-300 mb-1">Soruları bitirdin!</h3>
             <div class="inline-block bg-white/20 backdrop-blur-md px-6 py-3 rounded-2xl font-fun text-3xl font-bold text-white mb-4">
               Toplam Skor: ${score} / ${quizQuestions.length * 10}
             </div>

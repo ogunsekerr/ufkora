@@ -167,9 +167,9 @@
                     🛰️
                 </div>
                 <div>
-                    <div class="text-xs font-extrabold uppercase tracking-wider text-sky-400">1. TEMA • HAVA TRAFİK VE OPTİK MERKEZİ</div>
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-sky-400">1. TEMA • AÇILAR</div>
                     <h2 id="geoMissionTitle" class="font-display text-base sm:text-lg font-bold text-white">
-                        Sanal İletkiyi (Açıölçeri) sürükleyip K köşesine oturt ve uydu sinyal açısını ölç!
+                        İletkiyi K köşesine oturt, açıyı ölç.
                     </h2>
                 </div>
             </div>
@@ -192,7 +192,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800">
                     <div id="geoToolInstructions" class="text-xs text-slate-300 font-bold flex items-center gap-1.5">
                         <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
-                        <span>İletkiyi sürükle veya akıllı tahta butonlarıyla hizala:</span>
+                        <span>İletkiyi sürükle ya da düğmelerle hizala:</span>
                     </div>
                     <div id="protractorQuickTools" class="flex flex-wrap items-center gap-1.5">
                         <button onclick="snapProtractorToVertex()" class="tactile-btn px-2.5 py-1.5 rounded-lg bg-sky-500 text-slate-950 text-xs font-extrabold">
@@ -303,8 +303,8 @@
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="text-[11px] font-black uppercase bg-rose-500 text-white px-2 py-0.5 rounded">CANLI YAYIN TELEPROMPTER</span>
-                        <span id="cargoScenarioContext" class="text-xs text-amber-300 font-bold">Ulaştırma Raporu</span>
+                        <span class="text-[11px] font-black uppercase bg-rose-500 text-white px-2 py-0.5 rounded">YAZILACAK SAYI</span>
+                        <span id="cargoScenarioContext" class="text-xs text-amber-300 font-bold">Yıllık yolcu sayısı</span>
                     </div>
                     <p id="cargoSpokenNumber" class="font-display text-base sm:text-xl font-bold text-white mt-0.5">
                         "Sekiz yüz kırk milyon üç yüz beş bin on iki"
@@ -312,7 +312,7 @@
                 </div>
             </div>
             <button onclick="generateCargoMission()" class="tactile-btn px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-display font-bold text-xs sm:text-sm shrink-0">
-                🔄 Yeni Manşet / Sevkiyat
+                🔄 Yeni Sayı
             </button>
         </div>
 
@@ -321,7 +321,7 @@
             <div class="lg:col-span-7 glass-panel rounded-2xl p-4 flex flex-col justify-between gap-4">
                 <div class="flex items-center justify-between border-b border-slate-800 pb-2">
                     <span class="text-xs sm:text-sm font-extrabold text-sky-300">
-                        🚢 1. AŞAMA: Bölük Yuvasını Seç ve Doğru 3'lü Konteyneri Vinçle İndir!
+                        🚢 1. Bölüğü seç, doğru konteyneri yerleştir
                     </span>
                     <span class="text-xs text-slate-400 font-mono">MAT.5.1.1</span>
                 </div>
@@ -350,14 +350,14 @@
                 <!-- Konteyner Havuzu -->
                 <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex items-center justify-between">
-                        <span>🏗️ Limandaki 3'lü Konteyner Blokları (Yüklemek İçin Dokun):</span>
+                        <span>🏗️ Konteynerler</span>
                         <span id="selectedSlotIndicator" class="text-amber-400 font-extrabold">Seçili: Milyonlar Bölüğü</span>
                     </div>
                     <div id="cargoContainersPool" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
                 </div>
 
                 <div class="flex items-center justify-between gap-3">
-                    <span class="text-xs text-slate-300">💡 <b>İpucu:</b> Okunmayan basamaklara yer tutucu olarak <b>0</b> konulur (Örn: "on iki" → <b>012</b>).</span>
+                    <span class="text-xs text-slate-300">💡 <b>İpucu:</b> Okunmayan basamağa <b>0</b> yazılır (Örn: "on iki" → <b>012</b>).</span>
                     <button onclick="verifyCargoPeriods()" class="tactile-btn px-5 py-3 rounded-xl bg-emerald-400 text-slate-950 font-display font-bold text-sm shrink-0">
                         ✅ Bölükleri Onayla
                     </button>
@@ -368,11 +368,11 @@
             <div class="lg:col-span-5 glass-panel rounded-2xl p-4 flex flex-col justify-between gap-4">
                 <div>
                     <div class="text-xs sm:text-sm font-extrabold text-amber-400 flex items-center justify-between border-b border-slate-800 pb-2">
-                        <span>🔍 2. AŞAMA: BASAMAK RÖNTGENİ</span>
+                        <span>🔍 2. BASAMAK DEĞERİ</span>
                         <span class="text-[11px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded">Rakama Dokun</span>
                     </div>
                     <p class="text-xs text-slate-300 mt-2">
-                        Aşağıdaki 9 rakamdan herhangi birine dokunarak <b>Basamak Adı, Sayı Değeri ve Basamak Değerini</b> incele:
+                        Bir rakama dokun, <b>basamak değerini</b> gör.
                     </p>
 
                     <div id="xrayDigitsRow" class="grid grid-cols-9 gap-1 sm:gap-1.5 my-3"></div>
@@ -406,9 +406,9 @@
                     📐
                 </div>
                 <div>
-                    <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">3. TEMA • MİMARLIK ATÖLYESİ VE SİMYA LABORATUVARI</div>
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">3. TEMA • ALAN, ÇEVRE VE KESİR</div>
                     <h2 id="theme3MissionTitle" class="font-display text-base sm:text-lg font-bold text-white">
-                        Sanal Mezurayı kullanarak halının kenarlarını ölç, çevre veya alan hesabıyla siparişi teslim et!
+                        Halıyı ölç, siparişi hesapla.
                     </h2>
                 </div>
             </div>
@@ -427,7 +427,7 @@
         <div id="subGameCarpet" class="grid grid-cols-1 lg:grid-cols-12 gap-3 flex-1">
             <div class="lg:col-span-8 glass-panel rounded-2xl p-3 flex flex-col justify-between gap-2">
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800">
-                    <span class="text-xs text-slate-300 font-bold">📏 Araçları kullanarak şekli incele veya fare/parmakla mezura çek:</span>
+                    <span class="text-xs text-slate-300 font-bold">Ölçüm araçları:</span>
                     <div class="flex flex-wrap items-center gap-1.5">
                         <button onclick="measureCarpetSides()" class="tactile-btn px-2.5 py-1.5 rounded-lg bg-sky-400 text-slate-950 text-xs font-extrabold">
                             📏 Mezura ile Kenarları Ölç
@@ -510,7 +510,7 @@
         <div id="subGamePotion" class="hidden grid-cols-1 lg:grid-cols-12 gap-3 flex-1">
             <div class="lg:col-span-8 glass-panel rounded-2xl p-3 flex flex-col justify-between gap-2">
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800">
-                    <span class="text-xs text-slate-300 font-bold">🧪 Doğru birim kesir ölçeğini seçip dereceli silindirlere dök:</span>
+                    <span class="text-xs text-slate-300 font-bold">🧪 Birim kesir kabını seç ve dök:</span>
                     <div class="flex items-center gap-2">
                         <button onclick="emptyPotionBeakers()" class="tactile-btn px-3 py-1.5 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-bold">
                             🗑️ Kapları Boşalt
@@ -526,7 +526,7 @@
                 </div>
 
                 <div class="bg-slate-900/95 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-300 flex items-center justify-between">
-                    <span>İki dereceli silindir <b>0-1 Tam</b> ve <b>1-2 Tam</b> aralığını, sağdaki sayı doğrusu ise kesir konumunu gösterir.</span>
+                    <span>Birinci silindir <b>1 tam</b>, ikincisi <b>2. tam</b>. Sayı doğrusu kesrin yerini gösterir.</span>
                     <span id="currentPotionReadout" class="font-display font-bold text-sky-300 text-sm shrink-0">Dökülen: 0 L</span>
                 </div>
             </div>
@@ -886,14 +886,14 @@
                 pA.classList.remove('hidden'); pA.classList.add('flex');
                 pB.classList.add('hidden'); pB.classList.remove('flex');
                 tools.classList.remove('hidden');
-                title.innerText = "Sanal İletkiyi (Açıölçeri) sürükleyip K köşesine oturt ve uydu sinyal açısını ölç!";
+                title.innerText = "İletkiyi K köşesine oturt, açıyı ölç.";
             } else {
                 bB.className = "tactile-btn px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm bg-amber-400 text-slate-950";
                 bA.className = "tactile-btn px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm bg-slate-800 text-slate-200 hover:bg-slate-700";
                 pB.classList.remove('hidden'); pB.classList.add('flex');
                 pA.classList.add('hidden'); pA.classList.remove('flex');
                 tools.classList.add('hidden');
-                title.innerText = "Tümler (90°) ve Bütünler (180°) lazer aynasında eksik açıyı bularak enerji kristalini şarj et!";
+                title.innerText = "Toplamı 90° ya da 180° yapan eksik açıyı bul.";
             }
             newGeoMission();
         }
@@ -923,11 +923,11 @@
                 if (geoState.laser.mode === 'tumler') {
                     geoState.laser.givenAngle=laserTask.given;
                     geoState.laser.missingAngle = 90 - geoState.laser.givenAngle;
-                    document.getElementById('laserScenarioDesc').innerHTML = `Bu düzenek <b class="text-emerald-400">DİK AÇI (90° - Tümler Açılar)</b> aynasıdır. Gelen lazer <b>${geoState.laser.givenAngle}°</b> olduğuna göre, toplamın 90° olması için komşu tümler açı kaç derecedir?`;
+                    document.getElementById('laserScenarioDesc').innerHTML = `Toplam <b class="text-emerald-400">90° (tümler açılar)</b>. Biri <b>${geoState.laser.givenAngle}°</b>, öteki kaç derece?`;
                 } else {
                     geoState.laser.givenAngle=laserTask.given;
                     geoState.laser.missingAngle = 180 - geoState.laser.givenAngle;
-                    document.getElementById('laserScenarioDesc').innerHTML = `Bu düzenek <b class="text-amber-400">DOĞRU AÇI (180° - Bütünler Açılar)</b> aynasıdır. Gelen lazer <b>${geoState.laser.givenAngle}°</b> olduğuna göre, toplamın 180° olması için bütünler açı kaç derecedir?`;
+                    document.getElementById('laserScenarioDesc').innerHTML = `Toplam <b class="text-amber-400">180° (bütünler açılar)</b>. Biri <b>${geoState.laser.givenAngle}°</b>, öteki kaç derece?`;
                 }
                 geoState.laser.selectedChoice = null;
                 renderLaserChoices();
@@ -1032,36 +1032,36 @@
             const reqType = target < 90 ? 'dar' : (target === 90 ? 'dik' : (target < 180 ? 'genis' : 'dogru'));
 
             if (!geoState.userType) {
-                showFeedback(false, "Açı Türünü Seçmelisin!", "Önce 1. Adımdan bu açının <b>Dar, Dik, Geniş veya Doğru Açı</b> olduğunu işaretle.");
+                showFeedback(false, "Önce açı türünü seç", "Dar mı, dik mi, geniş mi, doğru açı mı?");
                 return;
             }
             if (geoState.userType !== reqType) {
                 const map = { dar: 'Dar Açı (<90°)', dik: 'Dik Açı (90°)', genis: 'Geniş Açı (90°-180°)', dogru: 'Doğru Açı (180°)' };
-                showFeedback(false, "Açı Türüne Dikkat!", `Bu açının ölçüsü <b>${target}°</b> olduğu için bir <b>${map[reqType]}</b> olmalıdır.`);
+                showFeedback(false, "Açı türü uymuyor", "Açıyı <b>90°</b> ile karşılaştır.");
                 return;
             }
             if (Math.abs(target - user) <= 3) {
                 missionAwards.add("radar");addStars(50);
-                showFeedback(true, "Uydu Sinyali Kilitlendi! 🛰️", `Tebrikler! Sanal iletkiyle <b>${target}°</b> açıyı ve açı türünü hatasız ölçtün.`, 'nextGeo');
+                showFeedback(true, "Doğru ölçtün! 🛰️", `Açı <b>${target}°</b>.`, 'nextGeo');
             } else {
                 geoState.showDiffArc = true;
                 drawGeoScene();
-                showFeedback(false, "İletki Hizasını Kontrol Et!", `Girdiğin açı: <b>${user}°</b>. Üstteki <b>'Köşeye Oturt'</b> ve <b>'0° Çizgisini Hizala'</b> butonlarına basarak yeşil uydu ışınının kaç dereceden geçtiğini tekrar oku!`);
+                showFeedback(false, "İletki Hizasını Kontrol Et!", `Girdiğin açı: <b>${user}°</b>. İletkiyi köşeye oturt, 0° çizgisini hizala, yeniden oku.`);
             }
         }
 
         function fireLaserBeam() {
             if(missionAwards.has("laser"))return;
             if (geoState.laser.selectedChoice === null) {
-                showFeedback(false, "Açı Seçilmedi!", "Lütfen sağdaki seçeneklerden eksik açıyı seçip lazeri ateşle!");
+                showFeedback(false, "Açı Seçilmedi!", "Sağdan bir açı seç.");
                 return;
             }
             const total = geoState.laser.mode === 'tumler' ? 90 : 180;
             if (geoState.laser.selectedChoice === geoState.laser.missingAngle) {
                 missionAwards.add("laser");addStars(50);
-                showFeedback(true, "Enerji Kristali Şarj Oldu! ⚡", `Harika! ${geoState.laser.givenAngle}° + <b>${geoState.laser.missingAngle}°</b> = <b>${total}°</b> bağıntısıyla hedefi tam on ikiden vurdun!`, 'nextGeo');
+                showFeedback(true, "Doğru! ⚡", `${geoState.laser.givenAngle}° + <b>${geoState.laser.missingAngle}°</b> = <b>${total}°</b>`, 'nextGeo');
             } else {
-                showFeedback(false, "Lazer Hedefi Iskaladı!", `Seçtiğin açı ile toplam: ${geoState.laser.givenAngle}° + ${geoState.laser.selectedChoice}° = <b>${geoState.laser.givenAngle + geoState.laser.selectedChoice}°</b> oldu. Oysa toplam <b>${total}°</b> olmalıdır!`);
+                showFeedback(false, "Toplam tutmadı", `${geoState.laser.givenAngle}° + ${geoState.laser.selectedChoice}° = <b>${geoState.laser.givenAngle + geoState.laser.selectedChoice}°</b>. Toplam <b>${total}°</b> olmalı.`);
             }
         }
 
@@ -1339,25 +1339,25 @@
         /* ===================================================================== */
         const cargoMissions = [
             {
-                context: "Ulaştırma Bakanlığı • Yıllık Yolcu Raporu",
+                context: "Yıllık yolcu sayısı",
                 millions: "840", thousands: "305", ones: "012",
                 distractors: ["084", "350", "120"],
                 askPlaceIdx: 7
             },
             {
-                context: "Uzay Ajansı • Uydu Mesafe Telemetrisi (km)",
+                context: "Uydunun aldığı yol (km)",
                 millions: "602", thousands: "040", ones: "700",
                 distractors: ["620", "400", "007"],
                 askPlaceIdx: 8
             },
             {
-                context: "Merkez Bankası • Dijital İşlem Hacmi",
+                context: "Yıllık işlem sayısı",
                 millions: "075", thousands: "809", ones: "004",
                 distractors: ["750", "890", "400"],
                 askPlaceIdx: 4
             },
             {
-                context: "Tarım Bakanlığı • Tohum Üretim Envanteri",
+                context: "Üretilen tohum sayısı",
                 millions: "910", thousands: "006", ones: "085",
                 distractors: ["190", "060", "850"],
                 askPlaceIdx: 6
@@ -1465,7 +1465,7 @@
             const c = cargoState.current;
             const p = cargoState.placed;
             if (!p.millions || !p.thousands || !p.ones) {
-                showFeedback(false, "Eksik Bölük Var!", "Lütfen Milyonlar, Binler ve Birler bölüğünün tamamına konteyner yerleştirin.");
+                showFeedback(false, "Eksik Bölük Var!", "Üç bölüğü de doldur.");
                 return;
             }
             if (p.millions === c.millions && p.thousands === c.thousands && p.ones === c.ones) {
@@ -1473,9 +1473,9 @@
                 const fullStr = c.millions + c.thousands + c.ones;
                 renderXrayRow(fullStr);
                 renderVaultQuestion(fullStr, c.askPlaceIdx);
-                showFeedback(true, "Konteynerler Doğru Yüklendi! 🚢", `Harika! <b>${c.millions} • ${c.thousands} • ${c.ones}</b> sayısını yer tutucu sıfırlara dikkat ederek doğru kurdun.`);
+                showFeedback(true, "Konteynerler Doğru Yüklendi! 🚢", `<b>${c.millions} • ${c.thousands} • ${c.ones}</b>`);
             } else {
-                showFeedback(false, "Yer Tutucu Sıfırlara Dikkat!", `Senin dizilimin: <b>${p.millions} • ${p.thousands} • ${p.ones}</b>.<br>Okunmayan basamaklarda sıfırın yerine dikkat ederek tekrar dene!`);
+                showFeedback(false, "Yer Tutucu Sıfırlara Dikkat!", `Senin dizilimin: <b>${p.millions} • ${p.thousands} • ${p.ones}</b>.<br>Okunmayan basamaklardaki sıfırları kontrol et.`);
             }
         }
 
@@ -1521,9 +1521,9 @@
                     if(missionAwards.has("cargo-vault"))return;
                     if (val === correctVal) {
                         missionAwards.add("cargo-vault");addStars(40);
-                        showFeedback(true, "Kasa Şifresi Kırıldı! 🔓", `Tebrikler! ${PLACE_NAMES[askPlaceIdx]}ndaki <b>${digit}</b> rakamının basamak değeri <b>${correctVal.toLocaleString('tr-TR')}</b>!`, 'nextCargo');
+                        showFeedback(true, "Kasa Şifresi Kırıldı! 🔓", `${PLACE_NAMES[askPlaceIdx]}ndaki <b>${digit}</b> rakamının basamak değeri <b>${correctVal.toLocaleString('tr-TR')}</b>!`, 'nextCargo');
                     } else {
-                        showFeedback(false, "Basamak Röntgenini İncele!", `Seçtiğin değer: <b>${val.toLocaleString('tr-TR')}</b>. Üstteki 9 rakamdan ilgili basamağa dokunarak basamak değerini görebilirsin!`);
+                        showFeedback(false, "Basamak Röntgenini İncele!", `Seçtiğin değer: <b>${val.toLocaleString('tr-TR')}</b>. Rakama dokunup basamak değerine bak.`);
                     }
                 };
                 grid.appendChild(b);
@@ -1594,13 +1594,13 @@
 
             if (carpetState.orderType === 'perimeter') {
                 carpetState.unitPrice = 10;
-                badge.innerText = "Overlok / Çit (Çevre)";
-                desc.innerHTML = `"Ustam merhaba! Dikdörtgen halımın <b>etrafına overlok şeridi (ÇEVRE)</b> dikilecek. Kaç metre şerit gider ve ücret ne tutar?"`;
+                badge.innerText = "Kenar şeridi";
+                desc.innerHTML = `Halının <b>etrafına şerit</b> dikilecek. Kaç metre şerit gerekir, ücret ne kadar?`;
                 price.innerText = "Birim Fiyat: 1 Metre = 10 TL";
             } else {
                 carpetState.unitPrice = 20;
-                badge.innerText = "Halı Yıkama / Çim (Alan)";
-                desc.innerHTML = `"Ustam merhaba! Dikdörtgen halımın <b>tamamını (iç yüzeyini - ALAN)</b> yıkatmak istiyorum. Kaç metrekaredir (m²) ve ücret ne tutar?"`;
+                badge.innerText = "Halı yıkama";
+                desc.innerHTML = `Halının <b>bütün yüzeyi</b> yıkanacak. Kaç metrekare, ücret ne kadar?`;
                 price.innerText = "Birim Fiyat: 1 m² = 20 TL";
             }
             document.getElementById('measuredStatusText').innerText = "Ölçüm Bekleniyor";
@@ -1667,14 +1667,14 @@
             const uC = parseInt(document.getElementById('inputCarpetCost').value, 10);
 
             if (carpetState.userModeChoice !== carpetState.orderType) {
-                showFeedback(false, "Çevre mi, Alan mı?", "Müşterinin sipariş fişinde kenar şeridi (Çevre) mi yoksa iç yüzey yıkama (Alan) mı istediğine dikkat et!");
+                showFeedback(false, "Çevre mi, Alan mı?", "Siparişi yeniden oku: kenar mı ölçülecek, yüzey mi?");
                 return;
             }
             if (uM === trueM && uC === trueC) {
                 missionAwards.add("carpet");addStars(60);
-                showFeedback(true, "Sipariş Teslim Edildi! 🧶", `Harika! Kenarları <b>${w} m</b> ve <b>${h} m</b> olan halı için <b>${trueM} ${carpetState.orderType === 'perimeter' ? 'm' : 'm²'}</b> ve <b>${trueC} TL</b> hesabı tam doğru!`, 'nextCarpet');
+                showFeedback(true, "Sipariş tamam! 🧶", `<b>${w} m × ${h} m</b> halı: <b>${trueM} ${carpetState.orderType === 'perimeter' ? 'm' : 'm²'}</b>, <b>${trueC} TL</b>.`, 'nextCarpet');
             } else {
-                showFeedback(false, "Hesaplamayı Kontrol Et!", `Doğru miktar <b>${trueM}</b> ve toplam tutar <b>${trueC} TL</b> olmalıdır. Üstteki mezura ve birim kare butonlarından yardım alabilirsin!`);
+                showFeedback(false, "Hesaplamayı Kontrol Et!", uM !== trueM ? 'Miktar tutmadı. Kenarları ölç, yeniden hesapla.' : 'Miktar doğru. Ücret için birim fiyatla çarp.');
             }
         }
 
@@ -1795,8 +1795,8 @@
 
             document.getElementById('potionRecipeTitle').innerHTML = asMixed ? `${w} Tam ${window.UfkoraMaarifModel.fraction(r,d)} Litre` : `${window.UfkoraMaarifModel.fraction(n,d)} Litre`;
             document.getElementById('potionRecipeHint').innerHTML = asMixed
-                ? `Tam sayılı kesir siparişi! (Bileşik kesir karşılığı: <b>${window.UfkoraMaarifModel.fraction(n,d)} Litre</b>)`
-                : `Bileşik kesir siparişi! <b>${window.UfkoraMaarifModel.fraction(1,d)}</b> birim kesir kabını seçip <b>${n} kez</b> dök.`;
+                ? `Tam sayılı kesir. Kaç birim kesir eder?`
+                : `Bileşik kesir. Hangi kaptan kaç kez dökersin?`;
 
             updatePotionReadout();
             drawPotionScene();
@@ -1851,9 +1851,9 @@
                 missionAwards.add("potion");addStars(60);
                 const w = Math.floor(potionState.targetNumer / potionState.targetDenom);
                 const r = potionState.targetNumer % potionState.targetDenom;
-                showFeedback(true, "İksir Tam Kıvamında! 🧪", `Harika! <b>${window.UfkoraMaarifModel.fraction(potionState.pouredCount,potionState.selectedCupDenom)}</b> litre (${w} Tam ${window.UfkoraMaarifModel.fraction(r,potionState.targetDenom)}) iksiri sayı doğrusunda doğrulayarak hazırladın!`, 'nextPotion');
+                showFeedback(true, "Doğru miktar! 🧪", `<b>${window.UfkoraMaarifModel.fraction(potionState.pouredCount,potionState.selectedCupDenom)}</b> litre (${w} Tam ${window.UfkoraMaarifModel.fraction(r,potionState.targetDenom)}) döktün.`, 'nextPotion');
             } else {
-                showFeedback(false, "Ölçeği ve Miktarı Kontrol Et!", `Reçetede <b>${window.UfkoraMaarifModel.fraction(potionState.targetNumer,potionState.targetDenom)}</b> litre isteniyor. Önce <b>${window.UfkoraMaarifModel.fraction(1,potionState.targetDenom)}</b> kabını seçip <b>${potionState.targetNumer} birim</b> dökmelisin!`);
+                showFeedback(false, "Ölçeği ve Miktarı Kontrol Et!", `Reçetede <b>${window.UfkoraMaarifModel.fraction(potionState.targetNumer,potionState.targetDenom)}</b> litre isteniyor. Payda hangi kabı, pay kaç kez dökeceğini söyler.`);
             }
         }
 
@@ -1960,5 +1960,5 @@
             generatePotionRecipe();
         });
     </script>
-<script src="../features/rollout/maarif-entry.js?v=20261224"></script></body>
+<script src="../features/rollout/maarif-entry.js?v=20261225"></script></body>
 </html>
