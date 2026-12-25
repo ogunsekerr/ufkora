@@ -1,0 +1,10 @@
+.kumanda.kc{display:grid;grid-template-columns:minmax(0,1fr) minmax(84px,20%);align-items:stretch;gap:8px}
+.kc .tuslar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.kumanda.kc button{min-width:0;padding:4px}
+.kc .tuslar button{font-size:clamp(20px,1.7vw,32px)}
+.kc .denendi:not(.secili){background:#ead9cd;color:#7a2413;text-decoration:line-through;box-shadow:0 0 0 1px rgba(122,36,19,.3)}
+.kc .git b{display:block;font:800 clamp(18px,1.6vw,30px)/1.1 var(--bas)}
+.kc .git span{font:600 clamp(14px,1.1vw,21px) var(--say)}
+.soz .n{white-space:nowrap}
+.gorev .n{font-weight:700}
+@media(max-width:760px),(max-aspect-ratio:1/1){.kumanda.kc,.kc .tuslar{gap:5px}.kumanda.kc .tuslar button{min-height:44px}.soz{font-size:14px}}

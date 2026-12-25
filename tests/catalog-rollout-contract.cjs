@@ -23,7 +23,7 @@ function boot(grade,disabled=[]){const nodes=new Map(),get=id=>{if(!nodes.has(id
  vm.runInContext(fs.readFileSync('features/workshop/catalog.js','utf8'),ctx);
  return {get,doc,ctx,all:()=>walk(get('catalog')),filter(id,value){get(id).value=value;get(id).events[id==='search'?'input':'change']()}};
 }
-for(const [g,count,color]of [[4,2,'coral'],[6,5,'green'],[7,3,'blue'],[8,1,'purple']]){
+for(const [g,count,color]of [[4,2,'coral'],[6,6,'green'],[7,3,'blue'],[8,1,'purple']]){
  const t=boot(g);assert(t.doc.body.classList.contains(color));assert.equal(t.get('catalog').classList.contains('catalog-topics'),true);
  assert.equal(t.all().filter(n=>n.tagName==='article').length,count);
  const expected=vm.runInContext('window.UFKORA_CATALOG.filter(x=>x.grade==='+g+').map(x=>x.url)',t.ctx);
@@ -31,7 +31,7 @@ for(const [g,count,color]of [[4,2,'coral'],[6,5,'green'],[7,3,'blue'],[8,1,'purp
  t.filter('search','zzzz-no-result');assert.equal(t.get('empty').hidden,false);assert.equal(t.all().filter(n=>n.tagName==='article').length,0);
  t.get('reset-filters').events.click();assert.equal(t.get('empty').hidden,true);
  t.filter('topic','Geometri');assert(t.all().filter(n=>n.tagName==='article').length>=1);
- t.get('reset-filters').events.click();t.filter('type','Oyun');assert.equal(t.all().filter(n=>n.tagName==='article').length,{4:1,6:3,7:1}[g]||0);
+ t.get('reset-filters').events.click();t.filter('type','Oyun');assert.equal(t.all().filter(n=>n.tagName==='article').length,{4:1,6:4,7:1}[g]||0);
  t.get('reset-filters').events.click();const v=t.get('.catalog-primary').children[0].children[1];v.value='cards';v.events.change();assert.equal(t.get('catalog').classList.contains('catalog-topics'),false);
  const rollback=boot(g,[g]);assert.equal(rollback.get('catalog').classList.contains('catalog-topics'),false);
 }
@@ -39,7 +39,7 @@ const invalid=boot(9);assert(invalid.doc.body.classList.contains('invalid-grade'
 const queue=JSON.parse(fs.readFileSync('docs/design/T59-rollout-backlog.json'));assert.equal(queue.units.length,47);assert.equal(new Set(queue.units.flatMap(u=>u.tasks.map(t=>t.id))).size,282);
 console.log('PASS grades 4/6/7/8: counts, colors, URLs, topic/type/search/empty/reset, cards fallback and independent rollback; 47 queues/282 unique tasks. DOM simulation only.');
 // Biten oyunlar her sınıfta, iki görünümde de, sırasıyla en başta.
-for(const [g,titles]of [[5,['Bahçe Mimarı','Işık Rotası','Çember Tamircisi','Sayı Kargo']],[6,['Paylaşım Makinesi','Sera Planlayıcısı','Panayır Müfettişi']],[7,['Gölge Müzesi']]]){
+for(const [g,titles]of [[5,['Bahçe Mimarı','Işık Rotası','Çember Tamircisi','Sayı Kargo','Çit Koşusu']],[6,['Paylaşım Makinesi','Sera Planlayıcısı','Panayır Müfettişi','Keçi Geçidi']],[7,['Gölge Müzesi']]]){
  const t=boot(g),order=()=>t.all().filter(n=>n.tagName==='h3'||(n.tagName==='h2'&&n.className!=='topic-row-title')).map(n=>n.textContent).slice(0,titles.length);
  assert.deepEqual(order(),titles);const v=t.get('.catalog-primary').children[0].children[1];v.value='cards';v.events.change();assert.deepEqual(order(),titles);
 }
