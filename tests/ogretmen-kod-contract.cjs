@@ -20,6 +20,7 @@ for (const o of K.oyunlar) {
   assert.ok(k.akis.length >= 4 && k.akis.every((a) => a.length > 20));
   assert.ok(fs.existsSync(path.join(kok, k.dosya.split('?')[0])) && fs.existsSync(path.join(kok, k.gorsel)));
   assert.deepEqual(duz(k.bolumler.map((b) => b.no)), duz(o.bolum), `${o.id}: bölümler`);
+  if (k.ustaBolumler) assert.ok(k.ustaTur > 1 && k.ustaBolumler.every((b, i) => b.no === o.bolum[i] && b.ad && b.soru.includes('?')) && k.ustaBolumler.length === o.bolum.length);
   k.bolumler.forEach((b, i) => {
     assert.ok(b.ad && b.soru.includes('?'), `${o.id} ${b.no}: soru`);
     assert.equal(Boolean(b.yanilgi), o.secenek[i] === 4, `${o.id} ${b.no}: yanılgı yalnız ayırt edilebiliyorsa`);

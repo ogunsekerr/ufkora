@@ -43,7 +43,7 @@
   // sayi: sınıftaki kart sayısı. "Çoğu" ancak sınıfın yarısından fazlasında tutmadıysa denir.
   function ozet(grup, sayi) {
     const k = window.UfkoraKartlar[grup.oyun];
-    const bolumler = k.bolumler.map((b, i) => {
+    const bolumler = (k.ustaTur && grup.tur >= k.ustaTur ? k.ustaBolumler : k.bolumler).map((b, i) => {
       const o = { ...b, sira: i, tuttu: 0, tutmadi: 0, yanilgiSayisi: 0, bos: 0, kartlar: [], yanilgiKartlari: [] };
       grup.satirlar.forEach((s) => {
         const d = s.durumlar[i];

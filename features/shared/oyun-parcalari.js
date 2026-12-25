@@ -3,8 +3,8 @@
 
    const kayit = UfkoraOyun.kayit('pide');  kayit.oku() / kayit.yaz(nesne) / kayit.sil()
    UfkoraOyun.devam({satir, devam: fn, bastan: fn})
-   UfkoraOyun.bitis({yildiz, enCok, satirlar: [{ad, tahmin, gercek, tuttu, yildiz, not}], soru, tekrar: fn, siradaki: {ad, url}, atolye: url, kod: isteğe bağlı sonuç kodu})
-   UfkoraOyun.kodSatiri('K7M4RTA') -> kod ve kopyalama düğmesi (kod yoksa null); kodun kendisi features/ogretmen/sonuc-kodu.js içinde üretilir
+   UfkoraOyun.bitis({yildiz, enCok, satirlar: [{ad, tahmin, gercek, tuttu, yildiz, not}], soru, tekrar: fn, siradaki: {ad, url}, atolye: url, ek: isteğe bağlı {ad, is} düğmesi, kod: isteğe bağlı sonuç kodu})
+   UfkoraOyun.kodSatiri('K7M4RTA', başlık) -> kod ve kopyalama düğmesi (kod yoksa null); kodun kendisi features/ogretmen/sonuc-kodu.js içinde üretilir
    UfkoraOyun.kart({oyun, kazanim, sure, hazirlik, giris, akis: [], yanilgi, bakis, kapanis, cevap})
    const r = UfkoraOyun.rng('pide', tur);  r() / r.tam(a, b) / r.sec(dizi) / r.karistir(dizi)
    Metin alanları düz metindir; HTML yorumlanmaz. */
@@ -103,10 +103,10 @@
   }
 
   // Öğrencinin öğretmenine söyleyeceği sonuç kodu. Kod verilmezse satır hiç çıkmaz.
-  function kodSatiri(kod) {
+  function kodSatiri(kod, baslik = 'Öğretmenine bu kodu ver') {
     if (!kod) return null;
-    const yazi = kod.length > 4 ? `${kod.slice(0, 3)} ${kod.slice(3)}` : kod;
-    const kap = el('div', 'uo-kod'), k = el('output', '', yazi), b = el('button', '', 'Kopyala'), ad = el('span', '', 'Öğretmenine bu kodu ver');
+    const yazi = kod.length > 7 ? `${kod.slice(0, 5)} ${kod.slice(5)}` : kod.length > 4 ? `${kod.slice(0, 3)} ${kod.slice(3)}` : kod;
+    const kap = el('div', 'uo-kod'), k = el('output', '', yazi), b = el('button', '', 'Kopyala'), ad = el('span', '', baslik);
     ad.id = 'uo-kod-adi';
     k.setAttribute('aria-labelledby', ad.id);
     b.type = 'button';
@@ -167,6 +167,7 @@
       govde.push(q);
     }
     const dugmeler = [{ ad: 'Yeni sayılarla oyna', ana: true, is: o.tekrar }];
+    if (o.ek) dugmeler.push(o.ek);
     if (o.siradaki) dugmeler.push({ ad: `Sıradaki oyun: ${o.siradaki.ad}`, url: o.siradaki.url });
     dugmeler.push({ ad: 'Atölyeye dön', url: o.atolye });
     pencere({ sinif: 'uo-genis', baslik: o.baslik || 'Oyunu bitirdin!', govde, dugmeler });

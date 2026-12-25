@@ -14,6 +14,14 @@
 .big{font:800 34px Outfit,sans-serif;line-height:1}
 .drops{letter-spacing:3px;color:var(--mavi);font-size:20px}
 .strip{display:flex;flex-wrap:wrap;gap:3px;margin-top:8px}.strip i{font:600 12px Outfit,sans-serif;font-style:normal;width:24px;height:22px;display:grid;place-items:center;border-radius:6px;background:var(--bg)}.strip i.f{background:var(--yesil);color:#fff}
+.defter{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:4px;margin:8px 0}
+.defter button{position:relative;min-height:42px;padding:0;border-radius:10px;font:700 16px "Nunito Sans",sans-serif;background:var(--bg);color:var(--ink);box-shadow:none}
+.defter button small{position:absolute;right:4px;top:1px;font-size:11px;font-weight:700}
+.defter button.d1{background:#f6cf7a}.defter button.d2{background:#cfe6c4}.defter button.d3{background:#a9d3ea}.defter button.d4{background:#dac8f2}.defter button:is(.d5,.d6){background:#f3b9a9}
+.defter button.kare{border:2px solid var(--ink)}
+.defter button[aria-pressed=true]{outline:3px solid var(--ana);outline-offset:1px}
+.ipucu{margin:8px 0 0;padding-left:20px;font-size:16px;line-height:1.5}
+.pick.sik{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:5px}.pick.sik button{min-width:0;min-height:44px;padding:0}
 </style></head><body>
 <header class="top">
  <a class="brand" href="../atolye.html?sinif=6" aria-label="Ufkora"><img class="brand-logo" src="../assets/ufkora-clay-logo.webp" alt="" width="44" height="33"><span class="brand-word">UFKORA</span></a>
@@ -35,14 +43,15 @@
    <input type="range" id="rSl" min="1" max="12" value="1" aria-label="Sıra sayısı">
    <div class="row"><button class="pri" id="bPlant">Tarhı dik</button><button id="bDone">Pano tamam</button></div>
   </div>
-  <div class="panel"><h3>Sera panosu</h3><div id="pano"><p class="muted">Henüz tarh yok.</p></div><div class="strip" id="strip"></div></div>
+  <div class="panel"><h3 id="panoAd">Sera panosu</h3><div id="pano"><p class="muted">Henüz tarh yok.</p></div><div class="strip" id="strip"></div></div>
+  <div class="panel" id="pDefter"></div>
  </aside>
 </main>
 <div class="say info" id="say" role="status" aria-live="polite"></div>
 <div class="modal" id="modal"><div class="mcard" id="mcard"></div></div>
-<script src="../features/ogretmen/kartlar.js?v=20261225"></script>
-<script src="../features/ogretmen/sonuc-kodu.js?v=20261225"></script>
-<script src="../features/shared/oyun-parcalari.js?v=20261224-ogr"></script>
+<script src="../features/ogretmen/kartlar.js?v=20261225-derin"></script>
+<script src="../features/ogretmen/sonuc-kodu.js?v=20261225-derin"></script>
+<script src="../features/shared/oyun-parcalari.js?v=20261225-derin"></script>
 <script src="../features/shared/oyun-sahne.js?v=20261224"></script>
 <script src="../features/shared/oyun-kabugu.js"></script>
 <script>
@@ -50,8 +59,25 @@
 // Her tur aynı zorluk sırasını yeni sayılarla kurar. 1. tur (round 0) sınıfça ortak başlangıçtır.
 const POOL={three:[12,20,28],three2:[18,32,45,50],square:[16,9,25],prime:[13,17,11,19,23],many:[36,48,60],four:[24,42,54],
  pick:[[26,28,30,31],[38,40,41,44],[52,53,55,56]]};
+// Usta turu (4. turdan sonra): sayı görünmez, ipuçlarından ve denemelerden bulunur.
+// Her görevde ipuçları 2-4 aday bırakır, hiçbiri boşuna değildir ve en az bir deneme adayları tek başına ayırır.
+const USTA=3,ALT=20,UST=60,EN_COK_SIRA=12;
+const uyar=(p,x)=>x>=ALT&&x<=UST&&p.tam.every(r=>x%r===0)&&p.artar.every(r=>x%r>0)&&(!p.kalan||x%p.kalan[0]===p.kalan[1]);
+const adaylar=p=>Array.from({length:UST-ALT+1},(_,i)=>ALT+i).filter(x=>uyar(p,x));
+const ayiran=(p,c=adaylar(p))=>Array.from({length:EN_COK_SIRA-1},(_,i)=>i+2).filter(r=>new Set(c.map(x=>x%r)).size===c.length);
+function kapaliUret(round){const r=UfkoraOyun.rng('sera-usta',round),SIRA=[2,3,4,5,6,7,8,9,10],cikan=[];
+ return Array.from({length:6},(_,i)=>{for(;;){
+  const n=r.tam(ALT,UST),[tamS,artS]=i<2?[2,1]:i<4?[1,2]:[1,1],tam=r.karistir(SIRA.filter(k=>n%k===0)).slice(0,tamS),bos=r.karistir(SIRA.filter(k=>n%k));
+  if(cikan.includes(n)||tam.length<tamS)continue;
+  const p={tam:tam.sort((a,b)=>a-b),artar:bos.slice(0,artS).sort((a,b)=>a-b),kalan:i<4?null:[bos[artS],n%bos[artS]]},c=adaylar(p);
+  if(c.length<2||c.length>4||!ayiran(p,c).length)continue;
+  const eksik=[...p.tam.map(k=>({...p,tam:p.tam.filter(x=>x!==k)})),...p.artar.map(k=>({...p,artar:p.artar.filter(x=>x!==k)})),...(p.kalan?[{...p,kalan:null}]:[])];
+  if(eksik.some(e=>adaylar(e).length===c.length))continue;
+  cikan.push(n);return{n,kapali:p,s:`Kapalı araba ${i+1}: içinde kaç fide var?`}}})}
 function levelsFor(round){const at=k=>POOL[k][round%POOL[k].length];
  const [a,b,c,d,e,f]=['three','three2','square','prime','many','four'].map(at);
+ const son={pick:at('pick'),need:4,s:'4 müşteri var, her biri başka bir düzen istiyor. Hangi arabayı alırsın?'};
+ if(round>=USTA)return[...kapaliUret(round),son];
  return[
  {n:a,s:`${a} fide geldi. Bütün düzenleri bul.`},
  {n:b,s:`${b} fide geldi. Bütün düzenleri bul.`},
@@ -59,7 +85,7 @@ function levelsFor(round){const at=k=>POOL[k][round%POOL[k].length];
  {n:d,s:`${d} fide geldi. Bu sayı biraz inatçı.`},
  {n:e,s:`Büyük sipariş: ${e} fide.`},
  {n:f,s:`Okul bahçesi için ${f} fide.`},
- {pick:at('pick'),need:4,s:'4 müşteri var, her biri başka bir düzen istiyor. Hangi arabayı alırsın?'}]}
+ son]}
 let round=0,LV=levelsFor(0);
 const pairs=n=>{const r=[];for(let a=1;a*a<=n;a++)if(n%a===0)r.push([a,n/a]);return r};
 const cv=U.$('#cv');let C,W,H;
@@ -71,26 +97,52 @@ const setRound=r=>{round=r;LV=levelsFor(r)};
 function restore(k){if(!k||!Number.isInteger(k.round)||k.round<0||k.round>9999||!Number.isInteger(k.L)||k.L<0||k.L>=LV.length||!Array.isArray(k.res))return false;
  setRound(k.round);L=k.L;res=LV.map((_,i)=>[1,2,3].includes(k.res[i])?k.res[i]:null);log=LV.map((_,i)=>k.log&&k.log[i]&&typeof k.log[i]==='object'?k.log[i]:null);
  starsTot=res.reduce((a,b)=>a+(b||0),0);U.clk.reset(Number(k.sn)>0?Number(k.sn):0);return true}
+// Sayı Defteri: 2-60 arası, bütün düzenleri bulunan sayılar. Turlardan bağımsız saklanır, yeniden başlatınca silinmez.
+const DEFTER=Array.from({length:59},(_,i)=>i+2),defterKayit=UfkoraOyun.kayit('sera-defter');
+const AVLAR=[{t:'tek düzenli',f:n=>pairs(n).length===1,son:'1\'den büyük olup tek düzeni olan sayılara asal sayı denir.'},
+ {t:'kare düzenli',f:n=>Number.isInteger(Math.sqrt(n)),son:'Kare düzende iki çarpan aynıdır.'},
+ {t:'en az 5 düzenli',f:n=>pairs(n).length>=5,son:'Küçük çarpanları bol olan sayıların düzeni çoktur.'}];
+const defter=(()=>{const k=defterKayit.oku()||{};return{s:new Set((Array.isArray(k.s)?k.s:[]).filter(n=>DEFTER.includes(n))),av:[1,2,3].includes(k.av)?k.av:0}})();
+const defterYaz=()=>defterKayit.yaz({s:[...defter.s],av:defter.av});
+// Av 10 sayıdan sonra açılır; defterde olmayan uygun sayı kalmadıysa sıradakine geçer.
+function av(){if(defter.s.size<10)return null;while(AVLAR[defter.av]&&!DEFTER.some(n=>!defter.s.has(n)&&AVLAR[defter.av].f(n)))defter.av++;return AVLAR[defter.av]||null}
+function defterEkle(n){if(!DEFTER.includes(n)||defter.s.has(n))return'';
+ const a=av(),k=pairs(n).length;defter.s.add(n);let m=`${n} deftere işlendi: ${k} düzen.`;
+ if(a){if(a.f(n)){defter.av++;m+=` <b>Av tamam.</b> ${a.son}`}else m+=` Av sürüyor: ${a.t} bir sayı.`}
+ else if(defter.s.size===10&&av())m+=' Defterde 10 sayı oldu, sayı avı açıldı.';
+ if(defter.s.size===DEFTER.length)m+=' <b>Defter doldu!</b>';
+ av();defterYaz();return m}
+function defterCiz(){const e=U.$('#pDefter'),a=av(),say=`${defter.s.size} / ${DEFTER.length}`;e.hidden=!!st.practice;
+ if(!workshop){e.innerHTML=`<h3>Sayı Defteri: ${say}</h3><p class="muted">Bütün düzenlerini bulduğun sayılar burada kalır. Atölye modunda doldurabilirsin.</p>`;return}
+ const oda=document.activeElement?.dataset?.n;
+ e.innerHTML=`<h3>Sayı Defteri: ${say}</h3><p class="muted">${a?`<b>Sayı avı:</b> defterde olmayan, ${a.t} bir sayı bul.`:'Bir sayı seç, bütün düzenlerini bul, deftere işle.'}</p><div class="defter">${DEFTER.map(n=>{const v=defter.s.has(n),k=pairs(n).length;return`<button type="button" data-n="${n}" class="${v?`d${k}${Number.isInteger(Math.sqrt(n))?' kare':''}`:''}" aria-pressed="${n===st.n}" aria-label="${n}${v?`, ${k} düzen`:', boş'}">${n}${v?`<small>${k}</small>`:''}</button>`}).join('')}</div><p class="muted">Köşedeki küçük sayı düzen sayısıdır. Çerçeveli olanlarda kare düzen vardır.</p>${defter.s.size?'<button type="button" class="ghost" id="bDefterSil">Defteri sil</button>':''}`;
+ e.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(!busy)sayiSec(+b.dataset.n)});
+ if(oda)e.querySelector(`[data-n="${oda}"]`)?.focus({preventScroll:true});
+ if(U.$('#bDefterSil'))U.$('#bDefterSil').onclick=()=>U.modal({title:'Defter silinsin mi?',esc:true,body:`<p>${defter.s.size} sayı silinir, geri gelmez.</p>`,buttons:[{t:'Vazgeç',cls:'pri'},{t:'Sil',fn:()=>{defter.s.clear();defter.av=0;defterYaz();sync()}}]})}
+function sayiSec(n){st.n=n;st.found=[];st.r=1;st.planted=null;sync();draw();U.say(`${n} fide. ${defter.s.has(n)?'Bu sayı defterde var.':'Bütün düzenlerini bul, sonra deftere işle.'}`,'info')}
 let st;// level state
-function fresh(){const lv=LV[L];return{n:lv.n||0,pred:null,found:[],r:1,drops:5,fails:0,planted:null,anim:1,pickTries:0,need:lv.need||0}}
+function fresh(){const lv=LV[L];return{n:lv.n||0,pred:null,found:[],r:1,drops:5,fails:0,planted:null,anim:1,pickTries:0,need:lv.need||0,...(lv.kapali?{gizli:true,pred:0,dene:[],ilk:null}:{})}}
 function resize(){({ctx:C,w:W,h:H}=U.fit(cv));draw()}
-function setR(r){st.r=Math.max(1,Math.min(st.n||1,r));st.planted=null;sync();draw()}
+function setR(r){st.r=Math.max(1,Math.min(st.gizli?EN_COK_SIRA:st.n||1,r));st.planted=null;sync();draw()}
 function sync(){
  const locked=!workshop&&st.pred===null;
  U.$('#lockChip').style.display=locked?'':'none';
- ['#rm','#rp','#rSl','#bPlant','#bDone'].forEach(s=>U.$(s).disabled=locked||!st.n);
- U.$('#bDone').style.display=workshop?'none':'';
- U.$('#rSl').max=Math.max(1,st.n);U.$('#rSl').value=st.r;U.$('#rOut').textContent=st.r;
+ ['#rm','#rp','#rSl','#bPlant','#bDone'].forEach(s=>U.$(s).disabled=locked||!st.n||(st.gizli&&s==='#bPlant'&&!st.drops));
+ U.$('#bDone').textContent=workshop?'Deftere işle':st.gizli?'Sayıyı söyle':'Pano tamam';U.$('#bPlant').textContent=st.gizli?'Bu sırayı dene':'Tarhı dik';
+ U.$('#rSl').max=st.gizli?EN_COK_SIRA:Math.max(1,st.n);U.$('#rSl').value=st.r;U.$('#rOut').textContent=st.r;
  const lv=LV[L];
  U.$('#pOrder').innerHTML=workshop?`<h3>Atölye: serbest sera</h3><label class="sl">Fide sayısı <b class="big num" id="wn">${st.n}</b><input type="range" id="wSl" min="2" max="60" value="${st.n}"></label><p class="muted">Bir sayının bütün düzenlerini bul, şeritte çarpanları izle.</p>`
- :`<h3>${st.practice?'Deneme turu':(round?`${round+1}. tur · `:'')+'Bölüm '+(L+1)}: Fide arabası</h3><div class="row"><span class="big num">${st.n||'?'}</span><span class="muted">fide</span></div><div class="row" style="margin-top:6px"><span class="muted">Su</span><span class="drops" aria-label="${st.drops} damla su">${'●'.repeat(st.drops)}${'○'.repeat(5-st.drops)}</span></div>${st.pred!==null&&!lv.pick?`<p class="muted">Tahminin: ${st.pred} düzen</p>`:''}`;
- if(workshop){U.$('#wSl').oninput=e=>{st.n=+e.target.value;st.found=[];st.r=1;st.planted=null;sync();draw()}}
+ :`<h3>${st.practice?'Deneme turu':(round?`${round+1}. tur · `:'')+'Bölüm '+(L+1)}: Fide arabası</h3><div class="row"><span class="big num">${st.gizli?'?':st.n||'?'}</span><span class="muted">fide</span></div>${st.gizli?ipucuListe(lv.kapali):''}<div class="row" style="margin-top:6px"><span class="muted">Su</span><span class="drops" aria-label="${st.drops} damla su">${'●'.repeat(st.drops)}${'○'.repeat(5-st.drops)}</span></div>${st.pred!==null&&!lv.pick&&!st.gizli?`<p class="muted">Tahminin: ${st.pred} düzen</p>`:''}`;
+ if(workshop){U.$('#wSl').oninput=e=>sayiSec(+e.target.value)}
  const pano=U.$('#pano');
- pano.innerHTML=st.found.length?st.found.map(([a,b])=>`<div class="card-f">${mini(a,b)}<span>${a} × ${b} = ${a*b}</span></div>`).join(''):'<p class="muted">Henüz tarh yok.</p>';
+ U.$('#panoAd').textContent=st.gizli?'Denemelerin':'Sera panosu';
+ pano.innerHTML=st.gizli?(st.dene.length?st.dene.map(([r,k])=>`<div class="card-f"><span>${r} sıra: ${k?`${k} fide artar`:'fide artmaz'}</span></div>`).join(''):'<p class="muted">Henüz deneme yok. Her deneme 1 damla su.</p>'):st.found.length?st.found.map(([a,b])=>`<div class="card-f">${mini(a,b)}<span>${a} × ${b} = ${a*b}</span></div>`).join(''):'<p class="muted">Henüz tarh yok.</p>';
  const fs=new Set(st.found.flat());
  U.$('#strip').innerHTML=workshop&&st.n<=60?Array.from({length:st.n},(_,i)=>`<i class="${fs.has(i+1)?'f':''}">${i+1}</i>`).join(''):'';
- U.dots(LV.length,workshop?-1:L,res.map(x=>x!=null));U.stars(starsTot,LV.length*3);
+ U.dots(LV.length,workshop?-1:L,res.map(x=>x!=null));U.stars(starsTot,LV.length*3);defterCiz();
 }
+const ve=d=>d.join(' ve ');
+function ipucuListe(p){return`<ul class="ipucu"><li>${ALT} ile ${UST} arasında</li><li>${ve(p.tam)} sırada fide artmaz</li><li>${ve(p.artar)} sırada fide artar</li>${p.kalan?`<li>${p.kalan[0]} sırada ${p.kalan[1]} fide artar</li>`:''}</ul>`}
 function mini(a,b){const s=Math.min(5,40/Math.max(a,b));let o='';for(let i=0;i<a;i++)for(let j=0;j<b;j++)o+=`<rect x="${j*s}" y="${i*s}" width="${s-.6}" height="${s-.6}" fill="#3FA968"/>`;return`<svg width="${b*s}" height="${a*s}" aria-hidden="true">${o}</svg>`}
 // ---------- çizim
 const RS=UfkoraSahne('../assets/oyun/sera/',['sera','defne','araba','tarh','fide','solgun'],'20261225g',()=>draw());
@@ -119,27 +171,31 @@ function draw(){
  {const s=cartW*.2,ad=st.planted;if(st.n&&rem)for(let i=0;i<(ad?Math.min(rem,8):6);i++)sprout(cx+cartW*(.3+.6*(ad?(i+.5)/Math.min(rem,8):(i+.5)/6)),ay+ch*.2,s*1.25,1,!!ad)}
  if(!RS.ciz(C,'araba',cx,ay,cartW,ch)){C.fillStyle='#b9673f';U.rr(C,cx,ay+ch*.2,cartW,ch*.5,8);C.fill()}
  C.fillStyle='#fff';C.font=`800 ${Math.max(12,Math.min(20,cartW*.115))}px Nunito Sans, sans-serif`;C.textAlign='center';C.textBaseline='middle';
- C.fillText(st.planted?(rem?`${rem} açıkta`:'boşaldı'):st.n?`${st.n} fide`:'',cx+cartW*.61,ay+ch*.42);C.textBaseline='alphabetic';
+ C.fillText(st.planted?(rem?`${rem} açıkta`:'boşaldı'):st.gizli?'? fide':st.n?`${st.n} fide`:'',cx+cartW*.61,ay+ch*.42);C.textBaseline='alphabetic';
  const bx=cx+cartW+Math.max(6,W*.015),by=H*.06,bw=W-bx-10,bh=H*.9;
  tarh(bx,by,bw,bh);
  if(!st.n)return;
- const r=st.r,q=st.planted?st.planted.q:Math.floor(st.n/r);
- const cols=st.planted?Math.max(1,q):Math.max(1,Math.ceil(st.n/r));
+ const r=st.r,q=st.gizli?5:st.planted?st.planted.q:Math.floor(st.n/r); // kapalı arabada sıra uzunluğu gösterilmez
+ const cols=st.gizli?6:st.planted?Math.max(1,q):Math.max(1,Math.ceil(st.n/r));
  const ke=Math.max(20,Math.min(34,bw*.05)),iw=bw-2*ke-12,ih=bh-2*ke-34,cs=Math.min(iw/cols,ih/r,78),gx=bx+(bw-cs*cols)/2,gy=by+ke+4+(ih-cs*r)/2;
  // sıra izleri
  C.strokeStyle='rgba(22,9,3,.6)';C.lineWidth=Math.max(1,Math.min(4,cs*.12));
  for(let i=0;i<r;i++){const y=gy+cs*(i+.62);C.beginPath();C.moveTo(gx-4,y);C.lineTo(gx+cs*cols+4,y);C.stroke()}
- if(st.planted&&q){let k=0,tot=r*q;for(let i=0;i<r;i++)for(let j=0;j<q;j++){const p=Math.max(0,Math.min(1,st.anim*tot*1.3-k));sprout(gx+cs*(j+.5),gy+cs*(i+.45),cs,p,!!st.planted.rem);k++}}
+ if(st.planted&&q){let k=0,tot=r*q;for(let i=0;i<r;i++)for(let j=0;j<q;j++){const p=Math.max(0,Math.min(1,st.anim*tot*1.3-k));sprout(gx+cs*(j+.5),gy+cs*(i+.45),cs,p,!!st.planted.rem&&!st.gizli);k++}
+  if(st.gizli){C.fillStyle='#fff6e2';for(let i=0;i<r;i++)for(let j=0;j<3;j++){C.beginPath();C.arc(gx+cs*(5.25+j*.25),gy+cs*(i+.5),Math.max(1.5,cs*.05),0,7);C.fill()}}}
  C.fillStyle='#fff6e2';C.font=`800 ${Math.max(15,Math.min(22,W/34))}px Nunito Sans, sans-serif`;C.textAlign='left';
- C.fillText(st.planted?`${r} sıra × ${q} = ${r*q}`:`${r} sıra hazır`,bx+ke+8,by+bh-ke-9);
+ C.fillText(st.planted?(st.gizli?`${r} sıra: ${st.planted.rem?`${st.planted.rem} arttı`:'artmadı'}`:`${r} sıra × ${q} = ${r*q}`):`${r} sıra hazır`,bx+ke+8,by+bh-ke-9);
 }
 // ---------- oyun mantığı
 async function plant(){
- if(busy)return;busy=true;try{
+ if(busy||(st.gizli&&!st.drops))return;busy=true;try{
  const n=st.n,r=st.r,q=Math.floor(n/r),rem=n%r;
  st.planted={q,rem};st.anim=0;
  await U.anim(700,t=>{st.anim=t;draw()});
- if(rem){
+ if(st.gizli){
+  if(st.dene.some(x=>x[0]===r))U.say(`${r} sırayı zaten denedin: ${rem?`${rem} fide artar`:'fide artmaz'}.`,'info');
+  else{st.dene.push([r,rem]);st.drops--;U.say(`${r} sıra: <b>${rem?`${rem} fide arttı`:'fide artmadı'}</b>. ${st.drops?'Hangi sayılar buna uyar?':'Su bitti, artık sayıyı söyle.'}`,'info')}
+ }else if(rem){
   if(!workshop){st.fails++;st.drops=Math.max(0,st.drops-1)}
   U.say(`${n} fide ${r} sıraya: ${r} × ${q} = ${r*q}, <b>${rem} fide açıkta kaldı</b>. ${r}, ${U.gen(n)} çarpanı değil.`,'bad');
  }else{
@@ -152,14 +208,16 @@ async function plant(){
 }
 function done(){
  if(busy)return;
+ if(st.gizli)return sayiSor();
  const n=st.n,all=pairs(n),lv=LV[L];
  if(st.found.length<all.length){
-  st.fails++;st.drops=Math.max(0,st.drops-1);
+  if(!workshop){st.fails++;st.drops=Math.max(0,st.drops-1)}
   const lo=st.found.map(p=>p[0]);
   U.say(`Panoda ${st.found.length} düzen var, eksik kaldı. Çarpanlar çift çift gelir (${lo.length?lo.map(a=>`${a} ↔ ${n/a}`).join(', '):'1 ↔ '+n}). Denemediğin bir sıra sayısı var mı?`,'bad');sync();return}
+ if(workshop){U.say(defterEkle(n)||`${n} zaten defterde: ${all.length} düzen.`,'ok');sync();return}
  if(st.practice){st.boardDone=true;U.say(`Pano tamam! ${U.gen(n)} bütün düzenleri: ${all.map(p=>p.join(' × ')).join(', ')}.`,'ok');return}
  if(lv.pick&&all.length<lv.need){st.pickTries++;U.say(`${n} fide ile yalnız ${all.length} farklı düzen var; ${lv.need} müşteriye yetmez.`,'bad');setTimeout(()=>{if(!workshop&&!st.practice)pickCart()},900);return}
- U.clk.stop();
+ U.clk.stop();defterEkle(n);
  let s=1;if(lv.pick?st.pickTries===0:st.pred===all.length)s++;if(st.fails<=1)s++;
  res[L]=s;starsTot=res.reduce((a,b)=>a+(b||0),0);
  log[L]=lv.pick?{ad:'Araba seçimi',tahmin:`${st.firstPick} fide`,gercek:`${n} fide`,tuttu:st.pickTries===0}:{ad:`${n} fide`,tahmin:`${st.pred} düzen`,gercek:`${all.length} düzen`,tuttu:st.pred===all.length};
@@ -171,11 +229,35 @@ function done(){
  U.modal({title:`Pano tamam! ${'★'.repeat(s)}${'☆'.repeat(3-s)}`,body:`<p>${line}</p>${note}<p class="muted">Yıldızlar: pano tamam · ${lv.pick?'ilk arabada doğru seçim':'tahmin tuttu'} · en çok 1 boşa damla</p>`,
   buttons:last?[{t:'Oyun sonu',cls:'pri',fn:finale}]:[{t:'Sonraki araba',cls:'pri',fn:()=>go(L+1)}]});
 }
-function finale(){const five=LV[4].n,prime=LV[3].n,limit=Math.floor(Math.sqrt(five));
+// ---- kapalı araba: sayıyı söyle
+function sayiSor(){
+ U.modal({title:'Arabada kaç fide var?',esc:true,body:`${ipucuListe(LV[L].kapali)}${st.dene.length?`<p>Denemelerin: ${st.dene.map(([r,k])=>`${r} sırada ${k?`${k} artar`:'artmaz'}`).join(', ')}.</p>`:''}<div class="pick sik" id="pk"></div>`,buttons:[{t:'Geri dön',cls:'ghost'}],after:c=>{
+  c.querySelector('#pk').innerHTML=Array.from({length:UST-ALT+1},(_,i)=>`<button type="button" data-v="${ALT+i}">${ALT+i}</button>`).join('');
+  c.querySelectorAll('#pk button').forEach(b=>b.onclick=()=>{U.close();soyle(+b.dataset.v)})}});
+}
+// Söylenen sayının ilk bozduğu bilgi; hepsine uyuyorsa null.
+function celiski(p,dene,v){
+ const say=(r,k)=>`${v} fide ${r} sırada ${v%r?`${v%r} artar`:'artmaz'}. ${k}`;
+ for(const r of p.tam)if(v%r)return say(r,'İpucu artmaz diyor.');
+ for(const r of p.artar)if(v%r===0)return say(r,'İpucu artar diyor.');
+ if(p.kalan&&v%p.kalan[0]!==p.kalan[1])return say(p.kalan[0],`İpucu ${p.kalan[1]} artar diyor.`);
+ for(const[r,k]of dene)if(v%r!==k)return say(r,`Denemende ${k?`${k} fide artmıştı`:'fide artmamıştı'}.`);
+ return null}
+function soyle(v){const lv=LV[L],n=lv.n;st.ilk??=v;
+ if(v!==n){st.fails++;st.drops=Math.max(0,st.drops-1);
+  U.say(celiski(lv.kapali,st.dene,v)||`${v} bütün bilgilere uyuyor ama arabadaki sayı o değil. Uyan başka sayı var mı?`,'bad');sync();return}
+ U.clk.stop();const ilk=st.ilk===n,kullanilan=5-st.drops;let s=1;if(ilk)s++;if(kullanilan<=2)s++;
+ st.gizli=false;st.r=1;st.planted=null;res[L]=s;starsTot=res.reduce((a,b)=>a+(b||0),0);
+ log[L]={ad:`Kapalı araba ${L+1}`,tahmin:`${st.ilk} fide`,gercek:`${n} fide`,tuttu:ilk};
+ kayit.yaz({round,L:L+1,res,log,sn:U.clk.sec()});sync();draw();
+ const c=adaylar(lv.kapali),r=ayiran(lv.kapali,c)[0];
+ U.modal({title:`Arabada ${n} fide var! ${'★'.repeat(s)}${'☆'.repeat(3-s)}`,body:`<p>İpuçlarına ${c.length} sayı uyuyordu: ${c.join(', ')}. ${r} sırayı denemek onları ayırmaya yeter: ${c.map(x=>`${x} için ${x%r||'0'}`).join(', ')} fide artar.</p><p class="muted">Yıldızlar: sayı bulundu · ilk söyleyişte · en çok 2 damla su</p>`,
+  buttons:[{t:'Sonraki araba',cls:'pri',fn:()=>go(L+1)}]})}
+function finale(){const usta=round>=USTA,five=LV[4].n,prime=LV[3].n,limit=Math.floor(Math.sqrt(five));
  UfkoraOyun.bitis({baslik:'Sera panosu doldu!',kod:UfkoraKod.oyundan('sera',round+1,LV,log),yildiz:starsTot,enCok:LV.length*3,
   satirlar:log.map((x,i)=>x&&{...x,yildiz:res[i]||0,yildizEnCok:3}).filter(Boolean),
-  soru:`${five} fidenin düzenlerini ararken ${limit} sıradan sonra neden durabiliriz? ${prime} fide neden tek düzene sığar?`,
-  tekrar:newRound,siradaki:{ad:'Paylaşım Makinesi',url:'pide.html'},atolye:'../atolye.html?sinif=6'})}
+  soru:usta?`Son kapalı arabada ipuçlarına ${adaylar(LV[5].kapali).join(' ve ')} uyuyordu. Hangi sırayı denersek ayrılırlar, neden?`:`${five} fidenin düzenlerini ararken ${limit} sıradan sonra neden durabiliriz? ${prime} fide neden tek düzene sığar?`,
+  tekrar:newRound,ek:{ad:`Sayı Defteri: ${defter.s.size} / ${DEFTER.length}`,is:()=>{atolyeGecis();U.$('#bMode').textContent='Oyuna dön'}},siradaki:{ad:'Paylaşım Makinesi',url:'pide.html'},atolye:'../atolye.html?sinif=6'})}
 function restart(){res=[];log=[];starsTot=0;U.clk.reset();go(0)}
 function newRound(){setRound(round+1);restart()}
 function askPred(){
@@ -188,7 +270,10 @@ function pickCart(){const lv=LV[L];
   c.querySelector('#pk').innerHTML=lv.pick.map(i=>`<button data-v="${i}">${i} fide</button>`).join('');
   c.querySelectorAll('#pk button').forEach(b=>b.onclick=()=>{st.n=+b.dataset.v;st.firstPick=st.firstPick||st.n;st.found=[];st.r=1;st.planted=null;st.pred=0;U.close();U.clk.start();sync();draw();U.say(`${st.n} fidenin bütün düzenlerini bul.`,'info')})}});
 }
-function go(i){L=i;st=fresh();save();U.story(LV[L].s);sync();draw();U.say(LV[L].pick?'Bir araba seç.':'Önce tahmin et.','info');LV[L].pick?pickCart():askPred()}
+function go(i){L=i;st=fresh();save();U.story(LV[L].s);sync();draw();
+ if(st.gizli){U.clk.start();U.say('İpuçlarına uyan sayıları düşün, sonra bir sıra sayısı dene.','info');
+  if(!i)U.modal({title:'Usta turu: kapalı arabalar',body:'<p>Arabadaki sayı bu kez görünmüyor. İpuçlarını kullan, gerekirse bir sıra sayısı dene, sonra <b>Sayıyı söyle</b>.</p><p class="muted">Her deneme ve her yanlış sayı 1 damla su götürür.</p>',buttons:[{t:'Başla',cls:'pri'}]});return}
+ U.say(LV[L].pick?'Bir araba seç.':'Önce tahmin et.','info');LV[L].pick?pickCart():askPred()}
 function tour(){const back=L;U.clk.stop();st={n:6,pred:2,found:[],r:1,drops:5,fails:0,planted:null,anim:1,practice:true};U.story('Deneme turu: 6 fide.');sync();draw();U.say('Deneme turu: yıldız yok.','info');
  U.tour([
   {el:'#pOrder',t:'<b>6 fide</b> var. Onları <b>eşit sıralara, hiç artmadan</b> dik. Her farklı düzen panoya yazılır.'},
@@ -202,10 +287,15 @@ function tour(){const back=L;U.clk.stop();st={n:6,pred:2,found:[],r:1,drops:5,fa
   {el:'#bDone',t:'Bütün düzenleri bulduysan <b>Pano tamam</b> de. Eksik varsa su gider.',check:()=>st.boardDone,skip:()=>done()},
   {el:'.tools',t:'Hazırsın! <b>Rehber</b> bu turu yeniden açar.',go:'Oyuna başla'}],()=>go(back))}
 const how=(cb,cb2)=>U.modal({title:'Nasıl oynanır',body:`<p>Fideleri <b>eşit sıralara, hiç artmadan</b> dik. Bir sayının bütün düzenlerini bul.</p><p>1. Kaç düzen çıkacağını tahmin et.<br>2. Sıra sayısını seç, <b>Tarhı dik</b>.<br>3. Hepsini bulunca <b>Pano tamam</b> de.</p><p class="muted">Fide artarsa ya da düzen eksik kalırsa 1 damla su gider.</p>`,buttons:cb?[{t:'Rehberle başla',cls:'pri',fn:cb},{t:'Rehberi atla, oyna',fn:cb2}]:[{t:'Tamam',cls:'pri'}]});
+function atolyeGecis(){workshop=!workshop;if(workshop){U.clk.stop();st={n:24,pred:0,found:[],r:1,drops:5,fails:0,planted:null,anim:1};U.story('Atölye: Sayı Defteri\'ni doldur.');sync();draw();U.say('Bir sayı seç ve bütün düzenlerini bul. Burada su gitmez.','info')}
+ else if(LV.every((_,i)=>res[i]))finale();else go(L)}
 U.init({start(){U.$('#rm').onclick=()=>setR(st.r-1);U.$('#rp').onclick=()=>setR(st.r+1);U.$('#rSl').oninput=e=>setR(+e.target.value);
   U.$('#bPlant').onclick=plant;U.$('#bDone').onclick=done;
-  const k=kayit.oku(),ok=restore(k);st=fresh();resize();sync();
-  if(ok&&(L||res.some(Boolean))){const all=res.every(Boolean);
+  // ?tur=4 o turu açar; kayıt başka turdaysa o turun başından başlar.
+  const ist=Number(new URLSearchParams(location.search).get('tur')),k=kayit.oku(),ok=restore(k),atla=Number.isInteger(ist)&&ist>0&&ist<1000&&round!==ist-1;
+  if(atla){setRound(ist-1);L=0;res=[];log=[];starsTot=0;U.clk.reset()}
+st=fresh();resize();sync();
+  if(ok&&!atla&&(L||res.some(Boolean))){const all=res.every(Boolean);
    if(all)return finale();
    UfkoraOyun.devam({satir:`${round+1}. tur, bölüm ${L+1} / ${LV.length}. Şu ana kadar ${starsTot} yıldız topladın.`,devam:()=>go(L),bastan:restart})}
   else how(tour,()=>go(0))},
@@ -213,6 +303,6 @@ U.init({start(){U.$('#rm').onclick=()=>setR(st.r-1);U.$('#rp').onclick=()=>setR(
  teacher:UfkoraKartlar.sera,
  tour,reset(){workshop=false;U.$('#bMode').textContent='Atölye modu';restart()},
  get workshop(){return workshop},
- toggleMode(){workshop=!workshop;if(workshop){U.clk.stop();st={n:24,pred:0,found:[],r:1,drops:5,fails:0,planted:null,anim:1};U.story('Atölye: sayıyı sen seç.');sync();draw();U.say('Atölye modu: ceza ve tahmin kilidi yok.','info')}else go(L)}});
+ toggleMode:atolyeGecis});
 }
 </script></body></html>
