@@ -115,11 +115,11 @@ const kayit=UfkoraOyun.kayit('panayir'),SURUM=3;
 // Resimlerdeki yerler, 1344×756 özgün piksellerle. odak: görünür kalması gereken nokta, x ve taban: düzeneğin tezgâhtaki yeri, muhur: karar mührü.
 const SAHNE={coin:'para',die:'zar',tekcift:'zar',wheel:'cark',kavanoz:'kavanoz',ordek:'ordek',kutu:'kutu'};
 const G={en:1344,boy:756,yer:{para:{odak:[672,372],x:690,taban:634,muhur:[985,350]},zar:{odak:[672,372],x:668,taban:634,muhur:[905,350]},cark:{odak:[700,392],muhur:[1060,330]},
-  kavanoz:{odak:[700,400],x:790,taban:662,muhur:[1060,330]},ordek:{odak:[644,400],x:600,taban:676,muhur:[250,330]},kutu:{odak:[672,372],x:672,taban:634,muhur:[985,350]}},
+  kavanoz:{odak:[640,392],x:872,taban:622,muhur:[1085,300]},ordek:{odak:[644,400],x:600,taban:676,muhur:[250,330]},kutu:{odak:[672,372],x:672,taban:634,muhur:[985,350]}},
  cark:{x:814,y:431,rx:130,ry:140,gx:808,gy:430,gr:30,ibre:[[792,260],[821,260],[813,297],[809,302],[802,302],[799,297]]}};
 // Çarkın ibresi tam tepede değil, resimde biraz soldadır.
 const IBRE=-Math.PI/2-.066;
-const K=UfkoraSahne('../assets/oyun/panayir/',[...new Set(Object.values(SAHNE))].map(a=>a+'-tezgahi').concat('para','zar','disk','kavanoz','cilekli','limonlu','havuz','ordek','altin-ordek','gizemli-kutu'),'20261225',()=>draw());
+const K=UfkoraSahne('../assets/oyun/panayir/',[...new Set(Object.values(SAHNE))].map(a=>a+'-tezgahi').concat('para','zar','disk','kavanoz','cilekli','limonlu','havuz','ordek','altin-ordek','gizemli-kutu'),'20261225b',()=>draw());
 const cv=U.$('#cv');let C,W,H;
 let L=0,res=[],notlar=[],starsTot=0,kese=KESE,workshop=false,st,busy=false;
 function fresh(lv){return{lv,pred:null,n:0,cnt:lv.faces.map(()=>0),hist:[],face:null,ang:0,don:null,done:false,revealed:false}}
