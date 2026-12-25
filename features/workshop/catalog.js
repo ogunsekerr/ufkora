@@ -7,7 +7,8 @@ const themes={4:['#e59880','#f3ded0','abacus','Sayılarla yeni yollar bul.'],5:[
 document.body.style.setProperty('--world-bg',theme[1]);document.body.style.setProperty('--world-color',theme[0]);
 document.getElementById('class-world-caption').textContent=theme[3];document.getElementById('class-world-object').append(window.UfkoraClay.make(theme[2]));
 const motifObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('motif-seen');motifObserver.unobserve(e.target)}}),{threshold:.5});
-const items=window.UFKORA_CATALOG.filter(x=>x.grade===grade);
+// Finished games carry a "featured" order in catalog.js and always come first.
+const rank=x=>x.featured||99,items=window.UFKORA_CATALOG.filter(x=>x.grade===grade).sort((a,b)=>rank(a)-rank(b));
 [...new Set(items.map(x=>x.topic))].forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;topic.append(o)});
 // Each rollout package can be disabled independently; missing packages retain cards.
 const topicGrades=new Set([5,...(window.UfkoraCatalogTopicGrades||[])]),enhanced=topicGrades.has(grade);
@@ -26,20 +27,22 @@ catalog.classList.toggle('catalog-topics',topicMode);
 const rows=new Map();
 // Only occupied rows are rendered, in the catalog's existing topic order.
 const topicOrder=[...new Set(['Geometri','Sayılar','Karma konular',...items.map(x=>x.topic)])];
-const ordered=topicMode?[...filtered].sort((a,b)=>topicOrder.indexOf(a.topic)-topicOrder.indexOf(b.topic)||Number(b.title==='Bahçe Mimarı')-Number(a.title==='Bahçe Mimarı')):filtered;
+const ordered=topicMode?[...filtered].sort((a,b)=>topicOrder.indexOf(a.topic)-topicOrder.indexOf(b.topic)).sort((a,b)=>rank(a)-rank(b)):filtered;
+const featured=filtered.filter(x=>x.featured).length;
 ordered.forEach(x=>{
 let destination=catalog;
 if(topicMode){
- if(!rows.has(x.topic)){
- const section=el('section','topic-row'),heading=el('h2','topic-row-title',x.topic),list=el('ul','topic-list');
- list.setAttribute('role','list');heading.id='topic-row-'+rows.size;section.setAttribute('aria-labelledby',heading.id);section.append(heading,list);catalog.append(section);rows.set(x.topic,list);
+ const row=x.featured?(featured>1?'Öne çıkan oyunlar':'Öne çıkan oyun'):x.topic;
+ if(!rows.has(row)){
+ const section=el('section',x.featured?'topic-row topic-row--featured':'topic-row'),heading=el('h2','topic-row-title',row),list=el('ul',(x.featured&&featured===1)||items.length<3?'topic-list topic-list--wide':'topic-list');
+ list.setAttribute('role','list');heading.id='topic-row-'+rows.size;section.setAttribute('aria-labelledby',heading.id);section.append(heading,list);catalog.append(section);rows.set(row,list);
  }
- const item=el('li','topic-item');rows.get(x.topic).append(item);destination=item;
+ const item=el('li','topic-item');rows.get(row).append(item);destination=item;
 }
 
 const card=el('article','activity-card'),a=el(x.preview||topicMode?'div':'a','activity-launch');if(!x.preview&&!topicMode)a.href=x.url;if(x.preview)card.dataset.previewId=x.preview.id;
 const visual=el('div','activity-visual'),img=el('img');img.src=x.image;img.alt=x.preview?.imageAlt||'';img.loading='lazy';img.decoding='async';img.width=x.preview?.imageWidth||768;img.height=x.preview?.imageHeight||512;visual.append(img,window.UfkoraClay.make(window.UfkoraClay.kind(x.title)));
-const body=el('div','activity-body'),top=el('div','activity-top');top.append(el('span','activity-type',x.type));if(!topicMode)top.append(el('span','',x.topic));body.append(top,el(topicMode?'h3':'h2','',x.title));if(!topicMode)body.append(el('p','',x.desc));if(topicMode&&x.title==='Bahçe Mimarı'){card.classList.add('topic-featured');body.prepend(el('span','topic-featured-label','Öne çıkan oyun'));}
+const body=el('div','activity-body'),top=el('div','activity-top');top.append(el('span','activity-type',x.type));if(!topicMode||x.featured)top.append(el('span','',x.topic));body.append(top,el(topicMode?'h3':'h2','',x.title));if(!topicMode)body.append(el('p','',x.desc));
 if(x.common)body.append(el('span','common-note','4–8. sınıflar için ortak keşif'));
 if(!x.preview&&!topicMode)body.append(el('span','activity-go','Keşfetmeye başla ↗'));a.append(visual,body);card.append(a);
 if(x.preview)card.append(window.UfkoraPilotPreview.create(x));
@@ -50,7 +53,7 @@ if(x.codes.length){
 if(!topicMode)curriculum.append(el('span','curriculum-label','Desteklediği kazanımlar'));
 const chips=el('div','outcome-chips');x.codes.slice(0,3).forEach(code=>chips.append(el('span','outcome-code',code)));if(x.codes.length>3)chips.append(el('span','outcome-more','+'+(x.codes.length-3)));if(!topicMode)curriculum.append(chips);
 const details=el('details','outcome-details');details.append(el('summary','',x.codes.length>3?'Tüm kazanımlar ve açıklamaları ('+x.codes.length+')':'Kazanım açıklamalarını gör'));
-const list=el('ul');x.outcomes.forEach(outcome=>{const li=el('li');li.append(el('strong','outcome-code',outcome.code),el('p','',outcome.text.replace(new RegExp('^'+outcome.code.replaceAll('.','\\.')+'[.\\s]*'),'')));list.append(li)});details.append(list,el('p','curriculum-source','Kaynak: '+x.curriculumSource));curriculum.append(details);
+const list=el('ul');x.outcomes.forEach(outcome=>{const li=el('li');li.append(el('strong','outcome-code',outcome.code),el('p','',outcome.text.replace(new RegExp('^'+outcome.code.replaceAll('.','\\.')+'[.\\s]*'),'')));list.append(li)});details.append(list);curriculum.append(details);
 }
 if(x.curriculumNote)curriculum.append(el('p','curriculum-note',x.curriculumNote));
 if(topicMode){const detail=el('details','topic-content-details');detail.append(el('summary','','İçerik ve kazanımlar'));const nested=curriculum.querySelector('.outcome-details');if(nested){const summary=nested.querySelector('summary');summary.remove();nested.replaceWith(...nested.childNodes);}detail.append(curriculum);card.append(detail);}else card.append(curriculum);destination.append(card);motifObserver.observe(card);

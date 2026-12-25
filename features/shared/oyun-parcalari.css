@@ -1,0 +1,45 @@
+/* Ufkora oyun parçaları: devam, oyun sonu ve öğretmen kartı pencereleri (V7.1: krem kâğıt, koyu yeşil) */
+@font-face{font-family:'Bricolage Grotesque';src:url(../showcase/brico.ttf);font-weight:600 800;font-display:swap}
+@font-face{font-family:'Nunito Sans';src:url(../showcase/nu.ttf);font-weight:400;font-display:swap}
+.uo-pencere{box-sizing:border-box;color-scheme:light;width:min(520px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto;margin:auto;padding:22px;border:1px solid #dccfb4;border-radius:22px;background:#fff5e6;color:#17352b;font:16px/1.5 'Nunito Sans',system-ui,sans-serif;box-shadow:0 20px 60px rgba(2,40,30,.35)}
+.uo-pencere *{box-sizing:border-box}
+.uo-pencere::backdrop{background:rgba(2,45,34,.55)}
+.uo-genis{width:min(720px,calc(100vw - 24px))}
+.uo-pencere h2{margin:0 0 8px;font:600 clamp(24px,4vw,32px)/1.1 'Bricolage Grotesque','Nunito Sans',sans-serif;letter-spacing:-.02em;color:#063e32}
+.uo-pencere p{margin:.35em 0}
+.uo-dugmeler{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.uo-dugmeler :is(button,a){display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:2px solid #0a5c46;border-radius:12px;background:transparent;color:#0a4a39;font:700 16px/1.25 'Nunito Sans',system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.uo-dugmeler .uo-ana{background:#0a5c46;color:#fff}
+.uo-dugmeler :is(button,a):focus-visible,.uo-tablo:focus-visible{outline:3px solid #d98a1c;outline-offset:2px}
+.uo-ozet{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px}
+.uo-toplam b{font:600 34px/1.1 'Bricolage Grotesque',sans-serif;color:#8f5a00}
+.uo-kod{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:10px;padding:10px 10px 10px 16px;border-radius:14px;background:#063e32;color:#fff3de;text-align:left}
+.uo-kod span{font:400 16px/1.4 'Nunito Sans',system-ui,sans-serif}
+.uo-kod output{margin-left:auto;font:600 28px/1.2 'Bricolage Grotesque',sans-serif;letter-spacing:.06em;white-space:nowrap;color:#f5dc89;user-select:all}
+.uo-kod button{min-width:118px;min-height:44px;padding:8px 14px;border:2px solid #fff3de;border-radius:12px;background:transparent;color:#fff3de;font:700 16px/1.25 'Nunito Sans',system-ui,sans-serif;cursor:pointer}
+.uo-kod button:focus-visible{outline:3px solid #f5dc89;outline-offset:2px}
+@media(max-width:560px){.uo-kod span{flex:1 1 100%}.uo-kod output{margin-left:0;flex:1 1 auto}}
+.uo-tablo{overflow-x:auto;margin-top:10px;border:1px solid #dccfb4;border-radius:14px;background:#fffbf3}
+.uo-tablo table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.uo-tablo :is(th,td){padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #eadfc9}
+.uo-tablo tr:last-child :is(th,td){border-bottom:0}
+.uo-tablo thead th{font-size:13px;color:#4f6459;border-bottom:1px solid #dccfb4}
+.uo-tablo small{display:block;font-weight:400;font-size:13px;color:#4f6459}
+.uo-sonuc{white-space:nowrap}
+.uo-sonuc span{display:inline-block;margin-right:8px}
+@media(min-width:561px){.uo-tablo td{white-space:nowrap}}
+.uo-tuttu{font-weight:700;color:#1b6b3c}
+.uo-olmadi{font-weight:700;color:#a5382c}
+.uo-yildiz{color:#8f5a00;letter-spacing:1px}
+.uo-soru{margin-top:14px;padding:12px 16px;border-radius:14px;background:#e2ecdc}
+.uo-kart{margin:0}
+.uo-kart dt{margin-top:12px;font-weight:700;color:#0a5c46}
+.uo-kart dd{margin:2px 0 0}
+.uo-kart ol{margin:0;padding-left:1.3em}
+@media(max-width:560px){.uo-pencere{padding:16px}.uo-dugmeler :is(button,a){flex:1 1 100%;justify-content:center}.uo-tablo :is(th,td){padding:7px 6px;font-size:14px}.uo-sonuc span{display:block;margin:0}}
+@media print{
+.uo-yazdir body>*:not(.uo-ogretmen){display:none!important}
+.uo-yazdir,.uo-yazdir body{height:auto!important;overflow:visible!important;background:#fff!important}
+.uo-yazdir .uo-ogretmen{position:static;width:auto;max-height:none;overflow:visible;border:0;box-shadow:none;background:#fff;padding:0}
+.uo-yazdir .uo-dugmeler{display:none}
+}

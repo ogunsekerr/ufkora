@@ -1,0 +1,206 @@
+/* Ufkora oyun parçaları: ilerleme kaydı, devam penceresi, oyun sonu, öğretmen kartı, tur sayıları.
+   Oyun kabuğundan bağımsızdır; oyun-parcalari.css ile birlikte her oyunda çalışır.
+
+   const kayit = UfkoraOyun.kayit('pide');  kayit.oku() / kayit.yaz(nesne) / kayit.sil()
+   UfkoraOyun.devam({satir, devam: fn, bastan: fn})
+   UfkoraOyun.bitis({yildiz, enCok, satirlar: [{ad, tahmin, gercek, tuttu, yildiz, not}], soru, tekrar: fn, siradaki: {ad, url}, atolye: url, kod: isteğe bağlı sonuç kodu})
+   UfkoraOyun.kodSatiri('K7M4RTA') -> kod ve kopyalama düğmesi (kod yoksa null); kodun kendisi features/ogretmen/sonuc-kodu.js içinde üretilir
+   UfkoraOyun.kart({oyun, kazanim, sure, hazirlik, giris, akis: [], yanilgi, bakis, kapanis, cevap})
+   const r = UfkoraOyun.rng('pide', tur);  r() / r.tam(a, b) / r.sec(dizi) / r.karistir(dizi)
+   Metin alanları düz metindir; HTML yorumlanmaz. */
+(() => {
+  'use strict';
+  const ANAHTAR = 'ufkora-oyun-';
+  const el = (ad, sinif, metin) => {
+    const e = document.createElement(ad);
+    if (sinif) e.className = sinif;
+    if (metin != null) e.textContent = metin;
+    return e;
+  };
+
+  // Kayıt yalnız bu tarayıcıda durur; depolama kapalıysa oyun kayıtsız sürer.
+  const kayit = (id) => ({
+    oku() {
+      try {
+        const k = JSON.parse(localStorage.getItem(ANAHTAR + id) || 'null');
+        return k && k.v === 1 && k.veri && typeof k.veri === 'object' ? k.veri : null;
+      } catch { return null; }
+    },
+    yaz(veri) {
+      try { localStorage.setItem(ANAHTAR + id, JSON.stringify({ v: 1, veri })); return true; } catch { return false; }
+    },
+    sil() { try { localStorage.removeItem(ANAHTAR + id); } catch { /* depolama kapalı */ } },
+  });
+
+  // Aynı oyun ve tur her cihazda aynı sayıları verir; böylece sınıf aynı soruyu konuşur.
+  function rng(id, tur) {
+    let h = 2166136261;
+    for (const c of `${id}#${tur}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+    const r = () => {
+      h = (h + 0x6D2B79F5) | 0;
+      let t = Math.imul(h ^ (h >>> 15), 1 | h);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    r.tam = (a, b) => a + Math.floor(r() * (b - a + 1));
+    r.sec = (d) => d[Math.floor(r() * d.length)];
+    r.karistir = (d) => {
+      const k = d.slice();
+      for (let i = k.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [k[i], k[j]] = [k[j], k[i]]; }
+      return k;
+    };
+    return r;
+  }
+
+  let acik = null;
+  function pencere({ sinif = '', baslik, govde, dugmeler, kapanir = false }) {
+    kapat();
+    const d = el('dialog', `uo-pencere ${sinif}`);
+    const h = el('h2', '', baslik);
+    h.id = 'uo-baslik';
+    d.setAttribute('aria-labelledby', h.id);
+    const alt = el('div', 'uo-dugmeler');
+    dugmeler.forEach((b) => {
+      const e = b.url ? el('a', b.ana ? 'uo-ana' : '', b.ad) : el('button', b.ana ? 'uo-ana' : '', b.ad);
+      if (b.url) e.href = b.url;
+      else { e.type = 'button'; e.onclick = () => { if (!b.kalsin) kapat(); if (b.is) b.is(); }; }
+      alt.append(e);
+    });
+    d.append(h, ...govde, alt);
+    d.addEventListener('cancel', (e) => { e.preventDefault(); if (kapanir) kapat(); });
+    d.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (kapanir) kapat(); } });
+    document.body.append(d);
+    acik = { d, once: document.activeElement };
+    d.showModal();
+    d.scrollTop = 0;
+    const ilk = alt.querySelector('.uo-ana') || alt.firstElementChild;
+    if (ilk) ilk.focus({ preventScroll: true });
+    return d;
+  }
+  function kapat() {
+    if (!acik) return;
+    const { d, once } = acik;
+    acik = null;
+    d.close();
+    d.remove();
+    if (once && once.isConnected) once.focus({ preventScroll: true });
+  }
+
+  function devam(o) {
+    pencere({
+      baslik: 'Kaldığın yerden devam et',
+      govde: [el('p', '', o.satir)],
+      dugmeler: [{ ad: 'Devam et', ana: true, is: o.devam }, { ad: 'Baştan başla', is: o.bastan }],
+    });
+  }
+
+  function yildizlar(n, max) {
+    const s = el('span', 'uo-yildiz');
+    s.setAttribute('role', 'img');
+    s.setAttribute('aria-label', `${max} yıldızdan ${n}`);
+    s.textContent = '★'.repeat(n) + '☆'.repeat(Math.max(0, max - n));
+    return s;
+  }
+
+  // Öğrencinin öğretmenine söyleyeceği sonuç kodu. Kod verilmezse satır hiç çıkmaz.
+  function kodSatiri(kod) {
+    if (!kod) return null;
+    const yazi = kod.length > 4 ? `${kod.slice(0, 3)} ${kod.slice(3)}` : kod;
+    const kap = el('div', 'uo-kod'), k = el('output', '', yazi), b = el('button', '', 'Kopyala'), ad = el('span', '', 'Öğretmenine bu kodu ver');
+    ad.id = 'uo-kod-adi';
+    k.setAttribute('aria-labelledby', ad.id);
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Kodu kopyala');
+    b.onclick = async () => {
+      let oldu = false;
+      try { await navigator.clipboard.writeText(yazi); oldu = true; } catch {
+        const s = getSelection(), r = document.createRange();
+        r.selectNodeContents(k); s.removeAllRanges(); s.addRange(r);
+        try { oldu = document.execCommand('copy'); } catch { /* kod seçili kalır */ }
+      }
+      b.textContent = oldu ? 'Kopyalandı' : 'Kodu elle yaz';
+      b.setAttribute('aria-label', oldu ? 'Kod kopyalandı' : 'Kopyalanamadı, kodu elle yaz');
+      setTimeout(() => { b.textContent = 'Kopyala'; b.setAttribute('aria-label', 'Kodu kopyala'); }, 2500);
+    };
+    kap.append(ad, k, b);
+    return kap;
+  }
+
+  function bitis(o) {
+    const satirlar = o.satirlar || [];
+    const tahminli = satirlar.filter((s) => typeof s.tuttu === 'boolean');
+    const tutan = tahminli.filter((s) => s.tuttu).length;
+    const ozet = el('div', 'uo-ozet');
+    const y = el('p', 'uo-toplam');
+    y.append(el('b', '', `★ ${o.yildiz}`), ` / ${o.enCok} yıldız`);
+    ozet.append(y);
+    if (tahminli.length) ozet.append(el('p', '', `${tahminli.length} tahminden ${tutan} tanesi tuttu.`));
+    const govde = [ozet];
+    const kod = kodSatiri(o.kod);
+    if (kod) govde.push(kod);
+    if (satirlar.length) {
+      const kap = el('div', 'uo-tablo');
+      kap.tabIndex = 0;
+      kap.setAttribute('role', 'region');
+      kap.setAttribute('aria-label', 'Tahminlerin');
+      const t = el('table');
+      const bas = el('tr');
+      ['Bölüm', 'Tahminin', 'Sonuç', ''].forEach((b) => { const th = el('th', '', b); th.scope = 'col'; bas.append(th); });
+      bas.lastChild.setAttribute('aria-label', 'Tuttu mu');
+      const thead = el('thead'); thead.append(bas);
+      const tb = el('tbody');
+      satirlar.forEach((s) => {
+        const tr = el('tr');
+        const ad = el('th', '', s.ad); ad.scope = 'row';
+        if (s.not) ad.append(el('small', '', s.not));
+        const son = el('td', 'uo-sonuc');
+        if (typeof s.tuttu === 'boolean') son.append(el('span', s.tuttu ? 'uo-tuttu' : 'uo-olmadi', s.tuttu ? 'Tuttu' : 'Tutmadı'));
+        if (s.yildizEnCok) son.append(yildizlar(s.yildiz || 0, s.yildizEnCok));
+        tr.append(ad, el('td', '', s.tahmin ?? '–'), el('td', '', s.gercek ?? '–'), son);
+        tb.append(tr);
+      });
+      t.append(thead, tb); kap.append(t); govde.push(kap);
+    }
+    if (o.soru) {
+      const q = el('div', 'uo-soru');
+      q.append(el('b', '', 'Sınıfça tartışın'), el('p', '', o.soru));
+      govde.push(q);
+    }
+    const dugmeler = [{ ad: 'Yeni sayılarla oyna', ana: true, is: o.tekrar }];
+    if (o.siradaki) dugmeler.push({ ad: `Sıradaki oyun: ${o.siradaki.ad}`, url: o.siradaki.url });
+    dugmeler.push({ ad: 'Atölyeye dön', url: o.atolye });
+    pencere({ sinif: 'uo-genis', baslik: o.baslik || 'Oyunu bitirdin!', govde, dugmeler });
+  }
+
+  function kart(k) {
+    const dl = el('dl', 'uo-kart');
+    const ekle = (ad, ic) => {
+      if (!ic || (Array.isArray(ic) && !ic.length)) return;
+      const dd = el('dd');
+      if (Array.isArray(ic)) { const ol = el('ol'); ic.forEach((m) => ol.append(el('li', '', m))); dd.append(ol); } else dd.textContent = ic;
+      dl.append(el('dt', '', ad), dd);
+    };
+    ekle('Kazanım', k.kazanim);
+    ekle('Süre', k.sure);
+    ekle('Hazırlık', k.hazirlik);
+    ekle('Derse giriş sorusu', k.giris);
+    ekle('Dersin akışı', k.akis);
+    ekle('Beklenen yanılgı', k.yanilgi);
+    ekle('Sınıfta neye bakılır', k.bakis);
+    ekle('Kapanış sorusu', k.kapanis);
+    ekle('Beklenen cevap', k.cevap);
+    const yazdir = () => {
+      const kok = document.documentElement;
+      const bitti = () => kok.classList.remove('uo-yazdir');
+      kok.classList.add('uo-yazdir');
+      addEventListener('afterprint', bitti, { once: true });
+      print();
+    };
+    pencere({
+      sinif: 'uo-genis uo-ogretmen', baslik: `Öğretmen kartı: ${k.oyun}`, govde: [dl], kapanir: true,
+      dugmeler: [{ ad: 'Kapat', ana: true }, { ad: 'Yazdır', kalsin: true, is: yazdir }],
+    });
+  }
+
+  window.UfkoraOyun = { kayit, rng, devam, bitis, kodSatiri, kart, kapat };
+})();

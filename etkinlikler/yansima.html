@@ -3,9 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>7. Sınıf Yansıma ve Simetri Laboratuvarı</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Aynanın Diğer Tarafı — Ufkora</title>
   <style>
     input[type=range] {
       accent-color: #4f46e5;
@@ -34,7 +32,7 @@
       animation: pulse-ring 1.8s infinite ease-in-out;
     }
   </style>
-<link rel="stylesheet" href="/assets/typography.css"><link rel="icon" type="image/png" href="/assets/ufkora-favicon.png"><link rel="stylesheet" href="/assets/mobile.css"><link rel="stylesheet" href="../features/rollout/content-entry.css?v=20261023-y20"><link rel="stylesheet" href="../features/rollout/spatial-entry.css?v=20261023-y20"><script src="../features/rollout/active-clock.js?v=20261023-y20"></script><script src="../features/rollout/spatial-entry.js?v=20261023-y20"></script></head>
+<link rel="stylesheet" href="/assets/typography.css"><link rel="icon" type="image/png" href="/assets/ufkora-favicon.png"><link rel="stylesheet" href="/assets/mobile.css"><link rel="stylesheet" href="../features/rollout/content-entry.css?v=20261023-y20"><link rel="stylesheet" href="../features/rollout/spatial-entry.css?v=20261023-y20"><script src="../features/rollout/active-clock.js?v=20261023-y20"></script><script src="../features/rollout/spatial-entry.js?v=20261023-y20"></script><link rel="stylesheet" href="../assets/vendor/tailwind/etkinlikler.css"></head>
 <body class="ufkora-activity activity-yansima bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col select-none font-sans">
 
   <!-- Ana Kapsayıcı -->
@@ -127,8 +125,8 @@
           <button data-obj="NUM_52" class="obj-btn px-2 py-1.5 rounded-xl border border-pink-200 bg-pink-50/70 hover:border-pink-400 font-bold text-pink-700 flex items-center justify-center gap-1 transition text-xs">
             <span class="font-mono font-bold">52</span> <span>Sayısı</span>
           </button>
-          <button data-obj="MORPA" class="obj-btn px-2 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50/70 hover:border-indigo-400 font-bold text-indigo-800 flex items-center justify-center gap-1 transition text-xs">
-            <span>🔲</span> <span>MORPA</span>
+          <button data-obj="ROMA" class="obj-btn px-2 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50/70 hover:border-indigo-400 font-bold text-indigo-800 flex items-center justify-center gap-1 transition text-xs">
+            <span>🔲</span> <span>ROMA</span>
           </button>
           <button data-obj="Z" class="obj-btn px-2 py-1.5 rounded-xl border border-slate-200 hover:border-slate-300 font-medium text-slate-700 flex items-center justify-center gap-1 transition text-xs">
             <span class="font-serif font-bold text-sm">Z</span> <span>Harfi</span>
@@ -668,26 +666,23 @@
       return polys;
     }
 
-    function generateSafeMorpaPolygons(axis) {
+    function generateSafeRomaPolygons(axis) {
       const polys = [];
       const letterWidth = 2, letterHeight = 4, spacing = 1;
-      const totalW = 5 * letterWidth + 4 * spacing;
+      const totalW = 4 * letterWidth + 3 * spacing;
       const layout = getSafeLayoutBox(axis, totalW, letterHeight);
       let curX = layout.startX;
       const by = layout.startY;
       const letterFill = 'rgba(79, 70, 229, 0.2)', letterStroke = '#4338ca', letterLineWidth = 2.5;
 
-      // M
-      polys.push({ points: [{ x: curX, y: by }, { x: curX, y: by + 4 }, { x: curX + 0.5, y: by + 4 }, { x: curX + 1.0, y: by + 1.8 }, { x: curX + 1.5, y: by + 4 }, { x: curX + 2.0, y: by + 4 }, { x: curX + 2.0, y: by }, { x: curX + 1.5, y: by }, { x: curX + 1.5, y: by + 2.6 }, { x: curX + 1.0, y: by + 1.0 }, { x: curX + 0.5, y: by + 2.6 }, { x: curX + 0.5, y: by }], fill: letterFill, stroke: letterStroke, lineWidth: letterLineWidth });
+      // R
+      polys.push({ contours: [[{ x: curX, y: by }, { x: curX, y: by + 4 }, { x: curX + 2.0, y: by + 4 }, { x: curX + 2.0, y: by + 2.1 }, { x: curX + 1.2, y: by + 2.1 }, { x: curX + 2.0, y: by }, { x: curX + 1.35, y: by }, { x: curX + 0.75, y: by + 1.8 }, { x: curX + 0.5, y: by + 1.8 }, { x: curX + 0.5, y: by }], [{ x: curX + 0.5, y: by + 2.5 }, { x: curX + 1.5, y: by + 2.5 }, { x: curX + 1.5, y: by + 3.4 }, { x: curX + 0.5, y: by + 3.4 }]], fill: letterFill, stroke: letterStroke, lineWidth: letterLineWidth });
       curX += letterWidth + spacing;
       // O
       polys.push({ contours: [[{ x: curX, y: by }, { x: curX, y: by + 4 }, { x: curX + 2, y: by + 4 }, { x: curX + 2, y: by }], [{ x: curX + 0.5, y: by + 0.9 }, { x: curX + 1.5, y: by + 0.9 }, { x: curX + 1.5, y: by + 3.1 }, { x: curX + 0.5, y: by + 3.1 }]], fill: letterFill, stroke: letterStroke, lineWidth: letterLineWidth });
       curX += letterWidth + spacing;
-      // R
-      polys.push({ contours: [[{ x: curX, y: by }, { x: curX, y: by + 4 }, { x: curX + 2.0, y: by + 4 }, { x: curX + 2.0, y: by + 2.1 }, { x: curX + 1.2, y: by + 2.1 }, { x: curX + 2.0, y: by }, { x: curX + 1.35, y: by }, { x: curX + 0.75, y: by + 1.8 }, { x: curX + 0.5, y: by + 1.8 }, { x: curX + 0.5, y: by }], [{ x: curX + 0.5, y: by + 2.5 }, { x: curX + 1.5, y: by + 2.5 }, { x: curX + 1.5, y: by + 3.4 }, { x: curX + 0.5, y: by + 3.4 }]], fill: letterFill, stroke: letterStroke, lineWidth: letterLineWidth });
-      curX += letterWidth + spacing;
-      // P
-      polys.push({ contours: [[{ x: curX, y: by }, { x: curX, y: by + 4 }, { x: curX + 2.0, y: by + 4 }, { x: curX + 2.0, y: by + 1.9 }, { x: curX + 0.5, y: by + 1.9 }, { x: curX + 0.5, y: by }], [{ x: curX + 0.5, y: by + 2.4 }, { x: curX + 1.5, y: by + 2.4 }, { x: curX + 1.5, y: by + 3.4 }, { x: curX + 0.5, y: by + 3.4 }]], fill: letterFill, stroke: letterStroke, lineWidth: letterLineWidth });
+      // M
+      polys.push({ points: [{ x: curX, y: by }, { x: curX, y: by + 4 }, { x: curX + 0.5, y: by + 4 }, { x: curX + 1.0, y: by + 1.8 }, { x: curX + 1.5, y: by + 4 }, { x: curX + 2.0, y: by + 4 }, { x: curX + 2.0, y: by }, { x: curX + 1.5, y: by }, { x: curX + 1.5, y: by + 2.6 }, { x: curX + 1.0, y: by + 1.0 }, { x: curX + 0.5, y: by + 2.6 }, { x: curX + 0.5, y: by }], fill: letterFill, stroke: letterStroke, lineWidth: letterLineWidth });
       curX += letterWidth + spacing;
       // A
       polys.push({ contours: [[{ x: curX, y: by }, { x: curX + 0.6, y: by + 4 }, { x: curX + 1.4, y: by + 4 }, { x: curX + 2.0, y: by }, { x: curX + 1.4, y: by }, { x: curX + 1.2, y: by + 1.2 }, { x: curX + 0.8, y: by + 1.2 }, { x: curX + 0.6, y: by }], [{ x: curX + 0.85, y: by + 1.7 }, { x: curX + 1.15, y: by + 1.7 }, { x: curX + 1.0, y: by + 3.1 }]], fill: letterFill, stroke: letterStroke, lineWidth: letterLineWidth });
@@ -757,7 +752,7 @@
       origin.x = w / 2;
       origin.y = h / 2;
 
-      const targetExtentX = (currentObject === 'CLOCK' || currentObject === 'MORPA') ? 14 : 9;
+      const targetExtentX = (currentObject === 'CLOCK' || currentObject === 'ROMA') ? 14 : 9;
       const targetExtentY = 7;
       const unitX = Math.floor(w / (targetExtentX * 2 + 2));
       const unitY = Math.floor(h / (targetExtentY * 2 + 2));
@@ -1110,8 +1105,8 @@
         currentPolys = generateSafeNumberPolygons('82', currentAxis);
       } else if (currentObject === 'NUM_52') {
         currentPolys = generateSafeNumberPolygons('52', currentAxis);
-      } else if (currentObject === 'MORPA') {
-        currentPolys = generateSafeMorpaPolygons(currentAxis);
+      } else if (currentObject === 'ROMA') {
+        currentPolys = generateSafeRomaPolygons(currentAxis);
       } else if (currentObject === 'Z') {
         currentPolys.push({ points: transformSafeTemplate(tplZ, currentAxis), fill: 'rgba(79, 70, 229, 0.2)', stroke: '#4338ca', lineWidth: 2.5 });
       } else if (currentObject === 'E') {
@@ -1206,6 +1201,31 @@
       ctx.restore();
     }
 
+    // Noktaları ikişer kare arayla dizer; hiçbiri kendi doğru yerine 3 kareden yakın başlamaz.
+    function waitingPoints(targets, axis) {
+      const n = targets.length, cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols), limit = GRID_EXTENT - 1;
+      const inside = p => Math.abs(p.x) <= limit && Math.abs(p.y) <= limit &&
+        (axis === 'vertical' ? p.x > 0 : axis === 'horizontal' ? p.y < 0 : p.x > p.y);
+      const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+      const list = [];
+      for (let x0 = -limit; x0 <= limit; x0++) for (let y0 = -limit; y0 <= limit; y0++) {
+        const tray = targets.map((_, i) => {
+          const r = Math.floor(i / cols), c = i % cols;
+          return { x: x0 + 2 * (r % 2 ? cols - 1 - c : c), y: y0 + 2 * (rows - 1 - r) };
+        });
+        if (!tray.every(inside)) continue;
+        const free = Math.min(...tray.map(p => Math.min(...targets.map(t => dist(p, t)))));
+        for (let k = 0; k < n; k++) {
+          const pts = targets.map((_, i) => tray[(i + k) % n]);
+          list.push({ pts, own: Math.min(...pts.map((p, i) => dist(p, targets[i]))), free });
+        }
+      }
+      const far = list.filter(c => c.own >= 3), clear = far.filter(c => c.free >= 2);
+      const pool = clear.length ? clear : far.length ? far : list.sort((a, b) => b.own - a.own).slice(0, 1);
+      const pick = pool[Math.floor(Math.random() * pool.length)].pts;
+      return targets.map((t, i) => ({ x: pick[i].x, y: pick[i].y, label: t.label }));
+    }
+
     function generateActivityQuestion() {
       activityAwarded = false;
       activityChecked = false;
@@ -1273,44 +1293,8 @@
       // 2. Doğru simetri noktalarını hesapla
       const trueTargets = actOrigPoints.map(p => reflect(p, activityAxis));
 
-      // 3. Öğrencinin taşıyacağı noktaları (turuncu) başlangıçta rastgele farklı bir bekleme alanına koy
-      // Böylece şekil asla cevabın üzerinde veya aynı yerde başlamaz; öğrenci her seferinde kareleri sayarak taşımak zorunda kalır
-      let dispX = 0, dispY = 0;
-      if (activityAxis === 'vertical') {
-        // Karşı tarafta ama doğru cevaptan 2-4 kare farklı bir yerde ve rastgele yukarı/aşağı kaymış
-        dispX = (Math.random() > 0.5 ? 2 : -2);
-        dispY = Math.floor(Math.random() * 5) - 2; // -2, -1, 0, 1, 2
-      } else if (activityAxis === 'horizontal') {
-        dispX = Math.floor(Math.random() * 5) - 2;
-        dispY = (Math.random() > 0.5 ? 2 : -2);
-      } else {
-        dispX = (Math.random() > 0.5 ? 2 : -2);
-        dispY = (Math.random() > 0.5 ? -2 : 2);
-      }
-
-      // Noktaları hem ötelenmiş hem de hafif dağınık şekilde hazırla
-      actStudentPoints = trueTargets.map((p, idx) => {
-        const jitterX = ((idx % 2 === 0) ? 1 : -1) * (idx > 1 ? 1 : 0);
-        const jitterY = ((idx % 3 === 0) ? -1 : 1) * (idx > 0 ? 1 : 0);
-        
-        let targetX = p.x + dispX + jitterX;
-        let targetY = p.y + dispY + jitterY;
-
-        // Izgara sınırlarında tut
-        targetX = Math.max(-GRID_EXTENT + 1, Math.min(GRID_EXTENT - 1, targetX));
-        targetY = Math.max(-GRID_EXTENT + 1, Math.min(GRID_EXTENT - 1, targetY));
-
-        // Şans eseri doğru noktayla birebir çakışırsa 1 birim kaydır
-        if (targetX === p.x && targetY === p.y) {
-          targetX = Math.min(GRID_EXTENT - 1, targetX + 1);
-        }
-
-        return {
-          x: targetX,
-          y: targetY,
-          label: p.label
-        };
-      });
+      // 3. Öğrencinin taşıyacağı noktalar (turuncu) aynanın öbür yanında, kendi yerlerinden uzakta bekler
+      actStudentPoints = waitingPoints(trueTargets, activityAxis);
 
       activityResults = actStudentPoints.map(() => false);
       tipContent.textContent = `🎯 ${activityShape} şeklinin köşe noktalarını tutup d doğrusuna göre tam simetriğine yerleştir!`;
