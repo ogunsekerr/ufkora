@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="tr" class="bekliyor"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#024332"><title>Öğretmenler için — Ufkora</title>
-<meta name="description" content="Matematik oyunlarının ders kartları ve sınıf sonuçları: derse hazırlan, öğrencilerin tahminlerini gör, derste ne soracağını seç.">
+<meta name="description" content="Ücretsiz öğretmen hesabı aç, sınıfını QR kodla davet et, oyunları ödev ver, her öğrencinin hangi kazanımda kaç hata yaptığını gör.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ufkora">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="Öğretmenler için — Ufkora">
-<meta property="og:description" content="Matematik oyunlarının ders kartları ve sınıf sonuçları: derse hazırlan, öğrencilerin tahminlerini gör, derste ne soracağını seç.">
+<meta property="og:description" content="Ücretsiz öğretmen hesabı aç, sınıfını QR kodla davet et, oyunları ödev ver, her öğrencinin hangi kazanımda kaç hata yaptığını gör.">
 <meta property="og:url" content="https://www.ufkora.com/ogretmen.html">
 <meta property="og:image" content="https://www.ufkora.com/assets/ufkora-paylasim.jpg?v=71">
 <meta property="og:image:width" content="1200">
@@ -16,25 +16,29 @@
 <link rel="canonical" href="https://www.ufkora.com/ogretmen.html">
 <link rel="icon" type="image/png" href="/assets/ufkora-favicon.png">
 <link rel="preload" as="font" href="features/showcase/brico.ttf" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="features/ogretmen/ogretmen.css?v=20261226"></head>
+<link rel="stylesheet" href="features/ogretmen/ogretmen.css?v=20261227"></head>
 <body><a class="atla" href="#icerik">İçeriğe geç</a>
 <header class="ust"><div class="ic mast"><a class="marka" href="/"><img src="/assets/ufkora-clay-logo.webp" alt="" width="58" height="44">UFKORA</a>
 <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false">Menü</button>
-<nav id="main-nav" aria-label="Ana menü"><a href="#hazirlik">Derse hazırlan</a><a href="#siniflar">Sınıf sonuçları</a><a href="#araclar">Araçlar</a><a href="/">Ana sayfa</a></nav></div>
-<div class="ic kapak"><div><h1>Dersi hazırla.<br><span>Tahminleri birlikte konuş.</span></h1>
-<p>Öğrenci önce tahmin eder, sonra dener. Oyunun sonunda bir kod görür. Kodları buraya yazınca sınıfın nerede yanıldığını ve derste ne sorabileceğini görürsün.</p>
-<div class="dugmeler"><a class="dugme acik" href="#sinif/ornek">Örnek sınıfı aç</a><a class="dugme cizgi" href="#hazirlik">Ders kartlarına bak</a></div></div>
-<ol class="adimlar"><li><b>Kartı oku, oyunu aç</b><span>Giriş sorusu, akış ve beklenen yanılgı kartta.</span></li><li><b>Öğrenci oyunu bitirir</b><span>Sonuç ekranında kısa bir kod çıkar.</span><span class="kod-ornek" aria-hidden="true">Öğretmenine bu kodu ver <i id="ornek-kod"></i></span></li><li><b>Kodu kart numarasına yaz</b><span>Tablo ve sınıfa sorulacak soru hemen çıkar.</span></li></ol></div></header>
-<main id="icerik">
-<section id="hazirlik" class="ic bolum" aria-labelledby="hazirlik-b"><h2 id="hazirlik-b">Derse hazırlan</h2><p class="alt">Her oyunun bir ders kartı var. Kart tek sayfa yazdırılır.</p><div id="oyunlar"></div></section>
+<nav id="main-nav" aria-label="Ana menü"><span id="ic-menu" hidden><a href="#siniflar">Sınıflarım</a><a href="#hazirlik">Ders kartları</a><a href="#araclar">Araçlar</a><button type="button" id="hesap">Hesabım</button><button type="button" id="cikis">Çıkış yap</button></span><a href="/">Ana sayfa</a></nav></div>
+<div class="ic selam-satiri"><p id="selam"></p></div>
+<div class="ic kapak"><div><h1>Sınıfını davet et.<br><span>Kim neyi anladı, gör.</span></h1>
+<ol class="yol"><li><b>Sınıfını aç</b><span>Öğrenciler QR kodla ya da 6 rakamlı kodla katılır.</span></li><li><b>Oyunu derste aç ya da ödev ver</b><span>Evden oynanan oyunun sonucu da sana gelir.</span></li><li><b>Kısa raporuna bak</b><span>Her öğrenci hangi kazanımda kaç hata yaptı.</span></li></ol>
+<p class="ogrenci-yolu">Öğrenciysen <a href="katil.html">sınıfına buradan katıl</a>.</p></div>
+<div class="giris-kutu" id="giris"><p>Yükleniyor…</p></div></div></header>
+<p id="uyari" class="ic uyari" role="alert" hidden></p>
+<main id="icerik" hidden>
 <section id="siniflar" class="sonuclar" aria-labelledby="siniflar-b"><div class="ic bolum" id="sinif-alani"></div></section>
-<section id="araclar" class="ic bolum" aria-labelledby="araclar-b"><h2 id="araclar-b">Öğretmen araçları</h2><p class="alt">Tahtada sen açarsın. Öğrenci oyun listesinde görünmezler.</p><div class="sinif-grubu"><ul><li class="oyun"><img src="assets/activities/banka.webp" alt="" width="768" height="512" loading="lazy"><div><h4>Sınıf Tartışması</h4><p>5. sınıf. On kısa tartışma: iki takım oy verir, konuşur, yeniden oy verir. Çözümü sen açarsın.</p></div><div class="dugmeler"><a class="dugme koyu" href="oyun-atolyesi/sinif-tartismasi.html">Aç</a></div></li><li class="oyun"><img src="assets/activities/kup.webp" alt="" width="768" height="512" loading="lazy"><div><h4>Boya Hesabı</h4><p>7. sınıf. Bloktan küp çıkınca boyanacak yüzey artar mı, azalır mı? Tahmin et, say.</p></div><div class="dugmeler"><a class="dugme koyu" href="oyun-atolyesi/kesif.html?oyun=boya">Aç</a></div></li><li class="oyun"><img src="assets/activities/kup.webp" alt="" width="768" height="512" loading="lazy"><div><h4>Birim Küp: Serbest Stüdyo</h4><p>Küplerle yapı kur, önden, üstten ve yandan göster. Çizimi slayta resim olarak ekle.</p></div><div class="dugmeler"><a class="dugme koyu" href="etkinlikler/birim-kup.html">Aç</a></div></li><li class="oyun"><img src="assets/activities/cokgen.webp" alt="" width="768" height="512" loading="lazy"><div><h4>Çokgen Laboratuvarı</h4><p>5. sınıf. Kenar sayısını değiştir; köşe, kenar ve açıları tahtada göster.</p></div><div class="dugmeler"><a class="dugme koyu" href="etkinlikler/cokgen.html">Aç</a></div></li></ul></div></section>
-<noscript><p class="ic bolum">Bu sayfa için JavaScript gerekir. Oyunlara <a href="atolye.html?sinif=6">sınıf atölyesinden</a> ulaşabilirsin.</p></noscript>
+<section id="hazirlik" class="ic bolum" aria-labelledby="hazirlik-b"><h2 id="hazirlik-b">Derse hazırlan</h2><p class="alt">Oyunların ders kartları. Her kart tek sayfa yazdırılır.</p><div id="oyunlar"></div></section>
+<section id="araclar" class="ic bolum" aria-labelledby="araclar-b"><h2 id="araclar-b">Öğretmen araçları</h2><p class="alt">Tahtada sen açarsın. Öğrenci oyun listesinde görünmezler.</p><div class="sinif-grubu"><ul><li class="oyun" data-duzey="5"><img src="assets/activities/banka.webp" alt="" width="768" height="512" loading="lazy"><div><h4>Sınıf Tartışması</h4><p>5. sınıf. On kısa tartışma: iki takım oy verir, konuşur, yeniden oy verir. Çözümü sen açarsın.</p></div><div class="dugmeler"><a class="dugme koyu" href="oyun-atolyesi/sinif-tartismasi.html">Aç</a></div></li><li class="oyun" data-duzey="7"><img src="assets/activities/kup.webp" alt="" width="768" height="512" loading="lazy"><div><h4>Boya Hesabı</h4><p>7. sınıf. Bloktan küp çıkınca boyanacak yüzey artar mı, azalır mı? Tahmin et, say.</p></div><div class="dugmeler"><a class="dugme koyu" href="oyun-atolyesi/kesif.html?oyun=boya">Aç</a></div></li><li class="oyun"><img src="assets/activities/kup.webp" alt="" width="768" height="512" loading="lazy"><div><h4>Birim Küp: Serbest Stüdyo</h4><p>Küplerle yapı kur, önden, üstten ve yandan göster. Çizimi slayta resim olarak ekle.</p></div><div class="dugmeler"><a class="dugme koyu" href="etkinlikler/birim-kup.html">Aç</a></div></li><li class="oyun" data-duzey="5"><img src="assets/activities/cokgen.webp" alt="" width="768" height="512" loading="lazy"><div><h4>Çokgen Laboratuvarı</h4><p>5. sınıf. Kenar sayısını değiştir; köşe, kenar ve açıları tahtada göster.</p></div><div class="dugmeler"><a class="dugme koyu" href="etkinlikler/cokgen.html">Aç</a></div></li></ul></div></section>
 </main>
+<noscript><p class="ic bolum">Bu sayfa için JavaScript gerekir. Oyunlara <a href="atolye.html?sinif=6">sınıf atölyesinden</a> ulaşabilirsin.</p></noscript>
 <footer class="son"><div class="ic"><a href="/">UFKORA</a><a href="oyun-atolyesi/sinif-tartismasi.html">Sınıf Tartışması</a><a href="/#iletisim">Ogün’e yaz</a></div></footer>
 <script src="assets/site.js"></script>
-<script src="features/ogretmen/kartlar.js?v=20261226"></script>
-<script src="features/ogretmen/sonuc-kodu.js?v=20261226"></script>
-<script src="features/ogretmen/sinif.js?v=20261225-derin"></script>
-<script src="features/ogretmen/sayfa.js?v=20261225"></script>
+<script src="features/ogretmen/kartlar.js?v=20261227"></script>
+<script src="features/ogretmen/sonuc-kodu.js?v=20261227"></script>
+<script src="features/ogretmen/sinif.js?v=20261227"></script>
+<script src="assets/vendor/qrcode/qrcode.js"></script>
+<script src="features/ogretmen/baglanti.js?v=20261225-kayit"></script>
+<script src="features/ogretmen/sayfa.js?v=20261227"></script>
 </body></html>

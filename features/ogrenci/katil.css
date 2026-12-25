@@ -1,0 +1,18 @@
+/* Öğrenci sayfası: sınıfa katılma ve ödevler. Renk ve düğmeler öğretmen sayfasıyla ortaktır. */
+.katil{max-width:760px;padding-block:36px 72px}
+.katil h1{font-size:clamp(32px,6vw,46px);letter-spacing:-.045em}
+.katil h2{font-size:26px;margin-top:36px}
+.katil>p{font-size:19px;margin-top:10px}
+.katil form{display:grid;gap:18px;margin-top:24px}
+.katil .buyuk input{min-height:72px;font:600 36px var(--baslik);letter-spacing:.14em;text-align:center}
+.katil .dugme{min-height:54px;font-size:18px}
+.numara-sec{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:10px;margin-top:22px}
+.numara-sec .no{min-height:58px;font-size:21px;color:var(--ink)}.numara-sec .no.dolu{color:#124b2c}
+.numara-sec .no:disabled{opacity:.45;cursor:default}
+.odevler{display:grid;gap:16px;margin-top:16px}
+.odevler li{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:20px;align-items:center;padding:16px;background:var(--kagit);border:1px solid #e6dcc6;border-radius:18px}
+.odevler img{display:block;width:100%;height:auto;border-radius:12px}.odevler h3{font-size:24px}
+.yapildi{color:#124b2c;font-weight:700}
+.kim{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px}
+@media(max-width:600px){.odevler li{grid-template-columns:96px minmax(0,1fr)}.odevler .dugme{grid-column:1/-1}}
+.katil .sinif-listesi li{display:flex;flex-flow:row nowrap;align-items:center;justify-content:space-between;gap:12px 20px}.katil .sinif-listesi li>div{flex:1;min-width:0}.katil .sinif-listesi .dugme{flex:none;width:auto;min-height:48px}.katil h2+.sinif-listesi{margin-top:12px}

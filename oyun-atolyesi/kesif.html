@@ -77,9 +77,9 @@ body.tahta .verilen{font-size:30px}body.tahta .gorev{font-size:22px}
 </main>
 <dialog class="uo-pencere" id="help" aria-labelledby="helpTitle"><h2 id="helpTitle"></h2><p id="helpText"></p><div class="uo-dugmeler"><button type="button" class="uo-ana" id="close">Oyuna dön</button></div></dialog>
 <dialog class="uo-pencere" id="again" aria-labelledby="againTitle"><h2 id="againTitle">Yeniden başlat?</h2><p>Yıldızların silinir. Aynı sayılarla baştan başlarsın.</p><div class="uo-dugmeler"><button type="button" id="again-no">Vazgeç</button><button type="button" class="uo-ana" id="again-yes">Yeniden başlat</button></div></dialog>
-<script src="../features/shared/oyun-parcalari.js?v=20261223"></script>
-<script src="../features/ogretmen/kartlar.js?v=20261226"></script>
-<script src="../features/ogretmen/sonuc-kodu.js?v=20261226"></script>
+<script src="../features/shared/oyun-parcalari.js?v=20261227"></script>
+<script src="../features/ogretmen/kartlar.js?v=20261227"></script>
+<script src="../features/ogretmen/sonuc-kodu.js?v=20261227"></script>
 <script src="../features/shared/oyun-sahne.js?v=20261224"></script>
 <script src="../features/kesif/sayilar.js?v=20261226"></script>
 <script src="../features/kesif/isik.js?v=20261226"></script>
@@ -97,7 +97,8 @@ const $=id=>document.getElementById(id),cv=$('canvas'),ctx=cv.getContext('2d');
 const params=new URLSearchParams(location.search);
 function option(name,allowed,fallback){const v=params.getAll(name);return v.length===1&&allowed.includes(v[0])?v[0]:fallback}
 const mode=option('oyun',Object.keys(window.UfkoraModlar),'isik'),MAX=3;
-const kayit=window.UfkoraOyun.kayit(mode);
+// Öğretmen raporundaki hata: yanlış çıkan kontrol ve tutmayan tahmin.
+const kayit=window.UfkoraOyun.kayit(mode),hata=window.UfkoraOyun.hata(mode,5);
 let tur=1,data=window.UfkoraKesif[mode](1),round=0,res=[],rows=[],guess=null,draft=null,attempts=0;
 let complete=false,busy=false,drag=null;
 let difficulty=option('difficulty',['easy','medium','hard'],'easy'),duration=Number(option('duration',['0','60','120','180'],'0'));
@@ -216,13 +217,14 @@ function check(){
  const eksik=def.eksik?.();if(eksik){message(eksik);return}
  attempts++;
  const ok=def.dogru();
- if(!ok)save();
+ if(!ok){hata.ekle(tur,round);save()}
  const sonuc=()=>ok?bitirGorev():(message(def.yanlis(),'bad'),sync());
  if(def.oynat)def.oynat(ok,sonuc);else sonuc();
 }
 function bitirGorev(){
  complete=true;
  const t=info(),hit=Math.abs(guess-t.answer)<=t.near,s=1+(hit?1:0)+(attempts===1?1:0);
+ if(!hit)hata.ekle(tur,round);
  res[round]=s;rows[round]={ad:`Görev ${round+1}`,tahmin:t.show(guess),gercek:t.show(t.answer),tuttu:hit,yildiz:s,yildizEnCok:MAX,not:def.not()};
  save(round+1);sync();
  message(`${def.tamam()} Tahminin${hit?' tuttu':` ${t.show(guess)}, tutmadı`}. ${'★'.repeat(s)}${'☆'.repeat(MAX-s)}`,'ok');
@@ -239,9 +241,9 @@ function show(oyunda){$('entry').hidden=oyunda;$('hud').hidden=$('play').hidden=
 function finish(){
  started=false;complete=true;round=count()-1;
  show(true);reset();complete=true;sync();message('Bütün görevler bitti.');
- window.UfkoraOyun.bitis({baslik:def.end,kod:window.UfkoraKod.oyundan(mode,tur,data,rows),yildiz:starsTotal(),enCok:count()*MAX,satirlar:rows,soru:def.soru(),tekrar:()=>startRound(tur+1),siradaki:def.next,atolye:'../atolye.html?sinif='+kart.sinif});
+ window.UfkoraOyun.bitis({baslik:def.end,kod:window.UfkoraKod.oyundan(mode,tur,data,rows),hatalar:hata.metin(tur),yildiz:starsTotal(),enCok:count()*MAX,satirlar:rows,soru:def.soru(),tekrar:()=>startRound(tur+1),siradaki:def.next,atolye:'../atolye.html?sinif='+kart.sinif});
 }
-function startRound(n){tur=n;data=window.UfkoraKesif[mode](tur);round=0;res=[];rows=[];guess=null;attempts=0;play();save()}
+function startRound(n){hata.sil();tur=n;data=window.UfkoraKesif[mode](tur);round=0;res=[];rows=[];guess=null;attempts=0;play();save()}
 function play(){started=true;show(true);reset();if(locked())guessFocus()}
 function begin(){
  difficulty=document.querySelector('[name=difficulty]:checked').value;duration=Number(document.querySelector('[name=duration]:checked').value);
@@ -296,6 +298,6 @@ setInterval(tick,100);
 
 {const kayitli=load();renderEntry();show(false);
  if(kayitli&&round===count())finish();
- else if(kayitli)window.UfkoraOyun.devam({satir:`${tur>1?tur+'. tur, görev':'Görev'} ${round+1} / ${count()}. ${starsTotal()} yıldızın var.`,devam:play,bastan:()=>{round=0;res=[];rows=[];guess=null;attempts=0;kayit.sil();openEntry()}});
+ else if(kayitli)window.UfkoraOyun.devam({satir:`${tur>1?tur+'. tur, görev':'Görev'} ${round+1} / ${count()}. ${starsTotal()} yıldızın var.`,devam:play,bastan:()=>{round=0;res=[];rows=[];guess=null;attempts=0;kayit.sil();hata.sil();openEntry()}});
 }
 </script></body></html>

@@ -43,3 +43,6 @@
 .uo-yazdir .uo-ogretmen{position:static;width:auto;max-height:none;overflow:visible;border:0;box-shadow:none;background:#fff;padding:0}
 .uo-yazdir .uo-dugmeler{display:none}
 }
+
+.uo-kim{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:60;box-sizing:border-box;width:max-content;max-width:calc(100vw - 24px);margin:0;padding:8px 16px;border-radius:12px;background:#063e32;color:#fff3de;font:16px/1.5 'Nunito Sans',system-ui,sans-serif;box-shadow:0 8px 24px rgba(2,40,30,.35)}
+.uo-kim a{display:inline-block;padding:6px 0;color:#f5dc89;font-weight:700}

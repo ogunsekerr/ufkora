@@ -19,6 +19,10 @@ npx tailwindcss@3.4.17 -i /tmp/tw.css -o assets/vendor/tailwind/etkinlikler.css 
   --content './etkinlikler/*.html,./features/rollout/*.js' --minify
 ```
 
-- Depoya `package.json` eklenmez; yalnız çıktı eklenir.
+- Tailwind `package.json` dosyasına eklenmez; depoya yalnız çıktı girer (`package.json` yalnız `api/` işlevlerinin `pg` paketi içindir).
 - Sınıf adını JS içinde parçalayarak yazma (`bg-${renk}-500`). Tarayıcı onu bulamaz; tam adı yaz.
 - Bağlantı `<head>` sonunda kalmalı. Eski betik de stilini oraya ekliyordu.
+
+## qrcode/qrcode.js
+
+qrcode-generator 2.0.4 (MIT, Kazuhiko Arase). Sınıf davet QR kodunu öğretmenin tarayıcısında çizer; bağlantı dışarı gönderilmez.
