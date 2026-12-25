@@ -14,6 +14,8 @@
 .big{font:800 34px Outfit,sans-serif;line-height:1}
 .drops{letter-spacing:3px;color:var(--mavi);font-size:20px}
 .strip{display:flex;flex-wrap:wrap;gap:3px;margin-top:8px}.strip i{font:600 12px Outfit,sans-serif;font-style:normal;width:24px;height:22px;display:grid;place-items:center;border-radius:6px;background:var(--bg)}.strip i.f{background:var(--yesil);color:#fff}
+#say{flex:none}
+#pDefter{margin:0 max(2vw,12px) 16px}
 .defter{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:4px;margin:8px 0}
 .defter button{position:relative;min-height:42px;padding:0;border-radius:10px;font:700 16px "Nunito Sans",sans-serif;background:var(--bg);color:var(--ink);box-shadow:none}
 .defter button small{position:absolute;right:4px;top:1px;font-size:11px;font-weight:700}
@@ -44,10 +46,10 @@
    <div class="row"><button class="pri" id="bPlant">Tarhı dik</button><button id="bDone">Pano tamam</button></div>
   </div>
   <div class="panel"><h3 id="panoAd">Sera panosu</h3><div id="pano"><p class="muted">Henüz tarh yok.</p></div><div class="strip" id="strip"></div></div>
-  <div class="panel" id="pDefter"></div>
  </aside>
 </main>
 <div class="say info" id="say" role="status" aria-live="polite"></div>
+<section class="panel" id="pDefter" aria-label="Sayı Defteri"></section>
 <div class="modal" id="modal"><div class="mcard" id="mcard"></div></div>
 <script src="../features/ogretmen/kartlar.js?v=20261225-derin"></script>
 <script src="../features/ogretmen/sonuc-kodu.js?v=20261225-derin"></script>
@@ -116,9 +118,11 @@ function defterCiz(){const e=U.$('#pDefter'),a=av(),say=`${defter.s.size} / ${DE
  if(!workshop){e.innerHTML=`<h3>Sayı Defteri: ${say}</h3><p class="muted">Bütün düzenlerini bulduğun sayılar burada kalır. Atölye modunda doldurabilirsin.</p>`;return}
  const oda=document.activeElement?.dataset?.n;
  e.innerHTML=`<h3>Sayı Defteri: ${say}</h3><p class="muted">${a?`<b>Sayı avı:</b> defterde olmayan, ${a.t} bir sayı bul.`:'Bir sayı seç, bütün düzenlerini bul, deftere işle.'}</p><div class="defter">${DEFTER.map(n=>{const v=defter.s.has(n),k=pairs(n).length;return`<button type="button" data-n="${n}" class="${v?`d${k}${Number.isInteger(Math.sqrt(n))?' kare':''}`:''}" aria-pressed="${n===st.n}" aria-label="${n}${v?`, ${k} düzen`:', boş'}">${n}${v?`<small>${k}</small>`:''}</button>`}).join('')}</div><p class="muted">Köşedeki küçük sayı düzen sayısıdır. Çerçeveli olanlarda kare düzen vardır.</p>${defter.s.size?'<button type="button" class="ghost" id="bDefterSil">Defteri sil</button>':''}`;
- e.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(!busy)sayiSec(+b.dataset.n)});
+ e.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(!busy){sayiSec(+b.dataset.n);kaydir('.play')}});
  if(oda)e.querySelector(`[data-n="${oda}"]`)?.focus({preventScroll:true});
  if(U.$('#bDefterSil'))U.$('#bDefterSil').onclick=()=>U.modal({title:'Defter silinsin mi?',esc:true,body:`<p>${defter.s.size} sayı silinir, geri gelmez.</p>`,buttons:[{t:'Vazgeç',cls:'pri'},{t:'Sil',fn:()=>{defter.s.clear();defter.av=0;defterYaz();sync()}}]})}
+// Sayı seçilince sahneye, deftere işlenince deftere kayar.
+const kaydir=s=>U.$(s).scrollIntoView({block:'start',behavior:U.reduced?'auto':'smooth'});
 function sayiSec(n){st.n=n;st.found=[];st.r=1;st.planted=null;sync();draw();U.say(`${n} fide. ${defter.s.has(n)?'Bu sayı defterde var.':'Bütün düzenlerini bul, sonra deftere işle.'}`,'info')}
 let st;// level state
 function fresh(){const lv=LV[L];return{n:lv.n||0,pred:null,found:[],r:1,drops:5,fails:0,planted:null,anim:1,pickTries:0,need:lv.need||0,...(lv.kapali?{gizli:true,pred:0,dene:[],ilk:null}:{})}}
@@ -141,7 +145,7 @@ function sync(){
  U.$('#strip').innerHTML=workshop&&st.n<=60?Array.from({length:st.n},(_,i)=>`<i class="${fs.has(i+1)?'f':''}">${i+1}</i>`).join(''):'';
  U.dots(LV.length,workshop?-1:L,res.map(x=>x!=null));U.stars(starsTot,LV.length*3);defterCiz();
 }
-const ve=d=>d.join(' ve ');
+const ve=d=>d.length>1?`${d.slice(0,-1).join(', ')} ve ${d.at(-1)}`:String(d[0]);
 function ipucuListe(p){return`<ul class="ipucu"><li>${ALT} ile ${UST} arasında</li><li>${ve(p.tam)} sırada fide artmaz</li><li>${ve(p.artar)} sırada fide artar</li>${p.kalan?`<li>${p.kalan[0]} sırada ${p.kalan[1]} fide artar</li>`:''}</ul>`}
 function mini(a,b){const s=Math.min(5,40/Math.max(a,b));let o='';for(let i=0;i<a;i++)for(let j=0;j<b;j++)o+=`<rect x="${j*s}" y="${i*s}" width="${s-.6}" height="${s-.6}" fill="#3FA968"/>`;return`<svg width="${b*s}" height="${a*s}" aria-hidden="true">${o}</svg>`}
 // ---------- çizim
@@ -214,7 +218,7 @@ function done(){
   if(!workshop){st.fails++;st.drops=Math.max(0,st.drops-1)}
   const lo=st.found.map(p=>p[0]);
   U.say(`Panoda ${st.found.length} düzen var, eksik kaldı. Çarpanlar çift çift gelir (${lo.length?lo.map(a=>`${a} ↔ ${n/a}`).join(', '):'1 ↔ '+n}). Denemediğin bir sıra sayısı var mı?`,'bad');sync();return}
- if(workshop){U.say(defterEkle(n)||`${n} zaten defterde: ${all.length} düzen.`,'ok');sync();return}
+ if(workshop){U.say(defterEkle(n)||`${n} zaten defterde: ${all.length} düzen.`,'ok');sync();kaydir('#say');return}
  if(st.practice){st.boardDone=true;U.say(`Pano tamam! ${U.gen(n)} bütün düzenleri: ${all.map(p=>p.join(' × ')).join(', ')}.`,'ok');return}
  if(lv.pick&&all.length<lv.need){st.pickTries++;U.say(`${n} fide ile yalnız ${all.length} farklı düzen var; ${lv.need} müşteriye yetmez.`,'bad');setTimeout(()=>{if(!workshop&&!st.practice)pickCart()},900);return}
  U.clk.stop();defterEkle(n);
@@ -256,8 +260,8 @@ function soyle(v){const lv=LV[L],n=lv.n;st.ilk??=v;
 function finale(){const usta=round>=USTA,five=LV[4].n,prime=LV[3].n,limit=Math.floor(Math.sqrt(five));
  UfkoraOyun.bitis({baslik:'Sera panosu doldu!',kod:UfkoraKod.oyundan('sera',round+1,LV,log),yildiz:starsTot,enCok:LV.length*3,
   satirlar:log.map((x,i)=>x&&{...x,yildiz:res[i]||0,yildizEnCok:3}).filter(Boolean),
-  soru:usta?`Son kapalı arabada ipuçlarına ${adaylar(LV[5].kapali).join(' ve ')} uyuyordu. Hangi sırayı denersek ayrılırlar, neden?`:`${five} fidenin düzenlerini ararken ${limit} sıradan sonra neden durabiliriz? ${prime} fide neden tek düzene sığar?`,
-  tekrar:newRound,ek:{ad:`Sayı Defteri: ${defter.s.size} / ${DEFTER.length}`,is:()=>{atolyeGecis();U.$('#bMode').textContent='Oyuna dön'}},siradaki:{ad:'Paylaşım Makinesi',url:'pide.html'},atolye:'../atolye.html?sinif=6'})}
+  soru:usta?`Son kapalı arabada ipuçlarına ${ve(adaylar(LV[5].kapali))} uyuyordu. Hangi sırayı denersek ayrılırlar, neden?`:`${five} fidenin düzenlerini ararken ${limit} sıradan sonra neden durabiliriz? ${prime} fide neden tek düzene sığar?`,
+  tekrar:newRound,ek:{ad:`Sayı Defteri: ${defter.s.size} / ${DEFTER.length}`,is:()=>{atolyeGecis();U.$('#bMode').textContent='Oyuna dön';kaydir('#pDefter')}},siradaki:{ad:'Paylaşım Makinesi',url:'pide.html'},atolye:'../atolye.html?sinif=6'})}
 function restart(){res=[];log=[];starsTot=0;U.clk.reset();go(0)}
 function newRound(){setRound(round+1);restart()}
 function askPred(){

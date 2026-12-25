@@ -96,6 +96,7 @@ function uret(dosya, bas, son) {
   const x = vm.createContext({ window: s, U: { gcd: (a, b) => (b ? x.U.gcd(b, a % b) : a) } });
   vm.runInContext(oku('features/shared/oyun-parcalari.js'), x);
   x.UfkoraOyun = s.UfkoraOyun;
+  x.UfkoraKod = K;
   vm.runInContext(html.slice(html.indexOf(bas), html.indexOf(son)), x);
   return (ifade) => duz(vm.runInContext(ifade, x));
 }
