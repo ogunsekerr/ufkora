@@ -145,7 +145,7 @@
       const kim = (d) => z.ogrenciler.filter((o) => o.durum === d).map((o) => o.kart), satir = (d) => kim(d).length > 0 && el('p', {}, el('b', {}, `${ANLAMA[d][1]}: `), noListesi(kim(d)));
       return el('li', { class: 'kagit' }, el('div', { class: 'kaz-bas' }, el('div', {}, el('p', { class: 'soluk' }, `${z.kod} · ${kartlar[z.oyun].oyun}`), el('h3', {}, z.ad)), etiket(z.durum)),
         el('span', { class: 'cubuk', 'aria-hidden': 'true' }, Object.keys(ANLAMA).filter((d) => z.say[d]).map((d) => el('i', { class: `a-${d}`, style: `flex-grow:${z.say[d]}` }))),
-        el('p', {}, `${z.n} öğrenciden ${z.say.tamam} tanesi tam anladı.`), satir('tekrar'), satir('az'),
+        el('p', {}, z.n ? `${z.n} öğrenciden ${z.say.tamam} tanesi tam anladı.` : 'Oynayanlar tahminlerin çoğunu boş geçti, karar verilemiyor.'), satir('tekrar'), satir('az'),
         z.soru && el('p', { class: 'kaz-soru' }, el('b', {}, 'Derste sor: '), z.soru));
     };
     return [
