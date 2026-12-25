@@ -4,7 +4,7 @@ const kok=path.join(__dirname,'..'),oku=p=>fs.readFileSync(path.join(kok,p),'utf
 const html=oku('oyun-atolyesi/kesif.html');
 module.exports=function boot(query,store={}){
  let now=0,dialog=false;const nodes=new Map(),events={},ends=[],resumes=[];
- const context=new Proxy({},{get:()=>()=>{},set:()=>true});
+ const context=new Proxy({},{get:(_,k)=>/^create.*Gradient$/.test(k)?()=>({addColorStop(){}}):()=>{},set:()=>true});
  function node(id){
   if(nodes.has(id))return nodes.get(id);const classes=new Set();
   const n={id,children:[],value:'',checked:false,textContent:'',hidden:false,disabled:false,style:{},attrs:{},classList:{add:x=>classes.add(x),remove:x=>classes.delete(x),toggle:(x,v)=>{if(v??!classes.has(x))classes.add(x);else classes.delete(x)}},setAttribute(k,v){this.attrs[k]=v},getAttribute(k){return this.attrs[k]},append(...x){this.children.push(...x)},focus(){},getContext:()=>context,addEventListener(){},showModal(){dialog=true},close(){dialog=false},
