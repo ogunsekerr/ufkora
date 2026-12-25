@@ -7,7 +7,8 @@ function boot(query='',store={}){
  for(const m of html.matchAll(/id="([^"]+)"/g))node(m[1]);
  const radios={difficulty:['easy','medium','hard'],duration:['0','60','120','180']};for(const [name,vals]of Object.entries(radios))for(const val of vals){const n=node(name+val);n.value=val;let checked=val===vals[0];Object.defineProperty(n,'checked',{get(){return checked},set(v){if(v)for(const peer of vals)if(peer!==val)node(name+peer).checked=false;checked=v}})}
  const doc={hidden:false,documentElement:{outerHTML:html},body:{classList:{toggle(){},contains(){return false}}},getElementById:node,addEventListener(k,f){listeners[k]=f},querySelector(selector){const m=selector.match(/\[name=(\w+)\](?:\[value="(\w+)"\]|:checked)/);if(m)return m[2]?node(m[1]+m[2]):radios[m[1]].map(x=>node(m[1]+x)).find(x=>x.checked);return null},querySelectorAll(){return []}};
- const ctx=vm.createContext({document:doc,location:{search:query},URLSearchParams,performance:{now:()=>now},matchMedia:()=>({matches:true}),localStorage:{getItem:k=>store[k]??null,setItem(k,v){store[k]=v}},requestAnimationFrame(){},setInterval(){},setTimeout(){},clearTimeout(){},MutationObserver:class{observe(){}},window:{},console});
+ const ctx=vm.createContext({document:doc,location:{search:query},URLSearchParams,performance:{now:()=>now},matchMedia:()=>({matches:true}),localStorage:{getItem:k=>store[k]??null,setItem(k,v){store[k]=v}},requestAnimationFrame(){},setInterval(){},setTimeout(){},clearTimeout(){},MutationObserver:class{observe(){}},window:{},console,Image:class{}});
+ vm.runInContext(fs.readFileSync('features/shared/oyun-sahne.js','utf8'),ctx);
  vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1]+"\nfunction guess(){const q=LEVELS[level].predict;if(q){prediction=q.truth;$('overlay').classList.add('hide');resumeGame()}}",ctx);
  function run(code){return vm.runInContext(code,ctx)}
  function select(name,value){for(const val of radios[name])node(name+val).checked=val===String(value)}

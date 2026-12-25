@@ -109,5 +109,5 @@
     try { return yaz(id, tur, durumlar(id, bolumler, notlar)); } catch { return null; }
   }
 
-  window.UfkoraKod = { ALFABE, UZUNLUK, EN_COK_TUR, oyunlar: OYUNLAR.map((o) => ({ id: o.id, bolum: o.bolum.slice(), secenek: o.secenek.slice() })), yaz, oku, goster, durumlar, oyundan };
+  window.UfkoraKod = { ALFABE, UZUNLUK, EN_COK_TUR, oyunlar: OYUNLAR.map((o) => ({ id: o.id, bolum: o.bolum.slice(), secenek: o.secenek.slice() })), yaz, oku, sade, goster, durumlar, oyundan };
 })();
