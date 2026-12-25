@@ -242,3 +242,4 @@ button.no{cursor:pointer}.no.dolu{background:var(--tuttu);border-color:#7dbb8d;c
 
 .kutucuk{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font-weight:600}.kutucuk input{flex:none;width:22px;height:22px;min-height:0;margin:0;accent-color:#0b5a46}.kutucuk small{display:block}
 .oyun-sec{margin:0;padding:0;border:0;min-width:0}.oyun-sec legend{padding:0;font:600 18px var(--baslik)}
+@media print{.kaz-tablo table{table-layout:fixed;width:100%}.kaz-tablo th,.kaz-tablo td{padding:.6mm .4mm;overflow-wrap:anywhere}.kaz-tablo thead th{font-size:7pt}.kaz-tablo th:first-child{width:8mm}.kaz-tablo .anlama{display:inline;white-space:normal;padding:0;font-size:7pt;background:none;color:#000}}

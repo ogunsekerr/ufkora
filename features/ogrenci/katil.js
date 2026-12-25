@@ -18,16 +18,18 @@
   }
   function sifreEkrani(kod, s, no, dolu) {
     goster(el('h1', {}, `${s.ad}, ${no} numara`), el('p', {}, dolu ? 'Bu numara daha önce katıldı. Seninse 4 rakamlı şifreni yaz.' : '4 rakamlı bir şifre belirle ve unutma. Başka cihazda da bununla girersin.'),
-      form({}, async (v) => { const r = await sor('katil', { kod, no, pin: v.pin }); O.tanit({ sinif: r.sinif, no: r.no }); history.replaceState(null, '', location.pathname); await sayfam(); },
+      form({}, async (v) => { const r = await sor('katil', { kod, no, pin: v.pin }); O.tanit({ s: r.s, sinif: r.sinif, no: r.no }); history.replaceState(null, '', location.pathname); await sayfam(); },
         el('label', { class: 'buyuk' }, dolu ? 'Şifren' : 'Yeni şifren', el('input', { name: 'pin', ...rakam(4, { pattern: '[0-9]{4}', title: '4 rakam' }) })), el('button', { class: 'dugme koyu' }, dolu ? 'Gir' : 'Sınıfa katıl')),
       dolu && el('p', { class: 'soluk' }, 'Şifreni unuttuysan öğretmenin sıfırlayabilir.'), dugme('Numaram bu değil', () => numaraEkrani(kod, s), { class: 'baglanti' }));
   }
+  const depo = () => { try { localStorage.setItem('ufkora-dene', '1'); localStorage.removeItem('ufkora-dene'); return true; } catch { return false; } };
   async function sayfam() {
-    await O.bosalt();
-    const d = await sor('ogrenciDurum'), oynanan = [...new Set(d.sonuclar.map((x) => x.oyun))], bekleyen = d.odevler.filter((o) => !o.yapti).length;
-    O.tanit({ sinif: d.sinif, no: d.no });
+    let d = await sor('ogrenciDurum');
+    O.tanit({ s: d.s, sinif: d.sinif, no: d.no });
+    if (O.bekleyenVar()) { await O.bosalt(); d = await sor('ogrenciDurum'); }
+    const oynanan = [...new Set(d.sonuclar.map((x) => x.oyun))], bekleyen = d.odevler.filter((o) => !o.yapti).length;
     const cik = dugme('Ben değilim, çık', async () => { try { await sor('ogrenciCikis'); O.unut(); kodEkrani(); } catch (h) { cik.textContent = h.message; } });
-    goster(el('div', { class: 'kim' }, el('h1', {}, `${d.sinif}, ${d.no} numara`), cik), el('p', {}, bekleyen ? `${bekleyen} ödevin var. Oyunu bitirince sonucun öğretmenine kendiliğinden gider.` : d.odevler.length ? 'Bütün ödevlerini yaptın.' : 'Şu an ödevin yok. İstediğin oyunu oynayabilirsin.'),
+    goster(el('div', { class: 'kim' }, el('h1', {}, `${d.sinif}, ${d.no} numara`), cik), el('p', {}, bekleyen ? `${bekleyen} ödevin var. ${depo() ? 'Oyunu bitirince sonucun öğretmenine kendiliğinden gider.' : 'Oyunun sonunda çıkan kodu öğretmenine ver.'}` : d.odevler.length ? 'Bütün ödevlerini yaptın.' : 'Şu an ödevin yok. İstediğin oyunu oynayabilirsin.'),
       d.odevler.length > 0 && el('ul', { class: 'odevler' }, d.odevler.map((o) => { const k = kartlar[o.oyun];
         return el('li', {}, el('img', { src: k.gorsel, alt: '', width: 768, height: 512 }), el('div', {}, el('h3', {}, k.oyun), o.yapti ? el('p', { class: 'yapildi' }, '✓ Yaptın') : el('p', { class: 'soluk' }, o.gecti ? `Son günü geçti (${gun(o.son)}), yine de yapabilirsin` : o.son ? `Son gün ${gun(o.son)}` : 'Son gün yok')), el('a', { class: `dugme${o.yapti ? '' : ' koyu'}`, href: k.dosya }, o.yapti ? 'Yeniden oyna' : 'Oyna')); })),
       el('h2', {}, 'Bütün oyunlar'), el('ul', { class: 'sinif-listesi' }, Object.entries(kartlar).map(([id, k]) => el('li', {}, el('div', {}, el('h3', {}, k.oyun), el('p', { class: 'soluk' }, `${k.sinif}. sınıf${oynanan.includes(id) ? ' · oynadın' : ''}`)), el('a', { class: 'dugme', href: k.dosya, 'aria-label': `${k.oyun} oyununu aç` }, 'Oyna')))));
@@ -36,7 +38,7 @@
     const kod = new URLSearchParams(location.search).get('kod');
     // QR ile gelen her zaman katılma ekranını görür: ortak tablette önceki öğrenci açık kalmış olabilir.
     if (kod) { try { numaraEkrani(kod, await sor('sinifBak', { kod })); } catch (h) { kodEkrani(kod, h.message); } return; }
-    try { await sayfam(); } catch (h) { if (h.durum === 401) O.unut(); kodEkrani(null, h.durum === 401 ? '' : h.message); }
+    try { await sayfam(); } catch (h) { if (h.durum === 401) O.birak(); kodEkrani(null, h.durum === 401 ? '' : h.message); }
   }
   basla();
 })();

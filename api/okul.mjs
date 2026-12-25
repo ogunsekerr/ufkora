@@ -19,6 +19,9 @@ export async function POST(istek) {
   if (!varMi()) return yanit({ hata: 'Kayıt sistemi henüz açılmadı.' }, 503);
   let v;
   try { const ham = await istek.text(); if (ham.length > 8000) return yanit({ hata: 'İstek çok uzun.' }, 413); v = JSON.parse(ham); } catch { return yanit({ hata: 'İstek okunamadı.' }, 400); }
+  // Alanlar düz metin, sayı, evet/hayır ya da metin listesidir; Postgres boş karakter (\u0000) kabul etmez.
+  const duz = (x) => x === null || typeof x !== 'object' || (Array.isArray(x) && x.every((y) => typeof y === 'string'));
+  if (v && typeof v === 'object' && (!Object.values(v).every(duz) || JSON.stringify(v).includes('\\u0000'))) return yanit({ hata: 'Geçersiz istek.' }, 400);
   if (!v || typeof v !== 'object' || !Object.hasOwn(islemler, v.islem)) return yanit({ hata: 'Geçersiz istek.' }, 400);
   try {
     const { cerez, ...sonuc } = await islemler[v.islem]({ istek, kok }, v);

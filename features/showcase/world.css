@@ -94,7 +94,8 @@ body:not(.v71) .intro h1 span:after{content:'';position:absolute;left:0;bottom:0
 #atolye{animation:appear .45s .12s both}
 .sun:not(.done) .cue{animation:float 2.8s ease-in-out infinite}
 }
-.mast nav .ogretmen-gir,.ogretmen-kayit{padding:.55em 1.1em;border-radius:12px;background:#ffcc46;color:#153b30}
+.mast .ogretmen-gir,.ogretmen-kayit{padding:.55em 1.1em;border-radius:12px;background:#ffcc46;color:#153b30}
+.mobil-gir{display:none}
 .ogretmen-yol{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:1.4em}.ogretmen-yol a{display:inline-flex;align-items:center;min-height:44px}.teaching .ogretmen-kayit{text-decoration:none}
 @media(max-width:760px) or (max-aspect-ratio:1/1){
 .cover{aspect-ratio:auto;display:flex;flex-direction:column}
@@ -103,6 +104,8 @@ body:not(.v71) .intro h1 span:after{content:'';position:absolute;left:0;bottom:0
 .mark img{width:42px}
 .mast .menu-toggle{display:block;color:inherit;background:none;border:0;font:bold 16px 'Nunito Sans';padding:10px}
 .mast nav{display:none}
+.mast .mobil-gir{display:block;margin-left:auto;padding:10px 12px;font-size:14px;font-weight:bold;white-space:nowrap}
+.mast nav .ogretmen-gir{display:none}
 .mast nav.open{display:grid;position:absolute;right:5%;top:90%;background:#fff9ef;color:#153b30;box-shadow:0 6px 30px #0002;border-radius:14px;padding:20px;gap:22px}
 .intro,.v71 .intro{position:relative;left:auto;top:auto;padding:4vw 5% 0}
 .intro h1{font-size:13vw;line-height:.98}
@@ -134,3 +137,4 @@ body:not(.v71) .intro h1 span{margin-left:.2em}
 @media(min-width:761px) and (min-aspect-ratio:1.01/1){
 #atolye a{min-height:44px}
 }
+@media(max-width:375px){.mast{gap:6px}.mark{font-size:19px}.mark img{width:34px;height:auto}.mast .mobil-gir{font-size:13px;padding:9px 9px}.mast .menu-toggle{font-size:14px;padding:10px 0 10px 4px;white-space:nowrap}}

@@ -103,6 +103,7 @@
   }
 
   // Öğrencinin öğretmenine söyleyeceği sonuç kodu. Kod verilmezse satır hiç çıkmaz.
+  let baglanti = null; // sınıf bağlantısı yüklenince çözülür; katılmamış öğrencide null
   function kodSatiri(kod, baslik = 'Öğretmenine bu kodu ver') {
     if (!kod) return null;
     const yazi = kod.length > 7 ? `${kod.slice(0, 5)} ${kod.slice(5)}` : kod.length > 4 ? `${kod.slice(0, 3)} ${kod.slice(3)}` : kod;
@@ -124,7 +125,7 @@
     };
     kap.append(ad, k, b);
     // Sınıfına katılmış öğrencide 7 karakterlik sonuç kodu kendiliğinden öğretmene gider (bulmaca kodları 10 karakterdir).
-    if (kod.length === 7 && window.UfkoraOgrenci) window.UfkoraOgrenci.gonder(kod, kap);
+    if (kod.length === 7 && baglanti) baglanti.then(() => window.UfkoraOgrenci.gonder(kod, kap), () => {});
     return kap;
   }
 
@@ -207,9 +208,15 @@
 
   // Sınıf bağlantısı yalnız katil.html ile katılmış öğrencide yüklenir.
   try {
-    if (localStorage.getItem('ufkora-ogrenci')) {
+    const acilis = localStorage.getItem('ufkora-ogrenci');
+    // Oyun açıkken cihaza başka öğrenci katılırsa sayfa yenilenir; eski oyun yeni öğrenciye kalmaz.
+    addEventListener('storage', (e) => { if (e.key === 'ufkora-ogrenci' && e.newValue && e.newValue !== acilis) location.reload(); });
+    addEventListener('pageshow', (e) => { if (e.persisted && localStorage.getItem('ufkora-ogrenci') !== acilis) location.reload(); });
+    if (acilis) {
       const b = document.createElement('script');
-      b.src = new URL('ogrenci-baglantisi.js?v=20261225-kayit', document.currentScript.src).href;
+      baglanti = new Promise((oldu, olmadi) => { b.onload = oldu; b.onerror = olmadi; });
+      baglanti.catch(() => {});
+      b.src = new URL('ogrenci-baglantisi.js?v=20261225-sahip', document.currentScript.src).href;
       document.head.append(b);
     }
   } catch { /* depolama kapalı ya da test ortamı: oyun sınıfsız sürer */ }

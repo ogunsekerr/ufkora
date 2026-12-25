@@ -12,12 +12,15 @@ globalThis.fetch = async (u, o) => { mektuplar.push(JSON.parse(o.body)); return 
 
 const ek = Date.now().toString(36);
 function kisi(ip) {
-  let cerez = {};
-  const f = async (islem, veri = {}, baslik = {}) => {
+  let cerez = {}, kim = {};
+  const f = async (islem, ham = {}, baslik = {}) => {
+    const veri = islem === 'sonucGonder' ? { ...kim, ...ham } : ham; // oyun, sonucu kendi öğrencisinin kimliğiyle gönderir
     const c = await POST(new Request('http://yerel.test/api/okul', { method: 'POST', headers: { host: 'yerel.test', origin: 'http://yerel.test', 'content-type': 'application/json', 'x-real-ip': ip, cookie: Object.entries(cerez).map((x) => x.join('=')).join('; '), ...baslik }, body: JSON.stringify({ islem, ...veri }) }));
     const yeni = c.headers.get('set-cookie');
     if (yeni) { assert.match(yeni, /HttpOnly; SameSite=Lax/); assert.match(yeni, /; Secure/); const [a, d] = yeni.split(';')[0].split('='); if (d) cerez[a] = d; else delete cerez[a]; }
-    return { durum: c.status, ...(await c.json()) };
+    const g = { durum: c.status, ...(await c.json()) };
+    if (islem === 'katil' && g.s) kim = { s: g.s, no: g.no };
+    return g;
   };
   f.cerez = () => cerez;
   return f;
@@ -72,6 +75,9 @@ red(await ayse('odevVer', { id, oyunlar: [] }), 400); red(await ayse('odevVer', 
 assert.equal(tamam(await ali('ogrenciDurum')).odevler[0].yapti, false);
 const ilk = Kod.yaz('pide', 1, [2, 1, 0, 1, 1, 0, 1]), sonra = Kod.yaz('pide', 1, [1, 1, 1, 1, 1, 3, 1]);
 red(await ali('sonucGonder', { kod: 'AAAAAAA' }), 400);
+// cihaz el değiştirdiyse eski oyunun sonucu yeni öğrenciye yazılmaz
+red(await ali('sonucGonder', { kod: ilk, no: 59 }), 409); red(await ali('sonucGonder', { kod: ilk, s: 'baska' }), 409);
+red(await ali('katil', { kod: { toString: 1 }, no: 1, pin: '1234' }), 400); red(await ayse('sinifAc', { ad: 'a\u0000b', sayi: 5 }), 400);
 tamam(await ali('sonucGonder', { kod: ilk })); tamam(await ali('sonucGonder', { kod: ilk })); tamam(await ali('sonucGonder', { kod: sonra }));
 tamam(await ali('sonucGonder', { kod: Kod.yaz('pide', 2, [1, 1, 1, 1, 1, 1, 1]) }));
 const g = tamam(await ali('ogrenciDurum'));

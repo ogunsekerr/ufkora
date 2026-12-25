@@ -73,9 +73,14 @@
           if (durum) { say[durum]++; if (durum !== 'tamam') d.forEach((v, i) => { if (v > 1) tutmayan[i]++; }); }
           return { kart: x.kart, tur: x.tur, tuttu, tahmin, durum };
         });
+        // Oyunun ileri turlarında bölümler değişir (Sera); soru, o bölümde yanılanların çoğunun oynadığı tura göredir.
+        const soruBul = (i) => {
+          const yanilan = satirlar.filter((x) => x.durumlar[i] > 1), ileri = k.ustaTur ? yanilan.filter((x) => x.tur >= k.ustaTur).length : 0;
+          return (ileri * 2 > yanilan.length ? k.ustaBolumler : k.bolumler)[i].soru;
+        };
         const n = say.tamam + say.az + say.tekrar, enCok = Math.max(...tutmayan);
         const durum = !n ? null : say.tamam / n >= ESIK.sinifTamam ? 'tamam' : say.tekrar / n >= ESIK.sinifTekrar ? 'tekrar' : 'az';
-        liste.push({ kod: z.kod, ad: z.ad, oyun, ogrenciler, say, n, durum, soru: enCok ? k.bolumler[yer[tutmayan.indexOf(enCok)]].soru : null });
+        liste.push({ kod: z.kod, ad: z.ad, oyun, ogrenciler, say, n, durum, soru: enCok ? soruBul(yer[tutmayan.indexOf(enCok)]) : null });
       });
     }
     return liste;
