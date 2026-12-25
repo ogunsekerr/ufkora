@@ -91,7 +91,7 @@ function kur(el,s){
   g('secim').innerHTML=h;git.disabled=mesgul||!uygunMu();el.querySelectorAll('.olcu').forEach(b=>b.disabled=mesgul)}
  const kose=(a,b)=>({x:Math.min(a.x,b.x),y:Math.min(a.y,b.y),w:Math.abs(a.x-b.x)+1,h:Math.abs(a.y-b.y)+1});
  const karsi=()=>({x:bas.x===r.x?r.x+r.w-1:r.x,y:bas.y===r.y?r.y+r.h-1:r.y});
- const bilgi=()=>s.soyle(uygunMu()?'Çizim hazır. İstersen yeniden çiz, sonra Koş.':'Ağılın içinde kaya ya da gölet kalamaz.',uygunMu()?'':'kotu');
+ const bilgi=()=>s.soyle(uygunMu()?'Hazırsan Koş.':'Ağılın içinde kaya ya da gölet kalamaz.',uygunMu()?'':'kotu');
  function ciz(yeni){r={...yeni};bas={x:r.x,y:r.y};secimCiz()}
  const ilkBos=()=>{const i=izgara.findIndex((d,i)=>!d&&i%EN>0&&i>EN);return{x:i%EN,y:Math.floor(i/EN)}};
  function olcu(dw,dh){if(mesgul||bitti)return;if(!r){ciz({...ilkBos(),w:1,h:1});return bilgi()}
@@ -154,7 +154,7 @@ function kur(el,s){
    s.soyle('Düşünüyor.');await s.dusun(5000*f,8000*f);const tas=yanlisOlcu();if(tas)await botCiz(yerSec(Y.sec(Math.random,tas)));await s.dusun(5000*f,9000*f);
    await botCiz(yerSec(hedef));await s.dusun(1500,3000);await kos();f=.35}}
  const k={basla(tur){t=tur;izgara=dolu(t.engel);r=bas=tut=null;mesgul=bitti=false;etiketler=[];q('.gorev').innerHTML=gorev(t);g('engel').innerHTML=t.engel.map(engelCiz).join('');g('suru').innerHTML=g('cit').innerHTML='';
-   buyutec(null,[0,0]);etiketCiz();seritSifir();kopekKoy(EV);secimCiz();s.soyle(s.bot?'Düşünüyor.':'Bir kareden başlayıp karşı köşeye sürükle.')},
+   buyutec(null,[0,0]);etiketCiz();seritSifir();kopekKoy(EV);secimCiz();s.soyle(s.bot?'Düşünüyor.':'Karşı köşeye sürükleyerek çiz.')},
   bot,boyut,ciz,kos,gecerliler:()=>gecerliler(t),yer:(w,h)=>yerler(izgara,w,h)[0],
   /* karenin ekrandaki ortası (test için) */
   ekran:(x,y)=>{const b=svg.getBoundingClientRect();return{x:b.left+(x+.5+ox)*px,y:b.top+(y+.5+oy)*px}},
@@ -162,17 +162,17 @@ function kur(el,s){
  t={engel:[]};new ResizeObserver(boyut).observe(sahne);boyut();return k}
 
 window.OYUN={id:'cit',geri:'../atolye.html?sinif=5',kapak:'../assets/activities/cit-kosusu.webp?v=20261225',ad:'Çit Koşusu',alt:'5. sınıf · MAT.5.4.3',
- slogan:'Ağılı çiz, köpek çevresini koşsun. Aynı alan, farklı çevre: kısa yolu bulan öne geçer.',
- nasil:['Çayırda bir kareden başlayıp karşı köşeye sürükle, dikdörtgen çiz. Kaya ve gölet içeride kalamaz.','Koş düğmesine bas. Köpek kenar boyunca sabit hızla koşar: çevre uzunsa koşu da uzun sürer.','Alan yanlışsa kuzular dışarıda kalır ya da boş kare artar. Çit toplanır, yeniden çizersin.','Bazı turlarda çitin uzunluğu bellidir. Hepsini kullan ve istenen kadar kare kapla.'],
+ slogan:'Ağılı çiz, köpek çevresini koşsun. Kısa çevre öne geçirir.',
+ nasil:['Bir kareden karşı köşeye sürükle, dikdörtgen çiz. Kaya ve gölet içeride kalamaz.','Koş\'a bas. Çevre uzunsa koşu da uzun sürer.','Bazı turlarda çitin uzunluğu bellidir, hepsini kullan.'],
  tas:renk=>`<svg viewBox="-.68 -1.24 1.36 1.28">${kopek(renk)}</svg>`,turlar,kur,
  ogretmen:{kazanim:'Kenar uzunlukları doğal sayı olan bir dikdörtgenin alanı verildiğinde çevresini, çevresi verildiğinde alanını yorumlar.',
-  matematik:'Aynı alan farklı çevrelerle, aynı çevre farklı alanlarla kurulabilir. Kenarlar birbirine yaklaştıkça aynı alanın çevresi kısalır, aynı çevrenin alanı büyür. Koşu süresi çevre ile doğru orantılıdır.',
+  matematik:'Aynı alan farklı çevrelerle kurulabilir. Kenarlar birbirine yaklaştıkça çevre kısalır. Koşu süresi çevreyle orantılıdır.',
   yanilgi:'Alan ile çevreyi karıştırmak ya da alan aynıysa çevrenin de aynı olduğunu sanmak.',
   soru:'24 karelik ağılı 2 × 12 ve 4 × 6 kuran iki köpekten hangisi önce bitirir? Neden?'},
  rehber:{tur:{tip:'A',a:12,engel:[kaya(8,1),kaya(2,6),{x:9,y:5,w:2,h:1,tip:'golet'}]},adimlar:[
-  {t:'Görev burada yazar. Şimdi 12 karelik bir ağıl gerekiyor.',el:'.gorev'},
-  {t:'Bir kareye bas ve karşı köşeye sürükle. İçinde 12 kare olsun.',el:'.sahne',kontrol:k=>k.durum.bitti||k.durum.mesgul||!k.durum.tut&&k.durum.uygun&&k.durum.r.w*k.durum.r.h===12,atla:async k=>{if(!k.durum.mesgul)k.ciz({x:3,y:2,w:4,h:3})}},
-  {t:'Koş düğmesine bas. Köpek kenarları koşarken süre işler.',el:'.git',kontrol:k=>k.durum.bitti,atla:async k=>{if(k.durum.bitti||k.durum.mesgul)return;k.ciz({x:3,y:2,w:4,h:3});await k.kos()}},
-  {t:'Koşu, çevre kadar sürdü. Alan aynıyken çevresi kısa olan dikdörtgeni ara. Bazı turlarda da çitin uzunluğu bellidir: hepsini kullan.',el:'.sahne'}]},
+  {t:'12 karelik bir ağıl gerekiyor.',el:'.gorev'},
+  {t:'Bir kareden karşı köşeye sürükle. İçinde 12 kare olsun.',el:'.sahne',kontrol:k=>k.durum.bitti||k.durum.mesgul||!k.durum.tut&&k.durum.uygun&&k.durum.r.w*k.durum.r.h===12,atla:async k=>{if(!k.durum.mesgul)k.ciz({x:3,y:2,w:4,h:3})}},
+  {t:'Koş\'a bas.',el:'.git',kontrol:k=>k.durum.bitti,atla:async k=>{if(k.durum.bitti||k.durum.mesgul)return;k.ciz({x:3,y:2,w:4,h:3});await k.kos()}},
+  {t:'Koşu, çevre kadar sürdü. Alan aynıyken kısa çevreyi ara.',el:'.sahne'}]},
  _ic:{gecerliler,cesit,sonuc,dolu,yerler,cevre,OLCULER}};
 })();
