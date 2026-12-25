@@ -24,6 +24,11 @@
     { id: 'isik', bolum: [1, 2, 3, 4, 5], secenek: [3, 3, 3, 3, 3] },
     { id: 'cember', bolum: [1, 2, 3, 4, 5], secenek: [3, 3, 3, 3, 3] },
     { id: 'kargo', bolum: [1, 2, 3, 4, 5], secenek: [3, 3, 3, 3, 3] },
+    { id: 'iksir', bolum: [1, 2, 3, 4, 5], secenek: [3, 3, 3, 3, 3] },
+    { id: 'aci', bolum: [1, 2, 3, 4, 5], secenek: [3, 3, 3, 3, 3] },
+    { id: 'ayna', bolum: [1, 2, 3, 4, 5], secenek: [3, 3, 3, 3, 3] },
+    { id: 'cokgen', bolum: [1, 2, 3, 4, 5], secenek: [3, 3, 3, 3, 3] },
+    { id: 'boya', bolum: [1, 2, 3, 4, 5], secenek: [3, 3, 3, 3, 3] },
   ];
   const TUR_BOYU = 65536; // bir turun ayrılmış yeri; oyunların hepsi bunun yarısından azını kullanır
   const EN_COK_TUR = Math.floor(N / TUR_BOYU);

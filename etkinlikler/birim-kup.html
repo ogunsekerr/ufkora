@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-    <title>Birim Küp Stüdyosu — Ufkora</title>
+    <title>Birim Küp: Serbest Stüdyo — Ufkora</title>
     <!-- Three.js & FontAwesome -->
     <script src="../assets/vendor/three/three.min.js"></script>
     <script src="../assets/vendor/three/OrbitControls.js"></script>
@@ -452,14 +452,14 @@
     <header>
         <div class="logo-area">
             <i class="fa-solid fa-cubes"></i>
-            <span>Birim Küp & Yön İzdüşüm Tuvali</span>
+            <span>Birim Küp: Serbest Stüdyo</span>
         </div>
-        <div class="header-actions"><a class="btn" href="/#atolye">← Atölye</a>
+        <div class="header-actions"><a class="btn" href="../ogretmen.html#araclar">← Öğretmen araçları</a><a class="btn" href="../oyun-atolyesi/kesif.html?oyun=boya">Boya Hesabı</a>
             <button class="btn btn-danger" id="btn-clear-all">
                 <i class="fa-solid fa-trash-can"></i> Temizle
             </button>
             <button class="btn btn-primary" id="btn-export-png">
-                <i class="fa-solid fa-download"></i> PNG İndir (PowerPoint)
+                <i class="fa-solid fa-download"></i> Resim olarak indir
             </button>
         </div>
     </header>
@@ -633,7 +633,7 @@
             <div class="panel-section">
                 <div class="panel-title"><i class="fa-solid fa-lightbulb"></i> Öğretmen için: slayta ekleme</div>
                 <div style="font-size:11px; color:var(--text-muted); line-height:1.5;">
-                    • <b>Şeffaf Çıktı:</b> Arka planı <i>Şeffaf</i> seçip "PNG İndir"e basın.<br><br>
+                    • <b>Şeffaf Çıktı:</b> Arka planı <i>Şeffaf</i> seçip "Resim olarak indir"e basın.<br><br>
                     • <b>Görünüm Seçimi:</b> <i>Ön</i>, <i>Üst</i>, <i>Sağ</i> 2B çizim; <i>İzometrik</i> 3B soru görseli verir.
                 </div>
             </div>
@@ -1174,7 +1174,7 @@
             link.click();
 
             planeGridMesh.visible = true;
-            showToast('PowerPoint İçin PNG İndirildi!');
+            showToast('Resim indirildi.');
         }
 
         function onResize() {

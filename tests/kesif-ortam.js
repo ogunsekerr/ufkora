@@ -19,13 +19,15 @@ module.exports=function boot(query,store={}){
  sandbox.UfkoraOyun.bitis=o=>ends.push(o);sandbox.UfkoraOyun.devam=o=>resumes.push(o);
  vm.runInContext(oku('features/ogretmen/kartlar.js'),ctx);vm.runInContext(oku('features/ogretmen/sonuc-kodu.js'),ctx);
  vm.runInContext(oku('features/shared/oyun-sahne.js'),ctx);
- vm.runInContext(oku('features/kesif/sayilar.js'),ctx);
+ for(const m of html.matchAll(/src="\.\.\/(features\/kesif\/[^?"]+)/g))vm.runInContext(oku(m[1]),ctx);
  vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],ctx);
  const run=s=>vm.runInContext(s,ctx);
  const t={run,node,store,ends,resumes,html,advance(ms){now+=ms;run('tick()')},hide(v){doc.hidden=v;events.visibilitychange()},dialog(v){dialog=v;run('tick()')},start(){run('begin()')},
   guess(v){run(`setDraft(${v});lockGuess()`)},
   answer(){return run('info().answer')},
-  solve(){run(run('mode')==='isik'?'setAngle(data[round])':run('mode')==='cember'?'radius=data[round];for(let i=0;i<72;i++)drawn.add(i)':'slots=[];for(const v of data[round].groups)slots.push(pool.findIndex((p,i)=>p.v===v&&!slots.includes(i)))');run('check()')},
-  wrong(){run(run('mode')==='isik'?'setAngle(data[round]===10?11:10)':run('mode')==='cember'?'radius=1;for(let i=0;i<72;i++)drawn.add(i)':'slots=[1,0,2].map(i=>data[round].groups[i]).reduce((a,v)=>(a.push(pool.findIndex((p,i)=>p.v===v&&!a.includes(i))),a),[])');run('check()')}};
+  solve(){run('def.sina.coz();check()')},
+  // Bu görevde eksik bırakılabilecek iş yoksa false döner.
+  eksik(){return run('(()=>{if(!def.sina.eksik||def.sina.eksik()===false)return false;check();return true})()')},
+  wrong(){run('def.sina.yanlis();check()')}};
  return t;
 };
