@@ -10,6 +10,8 @@
 .stage{background:#1d2140}
 /* Telefonda kat planına dokunurken heykel görünür kalır. */
 @media(max-width:760px) and (min-height:640px){.stage{position:sticky;top:6px;z-index:2}}
+/* Dik tablet: sahne üstte tam genişlikte */
+@media(min-width:761px) and (max-width:1100px) and (orientation:portrait){.play,body.tahta .play{flex:none;grid-template-columns:minmax(0,1fr)}.stage{height:min(66vw,56dvh)}}
 .views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .view{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;text-align:center}
 .view svg{width:100%;height:auto;max-height:120px}
@@ -19,7 +21,7 @@
 .cnt{font:800 30px "Nunito Sans",sans-serif}
 .plan{display:grid;gap:4px;margin:8px auto 2px;max-width:300px}.plan button{min-height:40px;padding:0;font:700 17px "Nunito Sans",sans-serif;border-radius:10px}.plan button.z{color:var(--mute);font-weight:500}
 .camb{position:absolute;left:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px;z-index:2}.camb button{font-size:13px;padding:4px 10px;min-height:38px;background:rgba(255,255,255,.88);color:#22252b}
-.hint{position:absolute;right:12px;top:10px;color:#cfc8f0;font:600 13px "Nunito Sans",sans-serif}
+.hint{position:absolute;right:12px;top:10px;color:#f3eeff;background:rgba(28,16,62,.72);padding:3px 10px;border-radius:99px;font:600 13px "Nunito Sans",sans-serif}
 .key{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mute);margin-top:6px}
 .key i{display:inline-block;width:12px;height:12px;margin-right:4px;vertical-align:-1px;border-radius:2px}
 </style></head><body>
@@ -50,6 +52,7 @@
 <script src="../features/ogretmen/kartlar.js?v=20261225"></script>
 <script src="../features/ogretmen/sonuc-kodu.js?v=20261225"></script>
 <script src="../features/shared/oyun-parcalari.js?v=20261224-ogr"></script>
+<script src="../features/shared/oyun-sahne.js?v=20261224"></script>
 <script src="../features/shared/oyun-kabugu.js?v=20261223"></script>
 <script>
 {
@@ -95,9 +98,12 @@ const NB=[[0,0,1,'top'],[0,-1,0,'f'],[0,1,0,'b'],[-1,0,0,'l'],[1,0,0,'r']];
 function fv(x,y,z,f){// yüz köşeleri
  if(f==='top')return[[x,y,z+1],[x+1,y,z+1],[x+1,y+1,z+1],[x,y+1,z+1]];if(f==='f')return[[x,y,z],[x+1,y,z],[x+1,y,z+1],[x,y,z+1]];
  if(f==='b')return[[x,y+1,z],[x+1,y+1,z],[x+1,y+1,z+1],[x,y+1,z+1]];if(f==='l')return[[x,y,z],[x,y+1,z],[x,y+1,z+1],[x,y,z+1]];return[[x+1,y,z],[x+1,y+1,z],[x+1,y+1,z+1],[x+1,y,z+1]]}
+const RS=UfkoraSahne('../assets/oyun/golge/',['salon','kup','zemin'],'20261225g',()=>draw());
+// Dokuyu izdüşümü alınmış kareye (paralelkenar) oturtur; koyu, yüzün gölgesidir.
+function doku(ad,P,koyu){if(!RS.var(ad))return;const[a,b,,d]=P;C.save();C.beginPath();P.forEach((p,i)=>i?C.lineTo(p[0],p[1]):C.moveTo(p[0],p[1]));C.closePath();C.clip();
+ C.save();C.transform(b[0]-a[0],b[1]-a[1],d[0]-a[0],d[1]-a[1],a[0],a[1]);RS.ciz(C,ad,-.01,-.01,1.02,1.02);C.restore();if(koyu){C.fillStyle=`rgba(${koyu<0?'255,240,255':'24,8,60'},${Math.abs(koyu)})`;C.fill()}C.restore()}
 function draw(){if(!C||!st)return;C.clearRect(0,0,W,H);
- const g=C.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1d2140');g.addColorStop(1,'#2f2a55');C.fillStyle=g;C.fillRect(0,0,W,H);
- [[W*.08,H*.1],[W*.92,H*.1],[W*.5,H*.04]].forEach(([x,y])=>{const r=C.createRadialGradient(x,y,2,x,y,80);r.addColorStop(0,'rgba(255,220,140,.45)');r.addColorStop(1,'rgba(255,220,140,0)');C.fillStyle=r;C.beginPath();C.arc(x,y,80,0,7);C.fill()});
+ C.fillStyle='#1d2140';C.fillRect(0,0,W,H);{const o=Math.max(W/1440,H/960);RS.ciz(C,'salon',(W-1440*o)/2,(H-960*o)*.55,1440*o,960*o)}
  const n=st.n,h=st.h;SC=scale();
  // dikey ortalama
  const mh=st.maxH;OY=H/2+(mh*Math.cos(cam.ph)*SC)/2*.9;
@@ -106,18 +112,18 @@ function draw(){if(!C||!st)return;C.clearRect(0,0,W,H);
  // görüş yönü dünya koordinatında: d=(sn*cp, ct*cp, -sp) (kameradan sahneye)
  const d=[sn*cp,ct*cp,-sp];
  const vis=(dx,dy,dz)=>dx*d[0]+dy*d[1]+dz*d[2]<-1e-6;
- const poly=(pts,fill,stroke,meta)=>{const P=pts.map(q=>scr(prj(...q)));C.beginPath();P.forEach((p,i)=>i?C.lineTo(p[0],p[1]):C.moveTo(p[0],p[1]));C.closePath();C.fillStyle=fill;C.fill();if(stroke){C.strokeStyle=stroke;C.lineWidth=1;C.stroke()}if(meta)polys.push({P,meta})};
+ const poly=(pts,fill,stroke,meta,ad,koyu)=>{const P=pts.map(q=>scr(prj(...q)));C.beginPath();P.forEach((p,i)=>i?C.lineTo(p[0],p[1]):C.moveTo(p[0],p[1]));C.closePath();C.fillStyle=fill;C.fill();if(ad)doku(ad,P,koyu);if(stroke){C.beginPath();P.forEach((p,i)=>i?C.lineTo(p[0],p[1]):C.moveTo(p[0],p[1]));C.closePath();C.strokeStyle=stroke;C.lineWidth=ad==='kup'?1.6:1;C.lineJoin='round';C.stroke()}if(meta)polys.push({P,meta})};
  // zemin
- if(sp>0.02)for(let y=0;y<n;y++)for(let x=0;x<n;x++){const hv=hover&&hover.x===x&&hover.y===y&&h[y][x]===0;poly([[x,y,0],[x+1,y,0],[x+1,y+1,0],[x,y+1,0]],hv?'#6c63a8':((x+y)%2?'#3b3870':'#45417c'),'#2a2756',{x,y,f:'floor'})}
+ if(sp>0.02)for(let y=0;y<n;y++)for(let x=0;x<n;x++){const hv=hover&&hover.x===x&&hover.y===y&&h[y][x]===0;poly([[x,y,0],[x+1,y,0],[x+1,y+1,0],[x,y+1,0]],hv?'#6c63a8':((x+y)%2?'#3b3870':'#45417c'),'#1d1740',{x,y,f:'floor'},'zemin',hv?-.35:(x+y)%2?.12:-.1)}
  // ön kenar işareti
- if(sp>.15){const fm=scr(prj(n/2,-.6,0));C.fillStyle='#ffd98a';C.font='700 13px Nunito Sans, sans-serif';C.textAlign='center';C.textBaseline='middle';C.fillText('ön',fm[0],fm[1])}
+ if(sp>.15){const fm=scr(prj(n/2,-.6,0));C.fillStyle='#ffd98a';C.font='800 16px Nunito Sans, sans-serif';C.textAlign='center';C.textBaseline='middle';C.fillText('ön',fm[0],fm[1])}
  // küpler: uzaktan yakına
  const cubes=[];for(let y=0;y<n;y++)for(let x=0;x<n;x++)for(let z=0;z<h[y][x];z++)cubes.push([x,y,z,prj(x+.5,y+.5,z+.5).D]);
  cubes.sort((a,b)=>b[3]-a[3]);
  const shade={top:'#b394f2',f:'#7a52c4',b:'#7a52c4',l:'#6a46b2',r:'#5d3c9f'};
  for(const[x,y,z]of cubes){for(const[dx,dy,dz,f]of NB){if(!vis(dx,dy,dz))continue;const nx=x+dx,ny=y+dy,nz=z+dz;
    if(nx>=0&&ny>=0&&nx<n&&ny<n&&nz<h[ny][nx]&&nz>=0)continue;
-   const hv=hover&&hover.x===x&&hover.y===y&&z===h[y][x]-1;poly(fv(x,y,z,f),hv?'#e2d6ff':shade[f],'#3f2878',{x,y,z,f})}
+   const hv=hover&&hover.x===x&&hover.y===y&&z===h[y][x]-1;poly(fv(x,y,z,f),hv?'#e2d6ff':shade[f],'#3f2878',{x,y,z,f},'kup',hv?-.45:{top:-.36,f:-.08,b:-.08,l:.06,r:.2}[f])}
  }
 }
 function inPoly(px,py,pts){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const[xi,yi]=pts[i],[xj,yj]=pts[j];if((yi>py)!==(yj>py)&&px<(xj-xi)*(py-yi)/(yj-yi)+xi)c=!c}return c}

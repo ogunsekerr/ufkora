@@ -13,11 +13,12 @@ module.exports=function boot(query,store={}){
  }
  for(const m of html.matchAll(/id="([^"]+)"/g))node(m[1]);
  let g=0;const doc={hidden:false,documentElement:{},body:node('body'),getElementById:node,createElement:()=>node('yeni'+g++),addEventListener(k,f){events[k]=f},querySelector(s){if(s==='dialog[open]')return dialog?{}:null;const m=s.match(/\[name=(\w+)\]:checked/);return m?[...nodes.values()].find(n=>n.id.startsWith(m[1])&&n.checked):node(s)}};
- const sandbox={document:doc,location:{search:query},URLSearchParams,performance:{now:()=>now},setInterval(){},console,localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=String(v)},removeItem:k=>{delete store[k]}}};
+ const sandbox={document:doc,location:{search:query},URLSearchParams,performance:{now:()=>now},setInterval(){},console,Image:class{},localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=String(v)},removeItem:k=>{delete store[k]}}};
  sandbox.window=sandbox;const ctx=vm.createContext(sandbox);
  vm.runInContext(oku('features/shared/oyun-parcalari.js'),ctx);
  sandbox.UfkoraOyun.bitis=o=>ends.push(o);sandbox.UfkoraOyun.devam=o=>resumes.push(o);
  vm.runInContext(oku('features/ogretmen/kartlar.js'),ctx);vm.runInContext(oku('features/ogretmen/sonuc-kodu.js'),ctx);
+ vm.runInContext(oku('features/shared/oyun-sahne.js'),ctx);
  vm.runInContext(oku('features/kesif/sayilar.js'),ctx);
  vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],ctx);
  const run=s=>vm.runInContext(s,ctx);

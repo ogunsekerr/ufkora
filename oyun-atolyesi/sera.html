@@ -6,6 +6,8 @@
 <title>Sera Planlayıcısı — Ufkora</title>
 <style>
 .stage{background:#dfe9dc}
+/* Dik tablet: sahne üstte tam genişlikte */
+@media(min-width:761px) and (max-width:1100px) and (orientation:portrait){.play,body.tahta .play{flex:none;grid-template-columns:minmax(0,1fr)}.stage{height:min(66vw,56dvh)}}
 .card-f{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--bg);font:700 18px Outfit,sans-serif}
 .card-f svg{flex:none}
 #pano{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}
@@ -41,6 +43,7 @@
 <script src="../features/ogretmen/kartlar.js?v=20261225"></script>
 <script src="../features/ogretmen/sonuc-kodu.js?v=20261225"></script>
 <script src="../features/shared/oyun-parcalari.js?v=20261224-ogr"></script>
+<script src="../features/shared/oyun-sahne.js?v=20261224"></script>
 <script src="../features/shared/oyun-kabugu.js"></script>
 <script>
 {
@@ -90,7 +93,15 @@ function sync(){
 }
 function mini(a,b){const s=Math.min(5,40/Math.max(a,b));let o='';for(let i=0;i<a;i++)for(let j=0;j<b;j++)o+=`<rect x="${j*s}" y="${i*s}" width="${s-.6}" height="${s-.6}" fill="#3FA968"/>`;return`<svg width="${b*s}" height="${a*s}" aria-hidden="true">${o}</svg>`}
 // ---------- çizim
+const RS=UfkoraSahne('../assets/oyun/sera/',['sera','defne','araba','tarh','fide','solgun'],'20261225g',()=>draw());
+// Toprak tarh: köşeler ve kenar aynı kalır, içi istenen boya uzar.
+function tarh(x,y,w,h){
+ if(!RS.var('tarh')){C.fillStyle='#7a5638';U.rr(C,x,y,w,h,16);C.fill();C.fillStyle='#8d6644';U.rr(C,x+6,y+6,w-12,h-12,12);C.fill();return}
+ const k=.13,m=.142,e=Math.max(20,Math.min(34,w*.05)),X=[0,k,1-k,1],Y=[0,m,1-m,1],A=[x,x+e,x+w-e,x+w],B=[y,y+e,y+h-e,y+h];
+ for(let j=0;j<3;j++)for(let i=0;i<3;i++)RS.bolum(C,'tarh',[X[i],Y[j],X[i+1],Y[j+1]],A[i],B[j],A[i+1]-A[i]+.6,B[j+1]-B[j]+.6);
+}
 function sprout(x,y,s,k,dead){
+ if(RS.var('fide')){const ad=dead?'solgun':'fide',w=s*(dead?.74:.72)*(.35+.65*k),h=w*(dead?1.18:1.3);if(k>0)RS.ciz(C,ad,x-w/2,y+s*.42-h,w,h);return}
  C.fillStyle='#6b4a32';C.beginPath();C.ellipse(x,y+s*.28,s*.32,s*.12,0,0,7);C.fill();
  if(k<=0)return;const g=dead?'#b49a4a':'#3FA968',g2=dead?'#9c8238':'#2d8a52';
  C.strokeStyle=g2;C.lineWidth=Math.max(1,s*.08);C.beginPath();C.moveTo(x,y+s*.25);C.lineTo(x,y+s*.25-s*.42*k);C.stroke();
@@ -100,38 +111,27 @@ function sprout(x,y,s,k,dead){
 }
 function draw(){
  if(!C||!st)return;C.clearRect(0,0,W,H);
- // sera: gökyüzü, cam çerçeve
- const sk=C.createLinearGradient(0,0,0,H);sk.addColorStop(0,'#eef5ec');sk.addColorStop(1,'#d3e3cf');C.fillStyle=sk;C.fillRect(0,0,W,H);
- C.strokeStyle='rgba(60,110,80,.18)';C.lineWidth=2;
- for(let i=1;i<8;i++){C.beginPath();C.moveTo(W*i/8,0);C.lineTo(W*i/8,H*.18);C.stroke()}
- C.beginPath();C.moveTo(0,H*.18);C.quadraticCurveTo(W/2,-H*.06,W,H*.18);C.stroke();
- C.fillStyle='#c9b79c';C.fillRect(0,H*.82,W,H*.18);
- // Defne
- {const dx=14+Math.min(150,W*.22)*.5,gy=H*.82,s=Math.min(1,H/520);C.save();C.translate(dx,gy);C.scale(s,s);
-  C.fillStyle='#2f6f4f';U.rr(C,-20,-118,40,70,14);C.fill();C.fillStyle='#e9b98f';C.beginPath();C.arc(0,-136,18,0,7);C.fill();
-  C.fillStyle='#4a2f22';C.beginPath();C.arc(0,-142,18,Math.PI,0);C.fill();C.fillStyle='#F2B92A';C.beginPath();C.ellipse(0,-152,30,7,0,0,7);C.fill();U.rr(C,-14,-170,28,18,8);C.fill();
-  C.fillStyle='#222';C.beginPath();C.arc(-6,-134,2,0,7);C.arc(6,-134,2,0,7);C.fill();C.strokeStyle='#222';C.lineWidth=2;C.beginPath();C.arc(0,-130,6,.3,Math.PI-.3);C.stroke();C.restore()}
- // araba
- const cartW=Math.min(150,W*.22),cx=14,cy=H*.82-58;
- C.fillStyle='#b9673f';U.rr(C,cx,cy,cartW,40,8);C.fill();C.fillStyle='#8a4a2c';C.fillRect(cx,cy+30,cartW,10);
- C.fillStyle='#3a3a3a';[cx+24,cx+cartW-24].forEach(x=>{C.beginPath();C.arc(x,cy+46,11,0,7);C.fill()});
- C.fillStyle='#fff';C.font='700 15px Outfit, sans-serif';C.textAlign='center';
- const rem=st.planted?st.planted.rem:(st.n);
- C.fillText(st.planted?(rem?`${rem} açıkta`:'boşaldı'):`${st.n} fide`,cx+cartW/2,cy+22);
- if(st.planted&&rem){const s=14;for(let i=0;i<Math.min(rem,8);i++)sprout(cx+12+i*(s+2),cy-6,s,1,true)}
- // tarh yatağı
- const bx=cartW+34,by=H*.08,bw=W-bx-18,bh=H*.82-by-14;
- C.fillStyle='#7a5638';U.rr(C,bx,by,bw,bh,16);C.fill();C.fillStyle='#8d6644';U.rr(C,bx+6,by+6,bw-12,bh-12,12);C.fill();
+ // Sera resmi sahneyi doldurur; Defne ile araba solda, tarh sağda.
+ {const o=Math.max(W/1440,H/960);if(!RS.ciz(C,'sera',(W-1440*o)/2,(H-960*o)*.7,1440*o,960*o)){C.fillStyle='#dbe8d6';C.fillRect(0,0,W,H);C.fillStyle='#c9b79c';C.fillRect(0,H*.82,W,H*.18)}}
+ const cartW=Math.min(190,W*.25),cx=8,ch=cartW*398/581,zemin=H*.965;
+ {const h=Math.min(H*.74,cartW*2.02),w=h*441/893;RS.golge(C,cx+cartW*.5,zemin-4,cartW*.56,9,.4);RS.ciz(C,'defne',cx+cartW*.02,zemin-cartW*.16-h,w,h)}
+ const rem=st.planted?st.planted.rem:st.n,ay=zemin-ch;
+ {const s=cartW*.2,ad=st.planted;if(st.n&&rem)for(let i=0;i<(ad?Math.min(rem,8):6);i++)sprout(cx+cartW*(.3+.6*(ad?(i+.5)/Math.min(rem,8):(i+.5)/6)),ay+ch*.2,s*1.25,1,!!ad)}
+ if(!RS.ciz(C,'araba',cx,ay,cartW,ch)){C.fillStyle='#b9673f';U.rr(C,cx,ay+ch*.2,cartW,ch*.5,8);C.fill()}
+ C.fillStyle='#fff';C.font=`800 ${Math.max(12,Math.min(20,cartW*.115))}px Nunito Sans, sans-serif`;C.textAlign='center';C.textBaseline='middle';
+ C.fillText(st.planted?(rem?`${rem} açıkta`:'boşaldı'):st.n?`${st.n} fide`:'',cx+cartW*.61,ay+ch*.42);C.textBaseline='alphabetic';
+ const bx=cx+cartW+Math.max(6,W*.015),by=H*.06,bw=W-bx-10,bh=H*.9;
+ tarh(bx,by,bw,bh);
  if(!st.n)return;
  const r=st.r,q=st.planted?st.planted.q:Math.floor(st.n/r);
  const cols=st.planted?Math.max(1,q):Math.max(1,Math.ceil(st.n/r));
- const cs=Math.min((bw-24)/cols,(bh-24)/r,64),gx=bx+(bw-cs*cols)/2,gy=by+(bh-cs*r)/2;
+ const ke=Math.max(20,Math.min(34,bw*.05)),iw=bw-2*ke-12,ih=bh-2*ke-34,cs=Math.min(iw/cols,ih/r,78),gx=bx+(bw-cs*cols)/2,gy=by+ke+4+(ih-cs*r)/2;
  // sıra izleri
- C.strokeStyle='rgba(50,30,15,.35)';C.lineWidth=Math.max(1,Math.min(4,cs*.12));
+ C.strokeStyle='rgba(22,9,3,.6)';C.lineWidth=Math.max(1,Math.min(4,cs*.12));
  for(let i=0;i<r;i++){const y=gy+cs*(i+.62);C.beginPath();C.moveTo(gx-4,y);C.lineTo(gx+cs*cols+4,y);C.stroke()}
  if(st.planted&&q){let k=0,tot=r*q;for(let i=0;i<r;i++)for(let j=0;j<q;j++){const p=Math.max(0,Math.min(1,st.anim*tot*1.3-k));sprout(gx+cs*(j+.5),gy+cs*(i+.45),cs,p,!!st.planted.rem);k++}}
- C.fillStyle='rgba(255,255,255,.9)';C.font=`700 ${Math.max(14,Math.min(22,W/34))}px Outfit, sans-serif`;C.textAlign='left';
- C.fillText(st.planted?`${r} sıra × ${q} = ${r*q}`:`${r} sıra hazır`,bx+16,by+bh-14);
+ C.fillStyle='#fff6e2';C.font=`800 ${Math.max(15,Math.min(22,W/34))}px Nunito Sans, sans-serif`;C.textAlign='left';
+ C.fillText(st.planted?`${r} sıra × ${q} = ${r*q}`:`${r} sıra hazır`,bx+ke+8,by+bh-ke-9);
 }
 // ---------- oyun mantığı
 async function plant(){
