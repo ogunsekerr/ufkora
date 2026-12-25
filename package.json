@@ -1,0 +1,7 @@
+{
+  "name": "ufkora",
+  "private": true,
+  "description": "Yalnız api/ altındaki sunucu işlevleri için. Sayfaların derleme adımı yoktur.",
+  "engines": { "node": "22.x" },
+  "dependencies": { "pg": "^8.23.1" }
+}

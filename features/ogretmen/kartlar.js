@@ -1,6 +1,7 @@
 /* Sekiz oyunun ders kartları: tek kaynak. Oyunlardaki "Öğretmen kartı" ve ogretmen.html buradan okur.
    Metinler düz metindir. bolumler: yalnız tahmin yapılan bölümler, sırası sonuc-kodu.js ile aynıdır;
    soru: o bölümde tahmin tutmadıysa sınıfa sorulacak soru, bütün turlarda geçerlidir.
+   kazanimlar: hangi bölümün tahmini hangi kazanımı gösterir; öğretmen sayfasındaki kazanım tablosu bunu kullanır.
    yanilgi: o bölümde ayırt edilebilen yanılgının anahtarı (yanilgilar içinde). */
 (() => {
   'use strict';
@@ -18,6 +19,7 @@
       kapanis: '“Çevresi 16 m olan iki farklı dikdörtgen çiz. Hangisinin alanı daha büyük, nasıl anladın?”',
       cevap: 'Olası yanıtlar: 1×7 (7 m²), 2×6 (12 m²), 3×5 (15 m²), 4×4 (16 m²).',
       sinif: 5, dosya: 'oyun-atolyesi/bahce.html', gorsel: 'assets/activities/bahce.webp', ders: '1 ders saati',
+      kazanimlar: [{ kod: 'MAT.5.4.3', ad: 'Çevresi verilen dikdörtgenin alanını, alanı verilenin çevresini yorumlama', bolum: [3, 5, 6] }, { kod: 'MAT.5.4.4', ad: 'Çevre ve alan problemlerini çözme', bolum: [7, 8] }],
       bolumler: [
         { no: 3, ad: 'Aynı çit, yeni şekil', soru: 'Çevresi 20 m olan 4 × 6 ve 2 × 8 bahçelerin alanlarını bulun. Çit aynıyken alan neden değişti?', yanilgi: 'cevre' },
         { no: 5, ad: 'Fayansları taşı', soru: '24 kareyi önce 4 × 6, sonra 3 × 8 dizin. Kare sayısı aynı; çit aynı kaldı mı?', yanilgi: 'cevre' },
@@ -42,6 +44,7 @@
       kapanis:'4 pide 6 kişiye 3 dilimle de 6 dilimle de artıksız paylaşılır. Kişi başı pay neden değişmez?',
       cevap:'3 dilimde herkes 2 dilim alır: 2/3. 6 dilimde herkes 4 dilim alır: 4/6. Dilimler yarı büyüklüktedir ama iki katı alınır, 4/6 = 2/3. İkisi de 4 ÷ 6’dır.',
       sinif: 6, dosya: 'oyun-atolyesi/pide.html', gorsel: 'assets/activities/pide.webp', ders: '1 ders saati',
+      kazanimlar: [{ kod: 'MAT.6.1.6', ad: 'Kesir ile bölme arasındaki ilişkiyi kurma', bolum: [1, 2, 3, 4, 6, 7, 8] }],
       bolumler: [
         { no: 1, ad: 'Tek pide', soru: '1 pideyi 3 kişi paylaşıyor. Bir kişiye bütün pide düşebilir mi?', yanilgi: 'ters' },
         { no: 2, ad: 'Pide az, kişi çok', soru: '2 pideyi 3 kişi paylaşıyor. Herkese birer pide yeter mi? Öyleyse pay 1 pideden az mı, çok mu?', yanilgi: 'ters' },
@@ -67,6 +70,7 @@
       kapanis:'“36 fidenin bütün düzenlerini yaz. 6 sıradan sonra neden durabilirsin?”',
       cevap:'1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6. 6 × 6’dan sonra gelen her çarpanın eşi 6’dan küçüktür ve o çift zaten yazılmıştır.',
       sinif: 6, dosya: 'oyun-atolyesi/sera.html', gorsel: 'assets/activities/sera.webp', ders: '1 ders saati',
+      kazanimlar: [{ kod: 'MAT.6.1.1', ad: 'Bir sayının çarpanları ve katları üzerine akıl yürütme', bolum: [1, 2, 3, 4, 5, 6, 7] }],
       bolumler: [
         { no: 1, ad: 'İlk sayı', soru: '12 fidenin düzenlerini 1 sıradan başlayıp sırayla yazın. Hangi sırada durabiliriz?' },
         { no: 2, ad: 'İkinci sayı', soru: '18, 12’den büyük. Düzen sayısı da daha çok mu? İkisini de yazıp sayın.' },
@@ -101,6 +105,7 @@
       kapanis:'Hangi tezgâha en çok jeton ayırdın, neden? Aynı 300 jetonla yeniden başlasan neyi değiştirirdin?',
       cevap:'Tek bir doğru plan yok; gerekçe aranır. Kavanozda düzenek görünür, az deneme yeter. Çarkta, ördekte ve kutuda gizli oran ancak denemeyle anlaşılır. Parada hile küçükse çok deneme gerekir: 20 atışta yaklaşık dört karardan biri, 100 atışta yaklaşık on ikide biri yanlış çıkar.',
       sinif: 6, dosya: 'oyun-atolyesi/panayir.html', gorsel: 'assets/activities/panayir.webp', ders: '1 ders saati',
+      kazanimlar: [{ kod: 'MAT.6.6.1', ad: 'Bir olayın olasılığını gözleme dayalı tahmin etme', bolum: [1, 2, 3, 4, 5, 6] }],
       bolumler: [
         { no: 1, ad: 'Bakır Para', soru: 'Para adilse 60 atışta kaç tura beklersiniz? Tam o sayı gelmezse para hileli mi demektir?' },
         { no: 2, ad: 'Renkli Çark', soru: 'Çarkta dört eş dilim var. 60 çevirmede bir renk yaklaşık kaç kez gelir, nasıl buldunuz?' },
@@ -125,6 +130,7 @@
       kapanis:'Aynı üç görünümü veren iki farklı yapı olabilir mi? Son salonda en az ve en çok küp arasındaki fark nereden geliyor?',
       cevap:'Evet, olabilir. Her satır ve sütunda en yüksek kulenin bir kez bulunması yeter; ötekiler 1 küpe kadar inebilir. En çok küpte ise her kule, kendi ön ve yan sınırlarının küçüğüne kadar yükselir. Fark, gölgede görünmeyen bu küplerden gelir.',
       sinif: 7, dosya: 'oyun-atolyesi/golge.html', gorsel: 'assets/activities/golge.webp', ders: '1 ders saati',
+      kazanimlar: [{ kod: 'MAT.7.4.1', ad: 'Eş küplü yapılar ile görünümleri arasındaki ilişkiyi çözümleme', bolum: [1, 2, 3, 4, 5, 6] }],
       bolumler: [
         { no: 1, ad: '1. salon', soru: 'Bir sütunun yüksekliğini bulmak için hangi iki görünüme bakmanız gerekir?', yanilgi: 'toplam' },
         { no: 2, ad: '2. salon', soru: 'Önden 3 kat görünen sütunda en az kaç kule 3 katlı olmalı? Ötekiler en az kaç küp olabilir?', yanilgi: 'toplam' },
@@ -146,6 +152,7 @@
       bakis:'Öğrenci sıfırı hangi koldan başlatıyor? Okuduğu sayıyı tahminiyle karşılaştırıyor mu?',
       kapanis:'“Bir açı 65°. Bütünleri kaç derecedir? Dar mı, geniş mi?”',cevap:'180° − 65° = 115°. Geniş açıdır.',
       sinif: 5, dosya: 'oyun-atolyesi/kesif.html?oyun=isik', gorsel: 'assets/activities/isik.webp', ders: 'Yaklaşık 30 dk',
+      kazanimlar: [{ kod: 'MAT.5.3.3', ad: 'Açıölçerle açı ölçme', bolum: [1, 2, 3] }, { kod: 'MAT.5.3.4', ad: 'Doğruların oluşturduğu açılardan bilinmeyeni bulma', bolum: [4, 5] }],
       bolumler: [
         { no: 1, ad: 'Gözle tahmin: dar açı', soru: 'Hedefin açısı 90°’den küçük mü, büyük mü? 45°’ye mi, 90°’ye mi daha yakın?' },
         { no: 2, ad: 'Gözle tahmin: geniş açı', soru: '90° ile 180°’nin tam ortası kaç derecedir? Hedef bu ortanın hangi yanında?' },
@@ -163,6 +170,7 @@
       bakis:'Öğrenci verilen ölçünün çap mı yarıçap mı olduğunu okuyor mu?',
       kapanis:'“Çapı 10 cm olan çember için pergeli kaç cm açarsın? Neden?”',cevap:'5 cm. Pergelin açıklığı yarıçaptır; yarıçap çapın yarısıdır.',
       sinif: 5, dosya: 'oyun-atolyesi/kesif.html?oyun=cember', gorsel: 'assets/activities/cember.webp', ders: 'Yaklaşık 30 dk',
+      kazanimlar: [{ kod: 'MAT.5.3.1 · 5.3.2', ad: 'Çember çizme; merkez, yarıçap ve çap ilişkisi', bolum: [1, 2, 3, 4, 5] }],
       bolumler: [
         { no: 1, ad: 'Yarıçaptan çapa', soru: 'Merkezden kenara giden yol yarıçap. Kenardan merkeze uğrayıp karşı kenara giden yol kaç yarıçaptır?' },
         { no: 2, ad: 'Yeni yarıçap', soru: 'Yarıçapı 4 cm olan bir çemberin çapını çizin. Çap kaç cm?' },
@@ -180,6 +188,7 @@
       bakis:'Öğrenci boş kalan basamaklara sıfır koyuyor mu? Milyonlar dışındaki bölükleri üç basamaklı yazıyor mu?',
       kapanis:'“Kırk milyon altı bin dokuz” sayısını yaz.',cevap:'40 006 009.',
       sinif: 5, dosya: 'oyun-atolyesi/kesif.html?oyun=kargo', gorsel: 'assets/activities/kargo.webp', ders: 'Yaklaşık 30 dk',
+      kazanimlar: [{ kod: 'MAT.5.1.1', ad: 'Çok basamaklı sayıları okuma ve yazma', bolum: [1, 2, 3, 4, 5] }],
       bolumler: [
         { no: 1, ad: 'Üç bölük', soru: '“Yirmi dört milyon” diye başlayan bir sayıda milyonlardan sonra kaç basamak gelir?' },
         { no: 2, ad: 'Okunmayan bölük', soru: '“Üç milyon seksen beş” derken “bin” demedik. Binler bölüğüne ne yazarız?' },

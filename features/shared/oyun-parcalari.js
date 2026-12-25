@@ -123,6 +123,8 @@
       setTimeout(() => { b.textContent = 'Kopyala'; b.setAttribute('aria-label', 'Kodu kopyala'); }, 2500);
     };
     kap.append(ad, k, b);
+    // Sınıfına katılmış öğrencide 7 karakterlik sonuç kodu kendiliğinden öğretmene gider (bulmaca kodları 10 karakterdir).
+    if (kod.length === 7 && window.UfkoraOgrenci) window.UfkoraOgrenci.gonder(kod, kap);
     return kap;
   }
 
@@ -202,6 +204,15 @@
       dugmeler: [{ ad: 'Kapat', ana: true }, { ad: 'Yazdır', kalsin: true, is: yazdir }],
     });
   }
+
+  // Sınıf bağlantısı yalnız katil.html ile katılmış öğrencide yüklenir.
+  try {
+    if (localStorage.getItem('ufkora-ogrenci')) {
+      const b = document.createElement('script');
+      b.src = new URL('ogrenci-baglantisi.js?v=20261225-kayit', document.currentScript.src).href;
+      document.head.append(b);
+    }
+  } catch { /* depolama kapalı ya da test ortamı: oyun sınıfsız sürer */ }
 
   window.UfkoraOyun = { kayit, rng, devam, bitis, kodSatiri, kart, kapat };
 })();

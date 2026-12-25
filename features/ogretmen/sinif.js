@@ -1,26 +1,15 @@
-/* Sınıf verisi ve sonuç özeti. Ekran bilgisi içermez; sayfa.js ve testler kullanır.
-   Sınıf: {id, ad, sayi, sonuclar: [{kart, oyun, tur, durumlar, kod}]}. Öğrenci adı tutulmaz. */
+/* Sınıf verisi, sonuç özeti ve kazanım durumu. Ekran bilgisi içermez; öğretmen sayfası ve testler kullanır.
+   Sınıf: {id, ad, sayi, sonuclar: [{kart, oyun, tur, durumlar, kod}]}. kart: öğrencinin sınıf numarası. Öğrenci adı tutulmaz. */
 (() => {
   'use strict';
-  const ANAHTAR = 'ufkora-ogretmen-v1', EN_COK_KART = 60, AD_BOYU = 24;
-  const tam = (n, a, b) => Number.isInteger(n) && n >= a && n <= b;
+  const EN_COK_KART = 60, AD_BOYU = 24;
 
-  // Bozuk ya da elle değiştirilmiş kayıt sayfayı durdurmaz; yalnız geçerli sonuçlar alınır.
-  function temizle(veri) {
-    if (!veri || veri.v !== 1 || !Array.isArray(veri.siniflar)) return [];
-    const idler = new Set();
-    return veri.siniflar.filter((s) => {
-      const olur = s && typeof s.id === 'string' && /^[a-z0-9]{1,20}$/.test(s.id) && !idler.has(s.id) && typeof s.ad === 'string' && s.ad.trim() && tam(s.sayi, 1, EN_COK_KART) && Array.isArray(s.sonuclar);
-      if (olur) idler.add(s.id);
-      return olur;
-    }).map((s) => {
-      const sinif = { id: s.id, ad: s.ad.trim().slice(0, AD_BOYU), sayi: s.sayi, sonuclar: [] };
-      s.sonuclar.forEach((x) => { const o = x && window.UfkoraKod.oku(x.kod); if (o && !o.hata && tam(x.kart, 1, s.sayi)) ekle(sinif, x.kart, o); });
-      return sinif;
-    });
+  // Sunucudan gelen sınıf: sonuçlar kod olarak gelir, burada çözülür. zaman sırası korunur.
+  function coz(s) {
+    const sinif = { ...s, sonuclar: [] };
+    s.sonuclar.forEach((x) => { const o = window.UfkoraKod.oku(x.kod); if (!o.hata) sinif.sonuclar.push({ kart: x.kart, oyun: o.oyun, tur: o.tur, durumlar: o.durumlar, kod: o.kod }); });
+    return sinif;
   }
-  function oku() { try { return temizle(JSON.parse(localStorage.getItem(ANAHTAR) || 'null')); } catch { return []; } }
-  function yaz(siniflar) { try { localStorage.setItem(ANAHTAR, JSON.stringify({ v: 1, siniflar })); return true; } catch { return false; } }
 
   // Bir kartın aynı oyun ve turdaki yeni kodu eskisinin yerine geçer; eski sonuç geri alınabilsin diye döner.
   function ekle(sinif, kart, o) {
@@ -62,16 +51,46 @@
     return { kart: k, bolumler, enCok, cogu: Boolean(enCok && enCok.tutmadi * 2 > sayi), yanilgilar };
   }
 
-  // Örnek sınıf: uydurulmuş sonuçlar, gösterim için. Tarayıcıya kaydedilmez.
+  // Kazanım durumu öğrencinin o oyunda SON oynadığı tura bakar: ilk turda yanılıp öğrenen öğrenci yeni sayılarla bunu gösterebilir.
+  // Eşikler öneridir, tek yerden değişir. Tahminlerin yarısı yapılmadıysa karar verilmez.
+  const ESIK = { tamam: 0.8, tekrar: 0.5, sinifTamam: 0.75, sinifTekrar: 0.4 };
+  function ogrenciDurumu(tuttu, tahmin, bolum) {
+    if (!tahmin || tahmin * 2 < bolum) return null;
+    const oran = tuttu / tahmin;
+    return oran >= ESIK.tamam ? 'tamam' : oran < ESIK.tekrar ? 'tekrar' : 'az';
+  }
+  function kazanimlar(sinif) {
+    const son = new Map();
+    sinif.sonuclar.forEach((x) => son.set(`${x.oyun}-${x.kart}`, x));
+    const liste = [];
+    for (const [oyun, k] of Object.entries(window.UfkoraKartlar)) {
+      const satirlar = [...son.values()].filter((x) => x.oyun === oyun).sort((a, b) => a.kart - b.kart);
+      if (!satirlar.length) continue;
+      k.kazanimlar.forEach((z) => {
+        const yer = z.bolum.map((no) => k.bolumler.findIndex((b) => b.no === no)), say = { tamam: 0, az: 0, tekrar: 0 }, tutmayan = yer.map(() => 0);
+        const ogrenciler = satirlar.map((x) => {
+          const d = yer.map((i) => x.durumlar[i]), tahmin = d.filter(Boolean).length, tuttu = d.filter((v) => v === 1).length, durum = ogrenciDurumu(tuttu, tahmin, d.length);
+          if (durum) { say[durum]++; if (durum !== 'tamam') d.forEach((v, i) => { if (v > 1) tutmayan[i]++; }); }
+          return { kart: x.kart, tur: x.tur, tuttu, tahmin, durum };
+        });
+        const n = say.tamam + say.az + say.tekrar, enCok = Math.max(...tutmayan);
+        const durum = !n ? null : say.tamam / n >= ESIK.sinifTamam ? 'tamam' : say.tekrar / n >= ESIK.sinifTekrar ? 'tekrar' : 'az';
+        liste.push({ kod: z.kod, ad: z.ad, oyun, ogrenciler, say, n, durum, soru: enCok ? k.bolumler[yer[tutmayan.indexOf(enCok)]].soru : null });
+      });
+    }
+    return liste;
+  }
+
+  // Örnek sınıf: uydurulmuş sonuçlar, gösterim için. Kaydedilmez.
   const ORNEK = {
     pide: '1111131 1131131 1111111 1312132 1111131 3331232 1111121 1111111 1311132 - 1111131 1112111 1311231 1111132 3111131 - 1111111 1112231 1331132 1111121 1111131 - 1111112',
     panayir: '113111 121133 111111 113122 212111 113133 - - 111112 113111 111121 - 123131 113111 111111 - 211113 113112',
   };
   function ornek() {
-    const s = { id: 'ornek', ad: '6-A', sayi: 24, ornek: true, sonuclar: [] };
+    const s = { id: 'ornek', ad: '6-A', sayi: 24, ornek: true, sonuclar: [], katilan: [], odevler: [] };
     for (const [oyun, m] of Object.entries(ORNEK)) m.split(' ').forEach((d, i) => { if (d !== '-') ekle(s, i + 1, window.UfkoraKod.oku(window.UfkoraKod.yaz(oyun, 1, [...d].map(Number)))); });
     return s;
   }
 
-  window.UfkoraSinif = { ANAHTAR, EN_COK_KART, AD_BOYU, temizle, oku, yaz, ekle, cikar, gruplar, ozet, ornek };
+  window.UfkoraSinif = { EN_COK_KART, AD_BOYU, coz, ekle, cikar, gruplar, ozet, ogrenciDurumu, kazanimlar, ornek };
 })();
