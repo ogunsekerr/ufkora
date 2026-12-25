@@ -28,11 +28,13 @@
     O.tanit({ s: d.s, sinif: d.sinif, no: d.no });
     if (O.bekleyenVar()) { await O.bosalt(); d = await sor('ogrenciDurum'); }
     const oynanan = [...new Set(d.sonuclar.map((x) => x.oyun))], bekleyen = d.odevler.filter((o) => !o.yapti).length;
+    const oyunlar = Object.entries(kartlar).filter(([, k]) => !d.duzey || k.sinif === d.duzey);
     const cik = dugme('Ben değilim, çık', async () => { try { await sor('ogrenciCikis'); O.unut(); kodEkrani(); } catch (h) { cik.textContent = h.message; } });
     goster(el('div', { class: 'kim' }, el('h1', {}, `${d.sinif}, ${d.no} numara`), cik), el('p', {}, bekleyen ? `${bekleyen} ödevin var. ${depo() ? 'Oyunu bitirince sonucun öğretmenine kendiliğinden gider.' : 'Oyunun sonunda çıkan kodu öğretmenine ver.'}` : d.odevler.length ? 'Bütün ödevlerini yaptın.' : 'Şu an ödevin yok. İstediğin oyunu oynayabilirsin.'),
       d.odevler.length > 0 && el('ul', { class: 'odevler' }, d.odevler.map((o) => { const k = kartlar[o.oyun];
         return el('li', {}, el('img', { src: k.gorsel, alt: '', width: 768, height: 512 }), el('div', {}, el('h3', {}, k.oyun), o.yapti ? el('p', { class: 'yapildi' }, '✓ Yaptın') : el('p', { class: 'soluk' }, o.gecti ? `Son günü geçti (${gun(o.son)}), yine de yapabilirsin` : o.son ? `Son gün ${gun(o.son)}` : 'Son gün yok')), el('a', { class: `dugme${o.yapti ? '' : ' koyu'}`, href: k.dosya }, o.yapti ? 'Yeniden oyna' : 'Oyna')); })),
-      el('h2', {}, 'Bütün oyunlar'), el('ul', { class: 'sinif-listesi' }, Object.entries(kartlar).map(([id, k]) => el('li', {}, el('div', {}, el('h3', {}, k.oyun), el('p', { class: 'soluk' }, `${k.sinif}. sınıf${oynanan.includes(id) ? ' · oynadın' : ''}`)), el('a', { class: 'dugme', href: k.dosya, 'aria-label': `${k.oyun} oyununu aç` }, 'Oyna')))));
+      el('h2', {}, d.duzey ? `${d.duzey}. sınıf oyunları` : 'Bütün oyunlar'), oyunlar.length > 0 && el('ul', { class: 'sinif-listesi' }, oyunlar.map(([id, k]) => el('li', {}, el('div', {}, el('h3', {}, k.oyun), el('p', { class: 'soluk' }, `${k.sinif}. sınıf${oynanan.includes(id) ? ' · oynadın' : ''}`)), el('a', { class: 'dugme', href: k.dosya, 'aria-label': `${k.oyun} oyununu aç` }, 'Oyna')))),
+      d.duzey && el('p', {}, el('a', { href: 'atolye.html' }, 'Öbür oyunlar'), ' da açık; onların sonucu öğretmenine gitmez.'));
   }
   async function basla() {
     const kod = new URLSearchParams(location.search).get('kod');

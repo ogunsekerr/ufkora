@@ -9,6 +9,7 @@ function boot(query='',store={}){
  const doc={hidden:false,documentElement:{outerHTML:html},body:{classList:{toggle(){},contains(){return false}}},getElementById:node,addEventListener(k,f){listeners[k]=f},querySelector(selector){const m=selector.match(/\[name=(\w+)\](?:\[value="(\w+)"\]|:checked)/);if(m)return m[2]?node(m[1]+m[2]):radios[m[1]].map(x=>node(m[1]+x)).find(x=>x.checked);return null},querySelectorAll(){return []}};
  const ctx=vm.createContext({document:doc,location:{search:query},URLSearchParams,performance:{now:()=>now},matchMedia:()=>({matches:true}),localStorage:{getItem:k=>store[k]??null,setItem(k,v){store[k]=v}},requestAnimationFrame(){},setInterval(){},setTimeout(){},clearTimeout(){},MutationObserver:class{observe(){}},window:{},console,Image:class{}});
  vm.runInContext(fs.readFileSync('features/shared/oyun-sahne.js','utf8'),ctx);
+ vm.runInContext(fs.readFileSync('features/shared/oyun-parcalari.js','utf8'),ctx);ctx.UfkoraOyun=ctx.window.UfkoraOyun;
  vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1]+"\nfunction guess(){const q=LEVELS[level].predict;if(q){prediction=q.truth;$('overlay').classList.add('hide');resumeGame()}}",ctx);
  function run(code){return vm.runInContext(code,ctx)}
  function select(name,value){for(const val of radios[name])node(name+val).checked=val===String(value)}
@@ -53,6 +54,14 @@ t.node('prediction').value='20';t.node('savePrediction').onclick();assert.equal(
 t.run(`rect={x:0,y:0,w:6,h:6};build();for(let y=0;y<6;y++)for(let x=0;x<6;x++)paint({x,y});complete();$('answer').value='36';verify()`);
 assert.ok(t.node('sheet').innerHTML.includes('Tahminin: <b>20 m²</b>'));
 console.log('PASS asked quantity hidden until answered (5 tasks × 3 modes); prediction before task 7');
+
+// Öğretmen raporundaki hata: çizilmemiş bahçe sayılmaz; yanlış bahçe, yanlış cevap ve açılan cevap sayılır; biten görev yeniden sayılmaz.
+t=boot();
+const cevapla=(level,once)=>{t.run(`start(${level});guess()`);t.run('rect=null;build()');t.run(`rect={x:0,y:0,w:1,h:1};build()`);const v=t.run(`(()=>{for(let w=1;w<=12;w++)for(let h=1;h<=7;h++){let r={x:0,y:0,w,h};if(!validate(r,LEVELS[level]))return r}})()`);t.run(`rect=${JSON.stringify(v)};build();for(let y=0;y<rect.h;y++)for(let x=0;x<rect.w;x++)paint({x,y});complete();${once}`)};
+cevapla(0,"$('answer').value='999';verify();$('answer').value=String(LEVELS[0].answer);verify()");assert.equal(t.run('hata.metin(1)'),'2,0,0,0,0,0,0,0');
+cevapla(1,'finishQuestion(false)');assert.equal(t.run('hata.metin(1)'),'2,2,0,0,0,0,0,0');
+cevapla(0,'finishQuestion(false)');assert.equal(t.run('hata.metin(1)'),'2,2,0,0,0,0,0,0');
+console.log('PASS hata sayacı');
 
 // Rounds: every generated task is solvable, its stated answer is right, and consecutive rounds differ.
 t=boot();

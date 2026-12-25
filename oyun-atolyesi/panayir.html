@@ -55,9 +55,9 @@
 </main>
 <div class="say info" id="say" role="status" aria-live="polite"></div>
 <div class="modal" id="modal"><div class="mcard" id="mcard"></div></div>
-<script src="../features/ogretmen/kartlar.js?v=20261225-kayit"></script>
+<script src="../features/ogretmen/kartlar.js?v=20261226-rapor"></script>
 <script src="../features/ogretmen/sonuc-kodu.js?v=20261225"></script>
-<script src="../features/shared/oyun-parcalari.js?v=20261225-sahip"></script>
+<script src="../features/shared/oyun-parcalari.js?v=20261226-rapor"></script>
 <script src="../features/shared/oyun-kabugu.js?v=20261224"></script>
 <script src="../features/shared/oyun-sahne.js?v=20261224"></script>
 <script>
@@ -113,7 +113,7 @@ const gucUygun=(l,n,g)=>g===olcu(l,n)||acik(l)&&g===2;
 // Yıldız: tahmin ±3 · doğru karar · kanıt gücünü doğru ölçme. Yanlış karara "güçlü" demek tezgâhın bütün yıldızlarını siler.
 function puan(lv,n,pred,dogru,g){const yakin=Math.abs(pred-lv.ex)<=3,uygun=gucUygun(lv,n,g);return{yakin,uygun,s:!dogru&&g===2?0:(yakin?1:0)+(dogru?1:0)+(uygun?1:0)}}
 let tur=1,LV=tezgahlar(1);
-const kayit=UfkoraOyun.kayit('panayir'),SURUM=3;
+const kayit=UfkoraOyun.kayit('panayir'),hata=UfkoraOyun.hata('panayir',6),SURUM=3;
 // Resimlerdeki yerler, 1344×756 özgün piksellerle. odak: görünür kalması gereken nokta, x ve taban: düzeneğin tezgâhtaki yeri, muhur: karar mührü.
 const SAHNE={coin:'para',die:'zar',tekcift:'zar',wheel:'cark',kavanoz:'kavanoz',ordek:'ordek',kutu:'kutu'};
 const G={en:1344,boy:756,yer:{para:{odak:[672,372],x:690,taban:634,muhur:[985,350]},zar:{odak:[640,392],x:812,taban:588,muhur:[1085,300]},cark:{odak:[700,392],muhur:[1060,330]},
@@ -245,6 +245,8 @@ function judge(said,face,g){U.close();const lv=st.lv,t=lv.tg,dogru=said===lv.ok&
  const yuz=lv.heavy??face??t,p0=lv.cp[yuz],p1=lv.ok?(face!=null?Math.max(...lv.hile):lv.hile[yuz]):lv.p[yuz],or=st.cnt[yuz]/st.n;
  const sans=!dogru&&!acik(lv)&&(said?Math.abs(or-p0)<Math.abs(or-p1):lv.ok&&Math.abs(or-p1)<Math.abs(or-p0));
  const neden=dogru?'':sans?'<p><b>Yöntemin doğruydu, şans yanılttı.</b> Daha çok deneme bu riski azaltır.</p>':`<p>${acik(lv)?'Kavanoz saydamdı: şekerleri sayıp olasılığı hesaplayabilirsin.':'Verine yeniden bak: oranın gerçek olasılığa daha yakındı.'}</p>`;
+ // Öğretmen raporundaki hata: tutmayan tahmin ve yanlış karar. Verisi yanıltan öğrencinin kararı hata sayılmaz.
+ const yanlis=(yakin?0:1)+(!dogru&&!sans?1:0);if(yanlis)hata.ekle(tur,L,yanlis);
  const guc=acik(lv)&&g===2?'Şekerleri sayabildiğin için kanıtın güçlü sayılır.':`${st.n} denemeyle karar veren 100 kişiden yaklaşık ${y} tanesi yanılırdı: kanıt <b>${GUC[o]}</b>. Sen "${GUC[g]}" dedin.`;
  res[L]=s;starsTot=res.reduce((a,b)=>a+(b||0),0);const asil=Math.round(lv.p[t]*60);
  notlar[L]={ad:lv.name,tahmin:`${lv.faces[t]}: ${st.pred}`,gercek:`${acik(lv)?'düzeneğe':'iddiaya'} göre ${lv.ex}`,tuttu:yakin,yildiz:s,yildizEnCok:3,not:`${dogru?'Karar doğru':'Karar yanlış'}, ${st.n} jeton, ${acik(lv)&&g===2?'hesapla güçlü kanıt':`kanıt ${GUC[o]}`}.${asil!==lv.ex?` Gerçek orana göre yaklaşık ${asil} gelir.`:''}`};
@@ -277,10 +279,10 @@ function oku(){const k=kayit.oku();if(!k||k.s!==SURUM||!Number.isInteger(k.tur)|
 function araYukle(a){if(!a||!Number.isInteger(a.pred)||!Array.isArray(a.cnt)||a.cnt.length!==st.lv.faces.length||!a.cnt.every(x=>Number.isInteger(x)&&x>=0)||!Array.isArray(a.hist))return false;
  st.pred=a.pred;st.cnt=a.cnt;st.n=a.cnt.reduce((x,y)=>x+y,0);st.hist=a.hist.filter(h=>Array.isArray(h)&&h.length===2);return true}
 function bitir(){U.clk.stop();U.say('Bütün tezgâhlar tamam. Sonuçların kayıtlı.','ok');
- UfkoraOyun.bitis({baslik:'Panayır denetimi tamam!',kod:UfkoraKod.oyundan('panayir',tur,LV,notlar),yildiz:starsTot,enCok:LV.length*3,satirlar:notlar,
+ UfkoraOyun.bitis({baslik:'Panayır denetimi tamam!',kod:UfkoraKod.oyundan('panayir',tur,LV,notlar),hatalar:hata.metin(tur),yildiz:starsTot,enCok:LV.length*3,satirlar:notlar,
   soru:teacher.kapanis,
   tekrar:()=>yeniTur(tur+1),siradaki:{ad:'Sera Planlayıcısı',url:'sera.html'},atolye:'../atolye.html?sinif=6'})}
-function yeniTur(t){tur=t;LV=tezgahlar(t);res=[];notlar=[];starsTot=0;kese=KESE;workshop=false;U.$('#bMode').textContent='Atölye modu';U.clk.reset();st=fresh(LV[0]);L=0;kaydet(0);go(0)}
+function yeniTur(t){hata.sil();tur=t;LV=tezgahlar(t);res=[];notlar=[];starsTot=0;kese=KESE;workshop=false;U.$('#bMode').textContent='Atölye modu';U.clk.reset();st=fresh(LV[0]);L=0;kaydet(0);go(0)}
 // ------- atölye
 let ws={type:'coin',bias:.5};
 function wsLevel(){const b=ws.bias;

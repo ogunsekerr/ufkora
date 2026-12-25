@@ -153,16 +153,22 @@ assert.equal(S.ozet(S.gruplar(sn)[0], 3).bolumler[6].bos, 2, 'yapılmamış tahm
 assert.equal(S.ekle(sn, 1, k1).kod, k1.kod, 'aynı kart, oyun ve tur yenilenir');
 assert.deepEqual(duz(S.coz({ id: 'a1', ad: '6-B', sayi: 3, sonuclar: [{ kart: 1, kod: k1.kod }, { kart: 2, kod: 'BOZUK' }] }).sonuclar.map((x) => [x.kart, x.oyun, x.tur])), [[1, 'sera', 1]]);
 
-// ---- kazanım durumu: her tahmin bölümü tam bir kazanıma bağlı; son tur sayılır
-for (const [id, k] of Object.entries(kartlar)) assert.deepEqual(duz(k.kazanimlar.flatMap((z) => z.bolum)), duz(k.bolumler.map((b) => b.no)), `${id}: kazanım bölümleri`);
-assert.deepEqual([[7, 7, 7], [6, 7, 7], [5, 7, 7], [4, 7, 7], [3, 7, 7], [2, 2, 2], [1, 2, 2], [0, 2, 2], [3, 3, 7], [0, 0, 5]].map((x) => S.ogrenciDurumu(...x)), ['tamam', 'tamam', 'az', 'az', 'tekrar', 'tamam', 'az', 'tekrar', null, null]);
+// ---- rapor: her tahmin bölümü tam bir kazanıma bağlı, her bölümün hatası bir yere yazılır; son tur sayılır
+for (const [id, k] of Object.entries(kartlar)) {
+  assert.deepEqual(duz(k.kazanimlar.flatMap((z) => z.bolum)), duz(k.bolumler.map((b) => b.no)), `${id}: kazanım bölümleri`);
+  assert.deepEqual(duz(k.kazanimlar.flatMap((z) => z.gorev || z.bolum)), Array.from({ length: k.bolumler.at(-1).no }, (_, i) => i + 1), `${id}: hata bölümleri`);
+}
+assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 40].map(S.renk), ['yesil', 'yesil', 'yesil', 'sari', 'turuncu', 'turuncu', 'kirmizi', 'kirmizi']);
+assert.ok(o6.sonuclar.every((x) => x.hata.length && x.hata.every(Number.isInteger)));
 {
-  const z = { id: 'z', ad: 'z', sayi: 9, sonuclar: [] }, koy = (no, tur, d) => S.ekle(z, no, K.oku(K.yaz('bahce', tur, d)));
-  koy(1, 1, [2, 2, 2, 1, 1]); koy(1, 2, [1, 1, 1, 2, 1]); koy(2, 1, [3, 3, 1, 1, 1]);
-  const [a, b] = S.kazanimlar(z);
-  assert.deepEqual([a.kod, a.durum, duz(a.say)], ['MAT.5.4.3', 'tekrar', { tamam: 1, az: 0, tekrar: 1 }]);
-  assert.deepEqual([b.kod, b.durum, duz(b.say)], ['MAT.5.4.4', 'az', { tamam: 1, az: 1, tekrar: 0 }]);
-  assert.equal(b.soru, kartlar.bahce.bolumler[3].soru);
+  const z = { id: 'z', ad: 'z', sayi: 9, sonuclar: [] }, koy = (no, tur, d, h) => S.ekle(z, no, K.oku(K.yaz('bahce', tur, d)), h);
+  koy(1, 1, [2, 2, 2, 1, 1], [9, 9, 9, 9, 9, 9, 9, 9]); koy(1, 2, [1, 1, 1, 2, 1], [0, 1, 0, 2, 0, 0, 1, 0]); koy(2, 1, [3, 3, 1, 1, 1]); koy(3, 1, [2, 1, 1, 1, 2], [3, 3, 4, 0, 0, 0, 0, 0]);
+  const r = duz(S.kazanimlar(z));
+  assert.deepEqual(r.map((x) => x.kod), ['MAT.5.4.1 · 5.4.2', 'MAT.5.4.3', 'MAT.5.4.4']);
+  assert.deepEqual(r.map((x) => x.ogrenciler.map((o) => o.hata)), [[1, null, 6], [3, 2, 4], [0, 0, 1]], 'sayı gelmediyse yalnız tutmayan tahmin; tahminsiz kazanım bilinmez');
+  assert.deepEqual(r.map((x) => x.soru), [null, kartlar.bahce.bolumler[0].soru, null]);
+  const c = S.coz({ duzey: 5, sonuclar: [{ kart: 1, kod: K.yaz('kargo', 1, [1, 1, 1, 1, 1]), hata: '0,1,0,0,2' }, { kart: 1, kod: K.yaz('pide', 1, [1, 1, 1, 1, 1, 1, 1]) }] });
+  assert.deepEqual(duz(c.sonuclar.map((x) => [x.oyun, x.hata])), [['kargo', [0, 1, 0, 0, 2]]], 'yalnız sınıfın düzeyi');
 }
 
 console.log(`PASS 5 kart; ${toplam} kod gidiş dönüş; ${tek} tek, ${cift} çift karakter hatası ve ${yer} yer değiştirme: hepsi yakalandı; rastgele 7 karakterin ${gecen}/${DENEME} tanesi geçerli çıktı`);

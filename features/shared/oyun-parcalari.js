@@ -3,7 +3,8 @@
 
    const kayit = UfkoraOyun.kayit('pide');  kayit.oku() / kayit.yaz(nesne) / kayit.sil()
    UfkoraOyun.devam({satir, devam: fn, bastan: fn})
-   UfkoraOyun.bitis({yildiz, enCok, satirlar: [{ad, tahmin, gercek, tuttu, yildiz, not}], soru, tekrar: fn, siradaki: {ad, url}, atolye: url, ek: isteğe bağlı {ad, is} düğmesi, kod: isteğe bağlı sonuç kodu})
+   UfkoraOyun.bitis({yildiz, enCok, satirlar: [{ad, tahmin, gercek, tuttu, yildiz, not}], soru, tekrar: fn, siradaki: {ad, url}, atolye: url, ek: isteğe bağlı {ad, is} düğmesi, kod: isteğe bağlı sonuç kodu, hatalar: isteğe bağlı hata sayıları})
+   const hata = UfkoraOyun.hata('pide', 8);  hata.ekle(tur, sıra) / hata.metin(tur) -> '0,2,…' / hata.sil()  (sıra 0'dan başlar)
    UfkoraOyun.kodSatiri('K7M4RTA', başlık) -> kod ve kopyalama düğmesi (kod yoksa null); kodun kendisi features/ogretmen/sonuc-kodu.js içinde üretilir
    UfkoraOyun.kart({oyun, kazanim, sure, hazirlik, giris, akis: [], yanilgi, bakis, kapanis, cevap})
    const r = UfkoraOyun.rng('pide', tur);  r() / r.tam(a, b) / r.sec(dizi) / r.karistir(dizi)
@@ -102,9 +103,21 @@
     return s;
   }
 
+  // Tur içindeki hatalar, bölüm bölüm: tutmayan tahmin + yanlış cevap. Oyunun kaydından ayrı durur ki yarım bırakılan bölümdeki
+  // hata sayfa yenilenince kaybolmasın. Öğretmenin raporu bunu kullanır; neyin hata sayıldığına her oyun kendisi karar verir.
+  const hata = (id, adet) => {
+    const k = kayit(`${id}-hata`);
+    const al = (tur) => { const x = k.oku(); return x && x.tur === tur && Array.isArray(x.say) && x.say.length === adet ? x.say.map((n) => (Number.isInteger(n) && n > 0 ? Math.min(99, n) : 0)) : Array(adet).fill(0); };
+    return {
+      ekle(tur, sira, n = 1) { const say = al(tur); say[sira] = Math.min(99, say[sira] + n); k.yaz({ tur, say }); },
+      metin: (tur) => al(tur).join(),
+      sil: () => k.sil(),
+    };
+  };
+
   // Öğrencinin öğretmenine söyleyeceği sonuç kodu. Kod verilmezse satır hiç çıkmaz.
   let baglanti = null; // sınıf bağlantısı yüklenince çözülür; katılmamış öğrencide null
-  function kodSatiri(kod, baslik = 'Öğretmenine bu kodu ver') {
+  function kodSatiri(kod, baslik = 'Öğretmenine bu kodu ver', hatalar = null) {
     if (!kod) return null;
     const yazi = kod.length > 7 ? `${kod.slice(0, 5)} ${kod.slice(5)}` : kod.length > 4 ? `${kod.slice(0, 3)} ${kod.slice(3)}` : kod;
     const kap = el('div', 'uo-kod'), k = el('output', '', yazi), b = el('button', '', 'Kopyala'), ad = el('span', '', baslik);
@@ -125,7 +138,7 @@
     };
     kap.append(ad, k, b);
     // Sınıfına katılmış öğrencide 7 karakterlik sonuç kodu kendiliğinden öğretmene gider (bulmaca kodları 10 karakterdir).
-    if (kod.length === 7 && baglanti) baglanti.then(() => window.UfkoraOgrenci.gonder(kod, kap), () => {});
+    if (kod.length === 7 && baglanti) baglanti.then(() => window.UfkoraOgrenci.gonder(kod, kap, hatalar), () => {});
     return kap;
   }
 
@@ -139,7 +152,7 @@
     ozet.append(y);
     if (tahminli.length) ozet.append(el('p', '', `${tahminli.length} tahminden ${tutan} tanesi tuttu.`));
     const govde = [ozet];
-    const kod = kodSatiri(o.kod);
+    const kod = kodSatiri(o.kod, undefined, o.hatalar);
     if (kod) govde.push(kod);
     if (satirlar.length) {
       const kap = el('div', 'uo-tablo');
@@ -216,10 +229,10 @@
       const b = document.createElement('script');
       baglanti = new Promise((oldu, olmadi) => { b.onload = oldu; b.onerror = olmadi; });
       baglanti.catch(() => {});
-      b.src = new URL('ogrenci-baglantisi.js?v=20261225-sahip', document.currentScript.src).href;
+      b.src = new URL('ogrenci-baglantisi.js?v=20261226-rapor', document.currentScript.src).href;
       document.head.append(b);
     }
   } catch { /* depolama kapalı ya da test ortamı: oyun sınıfsız sürer */ }
 
-  window.UfkoraOyun = { kayit, rng, devam, bitis, kodSatiri, kart, kapat };
+  window.UfkoraOyun = { kayit, hata, rng, devam, bitis, kodSatiri, kart, kapat };
 })();

@@ -20,11 +20,12 @@
   // Oturum kapanınca yalnız kimlik gider: öğrenci yeniden girince oyunu ve bekleyen sonucu durur.
   const birak = () => yaz(BEN, null);
 
-  // Döner: null gitti · 'cikmis' oturum kapalı · 'bekliyor' sonra denenecek
-  async function yolla({ kod, s, no }) {
+  // Döner: null gitti · 'disi' sınıfın oyunu değil · 'cikmis' oturum kapalı · 'bekliyor' sonra denenecek
+  async function yolla({ kod, hata, s, no }) {
     try {
-      const c = await fetch('/api/okul', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ islem: 'sonucGonder', kod, s, no }) });
-      if (c.ok || c.status === 400) return null; // 400: kod bozuk, yeniden denemek işe yaramaz
+      const c = await fetch('/api/okul', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ islem: 'sonucGonder', kod, hata: hata || null, s, no }) });
+      if (c.ok) return (await c.json().catch(() => ({}))).disi ? 'disi' : null; // disi: oyun sınıfın düzeyinde değil, kaydedilmedi
+      if (c.status === 400) return null; // 400: kod bozuk, yeniden denemek işe yaramaz
       return c.status === 401 || c.status === 409 ? 'cikmis' : 'bekliyor'; // 409: oturum başka öğrencinin
     } catch { return 'bekliyor'; }
   }
@@ -33,7 +34,7 @@
     let son = null;
     for (const x of (oku(SIRA) || []).filter((y) => ayni(y, b))) {
       son = await yolla(x);
-      if (son) break;
+      if (son && son !== 'disi') break;
       yaz(SIRA, (oku(SIRA) || []).filter((y) => !(y.kod === x.kod && ayni(y, x))));
     }
     if (son === 'cikmis') birak();
@@ -43,14 +44,15 @@
   let bekleyen = null;
   function yazdir(son) {
     const { b, kap, ad } = bekleyen;
-    if (!son) { ad.textContent = `Sonucun öğretmenine gitti. ${b.sinif}, ${b.no} numara`; kap.querySelectorAll('output,button').forEach((e) => e.remove()); bekleyen = null; }
+    if (son === 'disi') { ad.textContent = `Bu oyun ${b.sinif} sınıfının düzeyinde değil; sonucu öğretmenine gitmedi`; kap.querySelectorAll('output,button').forEach((e) => e.remove()); bekleyen = null; }
+    else if (!son) { ad.textContent = `Sonucun öğretmenine gitti. ${b.sinif}, ${b.no} numara`; kap.querySelectorAll('output,button').forEach((e) => e.remove()); bekleyen = null; }
     else ad.textContent = son === 'cikmis' ? 'Sınıfından çıkmışsın. Yeniden katılınca sonucun gider ya da öğretmenine bu kodu ver' : 'Sonucun şimdi gidemedi, sonra kendiliğinden gidecek. İstersen kodu öğretmenine ver';
   }
-  async function gonder(kod, kap) {
+  async function gonder(kod, kap, hata) {
     const b = acilis; // sonuç, oyunu açan öğrencinindir
     if (!b) return;
     const ad = kap.querySelector('span');
-    yaz(SIRA, [...(oku(SIRA) || []).filter((y) => !(y.kod === kod && ayni(y, b))), { ...b, kod }].slice(-30));
+    yaz(SIRA, [...(oku(SIRA) || []).filter((y) => !(y.kod === kod && ayni(y, b))), { ...b, kod, hata }].slice(-30));
     ad.textContent = 'Sonucun gönderiliyor…'; ad.setAttribute('role', 'status');
     bekleyen = { b, kap, ad };
     yazdir(ayni(b, kim()) ? await bosalt() : 'cikmis');

@@ -72,8 +72,8 @@ body.tahta .verilen{font-size:30px}body.tahta .gorev{font-size:22px}
 </main>
 <dialog class="uo-pencere" id="help" aria-labelledby="helpTitle"><h2 id="helpTitle"></h2><p id="helpText"></p><div class="uo-dugmeler"><button type="button" class="uo-ana" id="close">Oyuna dön</button></div></dialog>
 <dialog class="uo-pencere" id="again" aria-labelledby="againTitle"><h2 id="againTitle">Yeniden başlat?</h2><p>Yıldızların silinir. Aynı sayılarla baştan başlarsın.</p><div class="uo-dugmeler"><button type="button" id="again-no">Vazgeç</button><button type="button" class="uo-ana" id="again-yes">Yeniden başlat</button></div></dialog>
-<script src="../features/shared/oyun-parcalari.js?v=20261225-sahip"></script>
-<script src="../features/ogretmen/kartlar.js?v=20261225-kayit"></script>
+<script src="../features/shared/oyun-parcalari.js?v=20261226-rapor"></script>
+<script src="../features/ogretmen/kartlar.js?v=20261226-rapor"></script>
 <script src="../features/ogretmen/sonuc-kodu.js?v=20261225"></script>
 <script src="../features/shared/oyun-sahne.js?v=20261224"></script>
 <script src="../features/kesif/sayilar.js?v=20261224"></script>
@@ -104,7 +104,7 @@ const defs={
   kart:window.UfkoraKartlar.kargo}
 };
 const def=defs[mode],labels=['Milyonlar','Binler','Birler'],MAX=3;
-const kayit=window.UfkoraOyun.kayit(mode);
+const kayit=window.UfkoraOyun.kayit(mode),hata=window.UfkoraOyun.hata(mode,5); // hata: yanlış kontrol ve tutmayan tahmin
 let tur=1,data=window.UfkoraKesif[mode](1),round=0,res=[],rows=[],guess=null,draft=null,attempts=0;
 let angle=20,radius=1,turn=0,drawn=new Set(),slots=[null,null,null],pool=[],selected=null,drag=null,complete=false,showProtractor=false,beam=false;
 let difficulty=option('difficulty',['easy','medium','hard'],'easy'),duration=Number(option('duration',['0','60','120','180'],'0'));
@@ -216,6 +216,7 @@ function check(){
  const ok=mode==='isik'?angle===d:mode==='cember'?radius===d:!wrong.length;
  if(mode==='isik')beam=true;
  if(!ok){
+  hata.ekle(tur,round);
   const hint=attempts>=hintAt();save();
   message(mode==='isik'?`Işık ${angle}° yönüne gitti. Hedef ${angle<d?'daha solda':'daha sağda'}.`
    :mode==='cember'?(hint?`Pergel açıklığı ${radius>d?'büyük':'küçük'}. Yarıçap, merkezden kenara uzaklıktır.`:'Çemberin ölçüsü tutmadı. Verilen ölçü çap mı, yarıçap mı?')
@@ -224,6 +225,7 @@ function check(){
  }
  complete=true;
  const t=info(),hit=Math.abs(guess-t.answer)<=t.near,s=1+(hit?1:0)+(attempts===1?1:0);
+ if(!hit)hata.ekle(tur,round);
  res[round]=s;rows[round]={ad:`Görev ${round+1}`,tahmin:t.show(guess),gercek:t.show(t.answer),tuttu:hit,yildiz:s,yildizEnCok:MAX,not:mode==='kargo'?d.groups.join(' '):t.near?'10° yakını da sayılır.':t.given};
  save(round+1);sync();
  message((mode==='isik'?`Hedef ${d}° yönünde.${round>=3?` ${d}° + ${180-d}° = 180°.`:''}`:mode==='cember'?`Yarıçap ${d} cm, çap ${2*d} cm.`:`${d.groups.join(' ')}.`)+` Tahminin ${t.show(guess)}${hit?', tuttu':', tutmadı'}. ${'★'.repeat(s)}${'☆'.repeat(MAX-s)}`,'ok');
@@ -240,9 +242,9 @@ function show(oyunda){$('entry').hidden=oyunda;$('hud').hidden=$('play').hidden=
 function finish(){
  started=false;complete=true;round=count()-1;
  show(true);reset();complete=true;sync();message('Bütün görevler bitti.');
- window.UfkoraOyun.bitis({baslik:def.end,kod:window.UfkoraKod.oyundan(mode,tur,data,rows),yildiz:starsTotal(),enCok:count()*MAX,satirlar:rows,soru:def.soru(),tekrar:()=>startRound(tur+1),siradaki:def.next,atolye:'../atolye.html?sinif=5'});
+ window.UfkoraOyun.bitis({baslik:def.end,kod:window.UfkoraKod.oyundan(mode,tur,data,rows),hatalar:hata.metin(tur),yildiz:starsTotal(),enCok:count()*MAX,satirlar:rows,soru:def.soru(),tekrar:()=>startRound(tur+1),siradaki:def.next,atolye:'../atolye.html?sinif=5'});
 }
-function startRound(n){tur=n;data=window.UfkoraKesif[mode](tur);round=0;res=[];rows=[];guess=null;attempts=0;play();save()}
+function startRound(n){hata.sil();tur=n;data=window.UfkoraKesif[mode](tur);round=0;res=[];rows=[];guess=null;attempts=0;play();save()}
 function play(){started=true;show(true);reset();if(locked())$('guess-value').focus()}
 function begin(){
  difficulty=document.querySelector('[name=difficulty]:checked').value;duration=Number(document.querySelector('[name=duration]:checked').value);

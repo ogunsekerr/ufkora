@@ -10,6 +10,18 @@ const { Kod } = await import('../lib/okul/kod.mjs');
 const mektuplar = [];
 globalThis.fetch = async (u, o) => { mektuplar.push(JSON.parse(o.body)); return Response.json({ id: 'x' }); };
 
+// ---- düzey ve hata sütunlarından önce kurulmuş tablolar tamamlanır, sınıflar kaybolmaz
+{
+  await sorgu('SELECT 1');
+  const { default: pg } = await import('pg'), c = new pg.Client({ connectionString: process.env.DATABASE_URL });
+  await c.connect();
+  const { rows: [{ s }] } = await c.query("SELECT table_schema AS s FROM information_schema.columns WHERE column_name = 'duzey' AND table_schema LIKE 'ufkora%'");
+  await c.query(`ALTER TABLE ${s}.sinif DROP COLUMN duzey; ALTER TABLE ${s}.sonuc DROP COLUMN hata; INSERT INTO ${s}.ogretmen (eposta, ad, sifre) VALUES ('eski@ornek.test', 'Eski', 'x');
+    INSERT INTO ${s}.sinif (id, ogretmen_id, ad, sayi, kod) SELECT 'eski' || n, id, a, 5, 'k' || n FROM ${s}.ogretmen, (VALUES (1, '7-B'), (2, '56 A'), (3, 'Matematik')) x(n, a) WHERE eposta = 'eski@ornek.test'`);
+  await kapat();
+  assert.deepEqual((await sorgu("SELECT duzey FROM {sinif} WHERE id LIKE 'eski%' ORDER BY id")).map((x) => x.duzey), [7, null, null]);
+  await sorgu("DELETE FROM {ogretmen} WHERE eposta = 'eski@ornek.test'"); await c.end();
+}
 const ek = Date.now().toString(36);
 function kisi(ip) {
   let cerez = {}, kim = {};
@@ -42,11 +54,12 @@ assert.equal(tamam(await ayse('durum')).ogretmen.eposta, eA);
 const [satir] = await sorgu('SELECT sifre FROM {ogretmen} WHERE eposta = $1', [eA]);
 assert.ok(!satir.sifre.includes('uzunsifre1'));
 // ---- sınıf ve sahiplik
-red(await ayse('sinifAc', { ad: ' ', sayi: 24 }), 400); red(await ayse('sinifAc', { ad: '6-A', sayi: 61 }), 400);
-const { id } = tamam(await ayse('sinifAc', { ad: '6-A', sayi: 5 }));
+red(await ayse('sinifAc', { ad: ' ', sayi: 24, duzey: 6 }), 400); red(await ayse('sinifAc', { ad: '6-A', sayi: 61, duzey: 6 }), 400);
+red(await ayse('sinifAc', { ad: '6-A', sayi: 5 }), 400); red(await ayse('sinifAc', { ad: '6-A', sayi: 5, duzey: 9 }), 400);
+const { id } = tamam(await ayse('sinifAc', { ad: '6-A', sayi: 5, duzey: 6 }));
 let s = tamam(await ayse('durum')).siniflar[0];
 assert.match(s.kod, /^[1-9]\d{5}$/);
-for (const [i, v] of Object.entries({ sinifDuzenle: { ad: 'x', sayi: 5 }, sinifSil: {}, kodYenile: {}, katilimAyarla: { acik: false }, numaraBosalt: { no: 1 }, odevVer: { oyunlar: ['pide'] }, odevSil: { odev: '1' }, sonucYaz: { no: 1, kod: Kod.yaz('sera', 1, [1, 1, 1, 1, 1, 1, 1]) }, sonucSil: { no: 1, oyun: 'sera', tur: 1 } })) red(await can(i, { id, ...v }), 404);
+for (const [i, v] of Object.entries({ sinifDuzenle: { ad: 'x', sayi: 5, duzey: 6 }, sinifSil: {}, kodYenile: {}, katilimAyarla: { acik: false }, numaraBosalt: { no: 1 }, odevVer: { oyunlar: ['pide'] }, odevSil: { odev: '1' }, sonucYaz: { no: 1, kod: Kod.yaz('sera', 1, [1, 1, 1, 1, 1, 1, 1]) }, sonucSil: { no: 1, oyun: 'sera', tur: 1 } })) red(await can(i, { id, ...v }), 404);
 assert.equal(tamam(await can('durum')).siniflar.length, 0);
 // ---- katılım
 const ali = kisi(`okul-${ek}`), ece = kisi(`okul-${ek}`), tablet = kisi(`okul-${ek}`);
@@ -64,9 +77,10 @@ tamam(await ayse('odevVer', { id, oyunlar: ['pide'], son: '2099-01-31' }));
 // birden çok oyun birlikte gider; biri geçersizse hiçbiri gitmez
 red(await ayse('odevVer', { id, oyunlar: [] }), 400); red(await ayse('odevVer', { id, oyunlar: ['golge', 'yok'] }), 400);
 {
-  const { id: iki } = tamam(await ayse('sinifAc', { ad: 'Çoklu', sayi: 5 }));
-  tamam(await ayse('odevVer', { id: iki, oyunlar: ['golge', 'isik', 'golge'] }));
-  assert.deepEqual(tamam(await ayse('durum')).siniflar.find((s) => s.id === iki).odevler.map((o) => o.oyun).sort(), ['golge', 'isik']);
+  const { id: iki } = tamam(await ayse('sinifAc', { ad: 'Çoklu', sayi: 5, duzey: 7 }));
+  tamam(await ayse('odevVer', { id: iki, oyunlar: ['golge', 'golge'] }));
+  red(await ayse('odevVer', { id: iki, oyunlar: ['golge', 'isik'] }), 400); // yalnız sınıfın düzeyi
+  assert.deepEqual(tamam(await ayse('durum')).siniflar.find((s) => s.id === iki).odevler.map((o) => o.oyun), ['golge']);
   // sahiplik: başka öğretmenin listesinde sınıf, ödev ya da kod görünmez
   const c = JSON.stringify(tamam(await can('durum')).siniflar);
   assert.ok(!c.includes(iki) && !c.includes(id) && !c.includes('Çoklu'));
@@ -77,8 +91,16 @@ const ilk = Kod.yaz('pide', 1, [2, 1, 0, 1, 1, 0, 1]), sonra = Kod.yaz('pide', 1
 red(await ali('sonucGonder', { kod: 'AAAAAAA' }), 400);
 // cihaz el değiştirdiyse eski oyunun sonucu yeni öğrenciye yazılmaz
 red(await ali('sonucGonder', { kod: ilk, no: 59 }), 409); red(await ali('sonucGonder', { kod: ilk, s: 'baska' }), 409);
-red(await ali('katil', { kod: { toString: 1 }, no: 1, pin: '1234' }), 400); red(await ayse('sinifAc', { ad: 'a\u0000b', sayi: 5 }), 400);
-tamam(await ali('sonucGonder', { kod: ilk })); tamam(await ali('sonucGonder', { kod: ilk })); tamam(await ali('sonucGonder', { kod: sonra }));
+red(await ali('katil', { kod: { toString: 1 }, no: 1, pin: '1234' }), 400); red(await ayse('sinifAc', { ad: 'a\u0000b', sayi: 5, duzey: 6 }), 400);
+// hata sayıları: bozuk değer sonucu durdurmaz; turun ilk oynanışındaki sayılar kalır
+const hatasi = async () => tamam(await ayse('durum')).siniflar[0].sonuclar.find((x) => x.kart === 1 && Kod.oku(x.kod).tur === 1).hata;
+tamam(await ali('sonucGonder', { kod: ilk, hata: '1,2,<b>' })); assert.equal(await hatasi(), null);
+tamam(await ali('sonucGonder', { kod: ilk, hata: '1,2' })); assert.equal(await hatasi(), null);
+tamam(await ali('sonucGonder', { kod: ilk, hata: '1,0,2,0,3,0,0,0' })); assert.equal(await hatasi(), '1,0,2,0,3,0,0,0');
+tamam(await ali('sonucGonder', { kod: sonra, hata: '0,0,0,0,0,0,0,0' })); assert.equal(await hatasi(), '1,0,2,0,3,0,0,0');
+// başka düzeyin oyunu öğretmene gitmez
+assert.equal(tamam(await ali('sonucGonder', { kod: Kod.yaz('golge', 1, [1, 1, 1, 1, 1, 1]) })).disi, true);
+red(await ayse('sonucYaz', { id, no: 1, kod: Kod.yaz('golge', 1, [1, 1, 1, 1, 1, 1]) }), 400);
 tamam(await ali('sonucGonder', { kod: Kod.yaz('pide', 2, [1, 1, 1, 1, 1, 1, 1]) }));
 const g = tamam(await ali('ogrenciDurum'));
 assert.equal(g.odevler[0].yapti, true); assert.equal(g.sonuclar.length, 2); assert.equal(g.odevler[0].son, '2099-01-31');
@@ -92,7 +114,7 @@ tamam(await ayse('sonucYaz', { id, no: 2, kod: sonra }));
 assert.ok(tamam(await ayse('durum')).siniflar[0].sonuclar.some((x) => x.kart === 2 && x.kod === sonra));
 tamam(await ayse('sonucSil', { id, no: 2, oyun: 'pide', tur: 1 }));
 assert.equal(tamam(await ayse('durum')).siniflar[0].sonuclar.length, 2);
-red(await ayse('sinifDuzenle', { id, ad: '6-A', sayi: 1 }), 400);
+red(await ayse('sinifDuzenle', { id, ad: '6-A', sayi: 1, duzey: 6 }), 400);
 // ---- katılımı kapat, kodu yenile, numarayı boşalt
 tamam(await ayse('katilimAyarla', { id, acik: false }));
 red(await tablet('katil', { kod: s.kod, no: 3, pin: '1111' }), 403); tamam(await tablet('katil', { kod: s.kod, no: 1, pin: '1234' }));

@@ -53,9 +53,9 @@
 </main>
 <div class="say info" id="say" role="status" aria-live="polite"></div>
 <div class="modal" id="modal"><div class="mcard" id="mcard"></div></div>
-<script src="../features/ogretmen/kartlar.js?v=20261225-kayit"></script>
+<script src="../features/ogretmen/kartlar.js?v=20261226-rapor"></script>
 <script src="../features/ogretmen/sonuc-kodu.js?v=20261225-derin"></script>
-<script src="../features/shared/oyun-parcalari.js?v=20261225-sahip"></script>
+<script src="../features/shared/oyun-parcalari.js?v=20261226-rapor"></script>
 <script src="../features/shared/oyun-sahne.js?v=20261224"></script>
 <script src="../features/shared/oyun-kabugu.js?v=20261223"></script>
 <script>
@@ -106,7 +106,7 @@ function bulmacaOku(metin){const k=UfkoraKod.sade(metin),yanlis={hata:'Bu kod ge
  const dolu=T.map((s,y)=>s.map((x,i)=>x?Math.min(t.F[i],t.G[y]):0));
  return JSON.stringify(views(dolu))===JSON.stringify(t)&&T.flat().some(Boolean)?{t}:yanlis}
 let tur=1,LV=salonlar(1);
-const kayit=UfkoraOyun.kayit('golge');
+const kayit=UfkoraOyun.kayit('golge'),hata=UfkoraOyun.hata('golge',6);
 const cv=U.$('#cv');let C,W,H;
 let L=0,res=[],notlar=[],starsTot=0,workshop=false,st,hover=null;
 function fresh(tgt,n,goal){const sv=tgt?solve(tgt):null;return{n,tgt,goal,sv,h:Array.from({length:n},()=>Array(n).fill(0)),undo:[],hamle:0,ipucu:0,mode:1,pred:tgt?null:0,done:false,maxH:workshop?6:5}}
@@ -198,7 +198,10 @@ function win(){const k=sum(st.h),{mn,mx}=st.sv,best=st.goal==='max'?mx:mn,optima
    buttons:[{t:'İyileştir',cls:'pri'},{t:'Böyle bırak',fn:()=>seal(k,best)}]});return}
  seal(k,best)}
 function seal(k,best){if(workshop&&!st.custom)return;if(st.practice){st.done=true;sync();U.say(`Üç gölge de eşleşti! ${k} küp, en az ${best}.`,'ok');return}st.done=true;U.clk.stop();sync();
- let s=1;if(k===best)s++;if(st.pred===best)s++;if(!st.custom){res[L]=s;starsTot=res.reduce((a,b)=>a+(b||0),0);
+ let s=1;if(k===best)s++;if(st.pred===best)s++;if(!st.custom){
+  // Öğretmen raporundaki hata: tutmayan tahmin ve en az / en çok küpe varmadan bırakılan heykel. Küp dizerken denemek hata değildir.
+  const yanlis=(st.pred===best?0:1)+(k===best?0:1);if(yanlis)hata.ekle(tur,L,yanlis);
+  res[L]=s;starsTot=res.reduce((a,b)=>a+(b||0),0);
   notlar[L]={ad:`${L+1}. salon`,tahmin:`${st.pred} küp`,gercek:`${st.goal==='max'?'en çok':'en az'} ${best}`,tuttu:st.pred===best,yildiz:s,yildizEnCok:3,not:`Heykelin ${k} küp.`};sync();kaydet(L+1)}
  U.say(`Salon açıldı! ${k} küp; ${st.goal==='max'?'en çok':'en az'} ${best} küp. Tahminin ${st.pred}.`,'ok');
  const last=!st.custom&&L===LV.length-1;
@@ -209,9 +212,9 @@ function kaydet(bolum=L){kayit.yaz({tur,bolum,res,notlar,sure:U.clk.sec()})}
 function oku(){const k=kayit.oku();if(!k||!Number.isInteger(k.tur)||k.tur<1||!Number.isInteger(k.bolum)||k.bolum<0||k.bolum>LV.length||!Array.isArray(k.res)||!Array.isArray(k.notlar))return null;
  tur=k.tur;LV=salonlar(tur);L=k.bolum;res=k.res;notlar=k.notlar;starsTot=res.reduce((a,b)=>a+(b||0),0);U.clk.reset(Number(k.sure)||0);return k}
 function bitir(){U.clk.stop();U.say('Bütün salonlar açıldı. Sonuçların kayıtlı.','ok');
- UfkoraOyun.bitis({baslik:'Müze yeniden açıldı!',kod:UfkoraKod.oyundan('golge',tur,LV,notlar),yildiz:starsTot,enCok:LV.length*3,satirlar:notlar,soru:teacher.kapanis,
+ UfkoraOyun.bitis({baslik:'Müze yeniden açıldı!',kod:UfkoraKod.oyundan('golge',tur,LV,notlar),hatalar:hata.metin(tur),yildiz:starsTot,enCok:LV.length*3,satirlar:notlar,soru:teacher.kapanis,
   tekrar:()=>yeniTur(tur+1),ek:{ad:'Arkadaşına bulmaca hazırla',is:()=>atolye(KN)},siradaki:{ad:'Aynanın Diğer Tarafı',url:'../etkinlikler/yansima.html'},atolye:'../atolye.html?sinif=7'})}
-function yeniTur(t){tur=t;LV=salonlar(t);res=[];notlar=[];starsTot=0;workshop=false;U.$('#bMode').textContent='Atölye modu';U.clk.reset();L=0;kaydet(0);go(0)}
+function yeniTur(t){hata.sil();tur=t;LV=salonlar(t);res=[];notlar=[];starsTot=0;workshop=false;U.$('#bMode').textContent='Atölye modu';U.clk.reset();L=0;kaydet(0);go(0)}
 function askPred(){const g=st.goal==='max';let v=null;
  U.modal({title:'Tahmin kilidi',body:`<p>${LV[L]?.s&&!st.custom?LV[L].s:'Arkadaşının bulmacası.'}</p><div class="views" style="margin:10px 0">${[['F','Ön'],['G','Sağ yan'],['T','Üst']].map(([k,nm])=>`<div class="view"><b>${nm}</b>${viewSVG(k,true).svg}</div>`).join('')}</div><p><b>Bu gölgeleri veren heykel ${g?'en çok':'en az'} kaç küp olabilir?</b></p><div class="stepper" style="margin-top:10px"><button data-p="-5" aria-label="5 azalt">−5</button><button data-p="-1" aria-label="1 azalt">−</button><output id="pv" class="num">?</output><button data-p="1" aria-label="1 artır">+</button><button data-p="5" aria-label="5 artır">+5</button></div>`,
   buttons:[{t:'Tahmini kilitle',cls:'pri',fn:()=>{st.pred=v;if(!st.custom)kaydet();U.clk.start();sync();U.say('Zemine dokunarak küp ekle.','info')}}],

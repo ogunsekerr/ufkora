@@ -1,7 +1,8 @@
 /* Sekiz oyunun ders kartları: tek kaynak. Oyunlardaki "Öğretmen kartı" ve ogretmen.html buradan okur.
    Metinler düz metindir. bolumler: yalnız tahmin yapılan bölümler, sırası sonuc-kodu.js ile aynıdır;
    soru: o bölümde tahmin tutmadıysa sınıfa sorulacak soru, bütün turlarda geçerlidir.
-   kazanimlar: hangi bölümün tahmini hangi kazanımı gösterir; öğretmen sayfasındaki kazanım tablosu bunu kullanır.
+   kazanimlar: hangi bölümün tahmini hangi kazanımı gösterir; öğretmen sayfasındaki rapor bunu kullanır.
+   gorev: hataları bu kazanıma sayılan bütün bölümler; tahminsiz bölümler de girer. Yazılmazsa bolum ile aynıdır.
    yanilgi: o bölümde ayırt edilebilen yanılgının anahtarı (yanilgilar içinde). */
 (() => {
   'use strict';
@@ -19,7 +20,7 @@
       kapanis: '“Çevresi 16 m olan iki farklı dikdörtgen çiz. Hangisinin alanı daha büyük, nasıl anladın?”',
       cevap: 'Olası yanıtlar: 1×7 (7 m²), 2×6 (12 m²), 3×5 (15 m²), 4×4 (16 m²).',
       sinif: 5, dosya: 'oyun-atolyesi/bahce.html', gorsel: 'assets/activities/bahce.webp', ders: '1 ders saati',
-      kazanimlar: [{ kod: 'MAT.5.4.3', ad: 'Çevresi verilen dikdörtgenin alanını, alanı verilenin çevresini yorumlama', bolum: [3, 5, 6] }, { kod: 'MAT.5.4.4', ad: 'Çevre ve alan problemlerini çözme', bolum: [7, 8] }],
+      kazanimlar: [{ kod: 'MAT.5.4.1 · 5.4.2', ad: 'Kenar uzunluklarını bulma ve birim karelerle alan', bolum: [], gorev: [1, 2] }, { kod: 'MAT.5.4.3', ad: 'Çevresi verilen dikdörtgenin alanını, alanı verilenin çevresini yorumlama', bolum: [3, 5, 6, 7], gorev: [3, 4, 5, 6, 7] }, { kod: 'MAT.5.4.4', ad: 'Çevre ve alan problemlerini çözme', bolum: [8] }],
       bolumler: [
         { no: 3, ad: 'Aynı çit, yeni şekil', soru: 'Çevresi 20 m olan 4 × 6 ve 2 × 8 bahçelerin alanlarını bulun. Çit aynıyken alan neden değişti?', yanilgi: 'cevre' },
         { no: 5, ad: 'Fayansları taşı', soru: '24 kareyi önce 4 × 6, sonra 3 × 8 dizin. Kare sayısı aynı; çit aynı kaldı mı?', yanilgi: 'cevre' },
@@ -44,7 +45,7 @@
       kapanis:'4 pide 6 kişiye 3 dilimle de 6 dilimle de artıksız paylaşılır. Kişi başı pay neden değişmez?',
       cevap:'3 dilimde herkes 2 dilim alır: 2/3. 6 dilimde herkes 4 dilim alır: 4/6. Dilimler yarı büyüklüktedir ama iki katı alınır, 4/6 = 2/3. İkisi de 4 ÷ 6’dır.',
       sinif: 6, dosya: 'oyun-atolyesi/pide.html', gorsel: 'assets/activities/pide.webp', ders: '1 ders saati',
-      kazanimlar: [{ kod: 'MAT.6.1.6', ad: 'Kesir ile bölme arasındaki ilişkiyi kurma', bolum: [1, 2, 3, 4, 6, 7, 8] }],
+      kazanimlar: [{ kod: 'MAT.6.1.6', ad: 'Kesir ile bölme arasındaki ilişkiyi kurma', bolum: [1, 2, 3, 4, 6, 7, 8], gorev: [1, 2, 3, 4, 5, 6, 7, 8] }],
       bolumler: [
         { no: 1, ad: 'Tek pide', soru: '1 pideyi 3 kişi paylaşıyor. Bir kişiye bütün pide düşebilir mi?', yanilgi: 'ters' },
         { no: 2, ad: 'Pide az, kişi çok', soru: '2 pideyi 3 kişi paylaşıyor. Herkese birer pide yeter mi? Öyleyse pay 1 pideden az mı, çok mu?', yanilgi: 'ters' },

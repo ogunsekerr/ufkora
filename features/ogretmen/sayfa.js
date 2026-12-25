@@ -7,7 +7,8 @@
   const $ = (s) => document.querySelector(s);
   const ORNEK_YAZI = 'Örnek sınıf, gerçek veri değil';
   const DURUM = [['bos', '–', 'Tahmin yok'], ['tuttu', '✓', 'Tuttu'], ['tutmadi', '✗', 'Tutmadı'], ['yanilgi', '!', 'Yanılgı']];
-  const ANLAMA = { tamam: ['✓', 'Tam anlaşıldı'], az: ['◐', 'Az kaldı'], tekrar: ['↻', 'Tekrar gerekli'] };
+  const RENK = [['yesil', '0–2 hata'], ['sari', '3 hata'], ['turuncu', '4–5 hata'], ['kirmizi', '6 ve üzeri hata']], DUZEYLER = [5, 6, 7, 8];
+  const oyunlari = (n) => Object.entries(kartlar).filter(([, k]) => k.sinif === n);
 
   const ornek = S.ornek(), secim = {}; // secim: sınıf id -> {sekme, grup, bolum}
   let ben = null, siniflar = [], ham = '', bildirim = null, acikSinif = null;
@@ -67,10 +68,12 @@
     d.querySelector('h2').focus({ preventScroll: true });
   }
   function oyunListesi() {
-    const liste = [5, 6, 7].map((n) => {
-      const hepsi = Object.entries(kartlar).filter(([, k]) => k.sinif === n);
+    const acik = acikSinif && bul(acikSinif), benim = new Set((acik ? [acik] : siniflar).map((s) => s.duzey).filter(Boolean));
+    // Sınıf açıkken o sınıfın, listedeyken öğretmenin sınıflarının düzeyleri; henüz sınıf yoksa hepsi.
+    const liste = DUZEYLER.filter((n) => (benim.size ? benim.has(n) : oyunlari(n).length)).map((n) => {
+      const hepsi = oyunlari(n);
       return el('section', { class: `sinif-grubu s${n}`, 'aria-labelledby': `s${n}` }, el('h3', { id: `s${n}`, class: 'sekme' }, `${n}. sınıf`),
-        el('ul', {}, hepsi.map(([id, k]) => el('li', { class: 'oyun' }, el('img', { src: k.gorsel, alt: '', width: 768, height: 512, loading: 'lazy' }),
+        !hepsi.length ? el('p', { class: 'soluk' }, `${n}. sınıf için henüz oyun yok.`) : el('ul', {}, hepsi.map(([id, k]) => el('li', { class: 'oyun' }, el('img', { src: k.gorsel, alt: '', width: 768, height: 512, loading: 'lazy' }),
           el('div', {}, el('h4', {}, k.oyun), el('p', {}, k.kazanim), el('p', { class: 'soluk' }, k.sure.startsWith('Yaklaşık') ? '20 dk oyun, 10 dk konuşma' : `${k.ders} · 5 dk giriş, 25 dk oyun, 10 dk konuşma`)),
           el('div', { class: 'dugmeler' }, el('a', { class: 'dugme koyu', href: `#kart/${id}`, 'aria-label': `${k.oyun} ders kartını aç` }, 'Ders kartını aç'), el('a', { class: 'dugme', href: k.dosya, 'aria-label': `${k.oyun} oyununu aç` }, 'Oyunu aç'))))));
     });
@@ -108,7 +111,7 @@
     document.documentElement.classList.toggle('iceride', Boolean(ben));
     document.documentElement.classList.remove('sinif-acik', 'bekliyor');
     $('#icerik').hidden = !ben; $('#ic-menu').hidden = !ben;
-    if (ben) { $('#giris').replaceChildren(); $('#selam').textContent = `Merhaba ${ben.ad.split(' ')[0]}`; oyunListesi(); return; }
+    if (ben) { $('#giris').replaceChildren(); $('#selam').textContent = `Merhaba ${ben.ad.split(' ')[0]}`; return; }
     $('#sinif-alani').replaceChildren(); $('#oyunlar').replaceChildren();
     girisCiz(cikti || /^#(giris$|sinif|kart)/.test(location.hash) ? 'giris' : null);
   }
@@ -123,11 +126,12 @@
 
   // ---- sınıf listesi
   const kodGoster = (k) => `${k.slice(0, 3)} ${k.slice(3)}`;
-  const sinifAlanlari = (s) => [alan('Sınıfın adı', { name: 'ad', maxlength: S.AD_BOYU, placeholder: '6-A', autocomplete: 'off', value: s ? s.ad : null }), alan('Öğrenci sayısı', { name: 'sayi', type: 'number', inputmode: 'numeric', min: 1, max: S.EN_COK_KART, value: s ? s.sayi : 24 })];
-  const sayili = (v) => ({ ad: v.ad, sayi: Number(v.sayi) });
+  const sinifAlanlari = (s) => [alan('Sınıfın adı', { name: 'ad', maxlength: S.AD_BOYU, placeholder: '6-A', autocomplete: 'off', value: s ? s.ad : null }), alan('Öğrenci sayısı', { name: 'sayi', type: 'number', inputmode: 'numeric', min: 1, max: S.EN_COK_KART, value: s ? s.sayi : 24 }),
+    el('label', {}, 'Sınıf düzeyi', el('select', { name: 'duzey', required: true }, el('option', { value: '' }, 'Seç'), DUZEYLER.map((n) => el('option', { value: n, selected: Boolean(s && s.duzey === n) }, `${n}. sınıf`))), el('small', {}, 'Yalnız bu düzeyin oyunlarını görürsün.'))];
+  const sayili = (v) => ({ ad: v.ad, sayi: Number(v.sayi), duzey: Number(v.duzey) });
   function listeCiz() {
     const yeni = form({ class: 'kagit yeni' }, async (v) => { const { id } = await yap('sinifAc', sayili(v)); secim[id] = { sekme: 'davet' }; location.hash = `sinif/${id}`; }, el('h3', {}, 'Sınıf aç'), ...sinifAlanlari(), gonder('Sınıfı aç'));
-    const satir = (s) => el('li', {}, el('div', {}, el('h3', {}, s.ad, s.ornek && el('span', { class: 'rozet' }, ORNEK_YAZI)), el('p', { class: 'soluk' }, s.ornek ? 'Sonuçların nasıl görüneceğine bak.' : `${s.katilan.length} / ${s.sayi} öğrenci katıldı · ${s.odevler.length} ödev · katılım kodu ${kodGoster(s.kod)}`)),
+    const satir = (s) => el('li', {}, el('div', {}, el('h3', {}, s.ad, s.ornek && el('span', { class: 'rozet' }, ORNEK_YAZI)), el('p', { class: 'soluk' }, s.ornek ? 'Sonuçların nasıl görüneceğine bak.' : `${s.duzey ? `${s.duzey}. sınıf · ` : ''}${s.katilan.length} / ${s.sayi} öğrenci katıldı · ${s.odevler.length} ödev · katılım kodu ${kodGoster(s.kod)}`)),
       el('a', { class: `dugme${s.ornek ? '' : ' koyu'}`, href: `#sinif/${s.id}`, 'aria-label': `${s.ad}${s.ornek ? ' örnek sınıfını' : ' sınıfını'} aç` }, 'Aç'));
     return [el('h2', { id: 'siniflar-b', tabindex: '-1' }, 'Sınıflarım'), bildirim && el('p', { class: 'bilgi', role: 'status' }, bildirim),
       el('div', { class: 'iki' }, el('div', {}, !siniflar.length && el('p', { class: 'ilk-adim' }, 'Önce bir sınıf aç. Öğrencilerin QR kodla ya da 6 rakamlı kodla katılır.'), el('ul', { class: 'sinif-listesi' }, siniflar.map(satir), satir(ornek))), yeni)];
@@ -137,12 +141,12 @@
   const bolumAdi = (b) => (/^\d+\. /.test(b.ad) ? b.ad : `${b.no}. ${b.ad}`);
   const grupAdi = (g) => `${kartlar[g.oyun].oyun}, ${g.tur}. tur`;
   function sinifCiz(s) {
-    const sec = secim[s.id] = secim[s.id] || {}, sekmeler = [['kazanim', 'Kazanımlar'], ['oyun', 'Oyun sonuçları'], ...(s.ornek ? [] : [['odev', 'Oyun gönder'], ['davet', 'Davet ve öğrenciler']])];
+    const sec = secim[s.id] = secim[s.id] || {}, sekmeler = [['kazanim', 'Rapor'], ['oyun', 'Oyun sonuçları'], ...(s.ornek ? [] : [['odev', 'Oyun gönder'], ['davet', 'Davet ve öğrenciler']])];
     if (!sec.sekme) sec.sekme = s.sonuclar.length ? 'kazanim' : 'davet';
     return [
       el('a', { class: 'geri', href: '#siniflar' }, '← Sınıflarıma dön'),
       s.ornek && el('p', { class: 'rozet buyuk' }, ORNEK_YAZI),
-      el('div', { class: 'sinif-bas' }, el('div', {}, el('h2', { id: 'siniflar-b', tabindex: '-1' }, s.ad), el('p', { class: 'soluk' }, s.ornek ? `${s.sayi} öğrencilik uydurma bir sınıf` : `${s.katilan.length} / ${s.sayi} öğrenci katıldı`), el('p', { class: 'yalniz-baski' }, new Date().toLocaleDateString('tr-TR'))),
+      el('div', { class: 'sinif-bas' }, el('div', {}, el('h2', { id: 'siniflar-b', tabindex: '-1' }, s.ad), el('p', { class: 'soluk' }, s.ornek ? `${s.sayi} öğrencilik uydurma bir sınıf` : `${s.duzey ? `${s.duzey}. sınıf · ` : ''}${s.katilan.length} / ${s.sayi} öğrenci katıldı`), el('p', { class: 'yalniz-baski' }, new Date().toLocaleDateString('tr-TR'))),
         el('div', { class: 'dugmeler' }, !s.ornek && dugme('QR kodu tahtada göster', () => tahta(s), { class: 'dugme koyu' }), ['kazanim', 'oyun'].includes(sec.sekme) && s.sonuclar.length > 0 && dugme('Yazdır', () => print()))),
       el('div', { class: 'gruplar sekmeler', role: 'group', 'aria-label': 'Sınıf bölümleri' }, sekmeler.map(([a, ad]) => dugme(ad, () => { sec.sekme = a; ciz(`[data-sekme="${a}"]`); }, { 'data-sekme': a, 'aria-pressed': String(sec.sekme === a) }))),
       ...{ kazanim: kazanimCiz, oyun: oyunCiz, odev: odevCiz, davet: davetCiz }[sec.sekme](s, sec),
@@ -151,25 +155,19 @@
   const bos = (s) => el('div', { class: 'kagit bos-sinif' }, el('h3', {}, 'Henüz sonuç yok'), el('p', {}, 'Öğrencilerine oyun gönder ya da oyunu sınıfta açtır. Bir öğrenci oyunu bitirince sonucu kendiliğinden buraya düşer.'),
     el('div', { class: 'dugmeler' }, dugme('Oyun gönder', () => { secim[s.id].sekme = 'odev'; ciz('#odev-bas'); }, { class: 'dugme koyu' })));
 
-  // ---- kazanımlar
-  const etiket = (d) => (d ? el('span', { class: `anlama ${d}` }, el('i', { 'aria-hidden': 'true' }, ANLAMA[d][0]), ANLAMA[d][1]) : el('span', { class: 'soluk' }, 'Yeterli tahmin yok'));
+  // ---- rapor: kazanım başına hata sayısı
+  const hataEtiketi = (o) => (o.renk ? el('span', { class: `hata ${o.renk}` }, `${o.hata} hata`) : el('span', { class: 'soluk' }, 'Bilinmiyor'));
   function kazanimCiz(s) {
     const liste = S.kazanimlar(s);
     if (!liste.length) return [bos(s)];
-    const nolar = [...new Set(liste.flatMap((z) => z.ogrenciler.map((o) => o.kart)))].sort((a, b) => a - b);
-    const kutu = (z) => {
-      const kim = (d) => z.ogrenciler.filter((o) => o.durum === d).map((o) => o.kart), satir = (d) => kim(d).length > 0 && el('p', {}, el('b', {}, `${ANLAMA[d][1]}: `), noListesi(kim(d)));
-      return el('li', { class: 'kagit' }, el('div', { class: 'kaz-bas' }, el('div', {}, el('p', { class: 'soluk' }, `${z.kod} · ${kartlar[z.oyun].oyun}`), el('h3', {}, z.ad)), etiket(z.durum)),
-        el('span', { class: 'cubuk', 'aria-hidden': 'true' }, Object.keys(ANLAMA).filter((d) => z.say[d]).map((d) => el('i', { class: `a-${d}`, style: `flex-grow:${z.say[d]}` }))),
-        el('p', {}, z.n ? `${z.n} öğrenciden ${z.say.tamam} tanesi tam anladı.` : 'Oynayanlar tahminlerin çoğunu boş geçti, karar verilemiyor.'), satir('tekrar'), satir('az'),
-        z.soru && el('p', { class: 'kaz-soru' }, el('b', {}, 'Derste sor: '), z.soru));
-    };
+    const nolar = [...new Set(liste.flatMap((z) => z.ogrenciler.map((o) => o.kart)))].sort((a, b) => a - b), sorular = liste.filter((z) => z.soru);
     return [
-      el('ul', { class: 'kazanimlar' }, liste.map(kutu)),
-      el('section', { class: 'kagit tablo-kutu kaz-tablo', 'aria-labelledby': 'kaz-b' }, el('h3', { id: 'kaz-b' }, 'Öğrenci öğrenci'),
-        el('div', { class: 'kaydir', tabindex: '0', role: 'region', 'aria-label': 'Öğrencilerin kazanım durumu' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'No'), liste.map((z) => el('th', { scope: 'col' }, z.kod, el('br'), kartlar[z.oyun].oyun)))),
-          el('tbody', {}, nolar.map((n) => el('tr', {}, el('th', { scope: 'row' }, String(n)), liste.map((z) => { const o = z.ogrenciler.find((x) => x.kart === n); return el('td', {}, o ? etiket(o.durum) : el('span', { class: 'soluk' }, 'Oynamadı')); })))))),
-        el('p', { class: 'soluk' }, 'Öğrencinin son oynadığı tura bakılır. Tahminlerinin en az %80’i tuttuysa “tam anlaşıldı”, yarısından azı tuttuysa “tekrar gerekli” yazar. Yeni sayılarla yeniden oynayınca güncellenir.')),
+      el('section', { class: 'kagit tablo-kutu rapor', 'aria-labelledby': 'rapor-b' }, el('h3', { id: 'rapor-b' }, 'Öğrenci raporu'),
+        el('p', { class: 'anahtar' }, RENK.map(([r, ad]) => el('span', {}, el('i', { class: `hata ${r}`, 'aria-hidden': 'true' }), ad))),
+        el('div', { class: 'kaydir', tabindex: '0', role: 'region', 'aria-label': 'Öğrencilerin kazanım başına hata sayısı' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'No'), liste.map((z) => el('th', { scope: 'col' }, z.ad, el('small', {}, `${z.kod} · ${kartlar[z.oyun].oyun}`))))),
+          el('tbody', {}, nolar.map((n) => el('tr', {}, el('th', { scope: 'row' }, String(n)), liste.map((z) => { const o = z.ogrenciler.find((x) => x.kart === n); return el('td', {}, o ? hataEtiketi(o) : el('span', { class: 'soluk' }, 'Oynamadı')); })))))),
+        el('p', { class: 'soluk' }, 'Oyunu bitiren öğrenciler görünür. Hata, tutmayan tahmin ya da yanlış cevaptır; öğrencinin son oynadığı tur sayılır.')),
+      sorular.length > 0 && el('section', { class: 'kagit rapor-soru', 'aria-labelledby': 'rs-b' }, el('h3', { id: 'rs-b' }, 'Derste sor'), el('ul', {}, sorular.map((z) => el('li', {}, el('b', {}, `${kartlar[z.oyun].oyun}: `), z.soru)))),
     ];
   }
 
@@ -225,14 +223,18 @@
   // ---- ödevler
   function odevCiz(s) {
     const bugun = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-    const oyunlar = [5, 6, 7].map((n) => el('fieldset', { class: 'oyun-sec' }, el('legend', {}, `${n}. sınıf`), Object.entries(kartlar).filter(([, k]) => k.sinif === n).map(([id, k]) => el('label', { class: 'kutucuk' }, el('input', { type: 'checkbox', name: 'oyun', value: id }), el('span', {}, k.oyun)))));
+    const hepsi = oyunlari(s.duzey);
+    const oyunlar = el('fieldset', { class: 'oyun-sec' }, el('legend', {}, `${s.duzey}. sınıf oyunları`), hepsi.map(([id, k]) => el('label', { class: 'kutucuk' }, el('input', { type: 'checkbox', name: 'oyun', value: id }), el('span', {}, k.oyun))));
+    const kapali = (baslik, metin, ...ek) => el('div', { class: 'kagit' }, el('h3', { id: 'odev-bas', tabindex: '-1' }, baslik), el('p', {}, metin), ...ek);
     const satir = (o) => {
       const ad = kartlar[o.oyun].oyun, eksik = s.katilan.filter((n) => !o.yapan.includes(n));
       return el('li', {}, el('div', {}, el('h3', {}, ad), el('p', { class: 'soluk' }, o.son ? `Son gün ${gun(o.son)}` : 'Son gün yok'), el('p', {}, `${o.yapan.length} öğrenci yaptı${o.gec.length ? `, geç yapan: ${noListesi(o.gec)}` : ''}.`), eksik.length > 0 && el('p', {}, `Yapmayan: ${noListesi(eksik)}.`)),
         dugme('Sil', () => onay('Gönderilen oyun silinsin mi?', 'Oyun, öğrencilerin ödev listesinden kalkar. Öğrencilerin oyun sonuçları kalır.', 'Evet, sil', 'odevSil', { id: s.id, odev: o.id }), { class: 'dugme kucuk', 'aria-label': `${ad} ödevini sil` }));
     };
     return [el('div', { class: 'iki' }, s.odevler.length ? el('ul', { class: 'sinif-listesi' }, s.odevler.map(satir)) : el('p', { class: 'ilk-adim' }, 'Henüz oyun göndermedin. Gönderdiğin oyunlar, sınıfa katılan öğrencilerin sayfasında hemen görünür; evden de oynanabilir.'),
-      form({ class: 'kagit yeni' }, async (v, f) => { await yap('odevVer', { id: s.id, oyunlar: new FormData(f).getAll('oyun'), son: v.son || null }); ciz('#odev-bas'); }, el('h3', { id: 'odev-bas', tabindex: '-1' }, 'Öğrencilere oyun gönder'), el('p', { class: 'soluk' }, 'İstediğin kadar oyun seç.'), oyunlar, alan('Son gün (isteğe bağlı)', { name: 'son', type: 'date', min: bugun, required: false }), gonder('Seçilenleri gönder')))];
+      !s.duzey ? kapali('Önce sınıfın düzeyini seç', 'Yalnız o düzeyin oyunları gelir.', el('div', { class: 'dugmeler' }, dugme('Düzeyi seç', () => duzenle(s), { class: 'dugme koyu' })))
+      : !hepsi.length ? kapali(`${s.duzey}. sınıf için henüz oyun yok`, 'Eklendiğinde burada görünür.')
+      : form({ class: 'kagit yeni' }, async (v, f) => { await yap('odevVer', { id: s.id, oyunlar: new FormData(f).getAll('oyun'), son: v.son || null }); ciz('#odev-bas'); }, el('h3', { id: 'odev-bas', tabindex: '-1' }, 'Öğrencilere oyun gönder'), el('p', { class: 'soluk' }, 'İstediğin kadar oyun seç.'), oyunlar, alan('Son gün (isteğe bağlı)', { name: 'son', type: 'date', min: bugun, required: false }), gonder('Seçilenleri gönder')))];
   }
 
   // ---- davet ve öğrenciler
@@ -281,6 +283,7 @@
     const s = acikSinif && bul(acikSinif), kaydirma = $('.kaydir') && $('.kaydir').scrollLeft;
     $('#sinif-alani').replaceChildren(...(s ? sinifCiz(s) : listeCiz()).flat().filter(Boolean));
     document.documentElement.classList.toggle('sinif-acik', Boolean(s));
+    oyunListesi();
     if (kaydirma && $('.kaydir')) $('.kaydir').scrollLeft = kaydirma;
     if (odak && $(odak)) $(odak).focus({ preventScroll: true });
   }
