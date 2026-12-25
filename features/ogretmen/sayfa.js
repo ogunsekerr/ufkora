@@ -220,7 +220,14 @@
   }
 
   // ---- davet ve öğrenciler
-  const davetAdresi = (s) => `${location.origin}/katil.html?kod=${s.kod}`;
+  // Vercel önizlemesi korumalıdır: öğretmen bağlantısındaki ?paylas= anahtarı davete de eklenir ki öğrenci Vercel girişine düşmesin.
+  // Canlı adreste anahtar hiç okunmaz; davet yalnız /katil.html?kod=... olur.
+  const paylas = (() => {
+    if (!location.hostname.endsWith('.vercel.app')) return '';
+    const a = 'ufkora-onizleme-paylas', yeni = new URLSearchParams(location.search).get('paylas');
+    try { if (yeni) localStorage.setItem(a, yeni); return yeni || localStorage.getItem(a) || ''; } catch { return yeni || ''; }
+  })();
+  const davetAdresi = (s) => `${location.origin}/katil.html?kod=${s.kod}${paylas && `&_vercel_share=${encodeURIComponent(paylas)}`}`;
   function qr(s) {
     const q = window.qrcode(0, 'M'), ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), yol = document.createElementNS(ns, 'path');
     q.addData(davetAdresi(s)); q.make();
