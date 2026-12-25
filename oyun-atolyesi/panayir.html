@@ -116,12 +116,12 @@ let tur=1,LV=tezgahlar(1);
 const kayit=UfkoraOyun.kayit('panayir'),SURUM=3;
 // Resimlerdeki yerler, 1344×756 özgün piksellerle. odak: görünür kalması gereken nokta, x ve taban: düzeneğin tezgâhtaki yeri, muhur: karar mührü.
 const SAHNE={coin:'para',die:'zar',tekcift:'zar',wheel:'cark',kavanoz:'kavanoz',ordek:'ordek',kutu:'kutu'};
-const G={en:1344,boy:756,yer:{para:{odak:[672,372],x:690,taban:634,muhur:[985,350]},zar:{odak:[672,372],x:668,taban:634,muhur:[905,350]},cark:{odak:[700,392],muhur:[1060,330]},
-  kavanoz:{odak:[700,400],x:790,taban:662,muhur:[1060,330]},ordek:{odak:[644,400],x:600,taban:676,muhur:[250,330]},kutu:{odak:[672,372],x:672,taban:634,muhur:[985,350]}},
+const G={en:1344,boy:756,yer:{para:{odak:[672,372],x:690,taban:634,muhur:[985,350]},zar:{odak:[640,392],x:812,taban:588,muhur:[1085,300]},cark:{odak:[700,392],muhur:[1060,330]},
+  kavanoz:{odak:[640,392],x:872,taban:622,muhur:[1085,300]},ordek:{odak:[640,392],x:780.5,taban:565,muhur:[1085,300]},kutu:{odak:[640,392],x:825,taban:448,muhur:[1085,300]}},
  cark:{x:814,y:431,rx:130,ry:140,gx:808,gy:430,gr:30,ibre:[[792,260],[821,260],[813,297],[809,302],[802,302],[799,297]]}};
 // Çarkın ibresi tam tepede değil, resimde biraz soldadır.
 const IBRE=-Math.PI/2-.066;
-const K=UfkoraSahne('../assets/oyun/panayir/',[...new Set(Object.values(SAHNE))].map(a=>a+'-tezgahi').concat('para','zar','disk','kavanoz','cilekli','limonlu','havuz','ordek','altin-ordek','gizemli-kutu'),'20261225',()=>draw());
+const K=UfkoraSahne('../assets/oyun/panayir/',[...new Set(Object.values(SAHNE))].map(a=>a+'-tezgahi').concat('para','zar','disk','kavanoz','cilekli','limonlu','ordek','altin-ordek'),'20261225c',()=>draw());
 const cv=U.$('#cv');let C,W,H;
 let L=0,res=[],notlar=[],starsTot=0,kese=KESE,workshop=false,st,busy=false;
 function fresh(lv){return{lv,pred:null,n:0,cnt:lv.faces.map(()=>0),hist:[],face:null,ang:0,don:null,done:false,revealed:false}}
@@ -150,22 +150,20 @@ function nesne(R){const lv=st.lv,d=st.don,o=R.o,g=G.yer[SAHNE[lv.type]],ustu=R.Y
  if(lv.type==='wheel')return wheel(R);
  if(lv.type==='coin'){const r=Math.max(74*o,34);return coin(cx,ustu-r*.98-zip,r,d?d.kare[0]:st.face===1?8:0,false,ustu)}
  if(lv.type==='die'||lv.type==='tekcift'){const s=Math.max(172*o,78),y=ustu-s*.93-zip,v=d&&d.t<.93?Math.floor(d.t*13)*5%6:st.yuz??(lv.type==='die'?st.face:null)??5;
-  // Satıcının avcundaki paraların yerini iki küçük zar alır.
-  if(lv.type==='tekcift')[[472,488,1],[512,472,3]].forEach(([x,q,k])=>K.kare(C,'zar',k,6,3,R.X(x)-34*o,R.Y(q)-34*o,68*o,68*o,k===1?-.25:.2));
   K.golge(C,cx,ustu-s*.04,s*.5,s*.12,.45);
   if(!K.kare(C,'zar',zarRenk()*6+v,6,3,cx-s/2,y,s,s,d?(1-d.t)*5:0)){C.fillStyle=['#E2513F','#2F6FD0','#8453C6'][zarRenk()];U.rr(C,cx-s*.35,y+s*.15,s*.7,s*.7,12);C.fill();C.fillStyle='#fff';C.font='800 28px Nunito Sans, sans-serif';C.textAlign='center';C.textBaseline='middle';C.fillText(v+1,cx,y+s/2)}return}
  if(lv.type==='kavanoz'){const w=Math.max(290*o,118),h=w*651/480;K.golge(C,cx,ustu-3,w*.56,w*.09,.5);C.fillStyle='rgba(240,250,246,.2)';U.rr(C,cx-w*.48,ustu-h*.8,w*.96,h*.79,w*.09);C.fill();sekerler(cx,ustu-w*.02,w);
   C.save();C.globalAlpha=.34;K.bolum(C,'kavanoz',[0,.18,1,1],cx-w/2,ustu-h*.82,w,h*.82);C.restore();K.bolum(C,'kavanoz',[0,0,1,.181],cx-w/2,ustu-h,w,h*.181);
   C.fillStyle='rgba(255,255,255,.4)';U.rr(C,cx-w*.41,ustu-h*.68,w*.045,h*.46,w*.02);C.fill();
   if(f!=null){const r=Math.max(50*o,22),x=cx-w*.5-r*1.25;K.golge(C,x,ustu+r*.1,r,r*.22,.45);K.ciz(C,f?'limonlu':'cilekli',x-r*1.12,ustu-r*1.95,r*2.24,r*2.24)}return}
- if(lv.type==='ordek'){const w=Math.max(500*o,205),h=w*430/800,y=ustu-h,q=w*.19,yer=[[-.2,.16],[.05,.12],[.27,.19],[-.3,.33],[-.02,.36],[.22,.4]];K.golge(C,cx,ustu-h*.06,w*.52,h*.16,.45);
-  if(!K.ciz(C,'havuz',cx-w/2,y,w,h)){C.fillStyle='#4fb0c6';C.beginPath();C.ellipse(cx,y+h*.4,w/2,h*.36,0,0,7);C.fill()}
-  yer.forEach(([a,b],i)=>{const s=d?Math.sin(d.t*14+i*1.7)*q*.12:0,x=cx+a*w+s,yy=y+b*h+Math.abs(s)*.3;C.fillStyle='rgba(20,90,110,.28)';C.beginPath();C.ellipse(x,yy+q*.2,q*.5,q*.12,0,0,7);C.fill();K.ciz(C,'ordek',x-q/2,yy-q*.58,q,q*.81)});
-  if(f!=null){const b=q*1.75,x=cx-b*.1,yy=Math.max(y-b*.52,W<640?34+b*.42:0);C.save();C.shadowColor=f?'rgba(0,0,0,.35)':'rgba(255,214,90,.95)';C.shadowBlur=f?10:24;K.ciz(C,f?'ordek':'altin-ordek',x-b/2,yy-b*.4,b,b*.81);C.restore()}return}
- // Gizemli Kutu: bilet yarıktan yükselir.
- {const w=Math.max(300*o,122),h=w*482/520,y=ustu-h,ty=y+h*.13,bw=w*.46,bh=w*.3,k=d?Math.abs(Math.sin(d.t*Math.PI*3)):f!=null?1:0;K.golge(C,cx,ustu-3,w*.56,w*.09,.5);
-  if(!K.ciz(C,'gizemli-kutu',cx-w/2,y,w,h)){C.fillStyle='#7a5aa8';C.fillRect(cx-w/2,y,w,h)}
-  if(k>0){C.save();C.beginPath();C.rect(cx-w,0,2*w,ty);C.clip();const by=ty-bh*k,od=f===0;C.fillStyle=od?'#f7cc63':'#fffdf8';C.strokeStyle=od?'#a86a00':'#8a7a5c';C.lineWidth=2;U.rr(C,cx-bw/2,by,bw,bh+8,6);C.fill();C.stroke();
+ // Havuz ve öteki beş ördek resmin içindedir; öndeki ortadaki ördek çekilir, rengi atış bitince görünür.
+ const k=d?Math.abs(Math.sin(d.t*Math.PI*2.5)):f!=null?1:0;
+ if(lv.type==='ordek'){const b=91*o+k*(Math.max(146*o,62)-91*o),h=b*252/312,x=cx+14*o*k,y=ustu-36.5*o-k*167*o,ad=f===0?'altin-ordek':'ordek';
+  C.save();if(k){C.shadowColor=f===0?'rgba(255,226,120,.95)':'rgba(0,0,0,.4)';C.shadowBlur=f===0?26:10}
+  if(!K.ciz(C,ad,x-b/2,y-h/2,b,h)){C.fillStyle=f===0?'#d99a00':'#f7cf3d';C.beginPath();C.ellipse(x,y,b/2,h/2,0,0,7);C.fill()}C.restore();return}
+ // Gizemli Kutu resmin içindedir; bilet kapaktaki yarıktan yükselir.
+ {const bw=Math.max(164*o,62),bh=bw*.62,by=ustu-bh*k,od=f===0;
+  if(k>0){C.save();C.beginPath();C.rect(cx-bw,0,2*bw,ustu);C.clip();C.fillStyle=od?'#f7cc63':'#fffdf8';C.strokeStyle=od?'#a86a00':'#8a7a5c';C.lineWidth=2;U.rr(C,cx-bw/2,by,bw,bh+8,6);C.fill();C.stroke();
    if(f!=null){C.fillStyle=od?'#5a3600':'#4b4334';C.textAlign='center';C.textBaseline='middle';C.font=`800 ${bh*(od?.32:.42)}px Nunito Sans, sans-serif`;C.fillText(od?'★ ÖDÜL':'BOŞ',cx,by+bh*.52)}C.restore()}}}
 // Etiketler tuvalin üstünde gerçek yazıdır; yalnız değişince yenilenir.
 let sonEtiket='';
