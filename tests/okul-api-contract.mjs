@@ -80,6 +80,7 @@ red(await ayse('odevVer', { id, oyunlar: [] }), 400); red(await ayse('odevVer', 
   const { id: iki } = tamam(await ayse('sinifAc', { ad: 'Çoklu', sayi: 5, duzey: 7 }));
   tamam(await ayse('odevVer', { id: iki, oyunlar: ['golge', 'golge'] }));
   red(await ayse('odevVer', { id: iki, oyunlar: ['golge', 'isik'] }), 400); // yalnız sınıfın düzeyi
+  red(await ayse('odevVer', { id: iki, oyunlar: ['boya'] }), 400); // öğretmen aracı gönderilmez
   assert.deepEqual(tamam(await ayse('durum')).siniflar.find((s) => s.id === iki).odevler.map((o) => o.oyun), ['golge']);
   // sahiplik: başka öğretmenin listesinde sınıf, ödev ya da kod görünmez
   const c = JSON.stringify(tamam(await can('durum')).siniflar);

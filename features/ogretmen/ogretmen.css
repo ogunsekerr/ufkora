@@ -50,6 +50,7 @@ h2:focus,h2:focus-visible{outline:0}
 .s5 .sekme{background:#ffcc46}.s6 .sekme{background:#87d49e}.s7 .sekme{background:#74bafa}
 .sinif-grubu ul{background:var(--kagit);border-radius:18px;padding:0 24px}
 .oyun{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:28px;align-items:center;padding:22px 0}
+.oyun[hidden]{display:none}
 .oyun+.oyun{border-top:1px solid #e6dcc6}
 .oyun img{display:block;width:100%;height:auto;border-radius:12px}
 .oyun h4{font-size:26px}.oyun p{margin-top:6px;max-width:62ch}
@@ -168,7 +169,7 @@ tr>th:first-child{position:sticky;left:0;background:#fff;min-width:52px;font-siz
 html,body,.sonuclar{background:#fff}
 body{font-size:10pt;line-height:1.36}
 .atla,.mast nav,.menu-toggle,.son,.dugmeler,.dugme,.kod-form,.geri,.gruplar,.ekran,.saklama{display:none!important}
-.kart-acik body>*:not(dialog),.sinif-acik header.ust,.sinif-acik #hazirlik{display:none!important}
+.kart-acik body>*:not(dialog),.sinif-acik header.ust,.sinif-acik #hazirlik,#araclar{display:none!important}
 .soluk{font-size:9.5pt}
 .pencere{position:static;width:auto;max-height:none;overflow:visible;box-shadow:none;border-radius:0;background:#fff}
 .pencere::backdrop{display:none}
@@ -239,4 +240,4 @@ button.no{cursor:pointer}.no.dolu{background:var(--tuttu);border-color:#7dbb8d;c
 
 .kutucuk{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font-weight:600}.kutucuk input{flex:none;width:22px;height:22px;min-height:0;margin:0;accent-color:#0b5a46}.kutucuk small{display:block}
 .oyun-sec{margin:0;padding:0;border:0;min-width:0}.oyun-sec legend{padding:0;font:600 18px var(--baslik)}
-@media print{.rapor table{table-layout:fixed;width:100%}.rapor th,.rapor td{overflow-wrap:anywhere}.rapor thead th{min-width:0;font-size:8pt}.rapor thead small{font-size:7pt}.rapor th:first-child{width:9mm}.hata{font-size:8.5pt;padding:.4mm 1.6mm}.rapor .anahtar .hata{width:4mm;height:4mm}}
+@media print{.rapor table{table-layout:fixed;width:100%}.rapor th,.rapor td{overflow-wrap:anywhere}.rapor thead th{min-width:0;padding:.8mm .5mm;font-size:7pt;hyphens:auto}.rapor thead small{font-size:6.5pt}.rapor td{padding:.8mm 0}.rapor td .soluk{font-size:7.5pt;white-space:nowrap}.rapor th:first-child{width:9mm}.hata{font-size:8.5pt;padding:.4mm 1.6mm}.rapor .anahtar .hata{width:4mm;height:4mm}}

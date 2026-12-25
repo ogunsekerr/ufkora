@@ -11,8 +11,8 @@ for (const p of ['features/shared/oyun-parcalari.js', 'features/ogretmen/kartlar
 const { UfkoraKod: K, UfkoraKartlar: kartlar } = w;
 const duz = (x) => JSON.parse(JSON.stringify(x));
 
-// ---- kartlar: sekiz oyun, zorunlu alanlar, bölümler kodla aynı sırada
-assert.deepEqual(Object.keys(kartlar).sort(), ['bahce', 'cember', 'golge', 'isik', 'kargo', 'panayir', 'pide', 'sera']);
+// ---- kartlar: on üç oyun, zorunlu alanlar, bölümler kodla aynı sırada
+assert.deepEqual(Object.keys(kartlar).sort(), ['aci', 'ayna', 'bahce', 'boya', 'cember', 'cokgen', 'golge', 'iksir', 'isik', 'kargo', 'panayir', 'pide', 'sera']);
 assert.deepEqual(duz(K.oyunlar.map((o) => o.id)).sort(), Object.keys(kartlar).sort());
 for (const o of K.oyunlar) {
   const k = kartlar[o.id];
@@ -28,7 +28,7 @@ for (const o of K.oyunlar) {
   });
   const html = oku(k.dosya.split('?')[0]);
   assert.ok(html.includes('features/ogretmen/kartlar.js') && html.includes('features/ogretmen/sonuc-kodu.js'), `${o.id}: tek kaynak bağlı`);
-  assert.ok(html.includes(`UfkoraKartlar.${o.id}`) && (html.includes(`UfkoraKod.oyundan('${o.id}'`) || html.includes('UfkoraKod.oyundan(mode,')), `${o.id}: kart ve kod`);
+  assert.ok((html.includes(`UfkoraKartlar.${o.id}`) || html.includes('UfkoraKartlar[mode]')) && (html.includes(`UfkoraKod.oyundan('${o.id}'`) || html.includes('UfkoraKod.oyundan(mode,')), `${o.id}: kart ve kod`);
   assert.ok(!html.includes(k.kapanis.replace(/[“”]/g, '')), `${o.id}: kart metni oyunda yinelenmemeli`);
 }
 

@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Keşif Oyunları · 5. sınıf — Ufkora</title>
+<title>Keşif Oyunları — Ufkora</title>
 <link rel="icon" type="image/png" href="../assets/ufkora-favicon.png">
-<link rel="stylesheet" href="../features/shared/oyun-parcalari.css?v=20261225-kayit">
+<link rel="stylesheet" href="../features/shared/oyun-parcalari.css?v=20261223">
 <link rel="stylesheet" href="../features/shared/oyun-kabugu.css?v=20261223">
 <style>
 :root{--acc:#0a5c46}
@@ -10,7 +10,7 @@
 .stage{min-height:0;display:grid;place-items:center;background:var(--sahne,#dfeddf)}
 .stage canvas{position:static;display:block;width:auto;height:auto;max-width:100%;max-height:max(300px,calc(100dvh - 215px));aspect-ratio:960/620;border-radius:22px;box-shadow:var(--sh)}
 .stage{background:none;box-shadow:none;overflow:visible}
-.cember .stage,.kargo .stage{touch-action:none}.isik .stage canvas{touch-action:auto}
+.stage{touch-action:none}.isik .stage,.boya .stage{touch-action:auto}
 .verilen{font:600 22px/1.25 "Bricolage Grotesque",sans-serif;color:var(--koyu);margin:0 0 6px}
 .gorev{margin:0;font-size:17px}
 .tahmin{display:grid;grid-template-columns:repeat(4,44px) 1fr;gap:6px;align-items:center;margin-top:10px}
@@ -19,13 +19,18 @@
 .tahmin input::placeholder{color:var(--mute);opacity:1}
 .tahmin .birim{font-weight:700;color:var(--mute);text-align:center}
 .tahmin #lock{grid-column:1/-1;min-height:48px}
+.g-sayi{display:contents}.g-tam{grid-column:1/-1}
+.secim{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}.secim b{flex:0 0 1.4em;font-size:18px}.secim button{flex:1 1 0;min-width:0;min-height:44px;padding:6px 4px;font-size:15px}
+.secim button[aria-pressed=true],#controls button[aria-pressed=true],.cards button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:1px}
+#controls .cevap{display:flex;gap:8px;align-items:center;width:100%;font-weight:700}#controls .cevap input{flex:1;min-width:0;min-height:48px;font:700 24px "Nunito Sans",sans-serif;text-align:center;border:2px solid var(--line);border-radius:12px;background:#fffbf3;color:var(--ink)}
+.kargo #controls button{flex-basis:92px;font-size:14px}
+.cards.rakam button{flex:1 1 44px;min-height:46px;padding:4px}
 .kilitli{margin:0;font-weight:700}
 #controls{display:flex;flex-wrap:wrap;gap:8px}
 #controls label{width:100%}
 #controls button{flex:1 1 72px;padding:8px}
 .cards{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
 .cards button{flex:1 1 72px;font-size:22px;background:#f6d79a}
-.cards button.selected{outline:3px solid var(--acc);outline-offset:1px}
 .son{display:grid;gap:8px}
 .son button{width:100%}
 .entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;width:min(1120px,calc(100% - 24px));margin:18px auto;padding:clamp(16px,3vw,32px);background:var(--card);border-radius:24px;box-shadow:var(--sh)}
@@ -63,7 +68,7 @@ body.tahta .verilen{font-size:30px}body.tahta .gorev{font-size:22px}
  <section class="stage" id="stage"><canvas id="canvas" role="img" aria-label="Oyun sahnesi"></canvas></section>
  <aside class="side">
   <div class="panel"><p class="verilen" id="given"></p><p class="gorev" id="task"></p>
-   <div class="tahmin" id="guess"><input id="guess-value" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="?" aria-label="Tahminin"><button type="button" id="g-10" aria-label="10 azalt">−10</button><button type="button" id="g-1" aria-label="1 azalt">−1</button><button type="button" id="g1" aria-label="1 artır">+1</button><button type="button" id="g10" aria-label="10 artır">+10</button><span class="birim" id="unit"></span><button type="button" class="pri" id="lock" disabled>Tahmini kilitle</button></div>
+   <div class="tahmin" id="guess"><div class="g-sayi" id="g-sayi"><input id="guess-value" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="?" aria-label="Tahminin"><button type="button" id="g-10" aria-label="10 azalt">−10</button><button type="button" id="g-1" aria-label="1 azalt">−1</button><button type="button" id="g1" aria-label="1 artır">+1</button><button type="button" id="g10" aria-label="10 artır">+10</button><span class="birim" id="unit"></span></div><div class="g-tam" id="g-surgu"><label class="sl"><span id="range-label"></span><input id="guess-range" type="range"></label></div><div class="g-tam" id="g-secim"></div><button type="button" class="pri" id="lock" disabled>Tahmini kilitle</button></div>
    <p class="kilitli" id="guess-locked" hidden></p></div>
   <div class="panel" id="work"><div class="cards" id="cards"></div><div id="controls"></div></div>
   <div class="son"><button type="button" class="pri" id="check">Kontrol et</button><button type="button" class="pri" id="next" hidden>Sonraki görev</button><button type="button" id="retry">Görevi yeniden başlat</button></div>
@@ -72,61 +77,75 @@ body.tahta .verilen{font-size:30px}body.tahta .gorev{font-size:22px}
 </main>
 <dialog class="uo-pencere" id="help" aria-labelledby="helpTitle"><h2 id="helpTitle"></h2><p id="helpText"></p><div class="uo-dugmeler"><button type="button" class="uo-ana" id="close">Oyuna dön</button></div></dialog>
 <dialog class="uo-pencere" id="again" aria-labelledby="againTitle"><h2 id="againTitle">Yeniden başlat?</h2><p>Yıldızların silinir. Aynı sayılarla baştan başlarsın.</p><div class="uo-dugmeler"><button type="button" id="again-no">Vazgeç</button><button type="button" class="uo-ana" id="again-yes">Yeniden başlat</button></div></dialog>
-<script src="../features/shared/oyun-parcalari.js?v=20261226-rapor"></script>
-<script src="../features/ogretmen/kartlar.js?v=20261226-rapor"></script>
-<script src="../features/ogretmen/sonuc-kodu.js?v=20261225"></script>
+<script src="../features/shared/oyun-parcalari.js?v=20261227"></script>
+<script src="../features/ogretmen/kartlar.js?v=20261227"></script>
+<script src="../features/ogretmen/sonuc-kodu.js?v=20261227"></script>
 <script src="../features/shared/oyun-sahne.js?v=20261224"></script>
-<script src="../features/kesif/sayilar.js?v=20261224"></script>
+<script src="../features/kesif/sayilar.js?v=20261226"></script>
+<script src="../features/kesif/isik.js?v=20261226"></script>
+<script src="../features/kesif/cember.js?v=20261226"></script>
+<script src="../features/kesif/kargo.js?v=20261226"></script>
+<script src="../features/kesif/iksir.js?v=20261226"></script>
+<script src="../features/kesif/aci.js?v=20261226"></script>
+<script src="../features/kesif/ayna.js?v=20261226"></script>
+<script src="../features/kesif/cokgen.js?v=20261226"></script>
+<script src="../features/kesif/boya.js?v=20261226"></script>
 <script>
 'use strict';
+// Ortak akış: tahmin → hamle → sonucu gör → yıldız. Oyuna özgü her şey features/kesif/<oyun>.js içindedir.
 const $=id=>document.getElementById(id),cv=$('canvas'),ctx=cv.getContext('2d');
 const params=new URLSearchParams(location.search);
 function option(name,allowed,fallback){const v=params.getAll(name);return v.length===1&&allowed.includes(v[0])?v[0]:fallback}
-const mode=option('oyun',['isik','cember','kargo'],'isik');
-const defs={
- isik:{title:'Işık Rotası',topic:'Açılar',goal:'Açıyı bul, ışığı hedefe gönder.',
-  help:'Önce hedefin açısını gözünle tahmin et. Sonra açıölçer açılır. Vericiyi hedefe çevir ve ışığı gönder. Son iki görevde açıyı 180°’ye tamamla.',
-  support:['Açıölçer tahminden sonra hep açılır.','Son iki görevde açıölçer kapalı başlar.','Açıölçerde daha az sayı yazar.'],
-  check:'Işığı gönder',next:{ad:'Çember Tamircisi',url:'kesif.html?oyun=cember'},end:'Bütün hedefler aydınlandı!',
-  soru:()=>'İki açı bütünler olsun. Biri 90°’den büyükse öbürü neden 90°’den küçük olur?',
-  kart:window.UfkoraKartlar.isik},
- cember:{title:'Çember Tamircisi',topic:'Çember',goal:'Pergeli ayarla, çemberi tamamla.',
-  help:'Önce soruyu yanıtla. Sonra pergeli aç ve turuncu ucu merkezin çevresinde sürükle. “Pergeli döndür” düğmesi de çizer. Açıklığı değiştirirsen çizim silinir.',
-  support:['İlk yanlışta ipucu gelir.','İkinci yanlışta ipucu gelir.','İpucu gelmez.'],
-  check:'Çemberi kontrol et',next:{ad:'Sayı Kargo',url:'kesif.html?oyun=kargo'},end:'Bütün tekerlekler tamam!',
-  soru:()=>'Çap neden her zaman yarıçapın iki katıdır?',
-  kart:window.UfkoraKartlar.cember},
- kargo:{title:'Sayı Kargo',topic:'Bölükler',goal:'Kasaları yerleştir, sayıyı oluştur.',
-  help:'Önce sayının kaç basamaklı olduğunu tahmin et. Sonra kasayı seç, yuvaya dokun. Kasayı sürükleyebilirsin de. Dolu yuvaya dokunursan kasa geri çıkar.',
-  support:['İlk yanlışta ipucu gelir.','İkinci yanlışta ipucu gelir.','İpucu gelmez.'],
-  check:'Kargoyu gönder',next:{ad:'Bahçe Mimarı',url:'bahce.html'},end:'Bütün kargolar yola çıktı!',
-  soru:()=>`“${data[1].words}” sayısını yazarken sıfırları koymazsak ne olur?`,
-  kart:window.UfkoraKartlar.kargo}
-};
-const def=defs[mode],labels=['Milyonlar','Binler','Birler'],MAX=3;
-const kayit=window.UfkoraOyun.kayit(mode),hata=window.UfkoraOyun.hata(mode,5); // hata: yanlış kontrol ve tutmayan tahmin
+const mode=option('oyun',Object.keys(window.UfkoraModlar),'isik'),MAX=3;
+// Öğretmen raporundaki hata: yanlış çıkan kontrol ve tutmayan tahmin.
+const kayit=window.UfkoraOyun.kayit(mode),hata=window.UfkoraOyun.hata(mode,5);
 let tur=1,data=window.UfkoraKesif[mode](1),round=0,res=[],rows=[],guess=null,draft=null,attempts=0;
-let angle=20,radius=1,turn=0,drawn=new Set(),slots=[null,null,null],pool=[],selected=null,drag=null,complete=false,showProtractor=false,beam=false;
+let complete=false,busy=false,drag=null;
 let difficulty=option('difficulty',['easy','medium','hard'],'easy'),duration=Number(option('duration',['0','60','120','180'],'0'));
 let started=false,expired=false,remaining=0,clockAt=0,clockHidden=document.hidden;
 const starsTotal=()=>res.reduce((a,b)=>a+(b||0),0),count=()=>data.length;
 
-// ---- görev bilgisi: verilen, tahmin sorusu, beklenen cevap
-function info(i=round){
- const d=data[i];
- if(mode==='isik')return i<3?{given:'Hedefin açısı kaç derece?',ask:'Gözünle tahmin et, yaz.',act:'Vericiyi hedefe çevir, ışığı gönder.',answer:d,near:10,unit:'derece',base:90,max:180,show:v=>v+'°'}
-  :{given:`Hedef ile ${180-d}° bütünler.`,ask:'Hedef kaç derece? Hesapla ve yaz.',act:'Vericiyi hedefe çevir, ışığı gönder.',answer:d,near:0,unit:'derece',base:90,max:180,show:v=>v+'°'};
- if(mode==='cember')return i<3?{given:`Yarıçap ${d} cm.`,ask:'Bu çemberin çapı kaç cm olur?',act:'Pergeli aç, çemberi çiz.',answer:2*d,near:0,unit:'cm',base:1,max:20,show:v=>v+' cm'}
-  :{given:`Çap ${2*d} cm.`,ask:'Pergeli kaç cm açmalısın?',act:'Pergeli aç, çemberi çiz.',answer:d,near:0,unit:'cm',base:1,max:20,show:v=>v+' cm'};
- return {given:d.words,ask:'Bu sayı kaç basamaklı?',act:'Kasaları yuvalara yerleştir.',answer:d.groups.join('').length,near:0,unit:'basamak',base:1,max:12,show:v=>v+' basamak'};
+// ---- çizim araçları (960 × 620 birimlik sahne, iki kat çözünürlük)
+const K=2;cv.width=960*K;cv.height=620*K;ctx.setTransform(K,0,0,K,0,0);
+// Telefonda sahne üçte bire iner: yazı, nokta ve tutma alanları büyür. sabit: ölçüsü bir kutuya bağlı yazı.
+let yk=1;
+function text(s,x,y,size=24,color='#fff',align='center',sabit=false){ctx.font=`700 ${sabit?size:size*yk}px "Nunito Sans", Arial, sans-serif`;ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(s,x,y)}
+function line(x,y,a,b,color,w=3){ctx.strokeStyle=color;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke()}
+function box(x,y,w,h,col,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,15);ctx.fillStyle=col;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=3;ctx.stroke()}}
+function circle(x,y,r,col,w=3){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke()}
+function disk(x,y,r,col){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=col;ctx.fill()}
+function poly(p,col,stroke,w=3){ctx.beginPath();p.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();if(col){ctx.fillStyle=col;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.stroke()}}
+// Hareket azaltılmışsa hemen son kareye geçer.
+const sakin=()=>typeof requestAnimationFrame!=='function'||!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+function anim(ms,kare,bitti){
+ const no=round;
+ if(sakin()){kare(1);draw();bitti?.();return}
+ busy=true;sync();const bas=performance.now();
+ const adim=()=>{if(no!==round||!busy)return;const t=Math.min(1,(performance.now()-bas)/ms);kare(t);draw();if(t<1)requestAnimationFrame(adim);else{busy=false;sync();bitti?.()}};
+ requestAnimationFrame(adim);
 }
+// Yazı kutusu dışındaki bütün denetimler: düğme listesi. Yeniden çizilince odak aynı düğmede kalır.
+function dugmeler(yer,liste){
+ const odak=document.activeElement?.id;
+ $(yer).innerHTML=liste.map(b=>`<button type="button" id="${b.id}"${b.etiket?` aria-label="${b.etiket}"`:''}${b.basili==null?'':` aria-pressed="${!!b.basili}"`}${b.pasif||frozen()?' disabled':''}>${b.ad}</button>`).join('');
+ liste.forEach(b=>{$(b.id).onclick=()=>{if(!frozen())b.is()}});
+ if(odak&&liste.some(b=>b.id===odak))$(odak).focus();
+}
+const O={get yk(){return yk},$,ctx,text,line,box,circle,disk,poly,anim,dugmeler,message,draw:()=>draw(),sync:()=>sync(),frozen:()=>frozen(),locked:()=>locked(),
+ get d(){return data[round]},get data(){return data},get no(){return round},get tur(){return tur},get guess(){return guess},get draft(){return draft},get complete(){return complete},get attempts(){return attempts},get difficulty(){return difficulty},
+ get hint(){return attempts>=({easy:1,medium:2,hard:Infinity})[difficulty]},setDraft:v=>{setDraft(v);yazDraft();draw()},focus:id=>$(id)?.focus()};
+const def=window.UfkoraModlar[mode](O),RS=O.RS=UfkoraSahne('../assets/oyun/kesif/',[def.sahne,...(def.parca||[])],'20261226',()=>draw());
+const kart=window.UfkoraKartlar[mode];
+// Görev bilgisi: verilen, tahmin sorusu, beklenen cevap. tur: sayi (varsayılan) · surgu · secim
+const info=(i=round)=>({tur:'sayi',near:0,min:0,max:20,base:1,unit:'',show:String,...def.info(data[i],i)});
+function draw(){yk=cv.clientWidth&&cv.clientWidth<560?1.55:1;ctx.clearRect(0,0,960,620);ctx.fillStyle=def.renk;ctx.fillRect(0,0,960,620);RS.ciz(ctx,def.sahne,0,0,960,620);def.ciz()}
 function message(s,kind='info'){$('status').textContent=(kind==='ok'?'✓ Doğru. ':kind==='bad'?'↻ Yeniden dene. ':'')+s;$('status').className='say '+kind}
 
 // ---- kayıt
-function save(gorev=round,acik=gorev===round?guess:null){kayit.yaz({tur,gorev,res,rows,guess:acik,attempts:acik===null?0:attempts,difficulty,duration})}
+function save(gorev=round,acik=gorev===round?guess:null){kayit.yaz({s:def.surum,tur,gorev,res,rows,guess:acik,attempts:acik===null?0:attempts,difficulty,duration})}
 function load(){
  const k=kayit.oku();
- if(!k||!Number.isInteger(k.tur)||k.tur<1||k.tur>9999||!Number.isInteger(k.gorev)||k.gorev<0||k.gorev>5||!Array.isArray(k.res)||!Array.isArray(k.rows))return false;
+ if(!k||k.s!==def.surum||!Number.isInteger(k.tur)||k.tur<1||k.tur>9999||!Number.isInteger(k.gorev)||k.gorev<0||k.gorev>5||!Array.isArray(k.res)||!Array.isArray(k.rows))return false;
  const r=k.res.slice(0,k.gorev),s=k.rows.slice(0,k.gorev);
  if(r.length!==k.gorev||s.length!==k.gorev||!r.every(x=>[1,2,3].includes(x))||!s.every(x=>x&&typeof x==='object'))return false;
  tur=k.tur;data=window.UfkoraKesif[mode](tur);round=k.gorev;res=r;rows=s;
@@ -142,12 +161,12 @@ function tick(){
  const now=performance.now();
  if(clockActive()&&duration)remaining=Math.max(0,remaining-(now-clockAt));
  clockAt=now;
- if(clockActive()&&duration&&remaining<=0){expired=true;drag=null;sync();message('Süre doldu. Görevi yeniden başlatabilirsin.','info');$('retry').focus()}
+ if(clockActive()&&duration&&remaining<=0){expired=true;busy=false;drag=null;sync();message('Süre doldu. Görevi yeniden başlatabilirsin.','info');$('retry').focus()}
  $('clock').textContent=duration?Math.ceil(remaining/1000)+' sn':'Süresiz';
 }
 
 // ---- ekran
-const locked=()=>guess===null,frozen=()=>complete||expired||locked();
+const locked=()=>guess===null,frozen=()=>complete||expired||busy||locked();
 function sync(){
  const t=info(),open=!locked();
  $('dots').innerHTML=data.map((_,i)=>`<i role="listitem" class="${i===round?'cur':''} ${res[i]?'done':''}" ${i===round?'aria-current="step"':''} aria-label="Görev ${i+1}${res[i]?', bitti':''}">${i+1}</i>`).join('');
@@ -156,96 +175,76 @@ function sync(){
  $('given').textContent=t.given;$('task').textContent=complete?'Görev tamam.':open?t.act:t.ask;
  $('guess').hidden=open;$('guess-locked').hidden=!open;$('guess-locked').textContent=open?`Tahminin: ${t.show(guess)}`:'';
  $('work').hidden=!open;$('unit').textContent=t.unit;
- for(const id of ['guess-value','g-10','g-1','g1','g10'])$(id).disabled=expired;
+ for(const id of ['guess-value','g-10','g-1','g1','g10','guess-range'])$(id).disabled=expired;
  for(const id of ['g-10','g10'])$(id).hidden=t.max<100;
  $('lock').disabled=draft===null||expired;
  $('check').hidden=!open||complete;$('check').disabled=frozen();$('next').hidden=!complete;
  $('next').textContent=round<count()-1?'Sonraki görev':'Sonuçlarımı gör';
- $('retry').hidden=complete||(!open&&!expired);
- for(const id of ['slider','minus','plus','protractor','rotate'])if($(id))$(id).disabled=frozen();
- if(mode==='kargo')renderCargo();
+ $('retry').hidden=complete||busy||(!open&&!expired);
+ if(open)def.denetim();
  tick();draw();
 }
-function setDraft(v){const t=info();draft=v===null||Number.isNaN(v)?null:Math.max(0,Math.min(t.max,v));$('lock').disabled=draft===null||expired}
+function setDraft(v){const t=info();draft=v===null||Number.isNaN(v)?null:Math.max(t.min,Math.min(t.max,v));$('lock').disabled=draft===null||expired}
 function stepDraft(d){setDraft(draft===null?info().base:draft+d);$('guess-value').value=String(draft)}
+function yazDraft(){if(draft===null)return;$('guess-value').value=String(draft);$('guess-range').value=String(draft)}
+// Seçim tahmini: her satır bir seçenek listesidir; seçimler tek sayıya toplanır (satır başına seçenek sayısı tabanında).
+function secimKur(){
+ const t=info(),satir=t.secenek,sec=satir.map(()=>null);
+ const ciz=()=>{$('g-secim').innerHTML=satir.map((s,i)=>`<div class="secim" role="group" aria-label="${s.ad||'Tahminin'}">${s.ad?`<b>${s.ad}</b>`:''}${s.s.map((x,j)=>`<button type="button" id="sec${i}-${j}" aria-pressed="${sec[i]===j}">${x}</button>`).join('')}</div>`).join('');
+  satir.forEach((s,i)=>s.s.forEach((_,j)=>{$(`sec${i}-${j}`).onclick=()=>{if(expired)return;sec[i]=j;ciz();$(`sec${i}-${j}`).focus();setDraft(sec.includes(null)?null:sec.reduce((a,x,n)=>a*satir[n].s.length+x,0));draw()}}))};
+ ciz();
+}
+const guessFocus=()=>{const t=info().tur;$(t==='sayi'?'guess-value':t==='surgu'?'guess-range':'sec0-0')?.focus()};
 function lockGuess(){
  if(!locked()||draft===null||!started||expired)return;
- guess=draft;showProtractor=round<3||difficulty==='easy';save();sync();
- message('Tahminin kilitlendi. Sıra hamlede.');(mode==='kargo'?$('cards').children[0]:$('slider'))?.focus();
+ guess=draft;def.kur();save();sync();
+ const bitti=()=>{message(def.kilit?.()||'Tahminin kilitlendi. Sıra hamlede.');$(def.ilk)?.focus()};
+ if(def.kilitle)def.kilitle(bitti);else bitti();
 }
 function reset(){
- angle=20;radius=1;turn=0;drawn.clear();slots=[null,null,null];selected=null;drag=null;complete=false;beam=false;expired=false;draft=null;
+ drag=null;complete=false;busy=false;expired=false;draft=null;
  remaining=duration*1000;clockAt=performance.now();
- showProtractor=!locked()&&(round<3||difficulty==='easy');
- pool=mode==='kargo'?data[round].crates.map((v,id)=>({v,id})):[];
- $('guess-value').value='';$('check').textContent=def.check;
- if(mode==='isik'){
-  $('controls').innerHTML='<label class="sl"><span>Verici yönü: <b id="value">20°</b></span><input id="slider" aria-label="Verici açısı" type="range" min="0" max="180" value="20"></label><button type="button" id="minus">−1°</button><button type="button" id="plus">+1°</button><button type="button" id="protractor">Açıölçer</button>';
-  $('slider').oninput=e=>setAngle(+e.target.value);$('minus').onclick=()=>setAngle(angle-1);$('plus').onclick=()=>setAngle(angle+1);
-  $('protractor').onclick=()=>{if(frozen())return;showProtractor=!showProtractor;$('protractor').setAttribute('aria-pressed',String(showProtractor));draw()};
-  $('protractor').setAttribute('aria-pressed',String(showProtractor));
- }
- if(mode==='cember'){
-  $('controls').innerHTML='<label class="sl"><span>Pergel açıklığı: <b id="value">1 cm</b></span><input id="slider" aria-label="Pergel açıklığı" type="range" min="1" max="6" step="1" value="1"></label><button type="button" id="rotate">Pergeli döndür</button>';
-  $('slider').oninput=e=>{if(frozen())return;radius=+e.target.value;drawn.clear();turn=0;$('value').textContent=radius+' cm';draw()};
-  $('rotate').onclick=()=>{if(frozen())return;for(let i=0;i<6;i++)drawn.add((turn+i)%72);turn=(turn+6)%72;draw();message(drawn.size===72?'Çember kapandı. Kontrol et.':`Çemberin %${Math.floor(drawn.size/72*100)} kadarı çizildi.`)};
- }
- sync();message(locked()?'Önce tahminini yaz.':'Tahminin kilitli. Sıra hamlede.');
-}
-function setAngle(n){if(frozen())return;angle=Math.max(0,Math.min(180,n));$('slider').value=angle;$('value').textContent=angle+'°';beam=false;draw()}
-function renderCargo(){
- $('cards').innerHTML='';$('controls').innerHTML='';
- pool.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p.v;b.setAttribute('aria-label',p.v+' kasasını seç');b.setAttribute('aria-pressed',String(selected===i));b.disabled=frozen()||slots.includes(i);if(selected===i)b.className='selected';b.onclick=()=>{selected=i;renderCargo();draw();$('cards').children[i].focus()};$('cards').append(b)});
- labels.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.setAttribute('aria-label',s+' yuvasına yerleştir');b.disabled=frozen();b.onclick=()=>{place(i);$('controls').children[i].focus()};$('controls').append(b)});
-}
-function place(i){
- if(frozen())return;
- if(selected===null)slots[i]=null;
- else{const old=slots.indexOf(selected);if(old>=0)slots[old]=null;slots[i]=selected;selected=null}
- renderCargo();draw();
+ $('guess-value').value='';$('check').textContent=info().kontrol||def.check;$('cards').innerHTML='';$('cards').className='cards';$('controls').innerHTML='';
+ const t=info();$('g-sayi').hidden=t.tur!=='sayi';$('g-surgu').hidden=t.tur!=='surgu';$('g-secim').hidden=t.tur!=='secim';$('g-secim').innerHTML='';
+ if(t.tur==='surgu'){const r=$('guess-range');r.min=t.min;r.max=t.max;r.step=1;r.value=t.base;r.setAttribute('aria-label',t.etiket);$('range-label').textContent=t.etiket}
+ if(t.tur==='secim')secimKur();
+ def.kur();sync();message(locked()?t.once||'Önce tahminini yap.':'Tahminin kilitli. Sıra hamlede.');
 }
 
 // ---- kontrol: eksik iş deneme sayılmaz
-const hintAt=()=>({easy:1,medium:2,hard:Infinity})[difficulty];
 function check(){
  tick();if(!started||frozen())return;
- if(mode==='cember'&&drawn.size<72){message(drawn.size?'Çember henüz kapanmadı. Çizmeye devam et.':'Önce çemberi çiz.');return}
- if(mode==='kargo'&&slots.includes(null)){message('Üç yuvayı da doldur.');return}
+ const eksik=def.eksik?.();if(eksik){message(eksik);return}
  attempts++;
- const d=data[round],wrong=mode==='kargo'?labels.filter((_,i)=>pool[slots[i]].v!==d.groups[i]):[];
- const ok=mode==='isik'?angle===d:mode==='cember'?radius===d:!wrong.length;
- if(mode==='isik')beam=true;
- if(!ok){
-  hata.ekle(tur,round);
-  const hint=attempts>=hintAt();save();
-  message(mode==='isik'?`Işık ${angle}° yönüne gitti. Hedef ${angle<d?'daha solda':'daha sağda'}.`
-   :mode==='cember'?(hint?`Pergel açıklığı ${radius>d?'büyük':'küçük'}. Yarıçap, merkezden kenara uzaklıktır.`:'Çemberin ölçüsü tutmadı. Verilen ölçü çap mı, yarıçap mı?')
-   :(hint?`${wrong.join(' ve ')} yuvasına yeniden bak.`:'Bu kasalar başka bir sayı yazdı. Sayıyı bir kez daha oku.'),'bad');
-  draw();return;
- }
+ const ok=def.dogru();
+ if(!ok){hata.ekle(tur,round);save()}
+ const sonuc=()=>ok?bitirGorev():(message(def.yanlis(),'bad'),sync());
+ if(def.oynat)def.oynat(ok,sonuc);else sonuc();
+}
+function bitirGorev(){
  complete=true;
  const t=info(),hit=Math.abs(guess-t.answer)<=t.near,s=1+(hit?1:0)+(attempts===1?1:0);
  if(!hit)hata.ekle(tur,round);
- res[round]=s;rows[round]={ad:`Görev ${round+1}`,tahmin:t.show(guess),gercek:t.show(t.answer),tuttu:hit,yildiz:s,yildizEnCok:MAX,not:mode==='kargo'?d.groups.join(' '):t.near?'10° yakını da sayılır.':t.given};
+ res[round]=s;rows[round]={ad:`Görev ${round+1}`,tahmin:t.show(guess),gercek:t.show(t.answer),tuttu:hit,yildiz:s,yildizEnCok:MAX,not:def.not()};
  save(round+1);sync();
- message((mode==='isik'?`Hedef ${d}° yönünde.${round>=3?` ${d}° + ${180-d}° = 180°.`:''}`:mode==='cember'?`Yarıçap ${d} cm, çap ${2*d} cm.`:`${d.groups.join(' ')}.`)+` Tahminin ${t.show(guess)}${hit?', tuttu':', tutmadı'}. ${'★'.repeat(s)}${'☆'.repeat(MAX-s)}`,'ok');
+ message(`${def.tamam()} Tahminin${hit?' tuttu':` ${t.show(guess)}, tutmadı`}. ${'★'.repeat(s)}${'☆'.repeat(MAX-s)}`,'ok');
  $('next').focus();
 }
 function next(){
  if(!complete)return;
- if(round<count()-1){round++;guess=null;attempts=0;reset();$('guess-value').focus()}else finish();
+ if(round<count()-1){round++;guess=null;attempts=0;reset();guessFocus()}else finish();
 }
-function retry(){if(complete)return;reset();if(locked())$('guess-value').focus()}
+function retry(){if(complete||busy)return;reset();if(locked())guessFocus()}
 
 // ---- oyun akışı
 function show(oyunda){$('entry').hidden=oyunda;$('hud').hidden=$('play').hidden=!oyunda;$('settings').hidden=$('restart').hidden=!oyunda}
 function finish(){
  started=false;complete=true;round=count()-1;
  show(true);reset();complete=true;sync();message('Bütün görevler bitti.');
- window.UfkoraOyun.bitis({baslik:def.end,kod:window.UfkoraKod.oyundan(mode,tur,data,rows),hatalar:hata.metin(tur),yildiz:starsTotal(),enCok:count()*MAX,satirlar:rows,soru:def.soru(),tekrar:()=>startRound(tur+1),siradaki:def.next,atolye:'../atolye.html?sinif=5'});
+ window.UfkoraOyun.bitis({baslik:def.end,kod:window.UfkoraKod.oyundan(mode,tur,data,rows),hatalar:hata.metin(tur),yildiz:starsTotal(),enCok:count()*MAX,satirlar:rows,soru:def.soru(),tekrar:()=>startRound(tur+1),siradaki:def.next,atolye:'../atolye.html?sinif='+kart.sinif});
 }
 function startRound(n){hata.sil();tur=n;data=window.UfkoraKesif[mode](tur);round=0;res=[];rows=[];guess=null;attempts=0;play();save()}
-function play(){started=true;show(true);reset();if(locked())$('guess-value').focus()}
+function play(){started=true;show(true);reset();if(locked())guessFocus()}
 function begin(){
  difficulty=document.querySelector('[name=difficulty]:checked').value;duration=Number(document.querySelector('[name=duration]:checked').value);
  play();save();
@@ -253,106 +252,39 @@ function begin(){
 function openEntry(){
  tick();
  if(complete){if(round===count()-1)return finish();round++;guess=null;attempts=0;complete=false}
- started=false;drag=null;renderEntry();show(false);$('entry-start').focus();
+ started=false;busy=false;drag=null;renderEntry();show(false);$('entry-start').focus();
 }
 function renderEntry(){
  const radios=(name,values,texts)=>values.map((v,i)=>`<label><input type="radio" name="${name}" value="${v}" ${String(name==='difficulty'?difficulty:duration)===v?'checked':''}> ${texts[i]}${name==='difficulty'?`<small>${def.support[i]}</small>`:''}</label>`).join('');
  const surer=round>0||guess!==null;
- $('entry').innerHTML=`<img src="../assets/activities/${mode}.webp" width="768" height="512" alt="${def.title} oyun hamuru sahnesi"><div><h1 id="entry-title">${def.title}</h1><p>${def.goal}</p><fieldset><legend>Zorluk</legend>${radios('difficulty',['easy','medium','hard'],['Kolay','Orta','Zor'])}</fieldset><fieldset class="sure"><legend>Görev süresi</legend>${radios('duration',['0','60','120','180'],['Süresiz','60 saniye','120 saniye','180 saniye'])}<small>Süre her görevde yeniden başlar.</small></fieldset><button type="button" id="entry-start" class="pri">${surer?`Göreve dön: ${round+1} / ${count()}`:'Başlat'}</button></div>`;
+ $('entry').innerHTML=`<img src="../${kart.gorsel}" width="768" height="512" alt="${def.title} oyun hamuru sahnesi"><div><h1 id="entry-title">${def.title}</h1><p>${def.goal}</p><fieldset><legend>Zorluk</legend>${radios('difficulty',['easy','medium','hard'],['Kolay','Orta','Zor'])}</fieldset><fieldset class="sure"><legend>Görev süresi</legend>${radios('duration',['0','60','120','180'],['Süresiz','60 saniye','120 saniye','180 saniye'])}<small>Süre her görevde yeniden başlar.</small></fieldset><button type="button" id="entry-start" class="pri">${surer?`Göreve dön: ${round+1} / ${count()}`:'Başlat'}</button></div>`;
  $('entry-start').onclick=begin;
 }
 
-// ---- çizim (960 × 620 birimlik sahne, iki kat çözünürlük)
-const K=2;cv.width=960*K;cv.height=620*K;ctx.setTransform(K,0,0,K,0,0);
-function text(s,x,y,size=24,color='#fff',align='center'){ctx.font=`700 ${size}px "Nunito Sans", Arial, sans-serif`;ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(s,x,y)}
-function line(x,y,a,b,color,w=3){ctx.strokeStyle=color;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke()}
-function box(x,y,w,h,col,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,15);ctx.fillStyle=col;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=3;ctx.stroke()}}
-function circle(x,y,r,col,w=3){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke()}
-// Resimler: sahne + oyunun parçaları. Ölçü taşıyan her şey (açı, yarıçap, cetvel, sayı) kodla çizilir; resim gelmezse düz renk kalır.
-const PARCA={isik:['namlu','ayak','hedef'],cember:['bacak','mafsal'],kargo:['kasa0','kasa1','kasa2']}[mode];
-const RS=UfkoraSahne('../assets/oyun/kesif/',[mode,...PARCA],'20261225g',()=>draw());
-const SCENE={isik:'#142741',cember:'#e9dfef',kargo:'#dfeddf'}[mode],CX=480,CY=293,CM=36;
-function draw(){
- ctx.clearRect(0,0,960,620);ctx.fillStyle=SCENE;ctx.fillRect(0,0,960,620);RS.ciz(ctx,mode,0,0,960,620);
- if(mode==='isik')drawLight();else if(mode==='cember')drawCircle();else drawCargo();
-}
-function drawLight(){
- const x=480,y=470,r=310,target=data[round]*Math.PI/180,tx=x+r*Math.cos(target),ty=y-r*Math.sin(target);
- if(showProtractor){
-  ctx.strokeStyle='#8fb9c9';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r,Math.PI,Math.PI*2);ctx.stroke();
-  for(let d=0;d<=180;d+=5){const a=d*Math.PI/180;line(x+(r-10)*Math.cos(a),y-(r-10)*Math.sin(a),x+r*Math.cos(a),y-r*Math.sin(a),'#a9cfda',2);if(d%(difficulty==='hard'?30:10)===0)text(d,x+(r-35)*Math.cos(a),y-(r-35)*Math.sin(a)-(d%180?0:5),17,'#dcf0f2')}
- }
- line(140,y,820,y,'#b9d6dd',2);
- if(complete){ctx.shadowBlur=30;ctx.shadowColor='#ffe27a'}if(!RS.ciz(ctx,'hedef',tx-26,ty-27,52,54)){circle(tx,ty,24,complete?'#fff58a':'#f9ca5f',5);circle(tx,ty,10,'#ffda78',3)}ctx.shadowBlur=0;text('HEDEF',tx,ty-37,18,'#ffe194');
- const a=angle*Math.PI/180;
- if(beam){ctx.shadowBlur=18;ctx.shadowColor='#fce38b';line(x,y,x+410*Math.cos(a),y-410*Math.sin(a),'#ffda61',7);ctx.shadowBlur=0}
- if(RS.var('ayak')&&RS.var('namlu')){
-  RS.golge(ctx,x,y+62,74,13,.5);RS.ciz(ctx,'ayak',x-54,y-24,108,92);
-  // Namlu tam açı köşesinin çevresinde döner.
-  ctx.save();ctx.translate(x,y);ctx.rotate(-a);RS.ciz(ctx,'namlu',-42,-29,122,58);ctx.restore();ctx.fillStyle='#e7b64a';ctx.beginPath();ctx.arc(x,y,8,0,7);ctx.fill();circle(x,y,8,'#8a5a16',2);
- }else{line(x,y,x+75*Math.cos(a),y-75*Math.sin(a),'#a590dc',17);box(x-40,y-22,80,55,'#6d56a9');circle(x,y,12,'#d9d1f1',6)}
- if(!locked()){box(x-52,562,104,46,'rgba(16,26,52,.82)');text(angle+'°',x+3,596,33,'#ffe194')}
-}
-function drawCircle(){
- const x=CX,y=CY,s=CM;if(!RS.var('cember'))box(95,62,770,462,'#f8f5ee','#d4c6df');
- ctx.strokeStyle='#d9822b';ctx.lineWidth=7;drawn.forEach(i=>{ctx.beginPath();ctx.arc(x,y,radius*s,i*2*Math.PI/72,(i+1)*2*Math.PI/72+.005);ctx.stroke()});
- const a=turn*2*Math.PI/72,px=x+radius*s*Math.cos(a),py=y+radius*s*Math.sin(a);
- line(x,y,px,py,'#6b5694',6);circle(x,y,6,'#554776',6);circle(px,py,12,'#d78c29',6);text('O',x-20,y+26,20,'#554776');if(!complete)pergel(x,y,px,py);
- box(320,540,320,45,'#f9e7b9');for(let i=0;i<=7;i++){line(336+i*s,540,336+i*s,553,'#8d7144',2);text(i,336+i*s,575,17,'#6b5939')}text('cm',615,572,17,'#6b5939');
- if(complete)text('✓ Çember tamamlandı',480,83,24,'#2f6b3c');
-}
-// Pergel: iğne O'da, kalem uçta durur; açıklık yarıçaptır.
-function pergel(x,y,px,py){
- if(!RS.var('bacak')||!RS.var('mafsal'))return;
- const hx=(x+px)/2,hy=(y+py)/2-Math.sqrt(Math.max(0,205*205-((px-x)**2+(py-y)**2)/4)),bacak=(ux,uy)=>{const l=Math.hypot(ux-hx,uy-hy);ctx.save();ctx.translate(hx,hy);ctx.rotate(Math.atan2(uy-hy,ux-hx)-Math.PI/2);RS.ciz(ctx,'bacak',-13,-14,26,l+14);ctx.restore()};
- bacak(x,y);bacak(px,py);RS.ciz(ctx,'mafsal',hx-19,hy-44,38,63);
-}
-const yuva=i=>159+i*220,kasaX=i=>300+i*182; // gözlerin sol kenarı, bandın üstündeki kasaların ortası
-function kasa(id,x,taban,w,sec){
- const h=w*305/390,y=taban-h;
- if(sec){ctx.shadowBlur=22;ctx.shadowColor='#fff3b0'}
- if(!RS.ciz(ctx,'kasa'+id%3,x-w/2,y,w,h))box(x-w/2,y,w,h,'#ebc276');
- ctx.shadowBlur=0;if(sec){ctx.strokeStyle='#4b2d86';ctx.lineWidth=5;ctx.beginPath();ctx.roundRect(x-w/2-4,y-4,w+8,h+8,12);ctx.stroke()}
- text(pool[id].v,x,y+h*.57+w*.095,w*.27,'#3a2b1c');
-}
-function drawCargo(){
- const resim=RS.var('kargo');if(!resim)box(90,170,780,265,'#faf2d8');text('BÖLÜK YÜKLEME İSTASYONU',478,113,26,'#3f5a35');
- labels.forEach((l,i)=>{const x=yuva(i),o=x+102;if(!resim)box(x,242,204,142,'#e6e7dc','#8baba0');text(l,o-3,216,20,'#3f5a35');
-  if(slots[i]!==null){kasa(slots[i],o,384,164);if(complete){ctx.fillStyle='#2f7a45';ctx.beginPath();ctx.arc(o+76,262,17,0,7);ctx.fill();text('✓',o+76,270,22)}}else text('?',o,334,48,'#fff3d6')});
- pool.forEach((p,i)=>{if(!slots.includes(i)){RS.golge(ctx,kasaX(i),480,78,8,.4);kasa(i,kasaX(i),selected===i?472:482,142,selected===i)}});
- if(complete){box(305,560,350,40,'#2f7a45');text('✓ Kargo yola çıktı',480,587,20,'#fff')}
-}
-
-// ---- sahnede sürükleme
+// ---- sahnede sürükleme. Tahmin sırasında yalnız kendi tahmin çizimini sürükleten oyunlar (def.tahminSurukle) dinlenir.
 function point(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*960/r.width,y:(e.clientY-r.top)*620/r.height}}
-const slotAt=p=>{if(p.y<235||p.y>390)return -1;const i=Math.floor((p.x-yuva(0)+8)/220);return i>=0&&i<3?i:-1};
-function circleTrace(p){
- const dx=p.x-CX,dy=p.y-CY;if(Math.hypot(dx,dy)<20)return;
- const v=(Math.atan2(dy,dx)+Math.PI*2)%(Math.PI*2),n=Math.floor(v/(Math.PI*2)*72)%72;
- let delta=(n-turn+72)%72;if(delta>36)delta-=72;
- if(Math.abs(delta)<=12){const sign=Math.sign(delta);for(let i=0;i<=Math.abs(delta);i++)drawn.add((turn+sign*i+72)%72)}
- turn=n;draw();
-}
 cv.onpointerdown=e=>{
- if(frozen()||!started)return;const p=point(e);cv.setPointerCapture(e.pointerId);
- if(mode==='cember'){const a=turn*2*Math.PI/72;if(Math.hypot(p.x-CX-radius*CM*Math.cos(a),p.y-CY-radius*CM*Math.sin(a))<44)drag='circle'}
- if(mode==='kargo'){const found=pool.findIndex((v,i)=>!slots.includes(i)&&Math.abs(p.x-kasaX(i))<=78&&p.y>=362&&p.y<=500);if(found>=0){selected=found;drag='cargo';renderCargo();draw()}else{const i=slotAt(p);if(i>=0)place(i)}}
+ if(!started||expired||complete||busy)return;
+ if(locked()){if(def.tahminSurukle){drag='tahmin';cv.setPointerCapture(e.pointerId);def.tahminSurukle(point(e))}return}
+ drag=def.tut?.(point(e))||null;if(drag)cv.setPointerCapture(e.pointerId);
 };
-cv.onpointermove=e=>{if(drag==='circle'&&!frozen())circleTrace(point(e))};
-cv.onpointerup=e=>{if(drag==='cargo'){const i=slotAt(point(e));if(i>=0)place(i)}if(drag==='circle'&&drawn.size===72&&!frozen())message('Çember kapandı. Kontrol et.');drag=null};
+cv.onpointermove=e=>{if(!drag)return;if(drag==='tahmin'){if(locked()&&!expired)def.tahminSurukle(point(e))}else if(!frozen())def.tasi?.(point(e),drag)};
+cv.onpointerup=e=>{if(drag&&drag!=='tahmin'&&!frozen())def.birak?.(point(e),drag);drag=null};
 cv.onpointercancel=()=>{drag=null};
 
 // ---- bağlantılar
 document.body.classList.add(mode);
-document.title=def.title+' — Ufkora';$('title').textContent=def.title;$('grade').textContent='5. sınıf · '+def.topic;
+document.title=def.title+' — Ufkora';$('title').textContent=def.title;$('grade').textContent=kart.sinif+'. sınıf · '+def.topic;
+document.querySelector('.brand').href='../atolye.html?sinif='+kart.sinif;
 $('helpTitle').textContent='Nasıl oynanır';$('helpText').textContent=def.help;
 $('guess-value').oninput=e=>{const v=e.target.value.replace(/\D/g,'');e.target.value=v;setDraft(v===''?null:Number(v));if(draft!==null&&draft!==Number(v))e.target.value=String(draft)};
 $('guess-value').onkeydown=e=>{if(e.key==='Enter')lockGuess()};
+$('guess-range').oninput=e=>{setDraft(Number(e.target.value));draw()};
 $('g-10').onclick=()=>stepDraft(-10);$('g-1').onclick=()=>stepDraft(-1);$('g1').onclick=()=>stepDraft(1);$('g10').onclick=()=>stepDraft(10);
 $('lock').onclick=lockGuess;$('check').onclick=check;$('next').onclick=next;$('retry').onclick=retry;$('settings').onclick=openEntry;
 const openDialog=id=>{tick();$(id).showModal()};
 $('info').onclick=()=>openDialog('help');$('close').onclick=()=>$('help').close();
-$('card').onclick=()=>{tick();window.UfkoraOyun.kart(def.kart)};
+$('card').onclick=()=>{tick();window.UfkoraOyun.kart(kart)};
 $('restart').onclick=()=>openDialog('again');$('again-no').onclick=()=>$('again').close();$('again-yes').onclick=()=>{$('again').close();startRound(tur)};
 $('board').onclick=()=>{document.body.classList.toggle('tahta');$('board').classList.toggle('on')};
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{message('Bu tarayıcıda tam ekran açılamıyor.')}};
@@ -360,11 +292,12 @@ const menu=v=>{$('tools').classList.toggle('acik',v);$('bMenu').setAttribute('ar
 $('bMenu').onclick=()=>menu($('bMenu').getAttribute('aria-expanded')!=='true');
 $('tools').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id!=='bMenu')menu(false)});
 document.addEventListener('visibilitychange',()=>{tick();clockHidden=document.hidden;clockAt=performance.now()});
-document.fonts?.ready.then(()=>draw());
+document.addEventListener('keydown',e=>{if(def.tus&&started&&!frozen()&&!e.ctrlKey&&!e.metaKey&&!/INPUT|SELECT/.test(e.target?.tagName||'')&&!document.querySelector('dialog[open]'))def.tus(e)});
+document.fonts?.ready.then(()=>draw());globalThis.addEventListener?.('resize',()=>draw());
 setInterval(tick,100);
 
 {const kayitli=load();renderEntry();show(false);
  if(kayitli&&round===count())finish();
- else if(kayitli)window.UfkoraOyun.devam({satir:`${tur>1?tur+'. tur, görev':'Görev'} ${round+1} / ${count()}. ${starsTotal()} yıldızın var.`,devam:play,bastan:()=>{round=0;res=[];rows=[];guess=null;attempts=0;kayit.sil();openEntry()}});
+ else if(kayitli)window.UfkoraOyun.devam({satir:`${tur>1?tur+'. tur, görev':'Görev'} ${round+1} / ${count()}. ${starsTotal()} yıldızın var.`,devam:play,bastan:()=>{round=0;res=[];rows=[];guess=null;attempts=0;kayit.sil();hata.sil();openEntry()}});
 }
 </script></body></html>

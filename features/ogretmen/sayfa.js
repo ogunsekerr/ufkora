@@ -78,6 +78,7 @@
           el('div', { class: 'dugmeler' }, el('a', { class: 'dugme koyu', href: `#kart/${id}`, 'aria-label': `${k.oyun} ders kartını aç` }, 'Ders kartını aç'), el('a', { class: 'dugme', href: k.dosya, 'aria-label': `${k.oyun} oyununu aç` }, 'Oyunu aç'))))));
     });
     $('#oyunlar').replaceChildren(...liste);
+    document.querySelectorAll('#araclar [data-duzey]').forEach((x) => { x.hidden = benim.size > 0 && !benim.has(Number(x.dataset.duzey)); });
   }
 
   // ---- hesap
@@ -223,7 +224,7 @@
   // ---- ödevler
   function odevCiz(s) {
     const bugun = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-    const hepsi = oyunlari(s.duzey);
+    const hepsi = oyunlari(s.duzey).filter(([, k]) => !k.arac);
     const oyunlar = el('fieldset', { class: 'oyun-sec' }, el('legend', {}, `${s.duzey}. sınıf oyunları`), hepsi.map(([id, k]) => el('label', { class: 'kutucuk' }, el('input', { type: 'checkbox', name: 'oyun', value: id }), el('span', {}, k.oyun))));
     const kapali = (baslik, metin, ...ek) => el('div', { class: 'kagit' }, el('h3', { id: 'odev-bas', tabindex: '-1' }, baslik), el('p', {}, metin), ...ek);
     const satir = (o) => {

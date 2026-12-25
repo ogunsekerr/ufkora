@@ -28,7 +28,7 @@
     O.tanit({ s: d.s, sinif: d.sinif, no: d.no });
     if (O.bekleyenVar()) { await O.bosalt(); d = await sor('ogrenciDurum'); }
     const oynanan = [...new Set(d.sonuclar.map((x) => x.oyun))], bekleyen = d.odevler.filter((o) => !o.yapti).length;
-    const oyunlar = Object.entries(kartlar).filter(([, k]) => !d.duzey || k.sinif === d.duzey);
+    const oyunlar = Object.entries(kartlar).filter(([, k]) => !k.arac && (!d.duzey || k.sinif === d.duzey));
     const cik = dugme('Ben değilim, çık', async () => { try { await sor('ogrenciCikis'); O.unut(); kodEkrani(); } catch (h) { cik.textContent = h.message; } });
     goster(el('div', { class: 'kim' }, el('h1', {}, `${d.sinif}, ${d.no} numara`), cik), el('p', {}, bekleyen ? `${bekleyen} ödevin var. ${depo() ? 'Oyunu bitirince sonucun öğretmenine kendiliğinden gider.' : 'Oyunun sonunda çıkan kodu öğretmenine ver.'}` : d.odevler.length ? 'Bütün ödevlerini yaptın.' : 'Şu an ödevin yok. İstediğin oyunu oynayabilirsin.'),
       d.odevler.length > 0 && el('ul', { class: 'odevler' }, d.odevler.map((o) => { const k = kartlar[o.oyun];

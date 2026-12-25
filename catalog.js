@@ -1,179 +1,5 @@
 window.UFKORA_CATALOG = [
   {
-    "grade": 4,
-    "url": "etkinlikler/toplama-adasi.html",
-    "title": "Toplama Macera Adası",
-    "desc": "Basamak değeri, eldeli toplama, eksik semboller ve işlem ilişkileri.",
-    "tag": "4. SINIF · DOĞAL SAYILARLA TOPLAMA",
-    "type": "Oyun",
-    "topic": "Sayılar",
-    "common": false,
-    "image": "assets/activities/toplama.webp",
-    "codes": [],
-    "outcomes": [],
-    "curriculumNote": "Doğal sayılarla toplama ve basamak değeri.",
-    "curriculumSource": null
-  },
-  {
-    "grade": 4,
-    "url": "etkinlikler/birim-kup.html",
-    "title": "Birim küp stüdyosu",
-    "desc": "Tüm sınıflar için ortak keşif. Küplerle bir yapı kur; ön, üst ve yan görünümlerini karşılaştır.",
-    "tag": "4–8. SINIF · ORTAK KEŞİF",
-    "type": "Laboratuvar",
-    "topic": "Geometri",
-    "common": true,
-    "image": "assets/activities/kup.webp",
-    "codes": [
-      "MAT.7.4.1"
-    ],
-    "outcomes": [
-      {
-        "code": "MAT.7.4.1",
-        "text": "Eş küplerle oluşturulan yapılar ile görünümleri arasındaki ilişkiyi çözümleyebilme",
-        "sheet": "7.Sınıf",
-        "cell": "F13"
-      }
-    ],
-    "curriculumNote": "7. sınıf kazanımı · Bu sınıfta ortak uzamsal beceri çalışması.",
-    "curriculumSource": "Taslak çerçeve yıllık plan"
-  },
-  {
-    "grade": 5,
-    "url": "etkinlikler/cokgen.html",
-    "title": "Çokgen laboratuvarı",
-    "desc": "Kenar sayısını değiştir; köşeleri, kenarları ve çokgenlerin nasıl değiştiğini incele. Çizim oyunuyla keşfini pekiştir.",
-    "tag": "5. SINIF · GEOMETRİ",
-    "type": "Laboratuvar",
-    "topic": "Geometri",
-    "common": false,
-    "image": "assets/activities/cokgen.webp",
-    "codes": [
-      "MAT.5.3.5",
-      "MAT.5.3.6"
-    ],
-    "outcomes": [
-      {
-        "code": "MAT.5.3.5",
-        "text": "Çokgenleri düzlemde ardışık olarak kesişen doğruların oluşturduğu kapalı şekiller olarak yorumlayabilme",
-        "sheet": "5.Sınıf",
-        "cell": "F9"
-      },
-      {
-        "code": "MAT.5.3.6",
-        "text": "Çokgenlerin özellikleri ile ilgili edindiği deneyimleri yansıtabilme",
-        "sheet": "5.Sınıf",
-        "cell": "F10"
-      }
-    ],
-    "curriculumNote": "",
-    "curriculumSource": "Taslak çerçeve yıllık plan"
-  },
-  {
-    "grade": 5,
-    "url": "etkinlikler/aci-ustasi.html",
-    "title": "Açı Ustası",
-    "desc": "İletki okuma, özdeş ve bilinmeyen açılar; balon oyunu ile pratik.",
-    "tag": "5. SINIF · AÇI ÖLÇME",
-    "type": "Laboratuvar",
-    "topic": "Geometri",
-    "common": false,
-    "image": "assets/activities/aci.webp",
-    "codes": [
-      "MAT.5.3.3",
-      "MAT.5.3.4"
-    ],
-    "outcomes": [
-      {
-        "code": "MAT.5.3.3",
-        "text": "Açıları ölçmek için matematiksel araç ve teknolojiden yararlanabilme",
-        "sheet": "5.Sınıf",
-        "cell": "F6"
-      },
-      {
-        "code": "MAT.5.3.4",
-        "text": "Düzlemde iki veya üç doğrunun birbirine göre durumuna bağlı olarak oluşabilecek açılara dair çıkarım yapabilme",
-        "sheet": "5.Sınıf",
-        "cell": "F7"
-      }
-    ],
-    "curriculumNote": "",
-    "curriculumSource": "Taslak çerçeve yıllık plan"
-  },
-  {
-    "grade": 5,
-    "url": "etkinlikler/maarif-atolyesi.html",
-    "title": "Maarif Simülasyon Üssü",
-    "desc": "Geometrik çizimler ve açılar, sayı çalışmaları, alan–çevre ve kesir etkinlikleri.",
-    "tag": "5. SINIF · MATEMATİK",
-    "type": "Çalışma bankası",
-    "topic": "Karma konular",
-    "common": false,
-    "image": "assets/activities/maarif.webp",
-    "codes": [
-      "MAT.5.3.3",
-      "MAT.5.3.4",
-      "MAT.5.1.1",
-      "MAT.5.4.1",
-      "MAT.5.4.2",
-      "MAT.5.4.3",
-      "MAT.5.4.4",
-      "MAT.5.1.3"
-    ],
-    "outcomes": [
-      {
-        "code": "MAT.5.3.3",
-        "text": "Açıları ölçmek için matematiksel araç ve teknolojiden yararlanabilme",
-        "sheet": "5.Sınıf",
-        "cell": "F6"
-      },
-      {
-        "code": "MAT.5.3.4",
-        "text": "Düzlemde iki veya üç doğrunun birbirine göre durumuna bağlı olarak oluşabilecek açılara dair çıkarım yapabilme",
-        "sheet": "5.Sınıf",
-        "cell": "F7"
-      },
-      {
-        "code": "MAT.5.1.1",
-        "text": "Altı basamaklı sayıları okuma ve yazmayı çok basamaklı sayılara genelleyebilme",
-        "sheet": "5.Sınıf",
-        "cell": "F15"
-      },
-      {
-        "code": "MAT.5.4.1",
-        "text": "Kenar uzunlukları doğal sayı olan bir dikdörtgenin çevre uzunluğu verildiğinde kenar uzunluklarını yorumlayabilme",
-        "sheet": "5.Sınıf",
-        "cell": "F23"
-      },
-      {
-        "code": "MAT.5.4.2",
-        "text": "Birim karelerden yola çıkarak dikdörtgenin alanını değerlendirebilme",
-        "sheet": "5.Sınıf",
-        "cell": "F25"
-      },
-      {
-        "code": "MAT.5.4.3",
-        "text": "Kenar uzunlukları doğal sayı olan bir dikdörtgenin alanının ölçüsü verildiğinde çevre uzunluğunu, çevre uzunluğu verildiğinde alanını yorumlayabilme",
-        "sheet": "5.Sınıf",
-        "cell": "F26"
-      },
-      {
-        "code": "MAT.5.4.4",
-        "text": "Dikdörtgenin çevre uzunluğu ve alanı ile ilgili problemleri çözebilme",
-        "sheet": "5.Sınıf",
-        "cell": "F27"
-      },
-      {
-        "code": "MAT.5.1.3",
-        "text": "Gerçek yaşam durumlarına karşılık gelen kesirleri farklı biçimlerde temsil edebilme",
-        "sheet": "5.Sınıf",
-        "cell": "F30"
-      }
-    ],
-    "curriculumNote": "Çok konulu içerik; her kod ilgili modülün desteklediği beceriyi gösterir.",
-    "curriculumSource": "Taslak çerçeve yıllık plan"
-  },
-  {
     "grade": 5,
     "url": "oyun-atolyesi/bahce.html",
     "title": "Bahçe Mimarı",
@@ -235,15 +61,15 @@ window.UFKORA_CATALOG = [
     "title": "Işık Rotası",
     "preview": {
       "id": "isik-rotasi",
-      "goal": "Açıyı ölçüp bütünler açıyı hesaplayarak ışığı hedefe yönlendir.",
+      "goal": "Açıyı ölç, kesişen doğrulardaki açı ilişkilerini kullan, ışığı hedefe yönlendir.",
       "imageAlt": "Oyun hamurundan mavi ışık kaynağı, ortada sarı çerçeveli ayna ve sağda kırmızı hedef.",
       "imageWidth": 768,
       "imageHeight": 512,
-      "howTo": "Önce hedefin açısını tahmin et. Sonra açıölçerden oku, vericiyi çevir ve ışığı gönder.",
-      "example": "Hedef 30° yönündeyse vericiyi 30° yap ve ışığı gönder. Son görevlerde bütünler açıları kullan.",
+      "howTo": "Önce hedefin açısını tahmin et, ışığın nereye gittiğini gör. Sonra açıölçerden oku ve yeniden gönder.",
+      "example": "Hedef 30° yönündeyse vericiyi 30° yap. Son görevlerde açıölçer yok: açıyı kesişen doğrulardan bul.",
       "durationLabel": "Süre seçilebilir · 5 görev"
     },
-    "desc": "Açıölçer okuma ve bütünler açı hesabıyla ışığı hedefe yönlendir.",
+    "desc": "Açıölçeri oku, kesişen doğrulardaki açıları kullan, ışığı hedefe yönlendir.",
     "tag": "5. SINIF · OYUN",
     "type": "Oyun",
     "featured": 2,
@@ -275,7 +101,7 @@ window.UFKORA_CATALOG = [
     "grade": 5,
     "url": "oyun-atolyesi/kesif.html?oyun=cember",
     "title": "Çember Tamircisi",
-    "desc": "Merkez, yarıçap ve sabit pergel açıklığını deneyerek öğren.",
+    "desc": "Pergeli aç, çemberi çiz. Hangi vida içeride, hangisi üstünde, hangisi dışarıda?",
     "tag": "5. SINIF · OYUN",
     "type": "Oyun",
     "featured": 3,
@@ -309,15 +135,15 @@ window.UFKORA_CATALOG = [
     "title": "Sayı Kargo",
     "preview": {
       "id": "sayi-kargo",
-      "goal": "Sayıları milyonlar, binler ve birler bölüklerine ayırıp doğru bölüklere yerleştir.",
+      "goal": "Okunuşu verilen sayının rakamlarını milyonlar, binler ve birler kasalarına yaz.",
       "imageAlt": "Oyun hamurundan bir kargo bandında kırmızı, mavi ve sarı kasalara ayrılmış küpler.",
       "imageWidth": 768,
       "imageHeight": 512,
-      "howTo": "Önce sayının kaç basamaklı olduğunu tahmin et. Sonra kasaları yuvalara yerleştir ve kargoyu gönder.",
+      "howTo": "Önce sayının kaç basamaklı olduğunu tahmin et. Kasalara rakamları yaz; makine yazdığını okusun.",
       "example": "12 050 400 için 12 → Milyonlar, 050 → Binler, 400 → Birler. Sıfırları koru.",
       "durationLabel": "Süre seçilebilir · 5 görev"
     },
-    "desc": "Milyonlar, binler ve birler bölüklerini yerleştirerek sayıları oluştur.",
+    "desc": "Okunuşu verilen sayıyı kasalara yaz. Makine ne yazdıysan onu okur.",
     "tag": "5. SINIF · OYUN",
     "type": "Oyun",
     "featured": 4,
@@ -365,155 +191,74 @@ window.UFKORA_CATALOG = [
   },
   {
     "grade": 5,
-    "url": "oyun-atolyesi/etkinlikler.html",
-    "title": "26 Etkinlikli Çalışma Bankası",
-    "desc": "Geometrik şekiller, sayılar ve nicelikler, alan–çevre üzerine kısa çalışmalar. Kazanımlar her çalışmada yer alır.",
-    "tag": "5. SINIF · ETKİNLİK BANKASI",
-    "type": "Çalışma bankası",
-    "topic": "Karma konular",
+    "url": "oyun-atolyesi/kesif.html?oyun=iksir",
+    "title": "Simyacının İksiri",
+    "desc": "Kap kırık! Aynı miktarı başka kaplarla dökerek denk kesirleri bul.",
+    "tag": "5. SINIF · DENK KESİRLER",
+    "type": "Oyun",
+    "featured": 6,
+    "topic": "Sayılar",
     "common": false,
-    "image": "assets/activities/banka.webp",
+    "image": "assets/activities/iksir.webp",
     "codes": [
-      "MAT.5.3.1",
-      "MAT.5.3.2",
-      "MAT.5.3.3",
-      "MAT.5.3.4",
-      "MAT.5.3.5",
-      "MAT.5.3.6",
-      "MAT.5.3.7",
-      "MAT.5.1.1",
-      "MAT.5.1.2",
-      "MAT.5.4.1",
-      "MAT.5.4.2",
-      "MAT.5.4.3",
-      "MAT.5.4.4"
+      "MAT.5.1.3"
     ],
     "outcomes": [
       {
-        "code": "MAT.5.3.1",
-        "text": "Temel geometrik çizimler için matematiksel araç ve teknolojiden yararlanabilme",
+        "code": "MAT.5.1.3",
+        "text": "Gerçek yaşam durumlarına karşılık gelen kesirleri farklı biçimlerde temsil edebilme",
         "sheet": "5.Sınıf",
-        "cell": "F4"
-      },
-      {
-        "code": "MAT.5.3.2",
-        "text": "Temel geometrik çizimlere dayalı deneyimlerini yansıtabilme",
-        "sheet": "5.Sınıf",
-        "cell": "F5"
-      },
+        "cell": "F30"
+      }
+    ],
+    "curriculumNote": "",
+    "curriculumSource": "Taslak çerçeve yıllık plan"
+  },
+  {
+    "grade": 5,
+    "url": "oyun-atolyesi/kesif.html?oyun=aci",
+    "title": "Açı Ustası",
+    "desc": "Açıyı tahmin et, iletkiyi yerleştir, doğru ölçeği oku. Sonunda okla hedefi vur.",
+    "tag": "5. SINIF · AÇI ÖLÇME",
+    "type": "Oyun",
+    "featured": 7,
+    "topic": "Geometri",
+    "common": false,
+    "image": "assets/activities/aci.webp",
+    "codes": [
+      "MAT.5.3.3"
+    ],
+    "outcomes": [
       {
         "code": "MAT.5.3.3",
         "text": "Açıları ölçmek için matematiksel araç ve teknolojiden yararlanabilme",
         "sheet": "5.Sınıf",
         "cell": "F6"
-      },
-      {
-        "code": "MAT.5.3.4",
-        "text": "Düzlemde iki veya üç doğrunun birbirine göre durumuna bağlı olarak oluşabilecek açılara dair çıkarım yapabilme",
-        "sheet": "5.Sınıf",
-        "cell": "F7"
-      },
+      }
+    ],
+    "curriculumNote": "",
+    "curriculumSource": "Taslak çerçeve yıllık plan"
+  },
+  {
+    "grade": 5,
+    "url": "oyun-atolyesi/kesif.html?oyun=cokgen",
+    "title": "Çokgen Atölyesi",
+    "desc": "Doğruları kesiştirip bir şekil kapat. Boyayı dök, taşıyor mu gör.",
+    "tag": "5. SINIF · ÇOKGENLER",
+    "type": "Oyun",
+    "featured": 8,
+    "topic": "Geometri",
+    "common": false,
+    "image": "assets/activities/cokgen.webp",
+    "codes": [
+      "MAT.5.3.5"
+    ],
+    "outcomes": [
       {
         "code": "MAT.5.3.5",
         "text": "Çokgenleri düzlemde ardışık olarak kesişen doğruların oluşturduğu kapalı şekiller olarak yorumlayabilme",
         "sheet": "5.Sınıf",
         "cell": "F9"
-      },
-      {
-        "code": "MAT.5.3.6",
-        "text": "Çokgenlerin özellikleri ile ilgili edindiği deneyimleri yansıtabilme",
-        "sheet": "5.Sınıf",
-        "cell": "F10"
-      },
-      {
-        "code": "MAT.5.3.7",
-        "text": "Matematiksel araç ve teknoloji yardımıyla düzlemde iki noktada kesişen çember çiftinin merkezleri ve kesişim noktalarından biri ile inşa edilen üçgenlerin kenar özelliklerine yönelik çıkarım yapabilme",
-        "sheet": "5.Sınıf",
-        "cell": "F12"
-      },
-      {
-        "code": "MAT.5.1.1",
-        "text": "Altı basamaklı sayıları okuma ve yazmayı çok basamaklı sayılara genelleyebilme",
-        "sheet": "5.Sınıf",
-        "cell": "F15"
-      },
-      {
-        "code": "MAT.5.1.2",
-        "text": "Doğal sayılar ve işlemler içeren gerçek yaşam problemlerini çözebilme",
-        "sheet": "5.Sınıf",
-        "cell": "F19"
-      },
-      {
-        "code": "MAT.5.4.1",
-        "text": "Kenar uzunlukları doğal sayı olan bir dikdörtgenin çevre uzunluğu verildiğinde kenar uzunluklarını yorumlayabilme",
-        "sheet": "5.Sınıf",
-        "cell": "F23"
-      },
-      {
-        "code": "MAT.5.4.2",
-        "text": "Birim karelerden yola çıkarak dikdörtgenin alanını değerlendirebilme",
-        "sheet": "5.Sınıf",
-        "cell": "F25"
-      },
-      {
-        "code": "MAT.5.4.3",
-        "text": "Kenar uzunlukları doğal sayı olan bir dikdörtgenin alanının ölçüsü verildiğinde çevre uzunluğunu, çevre uzunluğu verildiğinde alanını yorumlayabilme",
-        "sheet": "5.Sınıf",
-        "cell": "F26"
-      },
-      {
-        "code": "MAT.5.4.4",
-        "text": "Dikdörtgenin çevre uzunluğu ve alanı ile ilgili problemleri çözebilme",
-        "sheet": "5.Sınıf",
-        "cell": "F27"
-      }
-    ],
-    "curriculumNote": "26 çalışmanın her biri ilgili öğrenme çıktısının belirli bir becerisini destekler.",
-    "curriculumSource": "Taslak çerçeve yıllık plan"
-  },
-  {
-    "grade": 5,
-    "url": "etkinlikler/birim-kup.html",
-    "title": "Birim küp stüdyosu",
-    "desc": "Tüm sınıflar için ortak keşif. Küplerle bir yapı kur; ön, üst ve yan görünümlerini karşılaştır.",
-    "tag": "4–8. SINIF · ORTAK KEŞİF",
-    "type": "Laboratuvar",
-    "topic": "Geometri",
-    "common": true,
-    "image": "assets/activities/kup.webp",
-    "codes": [
-      "MAT.7.4.1"
-    ],
-    "outcomes": [
-      {
-        "code": "MAT.7.4.1",
-        "text": "Eş küplerle oluşturulan yapılar ile görünümleri arasındaki ilişkiyi çözümleyebilme",
-        "sheet": "7.Sınıf",
-        "cell": "F13"
-      }
-    ],
-    "curriculumNote": "7. sınıf kazanımı · Bu sınıfta ortak uzamsal beceri çalışması.",
-    "curriculumSource": "Taslak çerçeve yıllık plan"
-  },
-  {
-    "grade": 6,
-    "url": "etkinlikler/olasilik-laboratuvari.html",
-    "title": "Para ve Zar Laboratuvarı",
-    "desc": "Deney sonuçlarını topla; sıklıkları, deneysel ve teorik olasılığı karşılaştır.",
-    "tag": "6. SINIF · VERİDEN OLASILIĞA",
-    "type": "Laboratuvar",
-    "topic": "Veri ve olasılık",
-    "common": false,
-    "image": "assets/activities/olasilik.webp",
-    "codes": [
-      "MAT.6.6.1"
-    ],
-    "outcomes": [
-      {
-        "code": "MAT.6.6.1",
-        "text": "Bir olayın olasılığını gözleme dayalı tahmin edebilme",
-        "sheet": "6.Sınıf",
-        "cell": "F7"
       }
     ],
     "curriculumNote": "",
@@ -670,36 +415,13 @@ window.UFKORA_CATALOG = [
     "curriculumSource": "ilkmat2.xlsx · 1. dönem ortak yazılı konu dağılımı"
   },
   {
-    "grade": 6,
-    "url": "etkinlikler/birim-kup.html",
-    "title": "Birim küp stüdyosu",
-    "desc": "Tüm sınıflar için ortak keşif. Küplerle bir yapı kur; ön, üst ve yan görünümlerini karşılaştır.",
-    "tag": "4–8. SINIF · ORTAK KEŞİF",
-    "type": "Laboratuvar",
-    "topic": "Geometri",
-    "common": true,
-    "image": "assets/activities/kup.webp",
-    "codes": [
-      "MAT.7.4.1"
-    ],
-    "outcomes": [
-      {
-        "code": "MAT.7.4.1",
-        "text": "Eş küplerle oluşturulan yapılar ile görünümleri arasındaki ilişkiyi çözümleyebilme",
-        "sheet": "7.Sınıf",
-        "cell": "F13"
-      }
-    ],
-    "curriculumNote": "7. sınıf kazanımı · Bu sınıfta ortak uzamsal beceri çalışması.",
-    "curriculumSource": "Taslak çerçeve yıllık plan"
-  },
-  {
     "grade": 7,
-    "url": "etkinlikler/yansima.html",
-    "title": "Aynanın diğer tarafı",
-    "desc": "Şekillerin yansımasını incele, simetri doğrusuna uzaklıklarını karşılaştır ve kendi yansımanı oluştur.",
+    "url": "oyun-atolyesi/kesif.html?oyun=ayna",
+    "title": "Aynanın Diğer Tarafı",
+    "desc": "Yansımayı kur, kâğıdı katla, çakışıyor mu gör. Bazen de kayıp aynayı bul.",
     "tag": "7. SINIF · YANSIMA VE SİMETRİ",
-    "type": "Laboratuvar",
+    "type": "Oyun",
+    "featured": 3,
     "topic": "Geometri",
     "common": false,
     "image": "assets/activities/yansima.webp",
@@ -766,53 +488,5 @@ window.UFKORA_CATALOG = [
     ],
     "curriculumNote": "",
     "curriculumSource": "ilkmat2.xlsx · 1. dönem ortak yazılı konu dağılımı"
-  },
-  {
-    "grade": 7,
-    "url": "etkinlikler/birim-kup.html",
-    "title": "Birim küp stüdyosu",
-    "desc": "Tüm sınıflar için ortak keşif. Küplerle bir yapı kur; ön, üst ve yan görünümlerini karşılaştır.",
-    "tag": "4–8. SINIF · ORTAK KEŞİF",
-    "type": "Laboratuvar",
-    "topic": "Geometri",
-    "common": true,
-    "image": "assets/activities/kup.webp",
-    "codes": [
-      "MAT.7.4.1"
-    ],
-    "outcomes": [
-      {
-        "code": "MAT.7.4.1",
-        "text": "Eş küplerle oluşturulan yapılar ile görünümleri arasındaki ilişkiyi çözümleyebilme",
-        "sheet": "7.Sınıf",
-        "cell": "F13"
-      }
-    ],
-    "curriculumNote": "Bu sınıfın öğrenme çıktısıyla doğrudan ilişkili.",
-    "curriculumSource": "Taslak çerçeve yıllık plan"
-  },
-  {
-    "grade": 8,
-    "url": "etkinlikler/birim-kup.html",
-    "title": "Birim küp stüdyosu",
-    "desc": "Tüm sınıflar için ortak keşif. Küplerle bir yapı kur; ön, üst ve yan görünümlerini karşılaştır.",
-    "tag": "4–8. SINIF · ORTAK KEŞİF",
-    "type": "Laboratuvar",
-    "topic": "Geometri",
-    "common": true,
-    "image": "assets/activities/kup.webp",
-    "codes": [
-      "MAT.7.4.1"
-    ],
-    "outcomes": [
-      {
-        "code": "MAT.7.4.1",
-        "text": "Eş küplerle oluşturulan yapılar ile görünümleri arasındaki ilişkiyi çözümleyebilme",
-        "sheet": "7.Sınıf",
-        "cell": "F13"
-      }
-    ],
-    "curriculumNote": "7. sınıf kazanımı · Bu sınıfta ortak uzamsal beceri çalışması.",
-    "curriculumSource": "Taslak çerçeve yıllık plan"
   }
 ];

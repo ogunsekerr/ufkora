@@ -1,5 +1,22 @@
 {
   "cleanUrls": false,
   "trailingSlash": false,
-  "regions": ["fra1"]
+  "regions": ["fra1"],
+  "redirects": [
+    {
+      "source": "/etkinlikler/aci-ustasi.html",
+      "destination": "/oyun-atolyesi/kesif.html?oyun=aci",
+      "permanent": false
+    },
+    {
+      "source": "/etkinlikler/yansima.html",
+      "destination": "/oyun-atolyesi/kesif.html?oyun=ayna",
+      "permanent": false
+    },
+    {
+      "source": "/oyun-atolyesi/etkinlikler.html",
+      "destination": "/oyun-atolyesi/sinif-tartismasi.html",
+      "permanent": false
+    }
+  ]
 }
