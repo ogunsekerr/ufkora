@@ -5,6 +5,11 @@
 .kitap-giris .mast nav a{color:#fff3de;text-decoration:none}
 .kitap-giris .mast nav.open{color:#153b30}
 .kitap-giris .mast nav.open a{color:#153b30}
-.kitap-sahne{display:block;width:100%;height:calc(100svh - 74px);min-height:560px;max-height:1000px;border:0;background:#0c342c}
-@media (orientation:landscape) and (max-height:520px){.kitap-sahne{min-height:0;height:calc(100svh - 64px)}}
+.kitap-kutu{position:relative;height:calc(100svh - 74px);min-height:560px;max-height:1000px;overflow:hidden}
+.kitap-sahne{display:block;width:100%;height:100%;border:0;background:#0c342c;transform-origin:0 0}
+.ufk-buyuk .kitap-kutu{max-height:none}
+@media (orientation:landscape) and (max-height:520px){.kitap-kutu{min-height:0;height:calc(100svh - 64px)}}
+/* Geniş görünüm: alttaki bölümler 1440 piksellik düzene göre orantılı büyür (--s, index.html'deki betikten) */
+.ufk-buyuk .story,.ufk-buyuk .contact-section{zoom:var(--s)}
+.ufk-buyuk .story{padding-left:max(48px,calc((100vw / var(--s) - 1280px) / 2));padding-right:max(48px,calc((100vw / var(--s) - 1280px) / 2))}
 .soon-link{display:inline-block;font-weight:700;color:#5a5548;background:#f3db9f55;border-radius:99px;padding:3px 12px;margin:4px 0}
