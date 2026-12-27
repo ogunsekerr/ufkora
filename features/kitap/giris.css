@@ -1,0 +1,10 @@
+/* Açılış kitabı: sitenin üst çubuğu ve altında 3D kitap sahnesi */
+.kitap-giris{background:#0c342c;color:#fff3de}
+.kitap-giris .mast{padding:14px 4%}
+.kitap-giris .mark{color:#fff3de;text-decoration:none;gap:10px;font:600 24px 'Bricolage Grotesque',sans-serif}
+.kitap-giris .mast nav a{color:#fff3de;text-decoration:none}
+.kitap-giris .mast nav.open{color:#153b30}
+.kitap-giris .mast nav.open a{color:#153b30}
+.kitap-sahne{display:block;width:100%;height:calc(100svh - 74px);min-height:560px;max-height:1000px;border:0;background:#0c342c}
+@media (orientation:landscape) and (max-height:520px){.kitap-sahne{min-height:0;height:calc(100svh - 64px)}}
+.soon-link{display:inline-block;font-weight:700;color:#5a5548;background:#f3db9f55;border-radius:99px;padding:3px 12px;margin:4px 0}
