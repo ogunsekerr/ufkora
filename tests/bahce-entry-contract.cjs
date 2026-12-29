@@ -65,7 +65,7 @@ console.log('PASS hata sayacı');
 
 // Rounds: every generated task is solvable, its stated answer is right, and consecutive rounds differ.
 t=boot();
-const rounds=JSON.parse(t.run(`JSON.stringify(Array.from({length:60},(_,r)=>levelsFor(r).map((l,i)=>{const fits=[];for(let w=1;w<=12;w++)for(let h=1;h<=7;h++)if(!validate({x:0,y:0,w,h},l))fits.push([w,h]);return{l,fits}})))`));
+const rounds=JSON.parse(t.run(`JSON.stringify(Array.from({length:200},(_,r)=>levelsFor(r).map((l,i)=>{const fits=[];for(let w=1;w<=12;w++)for(let h=1;h<=7;h++)if(!validate({x:0,y:0,w,h},l))fits.push([w,h]);return{l,fits}})))`));
 rounds.forEach((tasks,r)=>{
  tasks.forEach(({l,fits},i)=>{
   assert.ok(fits.length,`round ${r} task ${i} solvable`);assert.ok(!/NaN|undefined|null/.test(JSON.stringify(l)),`round ${r} task ${i} text`);
@@ -88,4 +88,18 @@ t.run('finale()');assert.ok(t.node('sheet').innerHTML.includes('1 tahminden 1 ta
 t=boot('',store);assert.equal(t.run('round'),1);assert.equal(t.run('total()'),0);assert.equal(t.run('LEVELS[1].p'),18);
 t=boot('',{'bahce-mimari-v2':'[3,2,0,0,0,0,0,0]'});assert.equal(t.run('total()'),5);assert.equal(t.run('pendingLevel'),2);
 t=boot('',{'bahce-mimari-v3':'{"best":"x"}'});assert.equal(t.run('total()'),0);assert.equal(t.run('pendingLevel'),0);
-console.log('PASS 60 rounds × 8 tasks; resume, finale, new round, migration, damaged save');
+console.log('PASS 200 rounds × 8 tasks; resume, finale, new round, migration, damaged save');
+
+// A sparse pointer stroke must fill intermediate cells; one undo removes only the last cell.
+t=boot('?difficulty=hard');t.run('start(0);build()');assert.equal(t.run('attempts'),0,'empty build must not unlock hard-mode help');
+t.run('rect={x:2,y:1,w:4,h:3};build();paintStroke({x:G.x+2.5*G.s,y:G.y+1.5*G.s},{x:G.x+5.5*G.s,y:G.y+1.5*G.s})');
+assert.equal(t.run('painted.size'),4);assert.equal(t.run('cursor.x'),2);assert.equal(t.run('cursor.y'),1);
+t.run('paintStroke({x:G.x+5.5*G.s,y:G.y+2.5*G.s},{x:G.x+2.5*G.s,y:G.y+2.5*G.s});paintStroke({x:G.x+2.5*G.s,y:G.y+3.5*G.s},{x:G.x+5.5*G.s,y:G.y+3.5*G.s})');
+assert.equal(t.run('painted.size'),12);t.run('undo()');assert.equal(t.run('painted.size'),11);assert.match(t.node('message').textContent,/geri alındı/);
+t.run('paint({x:5,y:3});complete()');assert.equal(t.run('phase'),'question');t.node('answer').value='99';t.node('verify').onclick();assert.match(t.node('result').textContent,/Çim sıralarını/);
+// Expanded rounds vary measurements but an old partial save retains its original task set until the next round.
+const legacy={'bahce-mimari-v3':JSON.stringify({round:5,best:[3,0,0,0,0,0,0,0],next:1})};t=boot('',legacy);
+assert.equal(t.run('eskiOlculer'),true);assert.equal(t.run('LEVELS[1].p'),18);t.run('save()');assert.equal(boot('',legacy).run('LEVELS[1].p'),18);t.run('newRound()');assert.equal(t.run('eskiOlculer'),false);assert.equal(t.run('LEVELS[1].p'),14);
+t=boot();assert.equal(t.run('new Set(Array.from({length:10},(_,r)=>levelsFor(r)[0].brief)).size'),10);
+console.log('PASS fast strokes, hard-mode empty confirmation, specific feedback, legacy progress, expanded task pool');
+
