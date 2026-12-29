@@ -9,10 +9,11 @@
 <style>
 :root{--acc:#E0564B}
 .stage{background:#fffdf8}
-/* Telefonda deney düğmelerine basarken tezgâh ve grafik görünür kalır. */
+/* Telefonda deney düğmelerine basarken tezgâh ve grafik görünür kalır; Deney paneli hemen tuvalin altında açılır. */
 @media(max-width:760px) and (min-height:640px){.stage{position:sticky;top:6px;z-index:2}}
-/* Dar ekranda tezgâhın adı bölüm şeridinde yazar; tek etiket kalır, düzeneği örtmez. */
-@media(max-width:760px){.etiket span:first-child:not(:last-child){display:none}}
+@media(max-width:760px){.etiket span:first-child:not(:last-child){display:none}
+ .side{display:flex;flex-direction:column}#pTry,#say{order:-1}#pStand{order:0}}
+@media(max-width:420px){.bar{grid-template-columns:minmax(3.4em,auto) minmax(36px,1fr) 6.6em;gap:5px;font-size:13px}.bar .v{font-size:13px}}
 .claim{font-size:17px;font-style:italic;margin:4px 0 8px}
 .bar{display:grid;grid-template-columns:minmax(4em,auto) minmax(40px,1fr) 7.6em;gap:8px;align-items:center;margin:5px 0;font-size:14px}
 .bar .tr{position:relative;height:22px;background:var(--bg);border-radius:8px;overflow:visible}
@@ -20,23 +21,86 @@
 .bar.tg .fl{background:#1a5348}
 .bar .mk{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px}
 .bar .v{font:600 14px "Nunito Sans",sans-serif;text-align:right;white-space:nowrap}
+.sw{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid rgba(23,53,43,.25);flex:none}
+.pick button{display:inline-flex;align-items:center;gap:6px}
+.stage canvas.tikla{cursor:pointer}
 .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--mute);margin-top:6px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .side .say{margin:0;flex:none}
 #tryBtns,#verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr))}#tryBtns button,#verdict button{padding-inline:4px}#tryBtns:has(:nth-child(4)){grid-template-columns:1fr 1fr}
 .jet+.muted{flex:1;line-height:1.3}
 .jeton{width:34px;height:34px;flex:none}
+.jet-wrap{position:relative;display:inline-flex;align-items:baseline;gap:4px}
 .jet{font:800 26px "Nunito Sans",sans-serif}
-.kese{height:10px;border-radius:6px;background:var(--bg);overflow:hidden;margin:6px 0}.kese i{display:block;height:100%;background:#e5a024;transition:width .25s}
+.jet-dus{position:absolute;top:-14px;right:-14px;padding:1px 6px;border-radius:99px;background:#e0564b;color:#fff;font:800 12px "Nunito Sans",sans-serif;pointer-events:none;animation:jetPop .75s ease-out forwards}
+@keyframes jetPop{0%{opacity:1;transform:translateY(4px) scale(.9)}60%{opacity:1;transform:translateY(-8px) scale(1)}100%{opacity:0;transform:translateY(-16px) scale(.95)}}
+.kese{display:flex;height:11px;border-radius:6px;background:var(--bg);overflow:hidden;margin:6px 0 4px}
+.kese i{display:block;height:100%;transition:width .25s}
+.kese i.kul{background:#e5a024}
+.kese.az i.kul{background:#e0564b}
+.kese i.ayr{background:repeating-linear-gradient(45deg,#c2b494 0 4px,#dfd3b8 4px 8px)}
+.kese-not{font-size:12px;color:var(--mute);margin:0 0 4px}
+.kese-not.az{color:#a53422;font-weight:700}
+#tryBtns button.kalan-btn{background:#fff0cc;border:1px solid #d99a0b;color:#5a3600}
 .guc{display:grid;gap:8px;margin-top:10px}.guc button{text-align:left;min-height:48px}.guc small{display:block;font-weight:500}
-.grup{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}.grup label{font-size:14px}.grup input{width:100%;min-height:44px;font:700 18px "Nunito Sans",sans-serif;padding:4px 10px;border:1px solid var(--line);border-radius:10px;box-sizing:border-box}
+.grup{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}.grup label{font-size:14px}.grup input{width:100%;min-height:44px;font:700 18px "Nunito Sans",sans-serif;padding:4px 10px;border:1px solid var(--line);border-radius:10px;box-sizing:border-box;user-select:text}
+.grup input:focus-visible{outline:3px solid var(--ana);outline-offset:1px;border-color:var(--ana)}
+.side,.hud,.mcard,.stage,.top,#say,.dots,.panel,.uo-pencere,button{user-select:none;-webkit-user-select:none}
+.uo-kod output{user-select:all;-webkit-user-select:all}
+#vT:not(:disabled){background:#e6f4ec;color:#114a3b;border:1px solid #9fd0b6}
+#vF:not(:disabled){background:#fcece9;color:#8e271b;border:1px solid #eab3aa}
+.kanit-ozet{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 6px}
+.kanit-kutu{padding:7px 8px;border-radius:11px;background:#f4efe2;border:1px solid var(--line);text-align:center}
+.kanit-kutu small{display:block;font-size:11px;color:var(--mute);line-height:1.2}
+.kanit-kutu b{font:800 15px "Nunito Sans",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.sonuc-muhur{display:inline-block;padding:2px 9px;border-radius:99px;font:800 12px "Nunito Sans",sans-serif;letter-spacing:.3px;vertical-align:middle;margin-right:6px}
+.sonuc-muhur.ok{background:#dff2e8;color:#0a5c46;border:1px solid #7fc2a1}
+.sonuc-muhur.bad{background:#fbe4e1;color:#9d2a1c;border:1px solid #e6a39a}
+.son-atis{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.son-ust{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;color:var(--mute);margin-bottom:5px}
+.seri-rozet{display:inline-block;padding:1px 7px;border-radius:99px;background:#fbe4a6;color:#5c3a00;font-weight:800;font-size:11px}
+.son-dizi{display:flex;flex-wrap:nowrap;gap:3px;overflow:hidden}
+.son-pul{width:19px;height:19px;border-radius:6px;flex:none;display:grid;place-items:center;font:800 10px "Nunito Sans",sans-serif;background:#e6ece5;color:#354a40;border:1px solid rgba(23,53,43,.14)}
+.son-pul.hedef{background:#1a5348;color:#fff;border-color:#0f3a31}
+.son-pul.son{box-shadow:0 0 0 2px #D99A0B}
+.etiket{z-index:3}
+button.lock{min-height:24px;padding:2px 9px;box-shadow:none;background:var(--sari);color:#3a2a00;font-size:12px;border-radius:99px;vertical-align:middle}
+.etiket button.isaret-temiz{pointer-events:auto;position:relative;z-index:4;cursor:pointer;min-height:0;padding:1px 7px;border-radius:99px;font-size:12px;background:rgba(23,53,43,.14);color:inherit;box-shadow:none;margin-left:5px}
+.etiket button.isaret-temiz:hover{background:rgba(23,53,43,.24)}
+.pred-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.pred-val{display:flex;align-items:baseline;gap:8px}
+.pred-pct{font:700 16px "Nunito Sans",sans-serif;color:var(--ana);font-variant-numeric:tabular-nums}
+.pred-steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pred-steps button{min-width:48px;padding:6px 10px}
+.pred-jar{margin:8px 0 10px;padding:10px 12px;border-radius:14px;background:#f4efe2;border:1px solid var(--line)}
+.pred-jar-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-bottom:8px}
+.pred-jar-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-width:290px;margin:0 auto}
+.pred-candy{position:relative;display:grid;place-items:center;min-height:40px;padding:4px;border-radius:12px;background:#fffdf8;border:2px solid #e2d8c3;box-shadow:none;transition:transform .12s,border-color .12s,background .12s}
+.pred-candy:hover{transform:translateY(-1px)}
+.pred-candy img{width:28px;height:28px;display:block;pointer-events:none}
+.pred-candy.sayili{border-color:var(--ana);background:#dff2e8}
+.pred-candy.sayili::after{content:"✓";position:absolute;top:1px;right:3px;font:800 11px "Nunito Sans",sans-serif;color:var(--ana)}
+.pred-jar-alt{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:var(--mute)}
+.pred-jar-alt button{min-height:30px;padding:2px 10px;font-size:12px;border-radius:9px}
+.modal.peek{background:rgba(2,45,34,.08);align-items:end;padding-bottom:10px;pointer-events:none}
+@media(min-width:761px){.modal.peek{justify-items:start;padding-left:max(2vw,16px)}}
+.ws-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.ws-head h3{margin:0}
+.ws-head button{min-height:32px;padding:3px 10px;font-size:12px;border-radius:9px}
+.ws-hazir{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.ws-hazir button{min-height:34px;padding:4px 10px;font-size:13px;border-radius:10px;flex:1}
+.modal.peek .mcard{max-width:420px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.22);pointer-events:auto}
+.modal.peek .mcard .mb>*:not(.peek-bar){display:none}
+.modal.peek .mcard h2,.modal.peek .mcard>.row{display:none}
+.peek-bar{display:none;align-items:center;justify-content:space-between;gap:10px}
+.modal.peek .peek-bar{display:flex}
 .nokta{width:100%;height:auto;margin:10px 0 4px}
 </style></head><body>
 <header class="top">
  <a class="brand" href="../atolye.html?sinif=6" aria-label="Ufkora"><img class="brand-logo" src="../assets/ufkora-clay-logo.webp" alt="" width="44" height="33"><span class="brand-word">UFKORA</span></a>
  <div class="ttl"><h1>Panayır Müfettişi</h1><small>6. sınıf · Deneysel olasılık</small></div>
  <nav class="tools" aria-label="Oyun araçları">
-  <button id="bTour">Rehber</button><button id="bHow">Nasıl oynanır</button><button id="bMode">Atölye modu</button><button id="bBoard">Tahtada göster</button><button id="bFull">Tam ekran</button><button id="bReset">Yeniden başlat</button>
+  <button id="bTour">Rehber</button><button id="bHow">Nasıl oynanır</button><button id="bMode">Atölye modu</button><button id="bBoard">Tahtada göster</button><button id="bSes" aria-pressed="true">Ses açık</button><button id="bFull">Tam ekran</button><button id="bReset">Yeniden başlat</button>
  </nav>
 </header>
 <div class="hud"><div class="dots" id="dots"></div><div class="story" id="story"></div><div class="clock" id="clock"></div><div class="stars" id="stars"></div></div>
@@ -45,11 +109,12 @@
  <section class="stage" id="stage"><canvas id="cv" role="img" aria-label="Panayır tezgâhı ve göreli sıklık grafiği"></canvas><div class="etiket" id="etiket"></div></section>
  <aside class="side">
   <div class="panel fis" id="pStand"></div>
-  <div class="panel"><h3>Deney <span class="lock" id="lockChip">Önce tahmin</span></h3>
+  <div class="panel" id="pTry"><h3>Deney <button type="button" class="lock" id="lockChip">Önce tahmin</button></h3>
    <div class="row" id="tryBtns"></div>
    <div class="row" style="margin-top:8px" id="verdict"><button id="vT">İddia doğru</button><button id="vF">İddia yanlış</button></div>
    <p class="muted" id="vNote">Karar için en az 10 deneme gerekir.</p></div>
   <div class="panel"><h3>Sonuçlar</h3><div id="bars"></div>
+   <div id="sonAtis" class="son-atis" hidden></div>
    <div class="legend"><span><i style="background:#D99A0B"></i>tahminin</span><span><i style="background:#3D7BE0"></i>tezgâhın iddiası</span><span id="lgT" hidden><i style="background:#3FA968"></i>gerçek olasılık</span></div></div>
  </aside>
 </main>
@@ -114,6 +179,39 @@ const gucUygun=(l,n,g)=>g===olcu(l,n)||acik(l)&&g===2;
 function puan(lv,n,pred,dogru,g){const yakin=Math.abs(pred-lv.ex)<=3,uygun=gucUygun(lv,n,g);return{yakin,uygun,s:!dogru&&g===2?0:(yakin?1:0)+(dogru?1:0)+(uygun?1:0)}}
 let tur=1,LV=tezgahlar(1);
 const kayit=UfkoraOyun.kayit('panayir'),SURUM=3;
+// ------- sentezlenmiş panayır ses motoru (dış dosya yok, sessiz tercih kayıtlı)
+const SES=(()=>{
+ let ctx=null,acik=true;
+ try{if(localStorage.getItem('ufkora-panayir-ses')==='0')acik=false}catch{}
+ const ac=()=>{if(!acik)return null;try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();return ctx}catch{return null}};
+ const nota=(f,sure=.09,tip='triangle',vol=.09,gecik=0,f2=null)=>{const c=ac();if(!c)return;const t=c.currentTime+gecik,o=c.createOscillator(),g=c.createGain();
+  o.type=tip;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+sure);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+sure);
+  o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+sure+.02)};
+ const dugmeGuncelle=()=>{const b=U.$('#bSes');if(!b)return;b.textContent=acik?'Ses açık':'Ses kapalı';b.setAttribute('aria-pressed',String(acik));b.classList.toggle('on',!acik)};
+ return{
+  get acik(){return acik},
+  degistir(){acik=!acik;try{localStorage.setItem('ufkora-panayir-ses',acik?'1':'0')}catch{}dugmeGuncelle();if(acik)this.tik()},
+  bagla(){dugmeGuncelle();const b=U.$('#bSes');if(b)b.onclick=()=>this.degistir()},
+  tik(){nota(640,.045,'triangle',.06,0,480)},
+  kilit(){nota(523,.09,'triangle',.09,0);nota(784,.14,'triangle',.1,0.075)},
+  carkTik(){nota(920,.028,'square',.045,0,420)},
+  deneyBasla(tip){
+   if(tip==='coin'){nota(980,.08,'sine',.07,0,1520);nota(1320,.09,'triangle',.06,.06,960)}
+   else if(tip==='die'||tip==='tekcift'){[0,.07,.14,.22].forEach((d,i)=>nota(280+i*55,.045,'triangle',.07,d,190))}
+   else if(tip==='kavanoz'){nota(1180,.06,'sine',.07,0,1480);nota(960,.07,'sine',.05,.07,1120)}
+   else if(tip==='ordek'){nota(360,.09,'sine',.07,0,580);nota(520,.07,'sine',.05,.08,340)}
+   else if(tip==='kutu'){nota(440,.06,'triangle',.06,0,660);nota(580,.06,'triangle',.05,.06,720)}},
+  deneyBit(tip,hedef){
+   if(tip==='ordek'&&hedef){nota(784,.1,'triangle',.09,0);nota(1046,.16,'sine',.1,.08)}
+   else if(tip==='kutu'&&hedef){nota(659,.09,'triangle',.08,0);nota(880,.1,'triangle',.09,.07);nota(1174,.18,'sine',.09,.14)}
+   else if(hedef)nota(740,.11,'triangle',.075,0,880);
+   else nota(340,.08,'sine',.05,0,290)},
+  muhur(dogru){nota(135,.15,'sine',.16,0,58);nota(210,.08,'triangle',.09,.01,95);
+   if(dogru){nota(523,.14,'triangle',.09,.16);nota(659,.14,'triangle',.09,.25);nota(784,.24,'sine',.11,.34)}
+   else{nota(392,.15,'triangle',.08,.16);nota(330,.22,'sine',.08,.28)}},
+  bitis(){[523,659,784,1046].forEach((f,i)=>nota(f,.22,'triangle',.09,i*.1))}};
+})();
 // Resimlerdeki yerler, 1344×756 özgün piksellerle. odak: görünür kalması gereken nokta, x ve taban: düzeneğin tezgâhtaki yeri, muhur: karar mührü.
 const SAHNE={coin:'para',die:'zar',tekcift:'zar',wheel:'cark',kavanoz:'kavanoz',ordek:'ordek',kutu:'kutu'};
 const G={en:1344,boy:756,yer:{para:{odak:[672,372],x:690,taban:634,muhur:[985,350]},zar:{odak:[640,392],x:812,taban:588,muhur:[1085,300]},cark:{odak:[700,392],muhur:[1060,330]},
@@ -123,36 +221,60 @@ const G={en:1344,boy:756,yer:{para:{odak:[672,372],x:690,taban:634,muhur:[985,35
 const IBRE=-Math.PI/2-.066;
 const K=UfkoraSahne('../assets/oyun/panayir/',[...new Set(Object.values(SAHNE))].map(a=>a+'-tezgahi').concat('para','zar','disk','kavanoz','cilekli','limonlu','ordek','altin-ordek'),'20261225c',()=>draw());
 const cv=U.$('#cv');let C,W,H;
-let L=0,res=[],notlar=[],starsTot=0,kese=KESE,workshop=false,st,busy=false;
-function fresh(lv){return{lv,pred:null,n:0,cnt:lv.faces.map(()=>0),hist:[],face:null,ang:0,don:null,done:false,revealed:false}}
+let L=0,res=[],notlar=[],starsTot=0,kese=KESE,workshop=false,st,busy=false,sonHarcama=null;
+function fresh(lv){return{lv,pred:null,n:0,cnt:lv.faces.map(()=>0),hist:[],son:[],seri:{face:-1,len:0},face:null,ang:0,don:null,done:false,revealed:false,sayili:new Set(),ibreKick:0,efekt:null,konfeti:null,hover:null}}
 const pick=p=>{let r=Math.random(),i=0;for(;i<p.length-1;i++){r-=p[i];if(r<0)return i}return i};
-function resize(){({ctx:C,w:W,h:H}=U.fit(cv));draw()}
+function sayKonum(){const say=U.$('#say'),pTry=U.$('#pTry');if(!say||!pTry)return;
+ if(innerWidth<=760){if(pTry.nextElementSibling!==say)pTry.after(say)}
+ else if(say.parentElement!==U.$('.play'))U.$('.play').append(say)}
+function resize(){sayKonum();({ctx:C,w:W,h:H}=U.fit(cv));draw()}
 // ------- çizim
 // Para tabakası: ilk 16 kare bakır, sonraki 16 gümüş; 0 tura yüzü, 8 yazı yüzü.
 function coin(x,y,r,kare,gumus,golgeY){const k=((kare%16)+16)%16;K.golge(C,x,golgeY,r*.95,r*.2,.4);
  if(K.kare(C,'para',k+(gumus?16:0),8,4,x-r*1.157,y-r*1.157,r*2.315,r*2.315))return;
  C.fillStyle=gumus?'#d5dbe0':'#d98841';C.beginPath();C.arc(x,y,r,0,7);C.fill();C.fillStyle='#4a2810';C.font=`800 ${r}px Bricolage Grotesque, sans-serif`;C.textAlign='center';C.textBaseline='middle';C.fillText(k>4&&k<12?'Y':'T',x,y)}
 const zarRenk=()=>workshop?2:0,CR=['#E2584C','#4F8BD6','#F2CB4A','#6DB37C'];
-// Resimdeki çarkın yüzü, tezgâhın gerçek dilimleriyle yeniden boyanır; göbek ve ibre resimden geri konur.
-function wheel(R){const lv=st.lv,k=G.cark,{X,Y,o}=R;
+// Resimdeki çarkın yüzü, tezgâhın gerçek dilimleriyle yeniden boyanır; göbek ve ibre belirginleştirilir.
+function wheel(R){const lv=st.lv,k=G.cark,{X,Y,o}=R,win=!busy&&st.face!=null?st.face:-1;
  C.save();C.translate(X(k.x),Y(k.y));C.scale(k.rx*o/100,k.ry*o/100);C.beginPath();C.arc(0,0,100,0,7);C.clip();if(!K.ciz(C,'disk',-101,-101,202,202)){C.fillStyle='#fff';C.fillRect(-101,-101,202,202)}
  let a=st.ang;C.globalCompositeOperation='multiply';lv.sec.forEach((f,i)=>{C.fillStyle=CR[i];C.beginPath();C.moveTo(0,0);C.arc(0,0,102,a,a+f*Math.PI*2);C.closePath();C.fill();a+=f*Math.PI*2});
- C.globalCompositeOperation='source-over';C.strokeStyle='#fff1d4';C.lineWidth=2.6;lv.sec.forEach(f=>{C.beginPath();C.moveTo(0,0);C.lineTo(Math.cos(a)*100,Math.sin(a)*100);C.stroke();a+=f*Math.PI*2});
+ C.globalCompositeOperation='source-over';
+ if(win>=0){let wa=st.ang;for(let i=0;i<win;i++)wa+=lv.sec[i]*Math.PI*2;const wb=wa+lv.sec[win]*Math.PI*2;
+  C.fillStyle='rgba(255,252,230,.32)';C.beginPath();C.moveTo(0,0);C.arc(0,0,100,wa,wb);C.closePath();C.fill();
+  C.strokeStyle='#fffbe6';C.lineWidth=5;C.beginPath();C.moveTo(0,0);C.arc(0,0,96,wa,wb);C.closePath();C.stroke()}
+ C.strokeStyle='#fff1d4';C.lineWidth=2.6;lv.sec.forEach(f=>{C.beginPath();C.moveTo(0,0);C.lineTo(Math.cos(a)*100,Math.sin(a)*100);C.stroke();a+=f*Math.PI*2});
  const g=C.createRadialGradient(0,0,80,0,0,100);g.addColorStop(0,'rgba(70,35,10,0)');g.addColorStop(1,'rgba(70,35,10,.28)');C.fillStyle=g;C.fillRect(-101,-101,202,202);C.restore();
  const geri=yol=>{C.save();C.beginPath();yol();C.clip();K.ciz(C,'cark-tezgahi',X(0),Y(0),G.en*o,G.boy*o);C.restore()};
- geri(()=>C.arc(X(k.gx),Y(k.gy),k.gr*o,0,7));geri(()=>{k.ibre.forEach(([x,y],i)=>i?C.lineTo(X(x),Y(y)):C.moveTo(X(x),Y(y)));C.closePath()})}
+ geri(()=>C.arc(X(k.gx),Y(k.gy),k.gr*o,0,7));
+ // Yüksek kontrastlı ibre + dilim geçişinde hafif sekme
+ const px=X(806),py=Y(260);C.save();C.translate(px,py);C.rotate((st.ibreKick||0)*-.22);
+ C.beginPath();C.moveTo(-16*o,-2*o);C.lineTo(16*o,-2*o);C.lineTo(0,48*o);C.closePath();
+ C.fillStyle='#ffe89c';C.shadowColor='rgba(12,35,28,.45)';C.shadowBlur=6;C.fill();
+ C.shadowBlur=0;C.lineWidth=Math.max(2,3*o);C.strokeStyle='#17352b';C.stroke();
+ C.fillStyle='#17352b';C.beginPath();C.arc(0,6*o,4.5*o,0,7);C.fill();C.restore();
+ // Kazanan renk etiketi (çark üstünde net görünür)
+ if(win>=0){const lbl=lv.faces[win];C.save();C.font=`800 ${Math.max(13,Math.round(16*o))}px Nunito Sans, sans-serif`;const tw=C.measureText(lbl).width+30,bx=X(k.x)-tw/2,by=Y(k.y+k.ry)+Math.max(6,8*o);
+  C.fillStyle='#fffdf8';C.strokeStyle='#17352b';C.lineWidth=2;U.rr(C,bx,Math.min(by,Math.round(H*(W<560?.57:.6))-32),tw,26,13);C.fill();C.stroke();
+  const y0=Math.min(by,Math.round(H*(W<560?.57:.6))-32)+13;C.fillStyle=CR[win];C.beginPath();C.arc(bx+14,y0,5.5,0,7);C.fill();
+  C.fillStyle='#17352b';C.textAlign='left';C.textBaseline='middle';C.fillText(lbl,bx+24,y0+1);C.restore()}}
 // Saydam kavanozdaki 20 şekerin dizilişi; hangi yerlerin çilekli olduğu karışık ama sabittir.
 const SEKER_SIRA=[7,2,13,18,10,4,15,0,11,17,6,9,1,19,14,3,12,8,16,5];
-function sekerler(cx,taban,w){const u=w/6.7,r=.66*u;for(let i=0;i<20;i++){const sat=Math.floor(i/4),x=(i%4-1.5)*1.42+(sat%2?.36:-.36),z=.72+sat*1.12,ad=SEKER_SIRA[i]<st.lv.cil?'cilekli':'limonlu',o=st.don?Math.sin(st.don.t*22+i)*.12*(1-st.don.t):0;
-  if(!K.ciz(C,ad,cx+(x+o)*u-r*1.12,taban-(z+Math.abs(o))*u-r*1.12,r*2.24,r*2.24,{don:(SEKER_SIRA[i]%5-2)*.25})){C.fillStyle=ad==='cilekli'?'#e0455a':'#f6ce3c';C.beginPath();C.arc(cx+x*u,taban-z*u,r,0,7);C.fill()}}}
+let sekerNok=[],kavanozKutu=null,grafKutu=null;
+function sekerler(cx,taban,w){const u=w/6.7,r=.66*u;sekerNok=[];for(let i=0;i<20;i++){const sat=Math.floor(i/4),x=(i%4-1.5)*1.42+(sat%2?.36:-.36),z=.72+sat*1.12,ad=SEKER_SIRA[i]<st.lv.cil?'cilekli':'limonlu',o=st.don?Math.sin(st.don.t*22+i)*.12*(1-st.don.t):0;
+  const sx=cx+(x+o)*u,sy=taban-(z+Math.abs(o))*u;sekerNok.push({i,x:sx,y:sy,r:r*1.18});
+  if(!K.ciz(C,ad,sx-r*1.12,sy-r*1.12,r*2.24,r*2.24,{don:(SEKER_SIRA[i]%5-2)*.25})){C.fillStyle=ad==='cilekli'?'#e0455a':'#f6ce3c';C.beginPath();C.arc(sx,sy,r,0,7);C.fill()}
+  if(st.sayili&&st.sayili.has(i)){C.save();C.strokeStyle='#0a5c46';C.lineWidth=Math.max(2.5,r*.24);C.beginPath();C.arc(sx,sy,r*1.04,0,7);C.stroke();C.strokeStyle='#fff';C.lineWidth=1.5;C.beginPath();C.arc(sx,sy,r*1.2,0,7);C.stroke();C.restore()}}}
 // st.don: süren atış {t, kare[]}; t 0–1. Düzenek tezgâhın üstünde durur, son çekilen önünde görünür.
 function nesne(R){const lv=st.lv,d=st.don,o=R.o,g=G.yer[SAHNE[lv.type]],ustu=R.Y(g.taban||0),cx=R.X(g.x||0),zip=d?Math.sin(d.t*Math.PI)*110*o:0,f=d?null:st.face;
  if(lv.type==='wheel')return wheel(R);
  if(lv.type==='coin'){const r=Math.max(74*o,34);return coin(cx,ustu-r*.98-zip,r,d?d.kare[0]:st.face===1?8:0,false,ustu)}
  if(lv.type==='die'||lv.type==='tekcift'){const s=Math.max(172*o,78),y=ustu-s*.93-zip,v=d&&d.t<.93?Math.floor(d.t*13)*5%6:st.yuz??(lv.type==='die'?st.face:null)??5;
   K.golge(C,cx,ustu-s*.04,s*.5,s*.12,.45);
-  if(!K.kare(C,'zar',zarRenk()*6+v,6,3,cx-s/2,y,s,s,d?(1-d.t)*5:0)){C.fillStyle=['#E2513F','#2F6FD0','#8453C6'][zarRenk()];U.rr(C,cx-s*.35,y+s*.15,s*.7,s*.7,12);C.fill();C.fillStyle='#fff';C.font='800 28px Nunito Sans, sans-serif';C.textAlign='center';C.textBaseline='middle';C.fillText(v+1,cx,y+s/2)}return}
- if(lv.type==='kavanoz'){const w=Math.max(290*o,118),h=w*651/480;K.golge(C,cx,ustu-3,w*.56,w*.09,.5);C.fillStyle='rgba(240,250,246,.2)';U.rr(C,cx-w*.48,ustu-h*.8,w*.96,h*.79,w*.09);C.fill();sekerler(cx,ustu-w*.02,w);
+  if(!K.kare(C,'zar',zarRenk()*6+v,6,3,cx-s/2,y,s,s,d?(1-d.t)*5:0)){C.fillStyle=['#E2513F','#2F6FD0','#8453C6'][zarRenk()];U.rr(C,cx-s*.35,y+s*.15,s*.7,s*.7,12);C.fill();C.fillStyle='#fff';C.font='800 28px Nunito Sans, sans-serif';C.textAlign='center';C.textBaseline='middle';C.fillText(v+1,cx,y+s/2)}
+  if(lv.type==='tekcift'&&!d&&st.yuz!=null){const cift=(v+1)%2===0,txt=`${v+1} · ${cift?'ÇİFT':'TEK'}`;C.save();C.font=`800 ${Math.max(13,Math.round(15*o))}px Nunito Sans, sans-serif`;
+   const tw=C.measureText(txt).width+20,bx=cx-tw/2,by=ustu+4;C.fillStyle=cift?'#1a5348':'#a53422';U.rr(C,bx,by,tw,24,12);C.fill();
+   C.fillStyle='#fffdf8';C.textAlign='center';C.textBaseline='middle';C.fillText(txt,cx,by+12.5);C.restore()}return}
+ if(lv.type==='kavanoz'){const w=Math.max(290*o,118),h=w*651/480;kavanozKutu={x0:cx-w*.52,y0:ustu-h,x1:cx+w*.52,y1:ustu+8};K.golge(C,cx,ustu-3,w*.56,w*.09,.5);C.fillStyle='rgba(240,250,246,.2)';U.rr(C,cx-w*.48,ustu-h*.8,w*.96,h*.79,w*.09);C.fill();sekerler(cx,ustu-w*.02,w);
   C.save();C.globalAlpha=.34;K.bolum(C,'kavanoz',[0,.18,1,1],cx-w/2,ustu-h*.82,w,h*.82);C.restore();K.bolum(C,'kavanoz',[0,0,1,.181],cx-w/2,ustu-h,w,h*.181);
   C.fillStyle='rgba(255,255,255,.4)';U.rr(C,cx-w*.41,ustu-h*.68,w*.045,h*.46,w*.02);C.fill();
   if(f!=null){const r=Math.max(50*o,22),x=cx-w*.5-r*1.25;K.golge(C,x,ustu+r*.1,r,r*.22,.45);K.ciz(C,f?'limonlu':'cilekli',x-r*1.12,ustu-r*1.95,r*2.24,r*2.24)}return}
@@ -173,68 +295,132 @@ function yerlestir(ad,sh){const[fx,fy]=G.yer[ad].odak,o=Math.max(W/(W<640?1000:G
 function draw(){
  if(!C||!st)return;const lv=st.lv;C.clearRect(0,0,W,H);
  const sh=Math.round(H*(W<560?.57:.6)),ad=SAHNE[lv.type],R=yerlestir(ad,sh);
- etiket([workshop?'Atölye tezgâhı':lv.practice?'Deneme turu':`Tezgâh ${L+1}: ${lv.name}`],st.parti&&!busy&&[`Son ${st.parti[0]} denemede ${st.parti[1]} kez "${lv.faces[lv.tg]}"`]);
+ etiket([workshop?'Atölye tezgâhı':lv.practice?'Deneme turu':`Tezgâh ${L+1}: ${lv.name}`],lv.type==='kavanoz'&&st.sayili&&st.sayili.size>0&&[`İşaretli: ${st.sayili.size}<button type="button" class="isaret-temiz" id="clrStageMark" aria-label="İşaretleri temizle">×</button>`],st.parti&&!busy&&[`Son ${st.parti[0]} denemede ${st.parti[1]} kez "${lv.faces[lv.tg]}"`]);
  C.save();C.beginPath();C.rect(0,0,W,sh);C.clip();
  if(!K.ciz(C,ad+'-tezgahi',R.X(0),R.Y(0),G.en*R.o,G.boy*R.o)){C.fillStyle='#e9d9b4';C.fillRect(0,0,W,sh);C.fillStyle='#a9692f';C.fillRect(0,R.Y(590),W,sh)}
  nesne(R);
- // karar mührü
- if(st.done&&!workshop){const m=st.muhur??1,o=1+(1-m)*1.6,r=Math.max(74*R.o,36);C.save();C.globalAlpha=Math.min(1,m*1.5);C.translate(Math.max(r*1.3,Math.min(W-r*1.3,R.X(G.yer[ad].muhur[0]))),R.Y(G.yer[ad].muhur[1]));C.rotate(-.2);C.scale(o,o);C.textAlign='center';C.textBaseline='middle';
-  C.fillStyle='#fffdf8';C.beginPath();C.arc(0,0,r*1.12,0,7);C.fill();const k=lv.ok?'#1a5348':'#a53422';C.strokeStyle=k;C.lineWidth=r*.09;C.beginPath();C.arc(0,0,r,0,7);C.stroke();C.lineWidth=r*.04;C.beginPath();C.arc(0,0,r*.84,0,7);C.stroke();
-  C.fillStyle=k;C.font=`800 ${r*.36}px Nunito Sans, sans-serif`;C.fillText('İDDİA',0,-r*.2);C.fillText(lv.ok?'DOĞRU':'YANLIŞ',0,r*.23);C.restore()}
+ // Deneme sonucu rozeti ve parıltı parçacıkları
+ if(st.efekt){const ef=st.efekt,t=ef.t,a=t<.2?t/.2:t>.75?(1-t)/.25:1;
+  C.save();C.globalAlpha=Math.max(0,a);
+  if(ef.parca)ef.parca.forEach(p=>{const px=ef.x+p.vx*t*54,py=ef.y+p.vy*t*54+t*t*22,r=p.r*(1-t*.6);C.fillStyle=p.c;C.beginPath();C.arc(px,py,Math.max(1,r),0,7);C.fill()});
+  if(ef.yazi){const py=ef.y-18-t*26;C.font='800 15px Nunito Sans, sans-serif';const tw=C.measureText(ef.yazi).width+22,bx=Math.max(10,Math.min(W-tw-10,ef.x-tw/2));
+   C.fillStyle=ef.hedef?'#1a5348':'#4b4334';U.rr(C,bx,Math.max(36,py-14),tw,28,14);C.fill();
+   C.strokeStyle='#fffdf8';C.lineWidth=2;C.stroke();
+   C.fillStyle='#fffdf8';C.textAlign='center';C.textBaseline='middle';C.fillText(ef.yazi,bx+tw/2,Math.max(36,py-14)+14.5)}
+  C.restore()}
+ // 3 yıldız konfeti
+ if(st.konfeti){const kf=st.konfeti,t=kf.t;C.save();C.globalAlpha=Math.max(0,1-Math.max(0,(t-.65)/.35));
+  kf.p.forEach(p=>{const px=p.x+p.vx*t*140,py=p.y+p.vy*t*140+t*t*120;C.save();C.translate(px,py);C.rotate(p.r+t*p.vr);C.fillStyle=p.c;C.fillRect(-p.w/2,-p.h/2,p.w,p.h);C.restore()});C.restore()}
+ // karar mührü (yüksek kontrast + çarpma halkası)
+ if(st.done&&!workshop){const m=st.muhur??1,o=1+(1-m)*1.45,r=Math.max(76*R.o,38),mx=Math.max(r*1.25,Math.min(W-r*1.25,R.X(G.yer[ad].muhur[0]))),my=R.Y(G.yer[ad].muhur[1]),k=lv.ok?'#0a5c46':'#b52b1c';
+  if(m<1){C.save();C.globalAlpha=(1-m)*.55;C.strokeStyle=k;C.lineWidth=4;C.beginPath();C.arc(mx,my,r*(1+m*.9),0,7);C.stroke();C.restore()}
+  C.save();C.globalAlpha=Math.min(1,m*1.6);C.translate(mx,my);C.rotate(-.18);C.scale(o,o);C.textAlign='center';C.textBaseline='middle';
+  C.shadowColor='rgba(15,28,22,.38)';C.shadowBlur=14;C.shadowOffsetY=4;
+  C.fillStyle='#fffdf8';C.beginPath();C.arc(0,0,r*1.12,0,7);C.fill();
+  C.shadowBlur=0;C.shadowOffsetY=0;
+  C.fillStyle=lv.ok?'rgba(10,92,70,.08)':'rgba(181,43,28,.08)';C.beginPath();C.arc(0,0,r,0,7);C.fill();
+  C.strokeStyle=k;C.lineWidth=r*.1;C.beginPath();C.arc(0,0,r,0,7);C.stroke();C.lineWidth=r*.045;C.beginPath();C.arc(0,0,r*.82,0,7);C.stroke();
+  C.fillStyle=k;C.font=`800 ${r*.35}px Nunito Sans, sans-serif`;C.fillText('İDDİA',0,-r*.2);C.fillText(lv.ok?'DOĞRU':'YANLIŞ',0,r*.24);C.restore()}
  C.restore();
  pano(lv,sh)}
-// Müfettişin grafiği: sorulan sonucun göreli sıklığı.
-function pano(lv,sh){const p=W<560?5:12;C.fillStyle='#fffdf8';C.fillRect(0,sh,W,H-sh);C.fillStyle='#e3d3b2';C.fillRect(0,sh,W,1);
- const gx=p+44,gy=sh+p+32,gw=W-gx-p-12,gh=H-gy-p-10;
- C.strokeStyle='#dfe4dc';C.lineWidth=1;C.fillStyle='#4f6459';C.font='600 12px Nunito Sans, sans-serif';C.textAlign='right';C.textBaseline='middle';
+// Müfettişin grafiği: sorulan sonucun göreli sıklığı + X ölçeği + etkileşimli nokta okuma.
+function pano(lv,sh){const p=W<560?5:12,tahta=document.body.classList.contains('tahta');C.fillStyle='#fffdf8';C.fillRect(0,sh,W,H-sh);C.fillStyle='#e3d3b2';C.fillRect(0,sh,W,1);
+ const gx=p+(tahta?52:44),gy=sh+p+(tahta?36:30),gw=Math.max(40,W-gx-p-14),gh=Math.max(40,H-gy-p-(tahta?26:22));
+ C.strokeStyle='#dfe4dc';C.lineWidth=1;C.fillStyle='#4f6459';C.font=`600 ${tahta?14:12}px Nunito Sans, sans-serif`;C.textAlign='right';C.textBaseline='middle';
  for(let k=0;k<=4;k++){const y=gy+gh-gh*k/4;C.beginPath();C.moveTo(gx,y);C.lineTo(gx+gw,y);C.stroke();C.fillText('%'+k*25,gx-6,y)}
- C.textAlign='left';C.fillStyle='#17352b';C.font='800 14px Nunito Sans, sans-serif';C.fillText(`"${lv.faces[lv.tg]}" göreli sıklığı · ${st.n} deneme`,p+10,sh+p+14);
+ C.textAlign='left';C.fillStyle='#17352b';C.font=`800 ${tahta?17:14}px Nunito Sans, sans-serif`;
+ const sonOran=st.n?` · ${U.pct(st.cnt[lv.tg]/st.n)}`:'';
+ C.fillText(`"${lv.faces[lv.tg]}" göreli sıklığı · ${st.n} deneme${sonOran}`,p+10,sh+p+(tahta?16:13),W-p-18);
  // Kılavuz çizgiler kendi etiketini taşır; aynı yere düşenler tek etikette birleşir.
- const Y=v=>gy+gh-gh*v,cz=[],line=(v,c,d,ad)=>{if(v==null)return;C.strokeStyle=c;C.setLineDash(d);C.lineWidth=2.5;C.beginPath();C.moveTo(gx,Y(v));C.lineTo(gx+gw,Y(v));C.stroke();C.setLineDash([]);const e=cz.find(q=>Math.abs(q.v-v)<.004);e?e.ad+=' = '+ad:cz.push({v,c,ad})};
+ const Y=v=>gy+gh-gh*v,cz=[],line=(v,c,d,ad)=>{if(v==null)return;C.strokeStyle=c;C.setLineDash(d);C.lineWidth=tahta?3:2.5;C.beginPath();C.moveTo(gx,Y(v));C.lineTo(gx+gw,Y(v));C.stroke();C.setLineDash([]);const e=cz.find(q=>Math.abs(q.v-v)<.004);e?e.ad+=' = '+ad:cz.push({v,c,ad})};
  if(!workshop){line(lv.cp[lv.tg],'#2F6FD0',[2,4],'iddia');line(st.pred!=null?st.pred/60:null,'#D99A0B',[8,5],'tahminin')}
  if(st.revealed||workshop)line(lv.p[lv.tg],'#237539',[],'gerçek');
- C.font='800 12px Nunito Sans, sans-serif';const et=cz.reduce((m,q)=>Math.max(m,C.measureText(q.ad).width+22),0);
- if(st.hist.length>1){const N=Math.max(st.n,20),X=k=>gx+et+(gw-et-6)*k/N;C.beginPath();st.hist.forEach(([k,v],i)=>i?C.lineTo(X(k),Y(v)):C.moveTo(X(k),Y(v)));C.lineJoin='round';C.strokeStyle='#123D35';C.lineWidth=3;C.stroke();
+ C.font=`800 ${tahta?13:11}px Nunito Sans, sans-serif`;const et=Math.min(gw*.32,cz.reduce((m,q)=>Math.max(m,C.measureText(q.ad).width+18),0));
+ const N=Math.max(st.n,20),x0=gx+et,xw=Math.max(30,gw-et-8),X=k=>x0+xw*k/N;
+ grafKutu={x0,x1:x0+xw,y0:gy,y1:gy+gh,N};
+ // 10 deneme eşiği (karar sınırı)
+ if(!workshop&&!lv.practice&&EN_AZ<=N){const ex=X(EN_AZ);C.save();C.strokeStyle='rgba(10,92,70,.24)';C.setLineDash([3,4]);C.lineWidth=1.5;C.beginPath();C.moveTo(ex,gy);C.lineTo(ex,gy+gh);C.stroke();C.restore()}
+ // X ekseni deneme işaretleri
+ C.fillStyle='#5c7065';C.font=`600 ${tahta?13:11}px Nunito Sans, sans-serif`;C.textAlign='center';C.textBaseline='top';
+ const xTicks=[...new Set([1,Math.round(N/2),N])];
+ xTicks.forEach(k=>{const tx=X(k);C.fillStyle='#c5cfc7';C.fillRect(tx-.5,gy+gh,1,4);C.fillStyle='#5c7065';C.fillText(String(k),tx,gy+gh+5)});
+ // Eğri ve 1. denemeden itibaren nokta
+ if(st.hist.length>=1){if(st.hist.length>1){C.beginPath();st.hist.forEach(([k,v],i)=>i?C.lineTo(X(k),Y(v)):C.moveTo(X(k),Y(v)));C.lineJoin='round';C.strokeStyle='#123D35';C.lineWidth=tahta?3.5:3;C.stroke()}
   const[k,v]=st.hist[st.hist.length-1];C.fillStyle='#123D35';C.beginPath();C.arc(X(k),Y(v),5,0,7);C.fill();C.strokeStyle='#fff';C.lineWidth=2;C.stroke()}
- C.font='800 12px Nunito Sans, sans-serif';let son=-99;cz.sort((a,b)=>b.v-a.v).forEach(q=>{const w=C.measureText(q.ad).width+12,y=Math.max(Y(q.v),son+17);son=y;C.fillStyle='#fffdf8';U.rr(C,gx+4,y-8,w,16,6);C.fill();C.fillStyle=q.c==='#D99A0B'?'#8f5a00':q.c;C.fillText(q.ad,gx+10,y+1)})}
+ // Kılavuz etiketleri (alt sınırdan taşmaz)
+ C.font=`800 ${tahta?13:11}px Nunito Sans, sans-serif`;C.textAlign='left';C.textBaseline='middle';
+ const yler=cz.sort((a,b)=>b.v-a.v).map(q=>({q,y:Math.max(gy+8,Math.min(gy+gh-8,Y(q.v)))}));
+ for(let i=1;i<yler.length;i++)if(yler[i].y<yler[i-1].y+16)yler[i].y=yler[i-1].y+16;
+ for(let i=yler.length-1;i>=0;i--){const lim=gy+gh-8-(yler.length-1-i)*16;if(yler[i].y>lim)yler[i].y=Math.max(gy+8,lim)}
+ yler.forEach(({q,y})=>{const w=C.measureText(q.ad).width+10;C.fillStyle='#fffdf8';U.rr(C,gx+3,y-8,w,16,5);C.fill();C.fillStyle=q.c==='#D99A0B'?'#8f5a00':q.c;C.fillText(q.ad,gx+8,y+.5)});
+ // Etkileşimli nokta okuma (fare / dokunma)
+ if(st.hover&&st.hist.length){const[hk,hv]=st.hover,hx=X(hk),hy=Y(hv),hc=Math.round(hv*hk);
+  C.save();C.strokeStyle='rgba(23,53,43,.35)';C.setLineDash([3,3]);C.lineWidth=1.5;C.beginPath();C.moveTo(hx,gy);C.lineTo(hx,gy+gh);C.stroke();C.setLineDash([]);
+  C.fillStyle='#D99A0B';C.beginPath();C.arc(hx,hy,6,0,7);C.fill();C.strokeStyle='#fff';C.lineWidth=2;C.stroke();
+  const txt=`${hk}. deneme · ${hc}/${hk} · ${U.pct(hv)}`;C.font=`700 ${tahta?13:12}px Nunito Sans, sans-serif`;
+  const tw=C.measureText(txt).width+16,bx=Math.max(gx+4,Math.min(W-tw-8,hx-tw/2)),by=Math.max(sh+4,hy-30);
+  C.fillStyle='#17352b';U.rr(C,bx,by,tw,22,8);C.fill();C.fillStyle='#fffdf8';C.textAlign='center';C.textBaseline='middle';C.fillText(txt,bx+tw/2,by+11.5);C.restore()}}
 function bars(){const lv=st.lv;U.$('#bars').innerHTML=lv.faces.map((f,i)=>{const r=st.n?st.cnt[i]/st.n:0;
  const mk=(v,c)=>v==null?'':`<i class="mk" style="left:calc(${Math.min(1,v)*100}% - 1px);background:${c}"></i>`;
- return`<div class="bar ${i===lv.tg?'tg':''}"><span>${f}</span><span class="tr"><i class="fl" style="width:${r*100}%"></i>${workshop?'':mk(lv.cp[i],'#3D7BE0')}${!workshop&&i===lv.tg&&st.pred!=null?mk(st.pred/60,'#D99A0B'):''}${st.revealed||workshop?mk(lv.p[i],'#3FA968'):''}</span><span class="v">${st.cnt[i]}/${st.n} · ${U.pct(r)}</span></div>`}).join('');
- U.$('#lgT').hidden=!(st.revealed||workshop);U.$('#lgT').previousElementSibling.previousElementSibling.hidden=workshop;U.$('#lgT').previousElementSibling.hidden=workshop}
-function sync(){const lv=st.lv,locked=!workshop&&st.pred===null,left=harcanabilir(kese,L),bitti=st.done;
+ const sw=lv.type==='wheel'?`<i class="sw" style="background:${CR[i]}"></i>`:'';
+ return`<div class="bar ${i===lv.tg?'tg':''}"><span>${sw}${f}</span><span class="tr"><i class="fl" style="width:${r*100}%"></i>${workshop?'':mk(lv.cp[i],'#3D7BE0')}${!workshop&&i===lv.tg&&st.pred!=null?mk(st.pred/60,'#D99A0B'):''}${st.revealed||workshop?mk(lv.p[i],'#3FA968'):''}</span><span class="v">${st.cnt[i]}/${st.n} · ${U.pct(r)}</span></div>`}).join('');
+ U.$('#lgT').hidden=!(st.revealed||workshop);U.$('#lgT').previousElementSibling.previousElementSibling.hidden=workshop;U.$('#lgT').previousElementSibling.hidden=workshop;
+ const sa=U.$('#sonAtis');
+ if(!st.son||!st.son.length){sa.hidden=true;sa.innerHTML=''}else{sa.hidden=false;
+  const kisalt=(o)=>{if(lv.type==='wheel')return'';if(lv.type==='ordek')return o===0?'★':'Ö';if(lv.type==='kutu')return o===0?'★':'–';if(lv.type==='die')return lv.faces[o];return lv.faces[o][0]};
+  const seriHtml=st.seri.len>=3?`<span class="seri-rozet">Üst üste ${st.seri.len} ${lv.faces[st.seri.face]}!</span>`:'';
+  sa.innerHTML=`<div class="son-ust"><span>Son ${st.son.length} atış</span>${seriHtml}</div><div class="son-dizi" aria-label="Son atışlar">${st.son.map((o,idx)=>{
+   const sonCls=idx===st.son.length-1?' son':'',hd=o===lv.tg?' hedef':'';
+   const stil=lv.type==='wheel'?` style="background:${CR[o]};color:#fff;border-color:rgba(0,0,0,.2)"`:lv.type==='kavanoz'?` style="background:${o===0?'#e0455a':'#f4cb38'};color:${o===0?'#fff':'#4a3200'}"`:lv.type==='ordek'&&o===0?' style="background:#e5a024;color:#fff"':'';
+   return`<span class="son-pul${hd}${sonCls}"${stil} title="${lv.faces[o]}">${kisalt(o)}</span>`}).join('')}</div>`}}
+function sync(){const lv=st.lv,locked=!workshop&&st.pred===null,left=harcanabilir(kese,L),ayrilan=Math.max(0,kese-left),bitti=st.done,az=!workshop&&!lv.practice&&L<5&&left<20;
  U.$('#lockChip').style.display=locked?'':'none';
- U.$('#pStand').innerHTML=workshop?`<h3>Atölye: gizli ayarı sen yap</h3>${wsCtl()}`:`<h3>${lv.practice?'Deneme turu':'Tezgâh '+(L+1)}: ${lv.name}</h3><p class="claim">"${lv.c}"</p>${lv.not?`<p class="muted">${lv.not}</p>`:''}${lv.practice?'<p class="muted">Denemede jeton harcanmaz.</p>':`<div class="row"><img class="jeton" src="../assets/oyun/panayir/jeton.webp?v=20261223" alt=""><span class="jet num">${kese}</span><span class="muted">jeton kaldı${L<5?`, ${5-L} tezgâh daha var`:', son tezgâh'}</span></div><div class="kese" role="img" aria-label="${KESE} jetondan ${kese} kaldı"><i style="width:${kese/KESE*100}%"></i></div>`}${st.pred!=null?`<p class="muted">Tahminin: 60 denemede ${st.pred} kez "${lv.faces[lv.tg]}"</p>`:''}`;
+ const dusHtml=!U.reduced&&sonHarcama&&Date.now()-sonHarcama.ts<800?`<span class="jet-dus" aria-hidden="true">−${sonHarcama.k}</span>`:'';sonHarcama=null;
+ U.$('#pStand').innerHTML=workshop?`<div class="ws-head"><h3>Atölye: gizli ayarı sen yap</h3><button type="button" class="ghost" id="wsBack">Oyuna dön</button></div>${wsCtl()}`:`<h3>${lv.practice?'Deneme turu':'Tezgâh '+(L+1)}: ${lv.name}</h3><p class="claim">"${lv.c}"</p>${lv.not?`<p class="muted">${lv.not}</p>`:''}${lv.practice?'<p class="muted">Denemede jeton harcanmaz.</p>':`<div class="row"><img class="jeton" src="../assets/oyun/panayir/jeton.webp?v=20261223" alt=""><span class="jet-wrap"><span class="jet num">${kese}</span>${dusHtml}</span><span class="muted">jeton kaldı${L<5?`, ${5-L} tezgâh daha var`:', son tezgâh'}</span></div><div class="kese${az?' az':''}" role="img" aria-label="${KESE} jetondan ${kese} kaldı; bu tezgâhta en çok ${left} harcanabilir"><i class="kul" style="width:${left/KESE*100}%"></i><i class="ayr" style="width:${ayrilan/KESE*100}%"></i></div>${L<5?`<p class="kese-not${az?' az':''}">Bu tezgâhta en çok ${left} · ötekiler için ${ayrilan} ayrıldı</p>`:'<p class="kese-not">Son tezgâh: kalan tüm jetonları kullanabilirsin.</p>'}`}${st.pred!=null?`<p class="muted">Tahminin: 60 denemede ${st.pred} kez "${lv.faces[lv.tg]}"</p>`:''}`;
  const opts=workshop?[1,10,100,1000]:[1,10,50];
- U.$('#tryBtns').innerHTML=opts.map(k=>`<button data-k="${k}" ${locked||busy||bitti||(!workshop&&!lv.practice&&k>left)?'disabled':''}>${k} deneme</button>`).join('');
+ const kalanBtn=!workshop&&!lv.practice&&L===5&&!bitti&&left>0&&!opts.includes(left)?`<button class="kalan-btn" data-k="${left}" ${locked||busy?'disabled':''}>Kalan (${left})</button>`:'';
+ U.$('#tryBtns').innerHTML=opts.map(k=>`<button data-k="${k}" ${locked||busy||bitti||(!workshop&&!lv.practice&&k>left)?'disabled':''}>${k} deneme</button>`).join('')+kalanBtn;
  U.$('#tryBtns').querySelectorAll('button').forEach(b=>b.onclick=()=>trial(+b.dataset.k));
  U.$('#verdict').style.display=workshop?'none':'grid';U.$('#vNote').style.display=workshop?'none':'';
  U.$('#vT').disabled=U.$('#vF').disabled=locked||busy||bitti||st.n<EN_AZ;
- U.$('#vNote').textContent=!lv.practice&&!workshop&&!bitti&&!locked&&left<10&&L<5?`Kalan ${kese} jetonun ${EN_AZ*(5-L)} tanesi öteki tezgâhlar için ayrıldı.`:`Karar için en az ${EN_AZ} deneme gerekir.`;
+ U.$('#vNote').textContent=bitti?'Bu tezgâhta karar verildi.':!lv.practice&&!workshop&&!locked&&left<10&&L<5?`Kalan ${kese} jetonun ${EN_AZ*(5-L)} tanesi öteki tezgâhlar için ayrıldı.`:st.n>=EN_AZ?'Karar verebilir ya da denemeye devam edebilirsin.':`Karar için en az ${EN_AZ} deneme gerekir (${st.n}/${EN_AZ}).`;
  if(workshop)wsBind();bars();U.dots(LV.length,workshop?-1:L,res.map(x=>x!=null),LV.map(l=>l.name));U.stars(starsTot,LV.length*3)}
 // ------- deney
 // Sonuçlar baştan çekilir; nesne döner, sayım ve grafik gözün izleyeceği hızda dolar.
-async function trial(k){busy=true;sync();const lv=st.lv,s=st,O=Array.from({length:k},()=>pick(lv.p)),o=O[k-1];let i=0;
+async function trial(k){busy=true;sonHarcama=null;sync();const lv=st.lv,s=st,O=Array.from({length:k},()=>pick(lv.p)),o=O[k-1];let i=0;
  const ekle=t=>{const n=k===1?(t>=1?1:0):Math.round(k*t);while(i<n)add(O[i++])};
+ SES.deneyBasla(lv.type);
  if(lv.type==='wheel'){const before=lv.sec.slice(0,o).reduce((a,b)=>a+b,0),tgt=IBRE-(before+(.08+Math.random()*.84)*lv.sec[o])*Math.PI*2,a0=s.ang,a1=tgt-Math.PI*2*(4+Math.ceil((a0-tgt)/(Math.PI*2)));
-  await U.anim(1100,t=>{s.ang=a0+(a1-a0)*t;ekle(t);draw()});s.ang=((a1%(2*Math.PI))+2*Math.PI)%(2*Math.PI)}
- else{const y=f=>[f===1?8:0],A=y(s.face??0),B=y(o),tur=k===1?3:5;
+  let sonDilim=Math.floor(a0/(Math.PI/2));
+  await U.anim(1100,t=>{s.ang=a0+(a1-a0)*t;const dil=Math.floor(s.ang/(Math.PI/2));if(dil!==sonDilim){sonDilim=dil;s.ibreKick=1;SES.carkTik()}else s.ibreKick*=.78;ekle(t);draw()});s.ibreKick=0;s.ang=((a1%(2*Math.PI))+2*Math.PI)%(2*Math.PI)}
+ else{const y=f=>[f===1?8:0],A=y(s.face??0),B=y(o),tur=k===1?3:5;let sonBar=0;
   s.yuz=lv.type==='tekcift'?[1,0][o]+2*Math.floor(Math.random()*3):null;if(lv.type==='die')s.face=o;
-  await U.anim(k===1?750:1100,t=>{s.don=t<1?{t,kare:A.map((a,j)=>Math.round(a+(tur*16+B[j]-a)*t))}:null;ekle(t);draw();if(k>1)bars()});s.don=null}
- s.face=o;ekle(1);s.parti=[k,O.filter(x=>x===lv.tg).length];
- if(!workshop&&!lv.practice){kese-=k;kaydet()}busy=false;
+  await U.anim(k===1?750:1100,t=>{s.don=t<1?{t,kare:A.map((a,j)=>Math.round(a+(tur*16+B[j]-a)*t))}:null;ekle(t);draw();const simdi=performance.now();if(k>1&&(simdi-sonBar>80||t>=1)){sonBar=simdi;bars()}});s.don=null}
+ s.face=o;ekle(1);const hitSay=O.filter(x=>x===lv.tg).length;s.parti=[k,hitSay];SES.deneyBit(lv.type,o===lv.tg);
+ if(!workshop&&!lv.practice){kese-=k;sonHarcama={k,ts:Date.now()};kaydet()}busy=false;
+ // Hafif tuval sonucu rozeti ve hedef parıltısı
+ {const sh=Math.round(H*(W<560?.57:.6)),ad=SAHNE[lv.type],R=yerlestir(ad,sh),gx=ad==='cark'?G.cark.x:G.yer[ad].x,gy=ad==='cark'?G.cark.y-G.cark.ry*.65:(G.yer[ad].taban-140);
+  const hedef=k===1?o===lv.tg:hitSay>0,yazi=k===1?`${o===lv.tg?'★ ':''}${lv.faces[o]}`:`+${hitSay}/${k} ${lv.faces[lv.tg]}`;
+  const parca=!U.reduced&&hedef?Array.from({length:10},(_,j)=>{const a=j/10*Math.PI*2+Math.random()*.4,sp=.6+Math.random()*.7;return{vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-.35,r:3+Math.random()*2.5,c:['#f5dc89','#3FA968','#E0564B','#3D7BE0'][j%4]}}):null;
+  s.efekt={x:R.X(gx),y:Math.max(54,R.Y(gy)),yazi,hedef,parca,t:0};
+  if(!U.reduced)U.anim(820,t=>{if(st===s&&s.efekt){s.efekt.t=t;draw();if(t>=1){s.efekt=null;draw()}}});else s.efekt=null}
  const t=lv.tg,c=st.cnt[t];
  U.say(`${st.n} denemede "${lv.faces[t]}" ${c} kez geldi: <b>${c}/${st.n} ≈ ${U.pct(c/st.n)}</b>.${!workshop&&st.pred!=null?` Tahminin 60'ta ${st.pred}, yani ${U.pct(st.pred/60)}.`:''}`,'info');
  sync();draw()}
-function add(o){st.cnt[o]++;st.n++;st.hist.push([st.n,st.cnt[st.lv.tg]/st.n]);if(st.hist.length>800)st.hist=st.hist.filter((_,i)=>i%2===1)}
+function add(o){st.cnt[o]++;st.n++;st.son.push(o);if(st.son.length>12)st.son.shift();
+ if(st.seri.face===o)st.seri.len++;else st.seri={face:o,len:1};
+ st.hist.push([st.n,st.cnt[st.lv.tg]/st.n]);if(st.hist.length>800){const son=st.hist.length-1;st.hist=st.hist.filter((_,i)=>i===0||i===son||i%2===1)}}
 // ------- karar
 function verdict(said){const lv=st.lv;if(lv.practice)return deneme(said);
  if(!said&&['coin','wheel','tekcift'].includes(lv.type)){U.modal({title:'Hangi sonuç fazla geliyor?',esc:true,body:'<div class="pick" id="pk"></div>',buttons:[{t:'Vazgeç',cls:'ghost'}],after:c=>{
-  c.querySelector('#pk').innerHTML=lv.faces.map((f,i)=>`<button data-i="${i}">${f}</button>`).join('');
-  c.querySelectorAll('#pk button').forEach(b=>b.onclick=()=>gucSor(false,+b.dataset.i))}});return}
+  c.querySelector('#pk').innerHTML=lv.faces.map((f,i)=>`<button data-i="${i}">${lv.type==='wheel'?`<i class="sw" style="background:${CR[i]};margin:0"></i>`:''}${f}</button>`).join('');
+  c.querySelectorAll('#pk button').forEach(b=>b.onclick=()=>{SES.tik();gucSor(false,+b.dataset.i)})}});return}
  gucSor(said,null)}
 function deneme(said){st.judged=true;st.revealed=true;sync();draw();const o=`${st.cnt[0]}/${st.n} ≈ ${U.pct(st.cnt[0]/st.n)}`;U.say(said?`Doğru karar! ${o}. Bu para adil.`:`Bu para aslında adil: ${o}. Gerçek tezgâhta karar bir kez verilir.`,said?'ok':'bad')}
-function gucSor(said,face){const ne=said?'iddia doğru':face==null?'iddia yanlış':`iddia yanlış, ${st.lv.faces[face]} fazla geliyor`;
- U.modal({title:'Kanıtın ne kadar güçlü?',esc:true,body:`<p>Kararın: <b>${ne}</b>.<br>Elindeki kanıt: <b>${st.n} deneme</b>. Karar bir kez verilir.</p><div class="guc" id="gc"></div>`,buttons:[{t:'Vazgeç, denemeye dön',cls:'ghost'}],after:c=>{
+function gucSor(said,face){const lv=st.lv,t=lv.tg,ne=said?'iddia doğru':face==null?'iddia yanlış':`iddia yanlış, ${lv.faces[face]} fazla geliyor`;
+ const gozlenen=`${st.cnt[t]}/${st.n} · ${U.pct(st.cnt[t]/st.n)}`;
+ const ozet=`<div class="kanit-ozet"><div class="kanit-kutu"><small>Deneme</small><b>${st.n}</b></div><div class="kanit-kutu"><small>${lv.faces[t]}</small><b>${gozlenen}</b></div><div class="kanit-kutu"><small>Tezgâh iddiası</small><b>${U.pct(lv.cp[t])}</b></div></div>`;
+ U.modal({title:'Kanıtın ne kadar güçlü?',esc:true,body:`<p>Kararın: <b>${ne}</b>. Karar bir kez verilir.</p>${ozet}${acik(lv)?'<p class="muted">İpucu: Kavanoz saydam; şekerleri saydıysan elinde kesin hesap var.</p>':''}<div class="guc" id="gc"></div>`,buttons:[{t:'Vazgeç, denemeye dön',cls:'ghost'}],after:c=>{
   c.querySelector('#gc').innerHTML=['Yeniden denesem sonuç kolayca değişebilir.','Büyük olasılıkla doğru, ama yanılabilirim.','Yeniden denesem de aynı karara varırım.'].map((a,i)=>`<button data-g="${i}"><b>${GUC[i][0].toLocaleUpperCase('tr')+GUC[i].slice(1)}</b><small>${a}</small></button>`).join('');
   c.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>judge(said,face,+b.dataset.g))}})}
 function judge(said,face,g){U.close();const lv=st.lv,t=lv.tg,dogru=said===lv.ok&&(face==null||face===lv.heavy),{yakin,uygun,s}=puan(lv,st.n,st.pred,dogru,g);
@@ -248,12 +434,17 @@ function judge(said,face,g){U.close();const lv=st.lv,t=lv.tg,dogru=said===lv.ok&
  const guc=acik(lv)&&g===2?'Şekerleri sayabildiğin için kanıtın güçlü sayılır.':`${st.n} denemeyle karar veren 100 kişiden yaklaşık ${y} tanesi yanılırdı: kanıt <b>${GUC[o]}</b>. Sen "${GUC[g]}" dedin.`;
  res[L]=s;starsTot=res.reduce((a,b)=>a+(b||0),0);const asil=Math.round(lv.p[t]*60);
  notlar[L]={ad:lv.name,tahmin:`${lv.faces[t]}: ${st.pred}`,gercek:`${acik(lv)?'düzeneğe':'iddiaya'} göre ${lv.ex}`,tuttu:yakin,yildiz:s,yildizEnCok:3,not:`${dogru?'Karar doğru':'Karar yanlış'}, ${st.n} jeton, ${acik(lv)&&g===2?'hesapla güçlü kanıt':`kanıt ${GUC[o]}`}.${asil!==lv.ex?` Gerçek orana göre yaklaşık ${asil} gelir.`:''}`};
- sync();draw();kaydet(L+1);if(!U.reduced){const s=st;U.anim(420,t=>{if(s===st){s.muhur=t;draw()}})}
+ sync();draw();kaydet(L+1);SES.muhur(dogru);if(!U.reduced){const cur=st;U.anim(420,t=>{if(cur===st){cur.muhur=t;draw()}});
+  if(s===3){const sh=Math.round(H*(W<560?.57:.6));cur.konfeti={t:0,p:Array.from({length:28},(_,j)=>({x:W*.2+Math.random()*W*.6,y:sh*.25+Math.random()*sh*.25,vx:(Math.random()-.5)*1.8,vy:-.7-Math.random()*.9,w:5+Math.random()*5,h:4+Math.random()*4,r:Math.random()*6,vr:(Math.random()-.5)*10,c:['#f5dc89','#3FA968','#E0564B','#3D7BE0','#8A5CD1'][j%5]}))};
+   U.anim(1100,t=>{if(st===cur&&cur.konfeti){cur.konfeti.t=t;draw();if(t>=1){cur.konfeti=null;draw()}}})}}
  U.say(`${dogru?'Doğru karar!':'Karar yanlış.'} Seninki ${mine}. ${truth}`,dogru?'ok':'bad');
- const last=L===LV.length-1,sonuc=()=>U.modal({title:`${dogru?'Doğru karar':'Karar yanlış'} ${'★'.repeat(s)}${'☆'.repeat(3-s)}`,
-  body:`<p>${truth}</p>${neden}<p>Senin denemelerin: <b>${mine}</b><br>${guc}</p>${lv.ek?`<p>${lv.ek}</p>`:''}<p class="muted">Yıldızlar: tahmin ±3 içinde (${acik(lv)?'düzeneğe':'iddiaya'} göre beklenen ${lv.ex}${asil!==lv.ex?`, gerçekte yaklaşık ${asil}`:''})${yakin?' ✓':''} · doğru karar${dogru?' ✓':''} · kanıt gücünü doğru ölçme${uygun?' ✓':''}${!dogru&&g===2?'. Yanlış karara "güçlü" dediğin için yıldız gitti.':''}</p>`,
-  buttons:[last?{t:'Sonuçlarımı gör',cls:'pri',fn:bitir}:{t:'Sonraki tezgâh',cls:'pri',fn:()=>go(L+1)},{t:'Sınıf sonuçlarını ekle',keep:true,fn:()=>sinif(sonuc)}]});
- busy=true;setTimeout(()=>{busy=false;sonuc()},U.reduced?0:1100)}
+ const last=L===LV.length-1,muhurRozet=`<span class="sonuc-muhur ${lv.ok?'ok':'bad'}">İDDİA ${lv.ok?'DOĞRU':'YANLIŞ'}</span>`;
+ const sonuc=()=>U.modal({title:`${dogru?'Doğru karar':'Karar yanlış'} ${'★'.repeat(s)}${'☆'.repeat(3-s)}`,
+  body:`<div class="peek-bar"><span>Gerçek olasılık çizgisini inceliyorsun.</span><button type="button" class="pri" id="unpeekRes">Sonuca dön</button></div><p>${muhurRozet}${truth}</p>${neden}<p>Senin denemelerin: <b>${mine}</b><br>${guc}</p>${lv.ek?`<p>${lv.ek}</p>`:''}<p class="muted">Yıldızlar: tahmin ±3 içinde (${acik(lv)?'düzeneğe':'iddiaya'} göre beklenen ${lv.ex}${asil!==lv.ex?`, gerçekte yaklaşık ${asil}`:''})${yakin?' ✓':''} · doğru karar${dogru?' ✓':''} · kanıt gücünü doğru ölçme${uygun?' ✓':''}${!dogru&&g===2?'. Yanlış karara "güçlü" dediğin için yıldız gitti.':''}</p>`,
+  buttons:[last?{t:'Sonuçlarımı gör',cls:'pri',fn:()=>{U.$('#modal').classList.remove('peek');bitir()}}:{t:'Sonraki tezgâh',cls:'pri',fn:()=>{U.$('#modal').classList.remove('peek');go(L+1)}},{t:'Grafiğe bak',cls:'ghost',keep:true,fn:()=>{SES.tik();U.$('#modal').classList.add('peek');U.$('#unpeekRes')?.focus()}},{t:'Sınıf sonuçlarını ekle',keep:true,fn:()=>{U.$('#modal').classList.remove('peek');sinif(sonuc)}}],
+  after:c=>{const u=c.querySelector('#unpeekRes');if(u)u.onclick=()=>{SES.tik();U.$('#modal').classList.remove('peek')}}});
+ st.sonucAc=sonuc;
+ busy=true;setTimeout(()=>{busy=false;sonuc()},U.reduced?0:1200)}
 // Sınıf kesesi: başka grupların aynı tezgâhtaki sonuçları birleşir. Yalnız ekranda durur, kaydedilmez.
 function sinif(geri){const lv=st.lv,t=lv.tg,G=st.gruplar=st.gruplar||[[st.cnt[t],st.n]];
  const ciz=()=>{const c=G.reduce((a,x)=>a+x[0],0),n=G.reduce((a,x)=>a+x[1],0),X=v=>20+v*280;
@@ -264,11 +455,20 @@ function sinif(geri){const lv=st.lv,t=lv.tg,G=st.gruplar=st.gruplar||[[st.cnt[t]
    const ekle=()=>{const a=k.value.trim(),b=n.value.trim();if(!/^\d{1,4}$/.test(a)||!/^\d{1,4}$/.test(b)||+b<1||+a>+b||+b>1000){u.textContent='Tam sayı yaz: kaç kez, kaç denemeden büyük olamaz; en çok 1000 deneme.';return}
     if(G.length>=40){u.textContent='En çok 40 grup eklenir.';return}G.push([+a,+b]);u.textContent='Eklendi.';k.value=n.value='';c.querySelector('#gc2').innerHTML=ciz();k.focus()};
    c.querySelector('#ge').onclick=ekle;[k,n].forEach(e=>e.onkeydown=v=>{if(v.key==='Enter')ekle()})}})}
-function askPred(){const lv=st.lv;
- U.modal({title:'Tahmin kilidi',body:`<p>${lv.s}</p><p><b>${lv.q}</b></p><label class="sl">Tahminin <output id="pv" class="num" style="font-size:30px;font-weight:800">?</output><input type="range" id="pr" min="0" max="60" value="0" aria-label="60 denemede kaç kez"></label><div class="row"><button id="pe" aria-label="Bir azalt">−1</button><button id="pa" aria-label="Bir artır">+1</button><span class="muted" id="pn">Sürgüyü kaydır ya da düğmelere bas.</span></div>`,
-  buttons:[{t:'Tahmini kilitle',cls:'pri',fn:()=>{st.pred=+U.$('#pr').value;kaydet();U.clk.start();sync();draw();U.say(`Tahminin 60'ta ${st.pred}. Şimdi dene: her deneme 1 jeton.`,'info')}}],after:c=>{const p=c.querySelector('#pr'),b=c.querySelector('.row button.pri');b.disabled=true;p.focus();
-  let bos=true;const yaz=()=>{bos=false;c.querySelector('#pv').textContent=p.value;c.querySelector('#pn').textContent='';b.disabled=false};
-  p.oninput=yaz;c.querySelector('#pe').onclick=()=>{if(!bos)p.value=+p.value-1;yaz()};c.querySelector('#pa').onclick=()=>{p.value=+p.value+1;yaz()}}})}
+function askPred(){const lv=st.lv,kv=lv.type==='kavanoz';
+ const jarHtml=kv?`<div class="pred-jar" id="predJar"><div class="pred-jar-top"><span>Kavanozdaki 20 şeker · saymak için dokun</span><b id="jarMark">İşaretlenen: 0</b></div><div class="pred-jar-grid">${SEKER_SIRA.map((v,i)=>{const c=v<lv.cil;return`<button type="button" class="pred-candy" data-i="${i}" aria-pressed="false" aria-label="${c?'Çilekli':'Limonlu'} şeker"><img src="../assets/oyun/panayir/${c?'cilekli':'limonlu'}.webp?v=20261225c" alt="${c?'Çilekli':'Limonlu'}"></button>`}).join('')}</div><div class="pred-jar-alt"><span>Kırmızı: Çilekli · Sarı: Limonlu</span><button type="button" class="ghost" id="jarClr">İşaretleri temizle</button></div></div>`:'';
+ const ipucu=kv?'':'<p class="muted">Tezgâhın iddiası doğru olsaydı 60 denemede kaç kez gelirdi?</p>';
+ U.modal({title:'Tahmin kilidi',body:`<div class="peek-bar"><span><b>${lv.name}</b> tezgâhını inceliyorsun.</span><button type="button" class="pri" id="unpeek">Tahmine dön</button></div><p>${lv.s}</p>${jarHtml}<p><b>${lv.q}</b></p>${ipucu}<label class="sl"><span class="pred-head"><span>Tahminin</span><span class="pred-val"><output id="pv" class="num" style="font-size:30px;font-weight:800">?</output><span id="pp" class="pred-pct"></span></span></span><input type="range" id="pr" min="0" max="60" value="0" aria-label="60 denemede kaç kez"></label><div class="pred-steps"><button type="button" id="pe5" aria-label="Beş azalt">−5</button><button type="button" id="pe" aria-label="Bir azalt">−1</button><button type="button" id="pa" aria-label="Bir artır">+1</button><button type="button" id="pa5" aria-label="Beş artır">+5</button><span class="muted" id="pn">Sürgüyü kaydır ya da düğmelere bas.</span></div>`,
+  buttons:[{t:'Tahmini kilitle',cls:'pri',fn:()=>{U.$('#modal').classList.remove('peek');st.pred=+U.$('#pr').value;SES.kilit();kaydet();U.clk.start();sync();draw();U.say(`Tahminin 60'ta ${st.pred} (${U.pct(st.pred/60)}). Şimdi dene: her deneme 1 jeton.`,'info')}},{t:'Tezgâha bak',cls:'ghost',keep:true,fn:()=>{SES.tik();U.$('#modal').classList.add('peek');U.$('#unpeek')?.focus()}}],after:c=>{const p=c.querySelector('#pr'),b=c.querySelector('.row button.pri');b.disabled=true;p.focus();
+  let bos=true;const yaz=()=>{bos=false;const v=+p.value;c.querySelector('#pv').textContent=v;c.querySelector('#pp').textContent=` / 60 · ${U.pct(v/60)}`;c.querySelector('#pn').textContent='';b.disabled=false};
+  const adim=d=>{const cur=bos?0:+p.value;p.value=Math.max(0,Math.min(60,cur+d));SES.tik();yaz()};
+  p.oninput=yaz;c.querySelector('#pe5').onclick=()=>adim(-5);c.querySelector('#pe').onclick=()=>adim(-1);c.querySelector('#pa').onclick=()=>adim(1);c.querySelector('#pa5').onclick=()=>adim(5);
+  p.onkeydown=e=>{if(e.key==='Enter'&&!b.disabled){e.preventDefault();b.click()}};
+  const unp=c.querySelector('#unpeek');if(unp)unp.onclick=()=>{SES.tik();U.$('#modal').classList.remove('peek');p.focus()};
+  if(kv){const jm=c.querySelector('#jarMark'),btns=[...c.querySelectorAll('.pred-candy')];
+   const guncelle=()=>{jm.textContent=`İşaretlenen: ${btns.filter(x=>x.classList.contains('sayili')).length}`};
+   btns.forEach(x=>x.onclick=()=>{const on=x.classList.toggle('sayili');x.setAttribute('aria-pressed',on);SES.tik();guncelle()});
+   c.querySelector('#jarClr').onclick=()=>{btns.forEach(x=>{x.classList.remove('sayili');x.setAttribute('aria-pressed','false')});SES.tik();guncelle()}}}})}
 // ------- kayıt ve oyun sonu
 function kaydet(bolum=L){kayit.yaz({s:SURUM,tur,bolum,res,notlar,kese,ara:bolum===L&&st.pred!=null&&!st.lv.practice?{pred:st.pred,cnt:st.cnt,hist:st.hist}:null,sure:U.clk.sec()})}
 function oku(){const k=kayit.oku();if(!k||k.s!==SURUM||!Number.isInteger(k.tur)||k.tur<1||!Number.isInteger(k.bolum)||k.bolum<0||k.bolum>LV.length||!Array.isArray(k.res)||!Array.isArray(k.notlar)||!Number.isInteger(k.kese)||k.kese<0||k.kese>KESE)return null;
@@ -276,37 +476,47 @@ function oku(){const k=kayit.oku();if(!k||k.s!==SURUM||!Number.isInteger(k.tur)|
 // Yarım kalan tezgâh: tahmin ve denemeler geri gelir, harcanan jeton boşa gitmez.
 function araYukle(a){if(!a||!Number.isInteger(a.pred)||!Array.isArray(a.cnt)||a.cnt.length!==st.lv.faces.length||!a.cnt.every(x=>Number.isInteger(x)&&x>=0)||!Array.isArray(a.hist))return false;
  st.pred=a.pred;st.cnt=a.cnt;st.n=a.cnt.reduce((x,y)=>x+y,0);st.hist=a.hist.filter(h=>Array.isArray(h)&&h.length===2);return true}
-function bitir(){U.clk.stop();U.say('Bütün tezgâhlar tamam. Sonuçların kayıtlı.','ok');
+function bitir(){U.clk.stop();SES.bitis();U.say('Bütün tezgâhlar tamam. Sonuçların kayıtlı.','ok');
  UfkoraOyun.bitis({baslik:'Panayır denetimi tamam!',kod:UfkoraKod.oyundan('panayir',tur,LV,notlar),yildiz:starsTot,enCok:LV.length*3,satirlar:notlar,
   soru:teacher.kapanis,
   tekrar:()=>yeniTur(tur+1),siradaki:{ad:'Sera Planlayıcısı',url:'sera.html'},atolye:'../atolye.html?sinif=6'})}
-function yeniTur(t){tur=t;LV=tezgahlar(t);res=[];notlar=[];starsTot=0;kese=KESE;workshop=false;U.$('#bMode').textContent='Atölye modu';U.clk.reset();st=fresh(LV[0]);L=0;kaydet(0);go(0)}
+function yeniTur(t){U.$('#modal').classList.remove('peek');sonHarcama=null;tur=t;LV=tezgahlar(t);res=[];notlar=[];starsTot=0;kese=KESE;workshop=false;U.$('#bMode').textContent='Atölye modu';U.clk.reset();st=fresh(LV[0]);L=0;kaydet(0);go(0)}
+function devamEt(){const k=kayit.oku(),hedef=k?k.bolum:L;if(hedef>=LV.length){L=LV.length;return bitir()}go(hedef,k&&k.bolum===hedef?k.ara:null)}
 // ------- atölye
 let ws={type:'coin',bias:.5};
 function wsLevel(){const b=ws.bias;
  if(ws.type==='coin')return{name:'Atölye',type:'coin',faces:['Tura','Yazı'],p:[b,1-b],cp:[.5,.5],tg:0};
  if(ws.type==='die'){const o=(1-b)/5;return{name:'Atölye',type:'die',faces:['1','2','3','4','5','6'],p:[o,o,o,o,o,b],cp:Array(6).fill(1/6),tg:5}}
  return{name:'Atölye',type:'wheel',faces:['Kırmızı','Mavi','Sarı'],p:[b,(1-b)/2,(1-b)/2],sec:[b,(1-b)/2,(1-b)/2],cp:[T3,T3,T3],tg:0}}
-function wsCtl(){const lab=ws.type==='coin'?'P(Tura)':ws.type==='die'?'P(6)':'Kırmızı dilim payı';
- return`<div class="row">${['coin','die','wheel'].map(t=>`<button data-t="${t}" class="${ws.type===t?'on':''}">${{coin:'Para',die:'Zar',wheel:'Çark'}[t]}</button>`).join('')}</div><label class="sl" style="margin-top:8px">${lab}: <b class="num">${U.pct(ws.bias)}</b><input type="range" id="wb" min="5" max="95" value="${Math.round(ws.bias*100)}"></label><p class="muted">Gerçek olasılığı sen belirle, 1000 denemede oran nereye yerleşiyor izle.</p>${ws.type==='wheel'?'':'<button id="b20" class="pri" style="width:100%">10 atışı 20 kez tekrarla</button>'}`}
+function wsCtl(){const lab=ws.type==='coin'?'P(Tura)':ws.type==='die'?'P(6)':'Kırmızı dilim payı',adil=ws.type==='die'?17:ws.type==='wheel'?33:50;
+ return`<div class="row">${['coin','die','wheel'].map(t=>`<button data-t="${t}" class="${ws.type===t?'on':''}">${{coin:'Para',die:'Zar',wheel:'Çark'}[t]}</button>`).join('')}</div><label class="sl" style="margin-top:6px"><span class="pred-head"><span>${lab}</span><b class="num" id="wbVal">${U.pct(ws.bias)}</b></span><input type="range" id="wb" min="5" max="95" value="${Math.round(ws.bias*100)}"></label><div class="ws-hazir"><button type="button" data-p="${adil}">Adil (${ws.type==='die'?'1/6':ws.type==='wheel'?'1/3':'%50'})</button><button type="button" data-p="25">%25</button><button type="button" data-p="70">%70</button><button type="button" class="ghost" id="wsClr">Sıfırla</button></div><p class="muted">Gerçek olasılığı ayarla, 1000 denemede oran nereye yerleşiyor izle.</p><button id="b20" class="pri" style="width:100%">10 atışı 20 kez tekrarla</button>`}
 // Aynı deney tekrarlanınca sonuç neden değişir? Önce aralık tahmini, sonra 20 tekrar, sonra atış sayısı 10'dan 100'e çıkar.
-function tekrarDeneyi(){const lv=wsLevel(),t=lv.tg,ad=lv.type==='coin'?'Tura':'6',X=v=>20+v*280,S={10:[],100:[],s:[]};let alt=null,ust=null,calis=false;
+function tekrarDeneyi(){const lv=wsLevel(),t=lv.tg,ad=lv.faces[t],X=v=>20+v*280,S={10:[],100:[],s:[]};let alt=null,ust=null,calis=false;
  const say=n=>{let c=0;for(let i=0;i<n;i++)if(pick(lv.p)===t)c++;return c/n};
  const satir=(d,y,renk)=>{const u={};return d.map((v,j)=>{const k=Math.round(v*50),i=u[k]=(u[k]||0)+1;return`<circle cx="${X(v)}" cy="${y-i*7+3}" r="3.4" fill="${renk(j)}"/>`}).join('')};
- const ciz=()=>`<svg class="nokta" viewBox="0 0 320 ${S[100].length?236:128}" role="img" aria-label="20 tekrarın sonuçları, 10 atışta kaç ${ad}">${alt==null?'':`<rect x="${X(alt/10)-7}" y="4" width="${(ust-alt)*28+14}" height="96" rx="6" fill="#f6dfa6"/>`}${satir([...S[10],...S.s],98,i=>i<S[10].length?'#E0564B':'#8A5CD1')}<line x1="14" x2="306" y1="100" y2="100" stroke="#8b938c"/>${Array.from({length:11},(_,i)=>`<text x="${X(i/10)}" y="115" font-size="11" text-anchor="middle" fill="#41504a">${i}</text>`).join('')}${S[100].length?`${satir(S[100],208,()=>'#1a5348')}<line x1="14" x2="306" y1="210" y2="210" stroke="#8b938c"/>${[0,2,4,6,8,10].map(i=>`<text x="${X(i/10)}" y="225" font-size="11" text-anchor="middle" fill="#41504a">${i*10}</text>`).join('')}`:''}</svg>`;
- U.modal({title:'10 atışı 20 kez tekrarla',body:`<p id="t20s">10 atışta kaç kez "${ad}" gelir? 20 tekrarın hepsini içine alacak aralığı tahmin et.</p><div class="grup" id="t20t"><label>En az<input id="ta" inputmode="numeric" autocomplete="off"></label><label>En çok<input id="tu" inputmode="numeric" autocomplete="off"></label><button id="t20b">Tahminle başla</button></div><div id="t20c">${ciz()}</div><p class="muted" id="t20y" role="status"></p><div id="t20d" hidden><button id="t100" class="pri">Şimdi her tekrarda 100 atış yap</button><div class="grup" style="margin-top:12px;grid-template-columns:1fr auto"><label>Sınıftan bir grup: 10 atışta kaç "${ad}"?<input id="tg" inputmode="numeric" autocomplete="off"></label><button id="tge">Ekle</button></div></div>`,buttons:[{t:'Kapat'}]});
- const c=U.$('#mcard'),q=s=>c.querySelector(s),yaz=s=>q('#t20y').textContent=s,yenile=()=>{if(q('#t20c'))q('#t20c').innerHTML=ciz()},tam=(e,k)=>/^\d+$/.test(e.value.trim())&&+e.value<=k?+e.value:null;
+ const ciz=()=>{const gx=X(lv.p[t]),h=S[100].length?240:132;return`<svg class="nokta" viewBox="0 0 320 ${h}" role="img" aria-label="20 tekrarın sonuçları, 10 atışta kaç ${ad}">${alt==null?'':`<rect x="${X(alt/10)-7}" y="14" width="${(ust-alt)*28+14}" height="86" rx="6" fill="#f6dfa6"/>`}<line x1="${gx}" x2="${gx}" y1="12" y2="${S[100].length?210:100}" stroke="#3FA968" stroke-width="2.5" stroke-dasharray="4 3"/><text x="${Math.max(32,Math.min(288,gx))}" y="10" font-size="10" font-weight="700" text-anchor="middle" fill="#237539">gerçek ${U.pct(lv.p[t])}</text>${satir([...S[10],...S.s],98,i=>i<S[10].length?'#E0564B':'#8A5CD1')}<line x1="14" x2="306" y1="100" y2="100" stroke="#8b938c"/>${Array.from({length:11},(_,i)=>`<text x="${X(i/10)}" y="115" font-size="11" text-anchor="middle" fill="#41504a">${i}</text>`).join('')}${S[100].length?`${satir(S[100],208,()=>'#1a5348')}<line x1="14" x2="306" y1="210" y2="210" stroke="#8b938c"/>${[0,2,4,6,8,10].map(i=>`<text x="${X(i/10)}" y="225" font-size="11" text-anchor="middle" fill="#41504a">${i*10}</text>`).join('')}`:''}</svg>`};
+ U.modal({title:`10 atışı 20 kez tekrarla · ${ad}`,esc:true,body:`<p id="t20s">10 atışta kaç kez "${ad}" gelir? 20 tekrarın hepsini içine alacak aralığı tahmin et.</p><div class="grup" id="t20t"><label>En az<input id="ta" inputmode="numeric" autocomplete="off"></label><label>En çok<input id="tu" inputmode="numeric" autocomplete="off"></label><button id="t20b">Tahminle başla</button></div><div id="t20c">${ciz()}</div><div id="t20oz"></div><p class="muted" id="t20y" role="status"></p><div id="t20d" hidden><div class="row"><button id="t100" class="pri">Her tekrarda 100 atış yap</button><button id="tRe" class="ghost">Yeni 20 tekrar</button></div><div class="grup" style="margin-top:10px;grid-template-columns:1fr auto"><label>Sınıftan bir grup: 10 atışta kaç "${ad}"?<input id="tg" inputmode="numeric" autocomplete="off"></label><button id="tge">Ekle</button></div></div>`,buttons:[{t:'Kapat'}]});
+ const c=U.$('#mcard'),q=s=>c.querySelector(s),kutu=q('#t20c'),yaz=s=>q('#t20y').textContent=s,yenile=()=>{if(kutu.isConnected)kutu.innerHTML=ciz()},tam=(e,k)=>/^\d+$/.test(e.value.trim())&&+e.value<=k?+e.value:null;
  const uc=n=>[Math.min(...S[n]),Math.max(...S[n])].map(v=>Math.round(v*n));
- const at=async n=>{calis=true;for(let i=0;i<20;i++){S[n].push(say(n));yenile();await U.sleep(110);if(!q('#t20c'))return false}calis=false;return true};
- q('#t20b').onclick=async()=>{if(calis||S[10].length)return;const a=tam(q('#ta'),10),b=tam(q('#tu'),10);if(a==null||b==null||a>b){yaz("0 ile 10 arasında iki sayı yaz; ilki küçük ya da eşit olsun.");return}
-  alt=a;ust=b;q('#t20t').hidden=true;q('#t20t').style.display='none';q('#t20s').textContent=`Tahminin: ${a} ile ${b} arası. Her nokta 10 atışlık bir deney.`;if(!await at(10))return;
-  const[x,y]=uc(10),dis=S[10].filter(v=>Math.round(v*10)<a||Math.round(v*10)>b).length;yaz(`Sonuçlar ${x} ile ${y} arasında çıktı. ${dis?`${dis} tekrar tahmininin dışında kaldı.`:'Hepsi tahmininin içinde.'} ${lv.type==='coin'?'Para':'Zar'} hiç değişmedi, sonuç değişti.`);q('#t20d').hidden=false};
- q('#t100').onclick=async()=>{if(calis||S[100].length)return;q('#t100').disabled=true;yaz('Şimdi her nokta 100 atışlık bir deney.');if(!await at(100))return;const[x,y]=uc(10),[z,w]=uc(100);yaz(`10 atışta oran %${x*10} ile %${y*10} arasındaydı. 100 atışta %${z} ile %${w} arasında. ${w-z<(y-x)*10?'Atış artınca oranlar birbirine yaklaştı.':'Bu kez yaklaşmadı; pencereyi kapatıp yeniden dene.'}`)};
- q('#tge').onclick=()=>{const v=tam(q('#tg'),10);if(v==null)return yaz('0 ile 10 arasında bir sayı yaz.');if(S.s.length>=40)return yaz('En çok 40 grup eklenir.');S.s.push(v/10);yenile();yaz(`Mor noktalar sınıfın sonuçları: ${S.s.length} grup.`);q('#tg').value='';q('#tg').focus()}}
-function wsBind(){const y=U.$('#b20');if(y)y.onclick=tekrarDeneyi;U.$('#pStand').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{ws.type=b.dataset.t;ws.bias=ws.type==='die'?1/6:ws.type==='wheel'?.5:.5;st=fresh(wsLevel());st.pred=0;sync();draw()});
- const r=U.$('#wb');if(r)r.onchange=e=>{ws.bias=e.target.value/100;st=fresh(wsLevel());st.pred=0;sync();draw()}}
-function go(i,ara){L=i;const lv=LV[L];st=fresh(lv);const suruyor=araYukle(ara);U.story(lv.s);sync();draw();U.say('Önce tahmin et.','info');if(suruyor)U.clk.start();else askPred()}
-function tour(){const lv={c:'Tura da yazı da eşit şansta.',name:'Deneme Parası',type:'coin',faces:['Tura','Yazı'],p:[.5,.5],cp:[.5,.5],tg:0,ok:true,ex:30,practice:true};
+ const ozetYaz=()=>{if(!S[10].length||!q('#t20oz'))return;const[x,y]=uc(10),ic=S[10].filter(v=>Math.round(v*10)>=alt&&Math.round(v*10)<=ust).length,ort=S[10].reduce((a,b)=>a+b,0)/S[10].length;
+  q('#t20oz').innerHTML=`<div class="kanit-ozet"><div class="kanit-kutu"><small>10 atış aralığı</small><b>${x} – ${y}</b></div><div class="kanit-kutu"><small>Tahmin içinde</small><b>${ic} / 20</b></div><div class="kanit-kutu"><small>Ortalama</small><b>${U.pct(ort)}</b></div></div>`};
+ const at=async n=>{calis=true;for(let i=0;i<20;i++){if(!U.$('#modal').classList.contains('open')||!kutu.isConnected){calis=false;return false}S[n].push(say(n));yenile();await U.sleep(85)}calis=false;return U.$('#modal').classList.contains('open')&&kutu.isConnected};
+ const baslat=async()=>{if(calis||S[10].length)return;const a=tam(q('#ta'),10),b=tam(q('#tu'),10);if(a==null||b==null||a>b){yaz("0 ile 10 arasında iki sayı yaz; ilki küçük ya da eşit olsun.");return}
+  alt=a;ust=b;q('#t20t').hidden=true;q('#t20t').style.display='none';q('#t20s').textContent=`Tahminin: ${a} ile ${b} arası. Her nokta 10 atışlık bir deney.`;SES.tik();if(!await at(10))return;
+  const[x,y]=uc(10),dis=S[10].filter(v=>Math.round(v*10)<a||Math.round(v*10)>b).length;ozetYaz();yaz(`Sonuçlar ${x} ile ${y} arasında çıktı. ${dis?`${dis} tekrar tahmininin dışında kaldı.`:'Hepsi tahmininin içinde.'} Düzenek hiç değişmedi, sonuç değişti.`);q('#t20d').hidden=false};
+ q('#t20b').onclick=baslat;[q('#ta'),q('#tu')].forEach(e=>e.onkeydown=v=>{if(v.key==='Enter')baslat()});q('#ta').focus();
+ q('#t100').onclick=async()=>{if(calis||S[100].length)return;q('#t100').disabled=true;SES.tik();yaz('Şimdi her nokta 100 atışlık bir deney.');if(!await at(100))return;const[x,y]=uc(10),[z,w]=uc(100);yaz(`10 atışta oran %${x*10} ile %${y*10} arasındaydı. 100 atışta %${z} ile %${w} arasında. ${w-z<(y-x)*10?'Atış artınca oranlar gerçek çizgiye yaklaştı.':'Bu kez yaklaşmadı; yeni tekrar deneyebilirsin.'}`)};
+ q('#tRe').onclick=async()=>{if(calis)return;S[10]=[];S[100]=[];q('#t100').disabled=false;q('#t20oz').innerHTML='';SES.tik();yenile();if(!await at(10))return;ozetYaz();const[x,y]=uc(10);yaz(`Yeni 20 tekrarda sonuçlar ${x} ile ${y} arasında çıktı.`)};
+ const grupEkle=()=>{const v=tam(q('#tg'),10);if(v==null)return yaz('0 ile 10 arasında bir sayı yaz.');if(S.s.length>=40)return yaz('En çok 40 grup eklenir.');S.s.push(v/10);SES.tik();yenile();yaz(`Mor noktalar sınıfın sonuçları: ${S.s.length} grup.`);q('#tg').value='';q('#tg').focus()};
+ q('#tge').onclick=grupEkle;q('#tg').onkeydown=v=>{if(v.key==='Enter')grupEkle()}}
+function wsBind(){const y=U.$('#b20');if(y)y.onclick=()=>{if(busy)return;SES.tik();tekrarDeneyi()};
+ const bk=U.$('#wsBack');if(bk)bk.onclick=()=>{if(!busy)U.$('#bMode').click()};
+ U.$('#pStand').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{if(busy)return;ws.type=b.dataset.t;ws.bias=ws.type==='die'?1/6:ws.type==='wheel'?T3:.5;SES.tik();st=fresh(wsLevel());st.pred=0;sync();draw();U.say(`Atölye: ${{coin:'Para',die:'Zar',wheel:'Çark'}[ws.type]} hazır. Olasılığı ayarla ve dene.`,'info')});
+ U.$('#pStand').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{if(busy)return;const v=+b.dataset.p;ws.bias=ws.type==='die'&&v===17?1/6:ws.type==='wheel'&&v===33?T3:v/100;SES.tik();st=fresh(wsLevel());st.pred=0;sync();draw();U.say(`Atölye olasılığı ${U.pct(ws.bias)} yapıldı.`,'info')});
+ const clr=U.$('#wsClr');if(clr)clr.onclick=()=>{if(busy)return;SES.tik();st=fresh(wsLevel());st.pred=0;sync();draw();U.say('Atölye denemeleri sıfırlandı.','info')};
+ const r=U.$('#wb');if(r)r.oninput=e=>{if(busy)return;ws.bias=e.target.value/100;const lbl=U.$('#wbVal');if(lbl)lbl.textContent=U.pct(ws.bias);st=fresh(wsLevel());st.pred=0;bars();draw();U.say(`Atölye olasılığı ${U.pct(ws.bias)} olarak ayarlandı.`,'info')}}
+function go(i,ara){U.$('#modal').classList.remove('peek');sonHarcama=null;L=i;const lv=LV[L];st=fresh(lv);const suruyor=araYukle(ara);U.story(lv.s);sync();draw();if(suruyor){U.say(`Tahminin 60'ta ${st.pred} (${U.pct(st.pred/60)}). Denemeye devam edebilirsin.`,'info');U.clk.start()}else{U.say('Önce tahmin et.','info');askPred()}}
+function tour(){U.$('#modal').classList.remove('peek');const lv={c:'Tura da yazı da eşit şansta.',name:'Deneme Parası',type:'coin',faces:['Tura','Yazı'],p:[.5,.5],cp:[.5,.5],tg:0,ok:true,ex:30,practice:true};
  st=fresh(lv);st.pred=30;U.story('Deneme turu: Deneme Parası.');sync();draw();U.say('Deneme turu: yıldız yok, jeton harcanmaz.','info');
  U.tour([
   {el:'#pStand',t:'Tezgâh sahibinin <b>iddiası</b>: "Tura da yazı da eşit şansta." Doğru mu, deneyerek bul.'},
@@ -316,17 +526,51 @@ function tour(){const lv={c:'Tura da yazı da eşit şansta.',name:'Deneme Paras
   {el:'#tryBtns',t:'Tek atış az kanıttır. <b>50 deneme</b> yap.',check:()=>st.n>=50&&!busy,skip:()=>trial(Math.max(1,50-st.n))},
   {el:'#stage',t:'Koyu yeşil çizgi, Tura\'nın göreli sıklığı. Deneme arttıkça iniş çıkışlar <b>azalır</b>.'},
   {el:'#verdict',t:'Kanıtına bak, karar ver: <b>İddia doğru</b> mu, <b>yanlış</b> mı?',check:()=>st.judged,skip:()=>deneme(true),delay:1200},
-  {el:'.tools',t:'Hazırsın! <b>Altı tezgâh için toplam 300 jetonun</b> var. Nerede çok deneme yapacağına sen karar ver.',go:'Tezgâha geç'}],()=>{if(L>=LV.length)return bitir();const k=kayit.oku();go(L,k&&k.bolum===L?k.ara:null)})}
-const how=(cb,cb2)=>U.modal({title:'Nasıl oynanır',body:`<img class="mkapak" src="../assets/oyun/panayir/kapak.webp?v=20261224" alt=""><p>Panayırın müfettişi sensin. Tezgâh sahiplerinin söylediği doğru mu, deneyerek bul.</p><p>1. Tahmin et: 60 denemede o sonuç kaç kez gelir?<br>2. Dene: her deneme 1 jeton. Altı tezgâh için <b>toplam 300 jetonun</b> var.<br>3. Karar ver, kanıtının gücünü seç: zayıf, orta, güçlü.</p><p class="muted">Karar bir kez verilir. Yanlış karara "güçlü" dersen o tezgâhın yıldızları gider.</p>`,buttons:cb?[{t:'Rehberle başla',cls:'pri',fn:cb},{t:'Rehberi atla, oyna',fn:cb2}]:[{t:'Tamam',cls:'pri'}]});
+  {el:'.tools',t:'Hazırsın! <b>Altı tezgâh için toplam 300 jetonun</b> var. Nerede çok deneme yapacağına sen karar ver.',go:'Tezgâha geç'}],devamEt)}
+const how=(cb,cb2)=>U.modal({title:'Nasıl oynanır',body:`<img class="mkapak" src="../assets/oyun/panayir/kapak.webp?v=20261224" alt=""><p>Panayırın müfettişi sensin. Tezgâh sahiplerinin söylediği doğru mu, deneyerek bul.</p><p>1. Tahmin et: 60 denemede o sonuç kaç kez gelir?<br>2. Dene: her deneme 1 jeton. Altı tezgâh için <b>toplam 300 jetonun</b> var.<br>3. Karar ver, kanıtının gücünü seç: zayıf, orta, güçlü.</p><p class="muted">Karar bir kez verilir. Yanlış karara "güçlü" dersen o tezgâhın yıldızları gider.</p>`,buttons:cb?[{t:'Rehberle başla',cls:'pri',fn:cb},{t:'Rehberi atla, oyna',fn:cb2}]:[{t:'Tamam',cls:'pri',fn:()=>{if(!workshop&&st&&!st.lv.practice){if(st.pred===null&&!st.done)askPred();else if(st.done&&st.sonucAc)st.sonucAc()}}}]});
 const teacher=UfkoraKartlar.panayir;
-U.init({tour,teacher,get busy(){return busy},start(){if(innerWidth<=760)U.$('#vNote').parentElement.after(U.$('#say'));else U.$('.play').append(U.$('#say'));U.$('#vT').onclick=()=>verdict(true);U.$('#vF').onclick=()=>verdict(false);resize();
+U.init({tour,teacher,get busy(){return busy},start(){SES.bagla();sayKonum();U.$('#vT').onclick=()=>verdict(true);U.$('#vF').onclick=()=>verdict(false);U.$('#lockChip').onclick=()=>{if(!workshop&&st&&st.pred===null&&!st.done&&!busy)askPred()};
+  U.$('.tools').addEventListener('click',e=>{if(e.target.closest('button')&&!e.target.closest('#bSes'))U.$('#modal').classList.remove('peek')},true);
+  addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+   if(e.key==='Escape'&&U.$('#modal').classList.contains('peek')){U.$('#modal').classList.remove('peek');return}
+   const modalAcik=U.$('#modal').classList.contains('open')&&!U.$('#modal').classList.contains('peek'),dlg=document.querySelector('dialog[open]');
+   if(modalAcik||dlg)return;
+   const k=e.key.toLowerCase();
+   if(k==='m'){SES.degistir();return}
+   if(busy||U.$('#modal').classList.contains('peek'))return;
+   const idx={'1':0,'2':1,'3':2,'4':3}[k];
+   if(idx!=null){const btn=U.$('#tryBtns').querySelectorAll('button')[idx];if(btn&&!btn.disabled){e.preventDefault();btn.click()}}});
+  const sahneTikla=e=>{if(!st||busy||(U.$('#modal').classList.contains('open')&&!U.$('#modal').classList.contains('peek')))return;const rc=cv.getBoundingClientRect(),x=e.clientX-rc.left,y=e.clientY-rc.top,sh=Math.round(H*(W<560?.57:.6));
+   if(y>=sh){if(grafKutu&&st.hist.length&&x>=grafKutu.x0-10&&x<=grafKutu.x1+10){
+    const tk=Math.max(1,Math.min(grafKutu.N,(x-grafKutu.x0)/(grafKutu.x1-grafKutu.x0)*grafKutu.N));
+    let best=st.hist[0],bd=1e9;for(const pt of st.hist){const d=Math.abs(pt[0]-tk);if(d<bd){bd=d;best=pt}}
+    st.hover=st.hover&&st.hover[0]===best[0]?null:best;draw()}return}
+   if(st.lv.type==='kavanoz'&&kavanozKutu&&x>=kavanozKutu.x0&&x<=kavanozKutu.x1&&y>=kavanozKutu.y0&&y<=kavanozKutu.y1){
+    let enYakin=null,enD=1e9;sekerNok.forEach(n=>{const d=Math.hypot(x-n.x,y-n.y);if(d<=n.r*1.55&&d<enD){enD=d;enYakin=n}});
+    if(enYakin){st.sayili.has(enYakin.i)?st.sayili.delete(enYakin.i):st.sayili.add(enYakin.i);SES.tik();draw()}
+    return}
+   const locked=!workshop&&st.pred===null,left=harcanabilir(kese,L);
+   if(!locked&&!st.done&&(workshop||st.lv.practice||left>=1))trial(1)};
+  cv.addEventListener('click',sahneTikla);
+  U.$('#etiket').addEventListener('click',e=>{const b=e.target.closest('#clrStageMark');if(b&&st&&st.sayili){e.preventDefault();e.stopPropagation();st.sayili.clear();SES.tik();draw()}});
+  cv.addEventListener('pointermove',e=>{if(!st||busy)return cv.classList.remove('tikla');const rc=cv.getBoundingClientRect(),x=e.clientX-rc.left,y=e.clientY-rc.top,sh=Math.round(H*(W<560?.57:.6));
+   const locked=!workshop&&st.pred===null,left=harcanabilir(kese,L);
+   cv.classList.toggle('tikla',y<sh&&!st.done&&(!locked&&(workshop||st.lv.practice||left>=1)||st.lv.type==='kavanoz'));
+   if(e.pointerType!=='mouse'&&!e.buttons)return;
+   if(y>=sh&&grafKutu&&st.hist.length&&x>=grafKutu.x0-10&&x<=grafKutu.x1+10){
+    const tk=Math.max(1,Math.min(grafKutu.N,(x-grafKutu.x0)/(grafKutu.x1-grafKutu.x0)*grafKutu.N));
+    let best=st.hist[0],bd=1e9;for(const pt of st.hist){const d=Math.abs(pt[0]-tk);if(d<bd){bd=d;best=pt}}
+    if(!st.hover||st.hover[0]!==best[0]){st.hover=best;draw()}}
+   else if(st.hover){st.hover=null;draw()}});
+  cv.addEventListener('pointerleave',()=>{if(st&&st.hover){st.hover=null;draw()}});
+  resize();
   const k=oku();if(!k)return how(tour,()=>go(0));
   if(L>=LV.length){L=LV.length-1;st=fresh(LV[L]);st.done=true;L=LV.length;sync();draw();return bitir()}
   const b=L,y=starsTot,surdur=()=>go(b,k.ara);
-  if(!b&&!k.ara)return surdur();
+  if(!b&&(!k.ara||!k.ara.cnt.some(Boolean)))return surdur();
   st=fresh(LV[b]);sync();draw();
   UfkoraOyun.devam({satir:`${LV.length} tezgâhın ${b} tanesi bitti, ${y} yıldızın ve ${kese} jetonun var. Sıradaki: ${LV[b].name}.`,devam:surdur,bastan:()=>yeniTur(tur)})},resize,how,
  reset(){yeniTur(tur)},get workshop(){return workshop},
- toggleMode(){workshop=!workshop;if(workshop){st=fresh(wsLevel());st.pred=0;U.story('Atölye: olasılığı sen ayarla, deney yap.');sync();draw();U.say('Atölye modu: jeton ve karar yok. 1000 denemeyi dene.','info')}else if(L>=LV.length)bitir();else{const k=kayit.oku();go(L,k&&k.bolum===L?k.ara:null)}}});
+ toggleMode(){U.$('#modal').classList.remove('peek');workshop=!workshop;if(workshop){U.close();st=fresh(wsLevel());st.pred=0;U.story('Atölye: olasılığı sen ayarla, deney yap.');sync();draw();U.say('Atölye modu: jeton ve karar yok. 1000 denemeyi dene.','info')}else devamEt()}});
 }
 </script></body></html>
