@@ -28,8 +28,8 @@ for(let t=1;t<=N;t++){
   if(i<3){assert.match(n,/^[1-9]\d{6,8}$/);assert.equal(geri(x.words),Number(n));assert.equal(makine(x.groups),x.words);assert(x.groups.slice(1).every(g=>g.length===3))}
   else{const p=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]].map(o=>Number(o.map(k=>x.crates[k]).join('')));assert.equal(Number(n),i===3?Math.max(...p):Math.min(...p));assert.equal(new Set(p).size,6);assert.equal(J([...x.crates].sort()),J([...x.groups].sort()));assert.equal(geri(makine(x.groups)),Number(n))}
  });
- assert.equal(J(T.kargo.slice(0,3).map(x=>x.groups[0].length)),J([2,1,3]));assert.equal(T.kargo[1].groups[1],'000');assert.equal(T.kargo[4].groups[0][0],'0');assert.equal(J(T.kargo[3].crates),J(T.kargo[4].crates));
- T.iksir.forEach(r=>{const olur=r.kap.filter(k=>r.n*k%r.d===0);assert(olur.length>=1&&!r.kap.includes(r.d)&&r.n>r.d&&r.n<3*r.d);assert(Number.isInteger(12*r.n/r.d));assert(r.n*olur[0]/r.d<=12,'en çok 12 döküm')});
+ assert.equal(new Set(T.kargo.slice(0,3).map(x=>x.groups[0].length)).size,3);assert.equal(T.kargo[1].groups[1],'000');assert.equal(T.kargo[4].groups[0][0],'0');assert.equal(J(T.kargo[3].crates),J(T.kargo[4].crates));
+ T.iksir.forEach(r=>{const olur=r.kap.filter(k=>r.n*k%r.d===0);assert(olur.length>=1&&!r.kap.includes(r.d)&&r.n>0&&r.n<3*r.d);assert(Number.isInteger(12*r.n/r.d));assert(Math.min(...olur.map(k=>r.n*k/r.d))<=12,'en çok 12 döküm')});
  T.aci.forEach((x,i)=>{assert.equal(x.tip,['yerlestir','yerlestir','oku','vur','vur'][i]);assert(x.a%5===0&&Math.abs(x.a-90)>=15);const y=x.kol+x.yon*x.a;assert(y>=0&&y<=180)});
  T.ayna.forEach((x,i)=>{
   assert.equal(x.tip,['dikey','yatay','dikey','yatay','egik'][i]);assert.equal(x.kayip,i===2||i===3);
@@ -59,3 +59,4 @@ for(const mode of OYUN)for(let tur=1;tur<=40;tur++){
  assert.equal(t.ends[0].yildiz,10);
 }
 console.log(`PASS ${N} tur × ${OYUN.length} oyun: çözülebilir, zorluk sırası sabit, art arda turlar farklı; 40 tur baştan sona oynandı.`);
+

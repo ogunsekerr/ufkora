@@ -194,7 +194,7 @@
       bolumler: [
         { no: 1, ad: 'Üç bölük', soru: '“Yirmi dört milyon” diye başlayan bir sayıda milyonlardan sonra kaç basamak gelir?' },
         { no: 2, ad: 'Okunmayan bölük', soru: '“Üç milyon seksen beş” derken “bin” demedik. Binler bölüğüne ne yazarız?' },
-        { no: 3, ad: 'Üç basamaklı milyonlar', soru: '“Yüz iki milyon” kaç basamakla başlar? Sayının tamamı kaç basamaklı olur?' },
+        { no: 3, ad: 'Milyonlar ve sıfırlar', soru: 'Milyonlar bölüğü kaç rakamdan oluşuyor? Sayının tamamı kaç basamaklı olur?' },
         { no: 4, ad: 'En büyük sayı', soru: '240, 305 ve 006 kasalarıyla en büyük sayıyı kurarken neden önce Milyonlar kasasına bakarız?' },
         { no: 5, ad: 'En küçük sayı', soru: '006 | 240 | 305 sayısını nasıl okuruz? Baştaki sıfırlar okunur mu, sayı kaç basamaklıdır?' },
       ],
@@ -210,8 +210,8 @@
       sinif: 5, dosya: 'oyun-atolyesi/kesif.html?oyun=iksir', gorsel: 'assets/activities/iksir.webp', ders: 'Yaklaşık 30 dk',
       kazanimlar: [{ kod: 'MAT.5.1.3', ad: 'Kesirleri farklı biçimlerde gösterme', bolum: [1, 2, 3, 4, 5] }],
       bolumler: [
-        { no: 1, ad: 'Bileşik kesir', soru: '3/2 litre bir silindire sığar mı? Kaç silindir gerekir, sonuncusu ne kadar dolar?' },
-        { no: 2, ad: 'Daha büyük kap', soru: '6/4 litreyi 1/2 litrelik kapla ölçmek neden 1/4’lükten daha az döküm ister?' },
+        { no: 1, ad: 'Bir litreden az', soru: 'Reçetedeki miktar bir silindirin ne kadarını doldurur? Aynı miktarı başka bir kesirle gösterebilir misin?' },
+        { no: 2, ad: 'Denk miktar', soru: 'Hangi kapla reçetedeki miktarı tam ölçebilirsin? Döküm sayısını nasıl buldun?' },
         { no: 3, ad: 'Tam sayılı kesir', soru: '1 tam 2/3 litrede kaç tane 1/3 litre var? Çizerek gösterin.' },
         { no: 4, ad: 'Daha küçük kap', soru: '1/3 litrelik kap yerine 1/6’lık kullanırsak dökme sayısı nasıl değişir, neden?' },
         { no: 5, ad: 'Tam sayılı ve denk kesir', soru: '2 tam 2/8 ile 2 tam 1/4 aynı miktar mı? İki yazılışı şekille karşılaştırın.' },
@@ -291,3 +291,4 @@
     },
   };
 })();
+

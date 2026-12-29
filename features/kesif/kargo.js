@@ -6,8 +6,8 @@
   let yazi = ['', '', ''], sira = [null, null, null], secili = 0, okunan = '', suruk = null;
   const kur = () => O.d.tip === 'kur';
   const kutular = () => (kur() ? yazi : sira.map((i) => (i === null ? '' : O.d.crates[i])));
-  function rakam(n) { if (yazi[secili].length > 2) return; yazi[secili] += n; okunan = ''; if (yazi[secili].length === 3 && secili < 2) secili++; O.sync(); }
-  function sil() { okunan = ''; if (!yazi[secili] && secili) secili--; else yazi[secili] = yazi[secili].slice(0, -1); O.sync(); }
+  function rakam(n) { if (yazi[secili].length > 2) { O.message('Bu kasa dolu. Başka kasa seç veya bir rakam sil.'); return; } yazi[secili] += n; okunan = ''; if (yazi[secili].length === 3 && secili < 2) secili++; O.sync(); }
+  function sil() { okunan = ''; while (!yazi[secili] && secili) secili--; yazi[secili] = yazi[secili].slice(0, -1); O.sync(); }
   function koy(i) { okunan = ''; if (secili === null) sira[i] = null; else { const e = sira.indexOf(secili); if (e >= 0) sira[e] = null; sira[i] = secili; secili = null; } O.sync(); }
   const yanlisYer = () => BOLUK.filter((_, i) => kutular()[i] !== O.d.groups[i]);
   // Uzun okunuş tabelaya iki satırda sığar.
@@ -17,7 +17,7 @@
     satir.forEach((x, i) => text(x, 478, (satir.length > 1 ? 99 : 112) + i * (boy + 5), boy, '#7a2f1c', 'center', true));
   }
   return {
-    surum: 2, sahne: 'kargo', parca: ['kasa0', 'kasa1', 'kasa2'], renk: '#dfeddf', title: 'Sayı Kargo', topic: 'Bölükler', goal: 'Kasaları doldur, sayıyı oluştur.',
+    surum: 3, sahne: 'kargo', parca: ['kasa0', 'kasa1', 'kasa2'], renk: '#dfeddf', title: 'Sayı Kargo', topic: 'Bölükler', goal: 'Kasaları doldur, sayıyı oluştur.',
     help: 'Önce sayının kaç basamaklı olduğunu tahmin et. Sonra kasa seç, rakamlarla doldur. Kargoyu gönderince makine yazdığın sayıyı okur. Son iki görevde hazır kasaları sıralayıp en büyük ve en küçük sayıyı kurarsın.',
     support: ['İlk yanlışta hangi bölüğe bakacağın yazar.', 'İkinci yanlışta hangi bölüğe bakacağın yazar.', 'Yalnız makinenin okuduğunu görürsün.'],
     check: 'Kargoyu gönder', ilk: 'rk1', next: { ad: 'Bahçe Mimarı', url: 'bahce.html' }, end: 'Bütün kargolar yola çıktı!',
@@ -45,8 +45,9 @@
     oynat(ok, bitti) { okunan = K.makine(kutular()); O.draw(); bitti(); },
     yanlis() {
       if (!kur()) return `Makine okudu: “${okunan}”. ${O.hint ? `${O.d.tip === 'buyuk' ? 'Daha büyük' : 'Daha küçük'} bir sayı kurulabiliyor. Önce Milyonlar kasasına bak.` : `Bu en ${O.d.tip === 'buyuk' ? 'büyük' : 'küçük'} sayı değil.`}`;
-      const y = yanlisYer(), kisa = y.find((b) => b !== 'Milyonlar' && yazi[BOLUK.indexOf(b)].length < 3);
-      return `Makine okudu: “${okunan}”. ${!O.hint ? 'İstenen sayıyla karşılaştır.' : kisa ? `${kisa} kasası üç basamak ister.` : `${y.join(' ve ')} ${y.length > 1 ? 'kasalarına' : 'kasasına'} yeniden bak.`}`;
+      const y = yanlisYer(), kisa = BOLUK.slice(1).filter((_, i) => yazi[i+1].length !== 3);
+      if (kisa.length) return `Makine okudu: “${okunan}”. ${kisa.join(' ve ')} ${kisa.length > 1 ? 'kasaları' : 'kasası'} üç basamak ister.${okunan === O.d.words ? ' Sayı doğru, bölük sınırları yanlış.' : ''}`;
+      return `Makine okudu: “${okunan}”. ${!O.hint ? 'İstenen sayıyla karşılaştır.' : `${y.join(' ve ')} ${y.length > 1 ? 'kasalarına' : 'kasasına'} yeniden bak.`}`;
     },
     tamam: () => `${O.d.groups.join(' ').replace(/^0+(?=\d)/, '')}.${O.d.tip === 'kucuk' ? ' Baştaki sıfırlar okunmaz.' : ''}`,
     not: () => `${O.d.tip === 'kur' ? '' : O.d.tip === 'buyuk' ? 'En büyük: ' : 'En küçük: '}${O.d.groups.join(' ').replace(/^0+(?=\d)/, '')}`,
@@ -59,7 +60,11 @@
         text(l, o - 3, 216, 20, '#3f5a35');
         if (kur() && !O.locked()) kasa(i, o, 384, 164, secili === i && !O.complete, k[i] || '?');
         else if (k[i]) kasa(sira[i], o, 384, 164, false, k[i]); else text('?', o, 334, 48, '#fff3d6');
-        if (O.complete) { O.disk(o + 76, 262, 17, '#2f7a45'); text('✓', o + 76, 270, 22); }
+        if (O.complete || (okunan && O.hint)) {
+          const dogru = k[i] === d.groups[i];
+          O.disk(o + 76, 262, 17, dogru ? '#2f7a45' : '#9c4526');
+          text(dogru ? '✓' : '!', o + 76, 270, 22);
+        }
       });
       if (!kur()) d.crates.forEach((c, i) => { if (!sira.includes(i)) { O.RS.golge(ctx, bant(i), 480, 78, 8, 0.4); if (suruk && suruk.i === i) kasa(i, suruk.x, suruk.y + 50, 142, true, c); else kasa(i, bant(i), secili === i ? 472 : 482, 142, secili === i, c); } });
       if (O.complete) { O.box(305, 560, 350, 40, '#2f7a45'); text('✓ Kargo yola çıktı', 480, 587, 20); }
@@ -88,3 +93,4 @@
     text(s, x, y + h * 0.57 + w * 0.095, w * 0.27, '#3a2b1c', 'center', true);
   }
 };
+
