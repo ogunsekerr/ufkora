@@ -60,7 +60,7 @@ function citCiz(r,a,b){let ray='';const d=new Map();for(let i=a;i<b;i++){const p
   for(const u of[p,q])d.set(u[0]+','+u[1],u)}
  return ray+[...d.values()].sort((u,v)=>u[1]-v[1]).map(u=>direk(u[0],u[1])).join('')}
 const n=x=>`<span class="n">${x}</span>`;
-const gorev=t=>t.tip==='A'?`${n(t.a)} karelik ağıl çevir, koşu kısa olsun.`:t.tip==='B'?`${n(t.p)} birim çitin hepsini kullan, en az ${n(t.a)} kare kapla.`:`Alan ${n(t.a)} kare, çevre ${n(t.p)} birim olsun.`;
+const gorev=t=>t.tip==='A'?`${n(t.a)} karelik ağıl çiz. En kısa çevreyi ara.`:t.tip==='B'?`${n(t.p)} birim çitin hepsini kullan, en az ${n(t.a)} kare kapla.`:`Alan ${n(t.a)} kare, çevre ${n(t.p)} birim olsun.`;
 
 function kur(el,s){
  el.innerHTML=`<div class="gorev"></div><div class="sahne"></div><div class="kumanda">${[['En −',-1,0,'Eni bir kare azalt'],['En +',1,0,'Eni bir kare artır'],['Boy −',0,-1,'Boyu bir kare azalt'],['Boy +',0,1,'Boyu bir kare artır']].map(([a,w,h,l])=>`<button class="olcu" data-w="${w}" data-h="${h}" aria-label="${l}">${a}</button>`).join('')}<button class="git">Koş</button></div>`;
@@ -88,13 +88,13 @@ function kur(el,s){
    if(!ok)h+=`<path d="M${r.x} ${r.y}L${r.x+r.w} ${r.y+r.h}M${r.x+r.w} ${r.y}L${r.x} ${r.y+r.h}" stroke="${c}" stroke-width=".05"/>`;
    if(uc)h+=`<rect x="${uc.x+.08}" y="${uc.y+.08}" width=".84" height=".84" fill="none" stroke="${c}" stroke-width=".07"/>`;
    if(bas&&!mesgul)h+=`<circle cx="${bas.x+.5}" cy="${bas.y+.5}" r=".24" fill="${c}"/><circle cx="${bas.x+.5}" cy="${bas.y+.5}" r=".1" fill="#fffaf0"/>`}
-  g('secim').innerHTML=h;git.disabled=mesgul||!uygunMu();el.querySelectorAll('.olcu').forEach(b=>b.disabled=mesgul)}
+  g('secim').innerHTML=h;git.disabled=mesgul||!uygunMu();el.querySelectorAll('.olcu').forEach(b=>{const w=r?r.w:1,h=r?r.h:1;b.disabled=mesgul||bitti||w+(+b.dataset.w)<1||w+(+b.dataset.w)>EN||h+(+b.dataset.h)<1||h+(+b.dataset.h)>BOY})}
  const kose=(a,b)=>({x:Math.min(a.x,b.x),y:Math.min(a.y,b.y),w:Math.abs(a.x-b.x)+1,h:Math.abs(a.y-b.y)+1});
  const karsi=()=>({x:bas.x===r.x?r.x+r.w-1:r.x,y:bas.y===r.y?r.y+r.h-1:r.y});
- const bilgi=()=>s.soyle(uygunMu()?'Hazırsan Koş.':'Ağılın içinde kaya ya da gölet kalamaz.',uygunMu()?'':'kotu');
+ const bilgi=()=>{if(!r)return;const olcu=`En ${n(r.w)} · Boy ${n(r.h)}.`;s.soyle(uygunMu()?`${olcu} Hazırsan Koş.`:`${olcu} Kaya veya gölet içeride kalamaz.`,uygunMu()?'':'kotu')};
  function ciz(yeni){r={...yeni};bas={x:r.x,y:r.y};secimCiz()}
  const ilkBos=()=>{const i=izgara.findIndex((d,i)=>!d&&i%EN>0&&i>EN);return{x:i%EN,y:Math.floor(i/EN)}};
- function olcu(dw,dh){if(mesgul||bitti)return;if(!r){ciz({...ilkBos(),w:1,h:1});return bilgi()}
+ function olcu(dw,dh){if(mesgul||bitti)return;if(!r){const w=1+dw,h=1+dh;if(w<1||h<1)return;const o=yerler(izgara,w,h)[0];if(o)ciz(o);else ciz({...ilkBos(),w:1,h:1});return bilgi()}
   const w=r.w+dw,h=r.h+dh,a=[{x:r.x,y:r.y,w,h},{x:r.x-Math.max(0,dw),y:r.y-Math.max(0,dh),w,h}].filter(o=>w>0&&h>0&&o.x>=0&&o.y>=0&&o.x+w<=EN&&o.y+h<=BOY);
   if(!a.length)return;ciz(a.find(o=>bos(izgara,o))||a[0]);bilgi()}
  /* ---------- koşu ---------- */
@@ -106,8 +106,8 @@ function kur(el,s){
    t.p?seritCiz(k,t.p,99,t.p-k):seritCiz(0,k,99,k);etiketler=kenar.filter(q=>q[0]<=k).map(q=>q.slice(1));etiketCiz();s.ilerle(.8*u)});
   kopekKoy(sonKopek);
   if(son.ad==='acik'){let y='';for(let i=D;i<c;i++){const p=nokta(R,i),z=nokta(R,i+1);y+=`M${p[0]} ${p[1]}L${z[0]} ${z[1]}`}g('cit').innerHTML+=`<path d="${y}" stroke="#b4381f" stroke-width=".14" stroke-dasharray=".2 .14" fill="none"/>`;
-   return ceza(`Çevre ${n(topla)}. Çit yetmedi, ${n(son.n)} birim açık kaldı.`,`çevre ${c}, ${son.n} birim açık kaldı`)}
-  if(son.ad==='artti'){seritCiz(D,t.p,D,son.n);return ceza(`Çevre ${n(topla)}. ${n(son.n)} birim çit arttı.`,`çevre ${c}, ${son.n} birim çit arttı`)}
+   return ceza(`Çevre ${n(topla)}. ${n(son.n)} birim açık; çevreyi kısalt.`,`çevre ${c}, ${son.n} birim açık kaldı`)}
+  if(son.ad==='artti'){seritCiz(D,t.p,D,son.n);return ceza(`Çevre ${n(topla)}. ${n(son.n)} birim çit arttı; çevreyi büyüt.`,`çevre ${c}, ${son.n} birim çit arttı`)}
   /* her kareye bir kuzu */
   const ic=Array.from({length:alan},(_,i)=>[R.x+i%w,R.y+Math.floor(i/w)]),sayilan=t.enAz?alan:Math.min(alan,t.a),kenarlar=etiketler;let sy=0;
   await s.oynat(1000,u=>{const k=Math.ceil(u*alan);if(k===sy)return;sy=k;g('suru').innerHTML=ic.slice(0,Math.min(k,sayilan)).map(p=>kuzu(...p)).join('')
@@ -115,17 +115,17 @@ function kur(el,s){
    etiketler=[...kenarlar,[R.x+(h<2?w*.25:w/2),R.y+(w<2?h*.25:h/2),k]];etiketCiz()});
   if(son.ad==='eksik'){const kb=dolu([...t.engel,R]),uz=i=>Math.max(R.x-i%EN,i%EN-R.x-w+1,0)+Math.max(R.y-Math.floor(i/EN),Math.floor(i/EN)-R.y-h+1,0);
    const dis=[...kb.keys()].filter(i=>!kb[i]).sort((a,b)=>uz(a)-uz(b)).slice(0,son.n);g('suru').innerHTML+=dis.map(i=>kuzu(i%EN,Math.floor(i/EN))).join('');
-   return ceza(`Alan ${n(`${w} × ${h} = ${alan}`)}, ${n(son.n)} kare eksik.`,`${w} × ${h} = ${alan}, ${son.n} kare eksik`)}
-  if(son.ad==='fazla')return ceza(`Alan ${n(`${w} × ${h} = ${alan}`)}, ${n(son.n)} kare fazla.`,`${w} × ${h} = ${alan}, ${son.n} kare fazla`);
-  bitti=true;s.ilerle(.95);s.soyle(`Çevre ${n(topla)}, alan ${n(`${w} × ${h} = ${alan}`)}`,'iyi');await s.bekle(1500);
+   return ceza(`Alan ${n(`${w} × ${h} = ${alan}`)}; ${n(son.n)} kare eksik.`,`${w} × ${h} = ${alan}, ${son.n} kare eksik`)}
+  if(son.ad==='fazla')return ceza(`Alan ${n(`${w} × ${h} = ${alan}`)}; ${n(son.n)} kare fazla.`,`${w} × ${h} = ${alan}, ${son.n} kare fazla`);
   const [bw,bh]=gecerliler(t)[0],bc=cevre(bw,bh);
-  if(t.tip==='A'&&bc<c){seritCiz(0,c,bc,c);s.soyle(`Daha kısası vardı: ${n(`${bw} × ${bh}`)}, ${n(bc)} birim`);await s.bekle(1700)}
+  bitti=true;s.ilerle(.95);s.soyle(`Çevre ${n(topla)}, alan ${n(`${w} × ${h} = ${alan}`)}${t.tip==='A'&&bc===c?' · En kısa!':''}`,'iyi');await s.bekle(1500);
+  if(t.tip==='A'&&bc<c){seritCiz(0,c,bc,c);const fark=c-bc;s.soyle(`${n(`${bw} × ${bh}`)} aynı alanı ${n(fark)} birim daha kısa çevreyle kaplar.`);s.kayit.push(`Tur ${s.tur+1}: ${w} × ${h} ve ${bw} × ${bh} aynı alan; çevre ${c} ve ${bc}.`);await s.bekle(1700)}
   s.bitti()}
  async function ceza(yazi,not){s.hata(not);s.soyle(yazi,'kotu');await s.bekle(1700);
   const D=Math.min(cevre(r.w,r.h),t.p||99),e0=sonKopek;g('suru').innerHTML='';etiketler=[];etiketCiz();let son=-1;
   await s.oynat(1000,u=>{const k=Math.round(D*(1-u));kopekKoy([e0[0]+(EV[0]-e0[0])*u,e0[1]+(EV[1]-e0[1])*u,-1],u*20);if(k!==son){son=k;g('cit').innerHTML=citCiz(r,0,k);seritSifir()}});
   kopekKoy(EV);s.ilerle(0);mesgul=false;secimCiz()}
- const seritSifir=()=>t.p?seritCiz(0,t.p,99,t.p):seritCiz(0,0);
+ const seritSifir=()=>t.p?seritCiz(0,t.p,99,t.p):seritCiz(0,0,99,0);
  /* ---------- giriş: sürükleme, düğme, klavye ---------- */
  const yer=v=>{const b=svg.getBoundingClientRect();return[(v.clientX-b.left)/px-ox,(v.clientY-b.top)/px-oy]};
  const kare=([x,y])=>({x:Math.max(0,Math.min(EN-1,Math.floor(x))),y:Math.max(0,Math.min(BOY-1,Math.floor(y)))});
@@ -176,3 +176,4 @@ window.OYUN={id:'cit',geri:'../atolye.html?sinif=5',kapak:'../assets/activities/
   {t:'Koşu, çevre kadar sürdü. Alan aynıyken kısa çevreyi ara.',el:'.sahne'}]},
  _ic:{gecerliler,cesit,sonuc,dolu,yerler,cevre,OLCULER}};
 })();
+

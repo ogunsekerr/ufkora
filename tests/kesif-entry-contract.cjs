@@ -59,6 +59,17 @@ for(const n of [2,4])t.node('rk'+n).onclick();t.node('ks1').onclick();t.node('rk
 assert.match(t.node('status').textContent,/“İki yüz kırk altı bin üç yüz beş”/);assert.match(t.node('status').textContent,/Binler kasası üç basamak ister/);
 t.node('ks1').onclick();t.node('sil').onclick();for(const n of [6,0,0])t.node('rk'+n).onclick();t.run('check()');assert.match(t.node('status').textContent,/“Yirmi dört milyon altı yüz bin üç yüz beş”/);assert.equal(t.run('complete'),false);
 t.node('ks1').onclick();for(let i=0;i<3;i++)t.node('sil').onclick();for(const n of [0,0,6])t.node('rk'+n).onclick();t.run('check()');assert.equal(t.run('complete'),true);
+// Aynı sayıyı yanlış bölmek: sayı doğru okunur fakat kasaların sınırı düzeltilmeli.
+t=boot('?oyun=kargo');t.start();t.guess(8);
+for(const [i,g] of ['240','063','05'].entries()){t.node('ks'+i).onclick();for(const n of g)t.node('rk'+n).onclick()}
+t.run('check()');assert.equal(t.run('complete'),false);assert.match(t.node('status').textContent,/Sayı doğru, bölük sınırları yanlış/);
+// İksir: aynı kaba dokunmak miktarı değiştirmez; farklı kap boşaltmadan seçilemez.
+t=boot('?oyun=iksir');t.start();t.guess(t.answer());
+t.node('kap0').onclick();t.node('dok').onclick();assert.match(t.node('status').textContent,/Toplam: 1\/4 L/);
+t.node('kap0').onclick();t.node('kap1').onclick();assert.match(t.node('status').textContent,/önce silindirleri boşalt/);
+t.node('dok').onclick();t.run('check()');assert.equal(t.run('complete'),true);assert.match(t.node('status').textContent,/En az dökümle hazır/);
+t.run('next()');t.guess(t.answer());t.node('kap0').onclick();t.node('dok').onclick();t.node('bosalt').onclick();t.node('kap1').onclick();
+for(let i=0;i<6;i++)t.node('dok').onclick();t.run('check()');assert.equal(t.run('complete'),true);
 // Işık Rotası: 90'a tamamlama yanılgısı adıyla söylenir.
 t=boot('?oyun=isik');t.start();for(let i=0;i<3;i++){t.guess(t.answer());t.solve();t.run('next()')}t.guess(50);assert.match(t.node('status').textContent,/90’a tamamladın/);
 // Açı Ustası: öbür ölçek okununca söylenir, doğru sayı yazılmaz.
@@ -66,3 +77,4 @@ t=boot('?oyun=aci');t.start();t.guess(50);t.wrong();assert.match(t.node('status'
 // Ayna: şekli olduğu gibi kaydırmak ayrı söylenir.
 t=boot('?oyun=ayna');t.start();t.guess(t.answer());t.wrong();assert.match(t.node('status').textContent,/kaydırdın/);
 console.log(`PASS ${OYUN.length} oyun × üç zorluk × beş görev: tahmin kilidi, yıldız, yanlış hamle, kayıt/devam, bozuk kayıt, süre, ayarlar, oyun sonu, 2. tur. DOM benzetimi.`);
+

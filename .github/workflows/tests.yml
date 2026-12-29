@@ -14,6 +14,13 @@ jobs:
   release-checks:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,3 +31,7 @@ jobs:
           python-version: '3.12'
       - name: Sözleşme testleri ve sözdizimi kontrolleri
         run: python3 scripts/release-checks.py
+      - name: Öğretmen kaydı ve sınıf API'si (gerçek Postgres üzerinde)
+        run: npm ci --no-audit --no-fund && node tests/okul-api-contract.mjs
+        env:
+          DATABASE_URL: postgres://postgres@127.0.0.1:5432/postgres

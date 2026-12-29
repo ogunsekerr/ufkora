@@ -14,7 +14,11 @@
 | Öğretmen sayfası: ekran, baskı | `ogretmen.html`, `features/ogretmen/sayfa.js`, `features/ogretmen/ogretmen.css` |
 | Ders kartı metinleri ve “Derste sor” soruları (beş oyunun tek kaynağı) | `features/ogretmen/kartlar.js` |
 | Oyun sonundaki sonuç kodu (yazma ve okuma) | `features/ogretmen/sonuc-kodu.js`, `tests/ogretmen-kod-contract.cjs` |
-| Sınıf kaydı, özet ve örnek sınıf | `features/ogretmen/sinif.js` |
+| Oyun özeti, kazanım başına hata sayısı ve renkleri ve örnek sınıf | `features/ogretmen/sinif.js` |
+| Öğretmen hesabı, sınıf, davet, ödev ve sonuç kaydı (sunucu) | `api/okul.mjs`, `lib/okul/`, `tests/okul-api-contract.mjs` |
+| Öğrencinin sınıfa katılması ve ödev listesi | `katil.html`, `features/ogrenci/` |
+| Oyun sonucunun öğretmene kendiliğinden gitmesi | `features/shared/ogrenci-baglantisi.js` |
+| Siteyi `api/` ile birlikte yerelde açma | `scripts/yerel-sunucu.mjs` |
 | İletişim | `assets/contact.js`, `api/` |
 | Oyunların kendisi | `oyun-atolyesi/`, `etkinlikler/` |
 | Işık Rotası, Çember Tamircisi, Sayı Kargo sayıları | `features/kesif/sayilar.js`, `oyun-atolyesi/kesif.html` |

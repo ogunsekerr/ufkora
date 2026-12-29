@@ -69,13 +69,15 @@
   }
   function kargoGruplar(tur) {
     if (tur === 1) return [['24', '006', '305'], ['3', '000', '085'], ['102', '040', '007']];
-    const r = rng('kargo', tur), d = () => r.tam(1, 9);
-    // İlk rakam 1. turdakinden farklı bir havuzdan sırayla gelir; böylece art arda iki turda aynı sayı çıkmaz.
-    const ilk = [2, 3, 1].map((x, i) => sirali(`kargo-${i}`, [2, 3, 4, 5, 6, 7, 8, 9].filter((y) => y !== x), tur));
+    const r = rng('kargo', tur), digit = () => r.tam(1, 9);
+    const uc = (n) => String(n).padStart(3, '0');
+    // 7–9 basamaklı sayılar dönüşümlü gelir; boş bölük ve iç sıfırlar korunur.
+    const len = (i) => 1 + (tur + i) % 3;
+    const m = (i) => String(r.tam(10 ** (len(i) - 1), 10 ** len(i) - 1));
     return [
-      [`${ilk[0]}${d()}`, `00${r.tam(2, 9)}`, `${d()}0${d()}`],
-      [`${ilk[1]}`, '000', `0${d()}${d()}`],
-      [`${ilk[2]}0${d()}`, `0${d()}0`, `00${d()}`],
+      [m(0), uc(r.tam(1, 99)), uc(r.tam(100, 999))],
+      [m(1), '000', uc(r.tam(1, 99))],
+      [m(2), uc(digit() * 100 + digit()), uc(r.tam(1, 999))],
     ];
   }
   // Son iki görev: aynı üç kasayla en büyük ve en küçük sayı. Bir kasa sıfırla başlar.
@@ -96,12 +98,12 @@
 
   // ---- İksir: reçete n/d litre; paydası d olan kap kırıktır, kap listesindeki en az biri denk miktarı verir.
   const R = (n, d, kap, tam = false) => ({ n, d, kap, tam });
-  const iksir = (tur) => turdan('iksir', [R(3, 2, [4, 3]), R(6, 4, [2, 3]), R(5, 3, [6, 4], true), R(4, 3, [2, 6]), R(18, 8, [3, 4], true)], [
-    [R(3, 2, [3, 6]), R(5, 2, [4, 3])],
-    [R(10, 4, [3, 2]), R(9, 6, [2, 3]), R(8, 6, [4, 3]), R(14, 6, [3, 2])],
-    [R(4, 3, [4, 6], true), R(5, 2, [4, 3], true)],
-    [R(5, 3, [2, 6]), R(3, 2, [3, 4])],
-    [R(9, 6, [3, 2], true), R(14, 6, [3, 4], true), R(14, 8, [3, 4], true), R(15, 6, [2, 3], true)],
+  const iksir = (tur) => turdan('iksir', [R(1, 2, [4, 3]), R(3, 4, [2, 8]), R(5, 3, [6, 4], true), R(4, 3, [2, 6]), R(18, 8, [3, 4], true)], [
+    [R(1, 3, [2, 6]), R(2, 3, [4, 6]), R(3, 4, [3, 8]), R(2, 4, [2, 3]), R(1, 6, [3, 12]), R(3, 6, [2, 4]), R(4, 6, [3, 4]), R(1, 4, [2, 8])],
+    [R(5, 4, [3, 8]), R(10, 6, [2, 3]), R(8, 6, [4, 3]), R(6, 4, [2, 3]), R(4, 2, [3, 4]), R(6, 8, [3, 4]), R(5, 3, [2, 6]), R(8, 12, [3, 4])],
+    [R(4, 3, [4, 6], true), R(5, 2, [4, 3], true), R(6, 4, [2, 3], true), R(10, 6, [3, 4], true), R(10, 8, [4, 3], true), R(9, 6, [2, 4], true), R(5, 2, [4, 6], true), R(5, 4, [3, 8], true)],
+    [R(5, 3, [2, 6]), R(3, 2, [3, 4]), R(14, 8, [3, 4]), R(10, 8, [3, 4]), R(10, 6, [3, 4]), R(8, 6, [2, 3]), R(12, 8, [2, 3]), R(10, 4, [2, 3])],
+    [R(9, 6, [3, 2], true), R(14, 6, [3, 4], true), R(14, 8, [3, 4], true), R(15, 6, [2, 3], true), R(10, 4, [2, 3], true), R(8, 6, [3, 4], true), R(5, 3, [6, 4], true), R(18, 8, [3, 4], true)],
   ], tur);
 
   // ---- Açı Ustası: 1–2 iletkiyi yerleştir, 3 oku (sıfır solda), 4–5 vur. kol: başlangıç kolunun yönü, yon: açının açıldığı taraf.
@@ -193,3 +195,4 @@
 
   window.UfkoraKesif = { isik, cember, kargo, iksir, aci, ayna, cokgen, boya, oku, makine, yansit, bolge, yuzey };
 })();
+

@@ -1,6 +1,7 @@
 {
   "cleanUrls": false,
   "trailingSlash": false,
+  "regions": ["fra1"],
   "redirects": [
     {
       "source": "/etkinlikler/aci-ustasi.html",

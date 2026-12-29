@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="../assets/ufkora-favicon.png">
-<link rel="stylesheet" href="../features/shared/oyun-parcalari.css?v=20261224-ogr"><link rel="stylesheet" href="../features/shared/oyun-kabugu.css">
+<link rel="stylesheet" href="../features/shared/oyun-parcalari.css?v=20261225-kayit"><link rel="stylesheet" href="../features/shared/oyun-kabugu.css">
 <style>:root{--acc:#2f7d4d}</style>
 <title>Sera Planlayıcısı — Ufkora</title>
 <style>
@@ -51,9 +51,9 @@
 <div class="say info" id="say" role="status" aria-live="polite"></div>
 <section class="panel" id="pDefter" aria-label="Sayı Defteri"></section>
 <div class="modal" id="modal"><div class="mcard" id="mcard"></div></div>
-<script src="../features/ogretmen/kartlar.js?v=20261225-derin"></script>
-<script src="../features/ogretmen/sonuc-kodu.js?v=20261225-derin"></script>
-<script src="../features/shared/oyun-parcalari.js?v=20261225-derin"></script>
+<script src="../features/ogretmen/kartlar.js?v=20261227"></script>
+<script src="../features/ogretmen/sonuc-kodu.js?v=20261227"></script>
+<script src="../features/shared/oyun-parcalari.js?v=20261227"></script>
 <script src="../features/shared/oyun-sahne.js?v=20261224"></script>
 <script src="../features/shared/oyun-kabugu.js"></script>
 <script>
@@ -94,6 +94,8 @@ const cv=U.$('#cv');let C,W,H;
 let L=0,res=[],log=[],starsTot=0,workshop=false,busy=false;
 // Kayıt: tur, bölüm, bölüm yıldızları, tahmin satırları, süre. Tur aynıysa sayılar da aynıdır.
 const kayit=UfkoraOyun.kayit('sera');
+// Öğretmen raporundaki hata: eksik pano, yanlış araba, yanlış söylenen sayı ve tutmayan tahmin. Artık bırakan sıra denemesi hata değildir; çarpan böyle aranır.
+const hata=UfkoraOyun.hata('sera',7),hataSay=()=>{if(!workshop&&!st.practice)hata.ekle(round+1,L)};
 const save=()=>kayit.yaz({round,L,res,log,sn:U.clk.sec()});
 const setRound=r=>{round=r;LV=levelsFor(r)};
 function restore(k){if(!k||!Number.isInteger(k.round)||k.round<0||k.round>9999||!Number.isInteger(k.L)||k.L<0||k.L>=LV.length||!Array.isArray(k.res))return false;
@@ -215,13 +217,14 @@ function done(){
  if(st.gizli)return sayiSor();
  const n=st.n,all=pairs(n),lv=LV[L];
  if(st.found.length<all.length){
+  hataSay();
   if(!workshop){st.fails++;st.drops=Math.max(0,st.drops-1)}
   const lo=st.found.map(p=>p[0]);
   U.say(`Panoda ${st.found.length} düzen var, eksik kaldı. Çarpanlar çift çift gelir (${lo.length?lo.map(a=>`${a} ↔ ${n/a}`).join(', '):'1 ↔ '+n}). Denemediğin bir sıra sayısı var mı?`,'bad');sync();return}
  if(workshop){U.say(defterEkle(n)||`${n} zaten defterde: ${all.length} düzen.`,'ok');sync();kaydir('#say');return}
  if(st.practice){st.boardDone=true;U.say(`Pano tamam! ${U.gen(n)} bütün düzenleri: ${all.map(p=>p.join(' × ')).join(', ')}.`,'ok');return}
- if(lv.pick&&all.length<lv.need){st.pickTries++;U.say(`${n} fide ile yalnız ${all.length} farklı düzen var; ${lv.need} müşteriye yetmez.`,'bad');setTimeout(()=>{if(!workshop&&!st.practice)pickCart()},900);return}
- U.clk.stop();defterEkle(n);
+ if(lv.pick&&all.length<lv.need){hataSay();st.pickTries++;U.say(`${n} fide ile yalnız ${all.length} farklı düzen var; ${lv.need} müşteriye yetmez.`,'bad');setTimeout(()=>{if(!workshop&&!st.practice)pickCart()},900);return}
+ U.clk.stop();defterEkle(n);if(!lv.pick&&st.pred!==all.length)hataSay();
  let s=1;if(lv.pick?st.pickTries===0:st.pred===all.length)s++;if(st.fails<=1)s++;
  res[L]=s;starsTot=res.reduce((a,b)=>a+(b||0),0);
  log[L]=lv.pick?{ad:'Araba seçimi',tahmin:`${st.firstPick} fide`,gercek:`${n} fide`,tuttu:st.pickTries===0}:{ad:`${n} fide`,tahmin:`${st.pred} düzen`,gercek:`${all.length} düzen`,tuttu:st.pred===all.length};
@@ -248,7 +251,7 @@ function celiski(p,dene,v){
  for(const[r,k]of dene)if(v%r!==k)return say(r,`Denemende ${k?`${k} fide artmıştı`:'fide artmamıştı'}.`);
  return null}
 function soyle(v){const lv=LV[L],n=lv.n;st.ilk??=v;
- if(v!==n){st.fails++;st.drops=Math.max(0,st.drops-1);
+ if(v!==n){hataSay();st.fails++;st.drops=Math.max(0,st.drops-1);
   U.say(celiski(lv.kapali,st.dene,v)||`${v} bütün bilgilere uyuyor ama arabadaki sayı o değil. Uyan başka sayı var mı?`,'bad');sync();return}
  U.clk.stop();const ilk=st.ilk===n,kullanilan=5-st.drops;let s=1;if(ilk)s++;if(kullanilan<=2)s++;
  st.gizli=false;st.r=1;st.planted=null;res[L]=s;starsTot=res.reduce((a,b)=>a+(b||0),0);
@@ -258,11 +261,11 @@ function soyle(v){const lv=LV[L],n=lv.n;st.ilk??=v;
  U.modal({title:`Arabada ${n} fide var! ${'★'.repeat(s)}${'☆'.repeat(3-s)}`,body:`<p>İpuçlarına ${c.length} sayı uyuyordu: ${c.join(', ')}. ${r} sırayı denemek onları ayırmaya yeter: ${c.map(x=>`${x} için ${x%r||'0'}`).join(', ')} fide artar.</p><p class="muted">Yıldızlar: sayı bulundu · ilk söyleyişte · en çok 2 damla su</p>`,
   buttons:[{t:'Sonraki araba',cls:'pri',fn:()=>go(L+1)}]})}
 function finale(){const usta=round>=USTA,five=LV[4].n,prime=LV[3].n,limit=Math.floor(Math.sqrt(five));
- UfkoraOyun.bitis({baslik:'Sera panosu doldu!',kod:UfkoraKod.oyundan('sera',round+1,LV,log),yildiz:starsTot,enCok:LV.length*3,
+ UfkoraOyun.bitis({baslik:'Sera panosu doldu!',kod:UfkoraKod.oyundan('sera',round+1,LV,log),hatalar:hata.metin(round+1),yildiz:starsTot,enCok:LV.length*3,
   satirlar:log.map((x,i)=>x&&{...x,yildiz:res[i]||0,yildizEnCok:3}).filter(Boolean),
   soru:usta?`Son kapalı arabada ipuçlarına ${ve(adaylar(LV[5].kapali))} uyuyordu. Hangi sırayı denersek ayrılırlar, neden?`:`${five} fidenin düzenlerini ararken ${limit} sıradan sonra neden durabiliriz? ${prime} fide neden tek düzene sığar?`,
   tekrar:newRound,ek:{ad:`Sayı Defteri: ${defter.s.size} / ${DEFTER.length}`,is:()=>{atolyeGecis();U.$('#bMode').textContent='Oyuna dön';kaydir('#pDefter')}},siradaki:{ad:'Paylaşım Makinesi',url:'pide.html'},atolye:'../atolye.html?sinif=6'})}
-function restart(){res=[];log=[];starsTot=0;U.clk.reset();go(0)}
+function restart(){hata.sil();res=[];log=[];starsTot=0;U.clk.reset();go(0)}
 function newRound(){setRound(round+1);restart()}
 function askPred(){
  U.modal({title:'Tahmin kilidi',body:`<p><b class="num">${st.n}</b> fide eşit sıralara dikilecek, hiç artmayacak. 3 × 4 ile 4 × 3 aynı düzen sayılır.</p><p><b>Kaç farklı düzen çıkar?</b></p><div class="pick" id="pk"></div>`,buttons:[],after:c=>{

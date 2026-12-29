@@ -9,6 +9,7 @@ function boot(query='',store={}){
  const doc={hidden:false,documentElement:{outerHTML:html},body:{classList:{toggle(){},contains(){return false}}},getElementById:node,addEventListener(k,f){listeners[k]=f},querySelector(selector){const m=selector.match(/\[name=(\w+)\](?:\[value="(\w+)"\]|:checked)/);if(m)return m[2]?node(m[1]+m[2]):radios[m[1]].map(x=>node(m[1]+x)).find(x=>x.checked);return null},querySelectorAll(){return []}};
  const ctx=vm.createContext({document:doc,location:{search:query},URLSearchParams,performance:{now:()=>now},matchMedia:()=>({matches:true}),localStorage:{getItem:k=>store[k]??null,setItem(k,v){store[k]=v}},requestAnimationFrame(){},setInterval(){},setTimeout(){},clearTimeout(){},MutationObserver:class{observe(){}},window:{},console,Image:class{}});
  vm.runInContext(fs.readFileSync('features/shared/oyun-sahne.js','utf8'),ctx);
+ vm.runInContext(fs.readFileSync('features/shared/oyun-parcalari.js','utf8'),ctx);ctx.UfkoraOyun=ctx.window.UfkoraOyun;
  vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1]+"\nfunction guess(){const q=LEVELS[level].predict;if(q){prediction=q.truth;$('overlay').classList.add('hide');resumeGame()}}",ctx);
  function run(code){return vm.runInContext(code,ctx)}
  function select(name,value){for(const val of radios[name])node(name+val).checked=val===String(value)}
@@ -54,9 +55,17 @@ t.run(`rect={x:0,y:0,w:6,h:6};build();for(let y=0;y<6;y++)for(let x=0;x<6;x++)pa
 assert.ok(t.node('sheet').innerHTML.includes('Tahminin: <b>20 m²</b>'));
 console.log('PASS asked quantity hidden until answered (5 tasks × 3 modes); prediction before task 7');
 
+// Öğretmen raporundaki hata: çizilmemiş bahçe sayılmaz; yanlış bahçe, yanlış cevap ve açılan cevap sayılır; biten görev yeniden sayılmaz.
+t=boot();
+const cevapla=(level,once)=>{t.run(`start(${level});guess()`);t.run('rect=null;build()');t.run(`rect={x:0,y:0,w:1,h:1};build()`);const v=t.run(`(()=>{for(let w=1;w<=12;w++)for(let h=1;h<=7;h++){let r={x:0,y:0,w,h};if(!validate(r,LEVELS[level]))return r}})()`);t.run(`rect=${JSON.stringify(v)};build();for(let y=0;y<rect.h;y++)for(let x=0;x<rect.w;x++)paint({x,y});complete();${once}`)};
+cevapla(0,"$('answer').value='999';verify();$('answer').value=String(LEVELS[0].answer);verify()");assert.equal(t.run('hata.metin(1)'),'2,0,0,0,0,0,0,0');
+cevapla(1,'finishQuestion(false)');assert.equal(t.run('hata.metin(1)'),'2,2,0,0,0,0,0,0');
+cevapla(0,'finishQuestion(false)');assert.equal(t.run('hata.metin(1)'),'2,2,0,0,0,0,0,0');
+console.log('PASS hata sayacı');
+
 // Rounds: every generated task is solvable, its stated answer is right, and consecutive rounds differ.
 t=boot();
-const rounds=JSON.parse(t.run(`JSON.stringify(Array.from({length:60},(_,r)=>levelsFor(r).map((l,i)=>{const fits=[];for(let w=1;w<=12;w++)for(let h=1;h<=7;h++)if(!validate({x:0,y:0,w,h},l))fits.push([w,h]);return{l,fits}})))`));
+const rounds=JSON.parse(t.run(`JSON.stringify(Array.from({length:200},(_,r)=>levelsFor(r).map((l,i)=>{const fits=[];for(let w=1;w<=12;w++)for(let h=1;h<=7;h++)if(!validate({x:0,y:0,w,h},l))fits.push([w,h]);return{l,fits}})))`));
 rounds.forEach((tasks,r)=>{
  tasks.forEach(({l,fits},i)=>{
   assert.ok(fits.length,`round ${r} task ${i} solvable`);assert.ok(!/NaN|undefined|null/.test(JSON.stringify(l)),`round ${r} task ${i} text`);
@@ -79,4 +88,18 @@ t.run('finale()');assert.ok(t.node('sheet').innerHTML.includes('1 tahminden 1 ta
 t=boot('',store);assert.equal(t.run('round'),1);assert.equal(t.run('total()'),0);assert.equal(t.run('LEVELS[1].p'),18);
 t=boot('',{'bahce-mimari-v2':'[3,2,0,0,0,0,0,0]'});assert.equal(t.run('total()'),5);assert.equal(t.run('pendingLevel'),2);
 t=boot('',{'bahce-mimari-v3':'{"best":"x"}'});assert.equal(t.run('total()'),0);assert.equal(t.run('pendingLevel'),0);
-console.log('PASS 60 rounds × 8 tasks; resume, finale, new round, migration, damaged save');
+console.log('PASS 200 rounds × 8 tasks; resume, finale, new round, migration, damaged save');
+
+// A sparse pointer stroke must fill intermediate cells; one undo removes only the last cell.
+t=boot('?difficulty=hard');t.run('start(0);build()');assert.equal(t.run('attempts'),0,'empty build must not unlock hard-mode help');
+t.run('rect={x:2,y:1,w:4,h:3};build();paintStroke({x:G.x+2.5*G.s,y:G.y+1.5*G.s},{x:G.x+5.5*G.s,y:G.y+1.5*G.s})');
+assert.equal(t.run('painted.size'),4);assert.equal(t.run('cursor.x'),2);assert.equal(t.run('cursor.y'),1);
+t.run('paintStroke({x:G.x+5.5*G.s,y:G.y+2.5*G.s},{x:G.x+2.5*G.s,y:G.y+2.5*G.s});paintStroke({x:G.x+2.5*G.s,y:G.y+3.5*G.s},{x:G.x+5.5*G.s,y:G.y+3.5*G.s})');
+assert.equal(t.run('painted.size'),12);t.run('undo()');assert.equal(t.run('painted.size'),11);assert.match(t.node('message').textContent,/geri alındı/);
+t.run('paint({x:5,y:3});complete()');assert.equal(t.run('phase'),'question');t.node('answer').value='99';t.node('verify').onclick();assert.match(t.node('result').textContent,/Çim sıralarını/);
+// Expanded rounds vary measurements but an old partial save retains its original task set until the next round.
+const legacy={'bahce-mimari-v3':JSON.stringify({round:5,best:[3,0,0,0,0,0,0,0],next:1})};t=boot('',legacy);
+assert.equal(t.run('eskiOlculer'),true);assert.equal(t.run('LEVELS[1].p'),18);t.run('save()');assert.equal(boot('',legacy).run('LEVELS[1].p'),18);t.run('newRound()');assert.equal(t.run('eskiOlculer'),false);assert.equal(t.run('LEVELS[1].p'),14);
+t=boot();assert.equal(t.run('new Set(Array.from({length:10},(_,r)=>levelsFor(r)[0].brief)).size'),10);
+console.log('PASS fast strokes, hard-mode empty confirmation, specific feedback, legacy progress, expanded task pool');
+
