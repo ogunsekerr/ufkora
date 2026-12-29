@@ -1,0 +1,15 @@
+.sahne text{font-family:var(--say);font-weight:700}
+.adim{display:flex;align-items:center;gap:6px}
+.adim>div{display:grid;justify-items:center;align-content:center;min-width:76px;line-height:1.05}
+.adim small{font:700 clamp(12px,.95vw,18px)/1.1 var(--met);color:var(--soluk);white-space:nowrap}
+.adim b{font-size:clamp(22px,1.9vw,36px)}
+.adim i{width:44px;height:5px;margin-top:9px;border-radius:3px;background:var(--r)}
+.adet,.ters .bol,.ters .cizgi{display:none}.ters .adet{display:flex}
+/* kesirli geri bildirim şeridi büyütüp sahneyi oynatmasın */
+.soz{min-height:calc(18px + 2.7em)}
+.cizgi{margin-left:14px}
+.mesgul .kumanda{opacity:.5}
+.kumanda .git{margin-left:10px}
+@media(max-width:1200px){.adim>div{min-width:58px}.kumanda{gap:6px}.kumanda .git{margin-left:2px}.cizgi{margin-left:4px}}
+@media(max-width:760px),(max-aspect-ratio:1/1){.adim{gap:3px}.adim>div{min-width:46px}.kumanda .git{margin-left:0}.adim i{width:30px}.cizgi{margin-left:2px}.soz{min-height:64px;line-height:1.2}}
+@media(max-width:760px){.gorev{font-size:16px}}

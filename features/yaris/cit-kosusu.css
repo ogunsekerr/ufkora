@@ -1,0 +1,4 @@
+.cit-svg:focus-visible{outline-offset:-4px}
+.cit-svg text{font-family:var(--say);font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--murekkep)}
+.kumanda .git{min-width:5.5em}
+@media(max-width:760px){.gorev{font-size:15px}.kumanda .olcu{font-size:15px;padding:6px 8px}}

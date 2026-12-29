@@ -1,0 +1,26 @@
+# Her PR'da ve main'e her push'ta depodaki sözleşme testlerini ve sözdizimi kontrollerini çalıştırır.
+# Tarayıcı, cihaz veya performans testi değildir (scripts/release-checks.py'nin kendi tanımı).
+name: Testler
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  release-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Sözleşme testleri ve sözdizimi kontrolleri
+        run: python3 scripts/release-checks.py

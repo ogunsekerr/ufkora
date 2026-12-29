@@ -6,8 +6,10 @@
 .topic-item{min-width:0}
 .topic-item .activity-card{height:100%;min-width:0}
 .topic-item .activity-card h3{font:700 1.75rem/1.25 'Bricolage Grotesque',sans-serif;letter-spacing:-.025em;margin:1.25rem 0 .5rem;overflow-wrap:anywhere}
-.topic-featured{border:2px solid var(--ink)}
-.topic-featured-label{display:block;font-weight:800;font-size:.875rem;color:var(--ink);margin-bottom:.75rem}
+/* One card alone in its row reads as a wide card instead of a lonely third. */
+.topic-list--wide{grid-template-columns:minmax(0,1fr)!important}
+@media(min-width:701px){.topic-list--wide .activity-card{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:1fr auto auto}.topic-list--wide .activity-launch{display:contents}.topic-list--wide .activity-visual{grid-row:1/-1;height:100%}.topic-list--wide .activity-card>:not(.activity-launch){grid-column:2}.topic-list--wide .activity-body{align-self:center}}
+@media(min-width:1200px){.topic-row--featured .topic-list:has(>:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}}
 .topic-content-details{margin-top:auto;border-top:1px solid #d5dbcc}
 .topic-content-details>summary{cursor:pointer;padding:1rem 1.5rem;min-height:48px;font-weight:700;line-height:1.5}
 .topic-content-details .activity-curriculum{border:0;padding-top:0}

@@ -7,9 +7,9 @@
    const patch=node('div','pilot-garden');for(let i=0;i<12;i++)patch.append(node('span',i===11?'pilot-tile pilot-moving':'pilot-tile'));
    scene.append(patch,node('span','pilot-math','4 × 3 = 12 m²'));
   }else if(id==='sayi-kargo'){
-   const slots=node('div','pilot-slots');['Milyonlar','Binler','Birler'].forEach((label,i)=>{const slot=node('div','pilot-slot');slot.append(node('span','',label),node('strong','pilot-crate'+(i===1?' pilot-moving':''),['24','006','305'][i]));slots.append(slot)});scene.append(slots);
+   const slots=node('div','pilot-slots');['Milyonlar','Binler','Birler'].forEach((label,i)=>{const slot=node('div','pilot-slot');slot.append(node('span','',label),node('strong','pilot-crate'+(i===1?' pilot-moving':''),['12','050','400'][i]));slots.append(slot)});scene.append(slots);
   }else if(id==='isik-rotasi'){
-   const dial=node('div','pilot-dial');dial.append(node('span','pilot-baseline'),node('span','pilot-ray pilot-moving'),node('strong','pilot-angle','40°'));scene.append(dial,node('span','pilot-math','Vericinin yönünü ayarla.'));
+   const dial=node('div','pilot-dial');dial.append(node('span','pilot-baseline'),node('span','pilot-ray pilot-moving'),node('strong','pilot-angle','30°'));scene.append(dial,node('span','pilot-math','Vericinin yönünü ayarla.'));
   }
   return scene;
  }

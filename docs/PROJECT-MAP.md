@@ -11,8 +11,17 @@
 | Sınıf sayfası listesi / filtreler | `features/workshop/catalog.js`, `atolye.html` |
 | İçerikler ve kazanım bilgileri | `catalog.js` |
 | Ortak menü ve sayfa görünümü | `assets/site.js`, `assets/site.css` |
+| Öğretmen sayfası: ekran, baskı | `ogretmen.html`, `features/ogretmen/sayfa.js`, `features/ogretmen/ogretmen.css` |
+| Ders kartı metinleri ve “Derste sor” soruları (beş oyunun tek kaynağı) | `features/ogretmen/kartlar.js` |
+| Oyun sonundaki sonuç kodu (yazma ve okuma) | `features/ogretmen/sonuc-kodu.js`, `tests/ogretmen-kod-contract.cjs` |
+| Sınıf kaydı, özet ve örnek sınıf | `features/ogretmen/sinif.js` |
 | İletişim | `assets/contact.js`, `api/` |
 | Oyunların kendisi | `oyun-atolyesi/`, `etkinlikler/` |
+| Işık Rotası, Çember Tamircisi, Sayı Kargo sayıları | `features/kesif/sayilar.js`, `oyun-atolyesi/kesif.html` |
+| Yarış oyunları (iki takım / bilgisayara karşı): düzen, süre, rakip, rehber | `features/yaris/kabuk.*` |
+| Keçi Geçidi, Çit Koşusu, Şerbetçi Yarışı, Rüzgâr Torbaları, Vinç Yarışı: matematik ve çizim | `features/yaris/<oyun>.*`, `assets/oyun/yaris/` |
+| Yazı tipi, simge, Tailwind ve three.js yerel kopyaları | `assets/vendor/OKU.md` |
+| Oyun içi resimli sahneler | `features/shared/oyun-sahne.*`, `assets/oyun/` |
 | Görseller / logo | `assets/activities/`, `assets/*.webp` |
 
 ## Geçişi değiştirirken
