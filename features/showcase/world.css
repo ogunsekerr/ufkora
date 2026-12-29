@@ -137,4 +137,4 @@ body:not(.v71) .intro h1 span{margin-left:.2em}
 @media(min-width:761px) and (min-aspect-ratio:1.01/1){
 #atolye a{min-height:44px}
 }
-@media(max-width:375px){.mast{gap:6px}.mark{font-size:19px}.mark img{width:34px;height:auto}.mast .mobil-gir{font-size:13px;padding:9px 9px}.mast .menu-toggle{font-size:14px;padding:10px 0 10px 4px;white-space:nowrap}}
+@media(max-width:375px){.mast:has(.mobil-gir){gap:6px}.mast:has(.mobil-gir) .mark{font-size:19px}.mast:has(.mobil-gir) .mark img{width:34px;height:auto}.mast .mobil-gir{font-size:13px;padding:9px 9px}.mast:has(.mobil-gir) .menu-toggle{font-size:14px;padding:10px 0 10px 4px;white-space:nowrap}}
