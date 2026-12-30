@@ -1,4 +1,103 @@
+/* Çit Koşusu özel stilleri (kabuk.css üzerine) */
+.o-cit,.o-cit .alan,.o-cit .taraf,.o-cit .oyun{max-width:100%}
 .cit-svg:focus-visible{outline-offset:-4px}
-.cit-svg text{font-family:var(--say);font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--murekkep)}
-.kumanda .git{min-width:5.5em}
-@media(max-width:760px){.gorev{font-size:15px}.kumanda .olcu{font-size:15px;padding:6px 8px}}
+.cit-svg text{font-family:var(--say);font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--murekkep);pointer-events:none}
+.o-cit .taraf.bot .sahne,.o-cit .taraf.bot .cit-svg{pointer-events:none;cursor:default}
+
+/* Hedef ve canlı ölçü rozetleri (az metin, yüksek görsellik) */
+.o-cit .gorev{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px;padding:4px 10px 6px}
+.o-cit .gorev-hedef,.o-cit .gorev-canli{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.o-cit .rozet{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font:700 clamp(13px,1.1vw,18px)/1.2 var(--met);background:var(--kart);color:var(--murekkep);box-shadow:0 1px 0 rgba(29,47,39,.14),0 0 0 1px rgba(29,47,39,.11)}
+.o-cit .rozet b{font:800 1.08em var(--say);font-variant-numeric:tabular-nums}
+.o-cit .rozet .ik{width:1.05em;height:1.05em;flex:none}
+.o-cit .rozet.alan{background:#e4f3dc;color:#1b4d2a;box-shadow:0 1px 0 rgba(27,77,42,.15),0 0 0 1px rgba(27,77,42,.2)}
+.o-cit .rozet.cit{background:#f9ebd2;color:#6e4214;box-shadow:0 1px 0 rgba(110,66,20,.15),0 0 0 1px rgba(110,66,20,.22)}
+.o-cit .rozet.hiz{background:#fff3c4;color:#6b4b00;box-shadow:0 1px 0 rgba(107,75,0,.15),0 0 0 1px rgba(180,130,10,.28)}
+.o-cit .canli{display:inline-flex;align-items:center;padding:3px 9px;border-radius:8px;font:700 clamp(12px,1vw,15px)/1.2 var(--say);font-variant-numeric:tabular-nums;background:rgba(255,250,240,.9);color:var(--soluk);box-shadow:0 0 0 1px rgba(29,47,39,.13)}
+.o-cit .canli.olcu-chip{background:var(--r2);color:var(--r);box-shadow:0 0 0 1px color-mix(in srgb,var(--r) 30%,transparent)}
+.o-cit .canli.tam{background:#d4eed8;color:#15522c;box-shadow:0 0 0 1px rgba(21,82,44,.28)}
+.o-cit .canli.engel{background:#fbe0d7;color:#9b2411;box-shadow:0 0 0 1px rgba(180,56,31,.3)}
+
+/* Kumanda ve bilgisayar durum çubuğu */
+.o-cit .kumanda{gap:6px;padding:6px 10px 8px}
+.o-cit .kumanda .olcu{min-width:52px;padding:6px 10px;font-size:clamp(14px,1.15vw,19px)}
+.o-cit .kumanda .temizle{min-width:46px;padding:6px 10px;font-size:clamp(17px,1.3vw,22px);background:#f3efe4;color:var(--soluk)}
+.o-cit .kumanda .git{min-width:5.4em;font-weight:800;letter-spacing:.01em;box-shadow:0 3px 0 rgba(29,47,39,.28)}
+.o-cit .bot-durum{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:var(--kart);color:var(--soluk);font:700 clamp(14px,1.1vw,18px)/1.2 var(--met);box-shadow:0 1px 0 rgba(29,47,39,.12),0 0 0 1px rgba(29,47,39,.1)}
+.o-cit .bot-nokta{width:10px;height:10px;border-radius:50%;background:var(--sag);opacity:.55;transition:transform .2s,opacity .2s}
+.o-cit .bot-durum.aktif{color:var(--sag);background:var(--sag2)}
+.o-cit .bot-durum.aktif .bot-nokta{opacity:1;animation:citNabiz 1s ease-in-out infinite}
+@keyframes citNabiz{0%,100%{transform:scale(.9);opacity:.6}50%{transform:scale(1.25);opacity:1}}
+
+/* Oyun canlılığı: toz, parıltı, çit direği, kuzu zıplaması, kutlama konfeti */
+.eng-flas{animation:citFlas .45s ease-out}
+@keyframes citFlas{0%{opacity:1}100%{opacity:.25}}
+.toz-puf{animation:citToz .46s ease-out forwards}
+@keyframes citToz{0%{opacity:.85;transform:scale(.6)}100%{opacity:0;transform:translate(0,-.25px) scale(1.65)}}
+.parilti{animation:citParilti .48s ease-out forwards}
+@keyframes citParilti{0%{opacity:1;transform:translate(0,0) scale(1.1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.15)}}
+.direk-yeni{animation:citDirekPop .24s cubic-bezier(.22,1.4,.4,1)}
+@keyframes citDirekPop{0%{transform:scale(.35,.2)}100%{transform:scale(1)}}
+.kuzu-g{animation:citKuzuPop .3s cubic-bezier(.2,1.5,.4,1)}
+@keyframes citKuzuPop{0%{transform:scale(.25);opacity:0}70%{transform:scale(1.14);opacity:1}100%{transform:scale(1);opacity:1}}
+.kuzu-dis{animation:citSalla .42s ease-in-out 2}
+@keyframes citSalla{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.konfeti{animation:citKonfeti .95s cubic-bezier(.15,.85,.35,1) both}
+@keyframes citKonfeti{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.5)}75%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(1.05)}}
+.kutlama-rozet{animation:citRozetPop .42s cubic-bezier(.18,1.45,.38,1) both}
+@keyframes citRozetPop{0%{opacity:0;transform:scale(.55)}100%{opacity:1;transform:scale(1)}}
+
+/* Çerçeveli hikaye kartı (#ekran .ic: giriş, nasıl oynanır, öğretmen kartı, sonuç) */
+.o-cit .ekran{background:radial-gradient(circle at 18% 12%,#0a5e48 0%,#024332 55%,#012d21 100%);padding:clamp(14px,2.8vw,38px)}
+.o-cit .ekran .ic{background:linear-gradient(180deg,#fffdf8 0%,#f7efe0 100%);color:var(--murekkep);border:3px solid #dcb867;border-radius:26px;padding:clamp(20px,3vw,36px);box-shadow:0 24px 60px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.9)}
+.o-cit .ekran h2{color:var(--koyu);letter-spacing:-.02em}
+.o-cit .ekran p{color:#354a3f}
+.o-cit .ekran a{color:var(--koyu);font-weight:800;text-decoration-thickness:2px;text-underline-offset:3px}
+.o-cit .ekran .grup>span{color:var(--koyu);font-size:clamp(14px,1.1vw,17px);letter-spacing:.01em}
+.o-cit .ekran button{background:#fffaf0;color:var(--murekkep);box-shadow:0 2px 0 rgba(29,47,39,.18),0 0 0 1.5px rgba(2,67,50,.18)}
+.o-cit .ekran button.secili{background:var(--koyu);color:var(--krem);box-shadow:0 2px 0 rgba(1,45,33,.35),0 0 0 3px #e4c16d}
+.o-cit .ekran button.basla{background:var(--sol);color:#fff;box-shadow:0 4px 0 #8d2c1c}
+.o-cit .ekran .iki img{border:3px solid #e4cfa0;box-shadow:0 14px 32px rgba(29,47,39,.18)}
+.o-cit .ekran input{background:#fff;box-shadow:inset 0 1px 3px rgba(0,0,0,.08),0 0 0 1.5px rgba(2,67,50,.18)}
+.o-cit .ekran ol{list-style:none;padding:0;display:grid;gap:12px;margin:16px 0 22px}
+.o-cit .ekran ol li{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 14px;border-radius:16px;background:#fff;border:1.5px solid #dfd3ba;box-shadow:0 2px 6px rgba(29,47,39,.06);max-width:none}
+.o-cit .ekran .adim-etiket{display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;background:var(--koyu);color:var(--sari);font:800 .92em var(--bas);white-space:nowrap}
+.o-cit .ekran table{background:#fff;border-radius:16px;overflow:hidden;border:1.5px solid #dfd3ba;margin:16px 0}
+.o-cit .ekran th,.o-cit .ekran td{padding:11px 14px;border-bottom:1px solid #e7decb}
+.o-cit .ekran tr:first-child th{background:#eef4e7;color:var(--koyu);font-size:.9em}
+.o-cit .ekran tr:last-child th,.o-cit .ekran tr:last-child td{border-bottom:0}
+
+/* Duraklat kalkanı (tahtayı gizler, devam tuşu sunar) */
+#cit-duraklat{position:fixed;inset:56px 0 0;z-index:22;display:none;place-items:center;padding:18px;background:rgba(2,50,37,.92)}
+body.o-cit.cit-duraklat #cit-duraklat{display:grid}
+#cit-duraklat .dur-kart{width:min(380px,100%);text-align:center;background:linear-gradient(180deg,#fffdf8 0%,#f7efe0 100%);color:var(--murekkep);border:3px solid #dcb867;border-radius:24px;padding:26px 22px;box-shadow:0 20px 50px rgba(0,0,0,.38)}
+#cit-duraklat .dur-ikon{width:56px;height:56px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:#e4f3dc;color:var(--koyu);font-size:26px}
+#cit-duraklat h2{color:var(--koyu);font-size:26px;margin-bottom:6px}
+#cit-duraklat p{margin:0 0 18px;color:var(--soluk);font-size:16px}
+#cit-duraklat .dur-devam{background:var(--sol);color:#fff;font:800 20px var(--bas);min-height:54px;padding:10px 28px;box-shadow:0 4px 0 #8d2c1c}
+
+/* Rehber balonu netliği */
+.o-cit #rehber{width:min(330px,calc(100vw - 20px));background:#162922;border:2px solid #e4c16d;border-radius:16px;padding:12px 14px;font-size:15.5px;box-shadow:0 12px 34px rgba(0,0,0,.36)}
+.o-cit #rehber>b{color:var(--sari);font-family:var(--say)}
+
+/* Mobil & dar ekranlar (390×844) */
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ .o-cit .gorev{padding:3px 8px 4px;gap:4px 6px}
+ .o-cit .rozet{font-size:12px;padding:3px 7px}
+ .o-cit .canli{font-size:11.5px;padding:2px 7px}
+ .o-cit .kumanda{gap:5px;padding:4px 6px 5px}
+ .o-cit .kumanda button{min-height:42px;min-width:40px;font-size:13.5px;padding:5px 7px;border-radius:10px}
+ .o-cit .kumanda .temizle{min-width:38px;font-size:16px}
+ .o-cit .kumanda .git{min-width:4.5em;flex:1 1 auto;max-width:120px}
+ .o-cit .soz{font-size:13.5px;min-height:34px;padding:5px 9px;margin:0 6px 5px}
+ .o-cit.botlu .taraf.bot .gorev{padding:2px 8px;gap:4px}
+ .o-cit.botlu .taraf.bot .rozet{font-size:11px;padding:2px 6px}
+ .o-cit.botlu .taraf.bot .gorev-canli{display:none}
+ .o-cit .ekran{padding:12px}
+ .o-cit .ekran .ic{padding:18px 16px;border-radius:20px}
+ .o-cit .ekran button{min-height:46px;font-size:15px;padding:8px 12px}
+ .o-cit .ekran button.basla{min-height:54px;font-size:20px;padding:10px 24px}
+ .o-cit .ekran .sira{gap:8px}
+ .o-cit #rehber{left:10px!important;right:10px!important;top:auto!important;bottom:8px!important;width:auto!important}
+ #cit-duraklat{inset:48px 0 0}
+}
