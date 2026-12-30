@@ -1,15 +1,114 @@
+/* Şerbetçi Yarışı: görünüm, kart çerçevesi, kumanda ergonomisi, animasyonlar ve mobil düzen */
 .sahne text{font-family:var(--say);font-weight:700}
-.adim{display:flex;align-items:center;gap:6px}
-.adim>div{display:grid;justify-items:center;align-content:center;min-width:76px;line-height:1.05}
-.adim small{font:700 clamp(12px,.95vw,18px)/1.1 var(--met);color:var(--soluk);white-space:nowrap}
-.adim b{font-size:clamp(22px,1.9vw,36px)}
-.adim i{width:44px;height:5px;margin-top:9px;border-radius:3px;background:var(--r)}
+
+/* Başlangıç, sonuç ve bilgi kartları (.o-serbet üzerinden kabuğa dokunmadan çerçevele) */
+.o-serbet .ekran{background:radial-gradient(circle at 20% 15%,#0b5c46 0%,var(--koyu) 62%,#012f23 100%);padding:clamp(12px,2vw,28px)}
+.o-serbet .ekran .ic{background:rgba(1,44,33,.76);border:1.5px solid rgba(245,220,137,.30);border-radius:24px;padding:clamp(16px,2.2vw,26px);box-shadow:0 24px 60px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,243,222,.14)}
+.o-serbet .ekran h2{font-size:clamp(28px,3.4vw,46px)}
+.o-serbet .ekran p{margin:.35em 0;font-size:clamp(15px,1.2vw,19px)}
+.o-serbet .ekran .iki{gap:clamp(18px,2.6vw,32px)}
+.o-serbet .ekran .iki img{object-position:center top;background:#f4e8ce;border:3px solid rgba(245,220,137,.45);box-shadow:0 14px 32px rgba(0,0,0,.28)}
+.o-serbet .ekran .grup{margin-top:10px}
+.o-serbet .ekran .grup>span{margin-bottom:5px;font-size:15px}
+.o-serbet .ekran button{min-height:44px;font-size:16px;padding:6px 14px}
+.o-serbet .ekran input{min-height:44px;font-size:16px;padding:6px 12px}
+.o-serbet .ekran .grup.sira{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+.o-serbet .ekran .grup.sira .basla{grid-column:1 / -1;min-height:54px;font-size:21px}
+.o-serbet .ekran .grup.sira button{min-height:44px;padding:6px 10px;font-size:15px}
+
+/* Görsel görev rozetleri (az metin, yüksek okunabilirlik) */
+.o-serbet .gorev{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;padding:3px 12px 5px}
+.v-kap{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;font-weight:800;line-height:1.2}
+.v-sur{background:#f7e2d4;color:#823815;border:1px solid rgba(168,98,46,.32)}
+.v-bar{background:#dff0eb;color:#154c46;border:1px solid rgba(79,125,121,.3)}
+.v-ok{color:var(--soluk);font-weight:900}
+.v-not{font-size:.82em;font-weight:700;color:var(--soluk)}
+.ters-rozet{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;background:#f5dc89;color:#1d2f27;font:800 .76em/1.2 var(--met)}
+
+/* Kumanda çubuğu */
+.adim{display:flex;align-items:center;gap:6px;background:rgba(255,250,240,.72);padding:4px 6px;border-radius:14px;border:1px solid rgba(29,47,39,.1);transition:border-color .18s ease,box-shadow .18s ease}
+.adim>div{display:grid;justify-items:center;align-content:center;min-width:70px;line-height:1.08}
+.adim small{font:700 clamp(11px,.85vw,14px)/1.1 var(--met);color:var(--soluk);white-space:nowrap}
+.adim b{font-size:clamp(20px,1.65vw,30px);color:var(--murekkep)}
+.adim.cizgi>div{min-width:86px}
+.adim.cizgi .pay-deger{color:var(--r);font-size:clamp(18px,1.5vw,27px)}
 .adet,.ters .bol,.ters .cizgi{display:none}.ters .adet{display:flex}
-/* kesirli geri bildirim şeridi büyütüp sahneyi oynatmasın */
-.soz{min-height:calc(18px + 2.7em)}
-.cizgi{margin-left:14px}
-.mesgul .kumanda{opacity:.5}
-.kumanda .git{margin-left:10px}
-@media(max-width:1200px){.adim>div{min-width:58px}.kumanda{gap:6px}.kumanda .git{margin-left:2px}.cizgi{margin-left:4px}}
-@media(max-width:760px),(max-aspect-ratio:1/1){.adim{gap:3px}.adim>div{min-width:46px}.kumanda .git{margin-left:0}.adim i{width:30px}.cizgi{margin-left:2px}.soz{min-height:64px;line-height:1.2}}
-@media(max-width:760px){.gorev{font-size:16px}}
+.cizgi{margin-left:4px}
+.kumanda .git{margin-left:6px;padding:8px 20px;min-width:104px;transition:transform .14s ease,box-shadow .18s ease,opacity .18s ease}
+.hazir-dok .kumanda .git{box-shadow:0 3px 0 rgba(29,47,39,.25),0 0 0 3px rgba(217,154,28,.35)}
+.mesgul .kumanda{opacity:.58;pointer-events:none}
+.degistir-bekle .kumanda .git{opacity:.55;filter:saturate(.45)}
+.degistir-bekle .adim{border-color:var(--r);box-shadow:0 0 0 2px rgba(200,69,47,.2)}
+
+/* Bot tarafı salt okunur görünüm */
+.o-serbet .taraf.bot .kumanda{opacity:.60;pointer-events:none}
+.o-serbet .taraf.bot .kumanda button{cursor:default;box-shadow:none;background:rgba(255,250,240,.65)}
+.o-serbet .taraf.bot .kumanda .git{background:var(--soluk);color:#fff;min-width:84px;box-shadow:none}
+.o-serbet .taraf.bot .sahne{pointer-events:none}
+
+/* Kesirli geri bildirim şeridi sahneyi zıplatmasın */
+.soz{min-height:calc(16px + 2.4em)}
+.soz.iyi{box-shadow:0 0 0 2px rgba(44,122,75,.28)}
+
+/* Canlı animasyonlar (yalnız transform & opacity; prefers-reduced-motion uyumlu) */
+@keyframes serbetNabiz{0%,100%{opacity:1}50%{opacity:.52}}
+@keyframes serbetSalla{0%,100%{transform:translateX(0)}22%{transform:translateX(-5px)}48%{transform:translateX(5px)}74%{transform:translateX(-3px)}}
+.uyari-sur,.uyari-bar{animation:serbetNabiz 1.1s ease-in-out infinite}
+.salla .sahne{animation:serbetSalla .36s ease-out}
+
+/* Duraklatma perdesi */
+#serbet-durak{position:fixed;inset:56px 0 0;z-index:26;display:none;place-items:center;padding:20px;background:rgba(2,67,50,.84)}
+#serbet-durak.acik{display:grid}
+#serbet-durak .durak-kart{width:min(360px,100%);background:var(--kart);color:var(--murekkep);border-radius:22px;padding:24px 22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35);border:2px solid var(--sari)}
+#serbet-durak h2{font-size:clamp(24px,3vw,32px);color:var(--koyu);margin-bottom:16px}
+#serbet-durak .durak-devam{background:var(--sol);color:#fff;min-height:54px;padding:10px 30px;font:800 19px var(--bas)}
+
+/* Masaüstünde tek kişilik modda kısa klavye ipucu */
+.o-serbet.botlu .taraf.sol .kumanda::after,
+.o-serbet.deneme .taraf.sol .kumanda::after{content:'← → böl · ↑ ↓ çizgi · Enter doldur';flex-basis:100%;text-align:center;font:600 12px/1 var(--met);color:var(--soluk);margin-top:1px}
+@media(hover:none),(max-width:900px){
+ .o-serbet.botlu .taraf.sol .kumanda::after,
+ .o-serbet.deneme .taraf.sol .kumanda::after{display:none}
+}
+
+@media(max-width:1200px){
+ .adim>div{min-width:56px}
+ .adim.cizgi>div{min-width:70px}
+ .kumanda{gap:6px}
+ .kumanda .git{margin-left:2px;min-width:84px;padding:8px 14px}
+ .cizgi{margin-left:2px}
+}
+
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ .o-serbet .ekran{padding:10px}
+ .o-serbet .ekran .ic{padding:14px 12px;border-radius:18px}
+ .o-serbet .ekran h2{font-size:26px}
+ .o-serbet .ekran p{font-size:14px;margin:4px 0}
+ .o-serbet .ekran .grup{margin-top:8px}
+ .o-serbet .ekran .grup>span{margin-bottom:4px;font-size:13.5px}
+ .o-serbet .ekran button{min-height:42px;font-size:14.5px;padding:5px 10px}
+ .o-serbet .ekran .grup.sira{grid-template-columns:1fr 1fr;gap:7px}
+ .o-serbet .ekran .grup.sira .basla{min-height:50px;font-size:19px}
+ .o-serbet .ekran .grup.sira #gOgr{grid-column:1 / -1}
+
+ /* Aktif oyun alanı: iki takım alt alta sığsın, Mavi takım kesilmesin */
+ .o-serbet .gorev{font-size:13.5px;padding:2px 8px 3px;gap:4px 5px}
+ .v-kap{padding:1px 7px}
+ .o-serbet .kumanda{flex-wrap:nowrap;gap:4px;padding:3px 6px 4px}
+ .o-serbet .kumanda button{min-height:44px;min-width:38px;padding:4px 8px;font-size:15px}
+ .adim{gap:2px;padding:2px 3px;border-radius:10px}
+ .adim>div{min-width:44px}
+ .adim.cizgi>div{min-width:54px}
+ .adim small{font-size:10px}
+ .adim b,.adim.cizgi .pay-deger{font-size:16px}
+ .kumanda .git{margin-left:0;min-width:64px;padding:4px 10px;font-size:14px}
+ .cizgi{margin-left:0}
+ .o-serbet .soz{min-height:36px;padding:5px 8px;margin:0 6px 4px;font-size:13px;line-height:1.2}
+}
+
+@media(max-width:400px){
+ .o-serbet .kumanda button{min-width:34px;padding:4px 6px}
+ .adim>div{min-width:38px}
+ .adim.cizgi>div{min-width:48px}
+ .kumanda .git{min-width:56px;padding:4px 8px}
+}
