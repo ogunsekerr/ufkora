@@ -5,31 +5,120 @@
 <style>:root{--acc:#2f7d4d}</style>
 <title>Sera Planlayıcısı — Ufkora</title>
 <style>
-.stage{background:#dfe9dc}
+.stage{background:#dfe9dc;user-select:none;-webkit-user-select:none}
+.stage canvas{cursor:pointer}
+.top,.hud,.panel,button{user-select:none;-webkit-user-select:none}
+.tools{gap:5px}
+.tools button{padding:6px 10px;font-size:13.5px;min-height:40px}
+.tools #bSes.kapali{opacity:.72;border-style:dashed}
+body.tahta .tools{gap:5px}
+body.tahta .tools button{font-size:15px;padding:6px 10px;min-height:44px}
+body.tahta .quick-rows button{min-height:46px;font-size:18px}
 /* Dik tablet: sahne üstte tam genişlikte */
-@media(min-width:761px) and (max-width:1100px) and (orientation:portrait){.play,body.tahta .play{flex:none;grid-template-columns:minmax(0,1fr)}.stage{height:min(66vw,56dvh)}}
-.card-f{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--bg);font:700 18px Outfit,sans-serif}
+@media(min-width:761px) and (max-width:1100px) and (orientation:portrait){.play,body.tahta .play{flex:none;grid-template-columns:minmax(0,1fr)}.stage{height:min(62vw,52dvh)}}
+.card-f{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--bg);font:700 17px Outfit,"Nunito Sans",sans-serif;border:2px solid transparent;cursor:pointer;text-align:left;width:100%;min-height:42px;box-shadow:none;transition:transform .14s ease,border-color .14s ease,background .14s ease}
+.card-f:hover{border-color:rgba(47,125,77,.45);background:#e3efe0}
+.card-f.aktif{border-color:var(--acc);background:#dff0dc}
+.card-f.yeni{animation:cardPop .38s cubic-bezier(.22,1.3,.36,1)}
 .card-f svg{flex:none}
-#pano{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}
-.big{font:800 34px Outfit,sans-serif;line-height:1}
-.drops{letter-spacing:3px;color:var(--mavi);font-size:20px}
+.card-f .etiket{margin-left:auto;font:800 11px "Nunito Sans",sans-serif;padding:2px 7px;border-radius:99px;background:#f6cf7a;color:#3d2b00;letter-spacing:.2px}
+.card-f .etiket.asal{background:#dac8f2;color:#301a57}
+@keyframes cardPop{0%{transform:scale(.88);opacity:.25}65%{transform:scale(1.03)}100%{transform:scale(1);opacity:1}}
+@keyframes badgeBump{0%{transform:scale(1)}45%{transform:scale(1.18);background:#bfe8ca}100%{transform:scale(1)}}
+@keyframes starPop{0%{transform:scale(0) rotate(-25deg);opacity:0}70%{transform:scale(1.28) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+#pano{display:flex;flex-direction:column;gap:6px;max-height:240px;overflow:auto}
+.big{font:800 32px Outfit,"Nunito Sans",sans-serif;line-height:1}
+.drops{letter-spacing:2px;color:var(--mavi);font-size:19px;line-height:1}
+.drops.az{color:#c96e14}.drops.bitti{color:var(--kirmizi)}
+.order-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.order-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.pill-stat{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:var(--bg);font-size:13px;font-weight:700;color:var(--ink)}
+.pill-stat.warn{background:#fde9d9;color:#8c3b07}
+.pill-stat.ok{background:#d9f0df;color:#14562e}
+.pill-stat.bump{animation:badgeBump .42s ease}
+.quick-rows{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:8px 0 6px}
+.quick-rows button{min-height:38px;padding:0;border-radius:10px;font:800 15px "Nunito Sans",sans-serif;background:var(--bg);color:var(--ink);box-shadow:none;border:2px solid transparent;position:relative;transition:transform .1s ease,background .12s ease}
+.quick-rows button:active:not(:disabled){transform:scale(.93)}
+.quick-rows button.sec{background:var(--ana);color:#fff;border-color:var(--koyu)}
+.quick-rows button.iyi{background:#d4eedb;color:#14562e;border-color:#5bb37d}
+.quick-rows button.iyi.sec{background:var(--ana);color:#fff;border-color:var(--koyu)}
+.quick-rows button.kotu{background:#f7e2de;color:#8d2e26;border-color:#e4a8a0}
+.quick-rows button.kotu.sec{background:#b84237;color:#fff;border-color:#782119}
+.quick-rows button .iz{position:absolute;right:3px;top:1px;font-size:10px;line-height:1}
+.plan-actions{display:grid;grid-template-columns:1.25fr 1fr;gap:8px;margin-top:6px}
+.plan-actions button{width:100%;transition:transform .12s ease}
+.plan-actions button:active:not(:disabled){transform:scale(.96)}
+.peek-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:8px 10px;border-radius:12px;background:#e1f1e5;border:2px solid #76b88e}
+.peek-bar.warn{background:#fde9d9;border-color:#e2a26b}
+.peek-bar span{font-size:14px;font-weight:700;color:var(--ink)}
+.peek-bar button{min-height:38px;padding:6px 12px;font-size:14px;white-space:nowrap}
+.lock{cursor:pointer;border:0}
+.lock:hover{filter:brightness(.95)}
 .strip{display:flex;flex-wrap:wrap;gap:3px;margin-top:8px}.strip i{font:600 12px Outfit,sans-serif;font-style:normal;width:24px;height:22px;display:grid;place-items:center;border-radius:6px;background:var(--bg)}.strip i.f{background:var(--yesil);color:#fff}
 #say{flex:none}
 #pDefter{margin:0 max(2vw,12px) 16px}
-.defter{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:4px;margin:8px 0}
+.defter{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:4px;margin:8px 0}
 .defter button{position:relative;min-height:42px;padding:0;border-radius:10px;font:700 16px "Nunito Sans",sans-serif;background:var(--bg);color:var(--ink);box-shadow:none}
 .defter button small{position:absolute;right:4px;top:1px;font-size:11px;font-weight:700}
 .defter button.d1{background:#f6cf7a}.defter button.d2{background:#cfe6c4}.defter button.d3{background:#a9d3ea}.defter button.d4{background:#dac8f2}.defter button:is(.d5,.d6){background:#f3b9a9}
 .defter button.kare{border:2px solid var(--ink)}
 .defter button[aria-pressed=true]{outline:3px solid var(--ana);outline-offset:1px}
-.ipucu{margin:8px 0 0;padding-left:20px;font-size:16px;line-height:1.5}
+.ipucu{margin:6px 0 0;padding-left:18px;font-size:15px;line-height:1.4}
 .pick.sik{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:5px}.pick.sik button{min-width:0;min-height:44px;padding:0}
+.pick button.denendi{background:#f5e4dc;color:#7a3e28;text-decoration:line-through;opacity:.72}
+.mcard{position:relative}
+.mcard .mx{position:absolute;top:12px;right:12px;min-height:38px;width:38px;padding:0;border-radius:50%;font-size:20px;line-height:1;background:var(--bg);color:var(--ink);box-shadow:none;display:grid;place-items:center}
+.mcard .mx:hover{background:#dfeadb}
+.ornek-kutu{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 12px;margin:8px 0;border-radius:14px;background:var(--bg);font:700 14px "Nunito Sans",sans-serif}
+.ornek-kutu .esit{font-size:20px;color:var(--ana);font-weight:800}
+.ornek-kutu .mini-blok{display:flex;flex-direction:column;align-items:center;gap:4px}
+.adimlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 6px}
+.adimlar span{display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 6px;border-radius:10px;background:var(--bg);font:700 13.5px "Nunito Sans",sans-serif;text-align:center}
+.adimlar b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ana);color:#fff;font-size:12px;flex:none}
+.star-hero{display:flex;justify-content:center;gap:8px;margin:4px 0 8px;font-size:34px;line-height:1}
+.star-hero .st-on{color:#e69d00;display:inline-block;animation:starPop .45s cubic-bezier(.22,1.35,.36,1) both}
+.star-hero .st-off{color:#d5cbb5;display:inline-block}
+.yildiz-liste{list-style:none;padding:0;margin:8px 0 4px;display:flex;flex-direction:column;gap:5px}
+.yildiz-liste li{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;background:var(--bg);font-size:15px}
+.yildiz-liste li.tam{background:#dff1e3;color:#14562e;font-weight:700}
+.yildiz-liste li.eksik{background:#f7e8e4;color:#7d3328}
+.yildiz-liste .ikon{font-weight:800;width:18px;text-align:center}
+.kbd-ipucu{font-size:12px;color:var(--mute);margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.kbd-ipucu kbd{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font:700 11px "Nunito Sans",sans-serif;color:var(--ink)}
+/* Mobil ergonomi: sahne + planlama aynı ekranda */
+@media(max-width:760px){
+ .top{gap:6px 10px;padding:6px 10px}
+ .ttl h1{font-size:19px}.ttl small{display:none}
+ .hud{padding:5px 10px;gap:5px 10px}
+ .story{font-size:13.5px;flex-basis:100%}
+ .play{gap:8px;padding:0 10px 8px}
+ .stage{min-height:210px;height:clamp(210px,33dvh,260px);border-radius:16px}
+ .side{gap:8px}
+ .panel{padding:10px 12px;border-radius:14px}
+ .panel h3{font-size:15px;margin-bottom:4px}
+ #pOrder .big{font-size:24px}
+ #pOrder .order-head{gap:6px}
+ #pOrder .order-meta{margin-top:4px;gap:6px}
+ .quick-rows{gap:4px;margin:6px 0 4px}
+ .quick-rows button{min-height:36px;font-size:14px}
+ .stepper button{width:40px;min-height:40px}
+ .stepper output{min-width:36px;font-size:20px}
+ input[type=range]{min-height:26px}
+ .plan-actions button{min-height:42px;padding:6px 10px;font-size:15px}
+ .kbd-ipucu{display:none}
+ .say{margin:0 10px 8px;padding:9px 12px;font-size:15px;min-height:42px;border-radius:12px}
+ #pDefter{margin:0 10px 12px}
+ #pano{max-height:170px}
+ #coach{padding:11px 13px;font-size:14.5px}
+ #coach button{min-height:38px;padding:6px 10px}
+}
+@media(prefers-reduced-motion:reduce){.card-f.yeni,.pill-stat.bump,.star-hero .st-on{animation:none}}
 </style></head><body>
 <header class="top">
  <a class="brand" href="../atolye.html?sinif=6" aria-label="Ufkora"><img class="brand-logo" src="../assets/ufkora-clay-logo.webp" alt="" width="44" height="33"><span class="brand-word">UFKORA</span></a>
  <div class="ttl"><h1>Sera Planlayıcısı</h1><small>6. sınıf · Çarpanlar ve katlar</small></div>
  <nav class="tools" aria-label="Oyun araçları">
-  <button id="bTour">Rehber</button><button id="bHow">Nasıl oynanır</button><button id="bMode">Atölye modu</button><button id="bBoard">Tahtada göster</button><button id="bFull">Tam ekran</button><button id="bReset">Yeniden başlat</button>
+  <button id="bTour">Rehber</button><button id="bHow">Nasıl oynanır</button><button id="bMode">Atölye modu</button><button id="bSes" aria-pressed="false" aria-label="Sesi kapat">Ses açık</button><button id="bBoard">Tahtada göster</button><button id="bFull">Tam ekran</button><button id="bReset">Yeniden başlat</button>
  </nav>
 </header>
 <div class="hud"><div class="dots" id="dots"></div><div class="story" id="story"></div><div class="clock" id="clock"></div><div class="stars" id="stars"></div></div>
@@ -38,19 +127,22 @@
  <section class="stage" id="stage"><canvas id="cv" aria-label="Sera ve tarh alanı"></canvas></section>
  <aside class="side">
   <div class="panel" id="pOrder"></div>
-  <div class="panel">
-   <h3>Tarhı planla <span class="lock" id="lockChip">Önce tahmin</span></h3>
-   <div class="row"><span class="muted">Sıra sayısı</span>
-    <div class="stepper"><button id="rm" aria-label="Bir sıra az">−</button><output id="rOut" class="num">1</output><button id="rp" aria-label="Bir sıra çok">+</button></div></div>
+  <div class="panel" id="pPlan">
+   <div class="order-head"><h3>Tarhı planla</h3><button type="button" class="lock" id="lockChip">Önce tahmin</button></div>
+   <div class="row" style="justify-content:space-between"><span class="muted">Sıra sayısı</span>
+    <div class="stepper"><button type="button" id="rm" aria-label="Bir sıra az">−</button><output id="rOut" class="num">1</output><button type="button" id="rp" aria-label="Bir sıra çok">+</button></div></div>
+   <div class="quick-rows" id="qRows" role="group" aria-label="Hızlı sıra seçimi"></div>
    <input type="range" id="rSl" min="1" max="12" value="1" aria-label="Sıra sayısı">
-   <div class="row"><button class="pri" id="bPlant">Tarhı dik</button><button id="bDone">Pano tamam</button></div>
+   <div class="plan-actions"><button type="button" class="pri" id="bPlant">Tarhı dik</button><button type="button" id="bDone">Pano tamam</button></div>
+   <div id="peekHost"></div>
+   <div class="kbd-ipucu" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> sıra · <kbd>Enter</kbd> dik · <kbd>T</kbd> tamam</div>
   </div>
-  <div class="panel"><h3 id="panoAd">Sera panosu</h3><div id="pano"><p class="muted">Henüz tarh yok.</p></div><div class="strip" id="strip"></div></div>
+  <div class="panel"><div class="order-head"><h3 id="panoAd">Sera panosu</h3><span class="pill-stat" id="panoSay">0 düzen</span></div><div id="pano"><p class="muted">Sıra seçip <b>Tarhı dik</b>.</p></div><div class="strip" id="strip"></div></div>
  </aside>
 </main>
 <div class="say info" id="say" role="status" aria-live="polite"></div>
 <section class="panel" id="pDefter" aria-label="Sayı Defteri"></section>
-<div class="modal" id="modal"><div class="mcard" id="mcard"></div></div>
+<div class="modal" id="modal"><div class="mcard" id="mcard" role="dialog" aria-modal="true"></div></div>
 <script src="../features/ogretmen/kartlar.js?v=20261225-derin"></script>
 <script src="../features/ogretmen/sonuc-kodu.js?v=20261225-derin"></script>
 <script src="../features/shared/oyun-parcalari.js?v=20261225-derin"></script>
@@ -91,7 +183,57 @@ function levelsFor(round){const at=k=>POOL[k][round%POOL[k].length];
 let round=0,LV=levelsFor(0);
 const pairs=n=>{const r=[];for(let a=1;a*a<=n;a++)if(n%a===0)r.push([a,n/a]);return r};
 const cv=U.$('#cv');let C,W,H;
-let L=0,res=[],log=[],starsTot=0,workshop=false,busy=false;
+let L=0,res=[],log=[],starsTot=0,workshop=false,busy=false,lastWorkshopN=24;
+let modalEscFn=null,fx=[],toasts=[],fxRaf=0,lastNewPair='',shakeT=0,bloomT=0;
+
+// ---- Ses motoru (harici dosya yok, Web Audio ile bahçe sesleri)
+const SES_KEY='ufkora-sera-ses';
+const ses=(()=>{
+ let ctx=null,kapali=false;
+ try{kapali=localStorage.getItem(SES_KEY)==='0'}catch{}
+ const ui=()=>{const b=U.$('#bSes');if(!b)return;b.textContent=kapali?'Ses kapalı':'Ses açık';b.classList.toggle('kapali',kapali);b.setAttribute('aria-pressed',String(kapali));b.setAttribute('aria-label',kapali?'Sesi aç':'Sesi kapat')};
+ const ac=()=>{if(kapali)return null;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;if(!ctx)ctx=new AC();if(ctx.state==='suspended')ctx.resume().catch(()=>{});return ctx};
+ const ton=(f,dur,tip='sine',vol=.08,gecikme=0,bitisF=null)=>{
+  const c=ac();if(!c)return;
+  try{
+   const t=c.currentTime+gecikme,o=c.createOscillator(),g=c.createGain();
+   o.type=tip;o.frequency.setValueAtTime(f,t);
+   if(bitisF)o.frequency.exponentialRampToValueAtTime(bitisF,t+dur);
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.015);
+   g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+   o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+.02);
+  }catch{}
+ };
+ return{
+  init(){ui();const b=U.$('#bSes');if(b)b.onclick=()=>{kapali=!kapali;try{localStorage.setItem(SES_KEY,kapali?'0':'1')}catch{}ui();if(!kapali)this.cal('tik',4)}},
+  cal(tur,val=1){
+   if(kapali)return;
+   if(tur==='tik')ton(260+Math.min(14,val)*22,.055,'triangle',.06);
+   else if(tur==='dik'){ton(135,.09,'sine',.09,0,92);ton(320,.07,'triangle',.04,.04,420)}
+   else if(tur==='ok'){ton(523,.12,'triangle',.08,0);ton(659,.14,'triangle',.08,.07);ton(784,.2,'sine',.09,.14)}
+   else if(tur==='kare'){[523,659,784,1046].forEach((f,i)=>ton(f,.18,'triangle',.08,i*.065))}
+   else if(tur==='var'){ton(392,.07,'triangle',.05,0);ton(392,.07,'triangle',.04,.09)}
+   else if(tur==='hata'){ton(310,.11,'sine',.07,0,210);ton(220,.14,'triangle',.06,.08,165)}
+   else if(tur==='tamam'){[523,659,784,1046,1175].forEach((f,i)=>ton(f,.2,'triangle',.08,i*.07))}
+   else if(tur==='ucyildiz'){[523,659,784,1046,1318,1568].forEach((f,i)=>ton(f,.22,'triangle',.08,i*.065))}
+  }
+ };
+})();
+
+// ---- Modal sarmalayıcı (Escape + sağ üst kapatma + sahneye bak güvenliği)
+function modalAc(o){
+ modalEscFn=o.onEsc||null;
+ const afterOrig=o.after;
+ U.modal({...o,after:c=>{
+  if(o.esc||o.onEsc){
+   const x=document.createElement('button');x.type='button';x.className='mx';x.textContent='×';x.setAttribute('aria-label','Pencereyi kapat');
+   x.onclick=()=>{const fn=modalEscFn;modalEscFn=null;U.close();fn&&fn()};
+   c.prepend(x);
+  }
+  afterOrig&&afterOrig(c);
+ }});
+}
+
 // Kayıt: tur, bölüm, bölüm yıldızları, tahmin satırları, süre. Tur aynıysa sayılar da aynıdır.
 const kayit=UfkoraOyun.kayit('sera');
 const save=()=>kayit.yaz({round,L,res,log,sn:U.clk.sec()});
@@ -109,133 +251,365 @@ const defterYaz=()=>defterKayit.yaz({s:[...defter.s],av:defter.av});
 // Av 10 sayıdan sonra açılır; defterde olmayan uygun sayı kalmadıysa sıradakine geçer.
 function av(){if(defter.s.size<10)return null;while(AVLAR[defter.av]&&!DEFTER.some(n=>!defter.s.has(n)&&AVLAR[defter.av].f(n)))defter.av++;return AVLAR[defter.av]||null}
 function defterEkle(n){if(!DEFTER.includes(n)||defter.s.has(n))return'';
- const a=av(),k=pairs(n).length;defter.s.add(n);let m=`${n} deftere işlendi: ${k} düzen.`;
- if(a){if(a.f(n)){defter.av++;m+=` <b>Av tamam.</b> ${a.son}`}else m+=` Av sürüyor: ${a.t} bir sayı.`}
- else if(defter.s.size===10&&av())m+=' Defterde 10 sayı oldu, sayı avı açıldı.';
+ const a=av(),k=pairs(n).length;defter.s.add(n);let m=`${n} deftere işlendi (${k} düzen).`;
+ if(a){if(a.f(n)){defter.av++;m+=` <b>Av tamam!</b> ${a.son}`}else m+=` Av: ${a.t} sayı.`}
+ else if(defter.s.size===10&&av())m+=' 10 sayı oldu — sayı avı açıldı!';
  if(defter.s.size===DEFTER.length)m+=' <b>Defter doldu!</b>';
  av();defterYaz();return m}
 function defterCiz(){const e=U.$('#pDefter'),a=av(),say=`${defter.s.size} / ${DEFTER.length}`;e.hidden=!!st.practice;
- if(!workshop){e.innerHTML=`<h3>Sayı Defteri: ${say}</h3><p class="muted">Bütün düzenlerini bulduğun sayılar burada kalır. Atölye modunda doldurabilirsin.</p>`;return}
+ if(!workshop){e.innerHTML=`<div class="order-head"><h3>Sayı Defteri: ${say}</h3><button type="button" class="ghost" id="bDefterAc" style="min-height:36px;padding:4px 10px;font-size:13px">Atölyede aç</button></div><p class="muted" style="margin:4px 0 0">Çözdüğün sayılar burada birikir.</p>`;
+  const bAc=U.$('#bDefterAc');if(bAc)bAc.onclick=()=>{if(!busy){U.stopTour();UfkoraOyun.kapat();atolyeGecis();U.$('#bMode').textContent='Oyuna dön';kaydir('#pDefter')}};return}
  const oda=document.activeElement?.dataset?.n;
- e.innerHTML=`<h3>Sayı Defteri: ${say}</h3><p class="muted">${a?`<b>Sayı avı:</b> defterde olmayan, ${a.t} bir sayı bul.`:'Bir sayı seç, bütün düzenlerini bul, deftere işle.'}</p><div class="defter">${DEFTER.map(n=>{const v=defter.s.has(n),k=pairs(n).length;return`<button type="button" data-n="${n}" class="${v?`d${k}${Number.isInteger(Math.sqrt(n))?' kare':''}`:''}" aria-pressed="${n===st.n}" aria-label="${n}${v?`, ${k} düzen`:', boş'}">${n}${v?`<small>${k}</small>`:''}</button>`}).join('')}</div><p class="muted">Köşedeki küçük sayı düzen sayısıdır. Çerçeveli olanlarda kare düzen vardır.</p>${defter.s.size?'<button type="button" class="ghost" id="bDefterSil">Defteri sil</button>':''}`;
- e.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(!busy){sayiSec(+b.dataset.n);kaydir('.play')}});
+ e.innerHTML=`<h3>Sayı Defteri: ${say}</h3><p class="muted">${a?`<b>Sayı avı:</b> defterde olmayan, ${a.t} bir sayı bul.`:'Sayı seç → bütün düzenleri bul → deftere işle.'}</p><div class="defter">${DEFTER.map(n=>{const v=defter.s.has(n),k=pairs(n).length;return`<button type="button" data-n="${n}" class="${v?`d${k}${Number.isInteger(Math.sqrt(n))?' kare':''}`:''}" aria-pressed="${n===st.n}" aria-label="${n}${v?`, ${k} düzen`:', boş'}">${n}${v?`<small>${k}</small>`:''}</button>`}).join('')}</div><p class="muted">Köşedeki sayı = düzen sayısı · Çerçeveli = kare sayı</p>${defter.s.size?'<button type="button" class="ghost" id="bDefterSil">Defteri sil</button>':''}`;
+ e.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(!busy){ses.cal('tik',+b.dataset.n%12);sayiSec(+b.dataset.n);kaydir('.play')}});
  if(oda)e.querySelector(`[data-n="${oda}"]`)?.focus({preventScroll:true});
- if(U.$('#bDefterSil'))U.$('#bDefterSil').onclick=()=>U.modal({title:'Defter silinsin mi?',esc:true,body:`<p>${defter.s.size} sayı silinir, geri gelmez.</p>`,buttons:[{t:'Vazgeç',cls:'pri'},{t:'Sil',fn:()=>{defter.s.clear();defter.av=0;defterYaz();sync()}}]})}
+ if(U.$('#bDefterSil'))U.$('#bDefterSil').onclick=()=>modalAc({title:'Defter silinsin mi?',esc:true,body:`<p>${defter.s.size} sayı silinir, geri gelmez.</p>`,buttons:[{t:'Vazgeç',cls:'pri'},{t:'Sil',fn:()=>{defter.s.clear();defter.av=0;defterYaz();sync()}}]})}
 // Sayı seçilince sahneye, deftere işlenince deftere kayar.
 const kaydir=s=>U.$(s).scrollIntoView({block:'start',behavior:U.reduced?'auto':'smooth'});
-function sayiSec(n){st.n=n;st.found=[];st.r=1;st.planted=null;sync();draw();U.say(`${n} fide. ${defter.s.has(n)?'Bu sayı defterde var.':'Bütün düzenlerini bul, sonra deftere işle.'}`,'info')}
+function sayiSec(n){lastWorkshopN=n;st.n=n;st.found=[];st.tried={};st.r=1;st.planted=null;st.cleared=false;bloomT=0;sync();draw();U.say(defter.s.has(n)?`<b>${n} fide</b> (defterde var ✓)`:`<b>${n} fide</b> — bütün düzenleri bul!`,'info')}
 let st;// level state
-function fresh(){const lv=LV[L];return{n:lv.n||0,pred:null,found:[],r:1,drops:5,fails:0,planted:null,anim:1,pickTries:0,need:lv.need||0,...(lv.kapali?{gizli:true,pred:0,dene:[],ilk:null}:{})}}
+function fresh(){const lv=LV[L];return{n:lv.n||0,pred:null,found:[],tried:{},badCarts:[],r:1,drops:5,fails:0,planted:null,anim:1,pickTries:0,need:lv.need||0,cleared:false,needNewCart:false,...(lv.kapali?{gizli:true,pred:0,dene:[],ilk:null}:{})}}
 function resize(){({ctx:C,w:W,h:H}=U.fit(cv));draw()}
-function setR(r){st.r=Math.max(1,Math.min(st.gizli?EN_COK_SIRA:st.n||1,r));st.planted=null;sync();draw()}
+function setR(r,silent=false){
+ const maxR=st.gizli?EN_COK_SIRA:Math.max(1,st.n||1);
+ const next=Math.max(1,Math.min(maxR,r));
+ if(next!==st.r&&!silent)ses.cal('tik',next);
+ st.r=next;st.planted=null;bloomT=0;sync();draw();
+}
+function previewPair(a,b){
+ if(busy||st.gizli)return;
+ st.r=a;st.planted={q:b,rem:0};st.anim=1;bloomT=1;ses.cal('tik',a);sync();draw();
+ U.say(`<b>${a} × ${b} = ${a*b}</b>`,'info');
+}
 function sync(){
- const locked=!workshop&&st.pred===null;
- U.$('#lockChip').style.display=locked?'':'none';
- ['#rm','#rp','#rSl','#bPlant','#bDone'].forEach(s=>U.$(s).disabled=locked||!st.n||(st.gizli&&s==='#bPlant'&&!st.drops));
- U.$('#bDone').textContent=workshop?'Deftere işle':st.gizli?'Sayıyı söyle':'Pano tamam';U.$('#bPlant').textContent=st.gizli?'Bu sırayı dene':'Tarhı dik';
- U.$('#rSl').max=st.gizli?EN_COK_SIRA:Math.max(1,st.n);U.$('#rSl').value=st.r;U.$('#rOut').textContent=st.r;
  const lv=LV[L];
- U.$('#pOrder').innerHTML=workshop?`<h3>Atölye: serbest sera</h3><label class="sl">Fide sayısı <b class="big num" id="wn">${st.n}</b><input type="range" id="wSl" min="2" max="60" value="${st.n}"></label><p class="muted">Bir sayının bütün düzenlerini bul, şeritte çarpanları izle.</p>`
- :`<h3>${st.practice?'Deneme turu':(round?`${round+1}. tur · `:'')+'Bölüm '+(L+1)}: Fide arabası</h3><div class="row"><span class="big num">${st.gizli?'?':st.n||'?'}</span><span class="muted">fide</span></div>${st.gizli?ipucuListe(lv.kapali):''}<div class="row" style="margin-top:6px"><span class="muted">Su</span><span class="drops" aria-label="${st.drops} damla su">${'●'.repeat(st.drops)}${'○'.repeat(5-st.drops)}</span></div>${st.pred!==null&&!lv.pick&&!st.gizli?`<p class="muted">Tahminin: ${st.pred} düzen</p>`:''}`;
+ const needPred=!workshop&&!st.gizli&&!lv.pick&&st.pred===null;
+ const needCart=!workshop&&!!lv.pick&&!st.n;
+ const locked=needPred||needCart||st.cleared;
+ const chip=U.$('#lockChip');
+ chip.style.display=(needPred||needCart)?'':'none';
+ chip.textContent=needCart?'Araba seç':'Önce tahmin';
+ chip.onclick=()=>{if(needCart)pickCart();else if(needPred)askPred()};
+ ['#rm','#rp','#rSl','#bPlant','#bDone'].forEach(s=>U.$(s).disabled=locked||!st.n||(st.gizli&&s==='#bPlant'&&!st.drops));
+ U.$('#bDone').textContent=workshop?'Deftere işle':st.gizli?'Sayıyı söyle':'Pano tamam';
+ U.$('#bPlant').textContent=st.gizli?'Bu sırayı dene':'Tarhı dik';
+ const maxR=st.gizli?EN_COK_SIRA:Math.max(1,st.n||1);
+ U.$('#rSl').max=maxR;U.$('#rSl').value=st.r;U.$('#rOut').textContent=st.r;
+ // Hızlı sıra düğmeleri (tek tıkla sıra seç)
+ const qr=U.$('#qRows');
+ const qMax=st.gizli?EN_COK_SIRA:Math.min(Math.max(1,st.n||6),12);
+ const qStart=st.gizli?2:1;
+ const foundSet=new Set(st.found.flat());
+ qr.innerHTML=Array.from({length:Math.max(0,qMax-qStart+1)},(_,idx)=>{
+  const k=qStart+idx;
+  let cls=k===st.r?'sec':'';
+  let iz='';
+  if(st.gizli){
+   const d=st.dene.find(x=>x[0]===k);
+   if(d){cls+=(d[1]===0?' iyi':' kotu');iz=d[1]===0?'✓':String(d[1])}
+  }else if(st.tried&&k in st.tried){
+   const ok=st.tried[k];
+   cls+=(ok?' iyi':' kotu');iz=ok?'✓':'×';
+  }else if(foundSet.has(k)){cls+=' iyi';iz='✓'}
+  return`<button type="button" data-r="${k}" class="${cls.trim()}" ${locked||!st.n?'disabled':''} aria-pressed="${k===st.r}" aria-label="${k} sıra">${k}${iz?`<span class="iz" aria-hidden="true">${iz}</span>`:''}</button>`;
+ }).join('');
+ qr.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(!busy)setR(+b.dataset.r)});
+ // Üst bilgi kartı (mobilde kompakt, tekrar yok)
+ const dropCls=st.drops===0?'drops bitti':st.drops<=2?'drops az':'drops';
+ const starNote=!workshop&&!st.practice&&!st.gizli&&st.fails>=2?'<span class="pill-stat warn">3. yıldız gitti</span>':!workshop&&!st.practice&&!st.gizli&&st.fails===1?'<span class="pill-stat">1 damla kaldı</span>':'';
+ U.$('#pOrder').innerHTML=workshop
+  ?`<div class="order-head"><h3>Atölye</h3><b class="big num" id="wn">${st.n} fide</b>${defter.s.has(st.n)?'<span class="pill-stat ok">Defterde ✓</span>':''}</div><input type="range" id="wSl" min="2" max="60" value="${st.n}" aria-label="Fide sayısı" aria-valuetext="${st.n} fide">`
+  :`<div class="order-head"><h3>${st.practice?'Deneme':(round?`${round+1}. tur · `:'')+'Bölüm '+(L+1)}</h3><span class="big num">${st.gizli?'?':st.n||'?'} <small style="font-size:15px;font-weight:700;color:var(--mute)">fide</small></span></div>${st.gizli?ipucuListe(lv.kapali):''}<div class="order-meta"><span class="muted">Su</span><span class="${dropCls}" aria-label="${st.drops} damla su">${'●'.repeat(st.drops)}${'○'.repeat(5-st.drops)}</span>${st.pred!==null&&!lv.pick&&!st.gizli?`<span class="pill-stat">Tahmin: ${st.pred}</span>`:''}${starNote}</div>`;
  if(workshop){U.$('#wSl').oninput=e=>sayiSec(+e.target.value)}
- const pano=U.$('#pano');
+ // Sahneye bak / kurtarma şeridi (asla kilitlenme yok!)
+ const ph=U.$('#peekHost');
+ if(st.cleared){
+  const last=L===LV.length-1;
+  ph.innerHTML=`<div class="peek-bar"><span>Bölüm tamam!</span><button type="button" class="pri" id="bCont">${last?'Oyun sonu →':'Sonraki araba →'}</button></div>`;
+  U.$('#bCont').onclick=()=>last?finale():go(L+1);
+ }else if(needPred){
+  ph.innerHTML=`<div class="peek-bar"><span>Önce tahminini seç.</span><button type="button" class="pri" id="bOpenPred">Tahmin et</button></div>`;
+  U.$('#bOpenPred').onclick=askPred;
+ }else if(needCart||st.needNewCart){
+  ph.innerHTML=`<div class="peek-bar warn"><span>${st.needNewCart?'4 müşteriye yetmedi.':'Araba seç.'}</span><button type="button" class="pri" id="bPickAgain">Araba seç</button></div>`;
+  U.$('#bPickAgain').onclick=pickCart;
+ }else if(!workshop&&!st.practice&&!st.gizli&&st.drops===0){
+  ph.innerHTML=`<div class="peek-bar warn"><span>Su bitti!</span><button type="button" id="bRetryLv">Yenile</button></div>`;
+  U.$('#bRetryLv').onclick=()=>go(L);
+ }else ph.innerHTML='';
+ // Sera panosu
+ const pano=U.$('#pano'),ps=U.$('#panoSay');
  U.$('#panoAd').textContent=st.gizli?'Denemelerin':'Sera panosu';
- pano.innerHTML=st.gizli?(st.dene.length?st.dene.map(([r,k])=>`<div class="card-f"><span>${r} sıra: ${k?`${k} fide artar`:'fide artmaz'}</span></div>`).join(''):'<p class="muted">Henüz deneme yok. Her deneme 1 damla su.</p>'):st.found.length?st.found.map(([a,b])=>`<div class="card-f">${mini(a,b)}<span>${a} × ${b} = ${a*b}</span></div>`).join(''):'<p class="muted">Henüz tarh yok.</p>';
+ ps.textContent=st.gizli?`${st.dene.length} deneme`:`${st.found.length} düzen`;
+ if(lastNewPair){ps.classList.remove('bump');void ps.offsetWidth;ps.classList.add('bump')}
+ pano.innerHTML=st.gizli
+  ?(st.dene.length?st.dene.map(([r,k])=>`<div class="card-f" style="cursor:default"><span>${r} sıra: ${k?`${k} artar`:'artmaz ✓'}</span></div>`).join(''):'<p class="muted">Bir sıra dene (1 damla su).</p>')
+  :st.found.length?st.found.map(([a,b])=>{
+   const key=`${a}x${b}`,kare=a===b,aktif=st.planted&&!st.planted.rem&&Math.min(st.r,st.planted.q)===a&&Math.max(st.r,st.planted.q)===b;
+   return`<button type="button" class="card-f${aktif?' aktif':''}${key===lastNewPair?' yeni':''}" data-pa="${a}" data-pb="${b}" aria-label="${a} çarpı ${b} eşittir ${a*b} düzenini göster">${mini(a,b)}<span>${a} × ${b} = ${a*b}</span>${kare?'<span class="etiket">KARE</span>':''}</button>`;
+  }).join(''):'<p class="muted">Sıra seçip <b>Tarhı dik</b>.</p>';
+ if(!st.gizli)pano.querySelectorAll('[data-pa]').forEach(btn=>btn.onclick=()=>previewPair(+btn.dataset.pa,+btn.dataset.pb));
  const fs=new Set(st.found.flat());
  U.$('#strip').innerHTML=workshop&&st.n<=60?Array.from({length:st.n},(_,i)=>`<i class="${fs.has(i+1)?'f':''}">${i+1}</i>`).join(''):'';
  U.dots(LV.length,workshop?-1:L,res.map(x=>x!=null));U.stars(starsTot,LV.length*3);defterCiz();
 }
 const ve=d=>d.length>1?`${d.slice(0,-1).join(', ')} ve ${d.at(-1)}`:String(d[0]);
-function ipucuListe(p){return`<ul class="ipucu"><li>${ALT} ile ${UST} arasında</li><li>${ve(p.tam)} sırada fide artmaz</li><li>${ve(p.artar)} sırada fide artar</li>${p.kalan?`<li>${p.kalan[0]} sırada ${p.kalan[1]} fide artar</li>`:''}</ul>`}
-function mini(a,b){const s=Math.min(5,40/Math.max(a,b));let o='';for(let i=0;i<a;i++)for(let j=0;j<b;j++)o+=`<rect x="${j*s}" y="${i*s}" width="${s-.6}" height="${s-.6}" fill="#3FA968"/>`;return`<svg width="${b*s}" height="${a*s}" aria-hidden="true">${o}</svg>`}
+function ipucuListe(p){return`<ul class="ipucu"><li>${ALT}–${UST} arası</li><li>${ve(p.tam)} sırada artmaz</li><li>${ve(p.artar)} sırada artar</li>${p.kalan?`<li>${p.kalan[0]} sırada ${p.kalan[1]} artar</li>`:''}</ul>`}
+function mini(a,b){
+ if(b<=12){const s=Math.min(5.5,42/Math.max(a,b));let o='';for(let i=0;i<a;i++)for(let j=0;j<b;j++)o+=`<rect x="${j*s}" y="${i*s}" width="${Math.max(1.8,s-.7)}" height="${Math.max(1.8,s-.7)}" rx=".8" fill="#3FA968"/>`;return`<svg width="${Math.ceil(b*s)}" height="${Math.ceil(a*s)}" aria-hidden="true">${o}</svg>`}
+ const w=44,h=Math.max(6,Math.min(22,Math.round(w*a/b)+4));
+ let o=`<rect x="0" y="0" width="${w}" height="${h}" rx="3" fill="#3FA968"/>`;
+ const rows=Math.min(a,4);for(let i=1;i<rows;i++)o+=`<line x1="2" y1="${(h*i/rows).toFixed(1)}" x2="${w-2}" y2="${(h*i/rows).toFixed(1)}" stroke="#e9f5ec" stroke-width="1"/>`;
+ return`<svg width="${w}" height="${h}" aria-hidden="true">${o}</svg>`;
+}
+// ---------- parçacık, konfeti, sarsıntı ve yüzen kutlama metni
+const KONFETI=['#f7d154','#45be72','#ff8a65','#5aa8f5','#c78ff5','#fff3de'];
+function fxLoop(){
+ if(fxRaf)return;
+ let prev=performance.now();
+ const step=now=>{
+  const dt=Math.min(.05,(now-prev)/1000);prev=now;
+  if(shakeT>0)shakeT=Math.max(0,shakeT-dt);
+  if(bloomT>0&&bloomT<1)bloomT=Math.min(1,bloomT+dt*2.8);
+  fx.forEach(p=>{p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.g??150)*dt;if(p.rot!=null)p.rot+=p.vr*dt});
+  fx=fx.filter(p=>p.t<p.d);
+  toasts.forEach(m=>{m.t+=dt;m.y-=26*dt});
+  toasts=toasts.filter(m=>m.t<m.d);
+  draw();
+  if(fx.length||toasts.length||shakeT>0||(bloomT>0&&bloomT<1))fxRaf=requestAnimationFrame(step);
+  else fxRaf=0;
+ };
+ fxRaf=requestAnimationFrame(step);
+}
+function burst(x,y,kind){
+ if(U.reduced)return;
+ const count=kind==='confetti'?36:kind==='kare'?24:kind==='ok'?18:10;
+ for(let i=0;i<count;i++){
+  const ang=Math.random()*Math.PI*2;
+  const sp=(kind==='confetti'?90:kind==='ok'||kind==='kare'?55:32)+Math.random()*(kind==='confetti'?130:70);
+  const col=kind==='confetti'||kind==='kare'?KONFETI[i%KONFETI.length]:kind==='ok'?(i%3?'#f7d154':'#7be098'):'#5aa0f2';
+  fx.push({x,y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp-(kind==='confetti'?95:kind==='bad'?15:45),t:0,d:(kind==='confetti'?.95:.52)+Math.random()*.35,col,r:kind==='confetti'?4.5+Math.random()*3.5:3.5+Math.random()*2.5,rect:kind==='confetti',rot:Math.random()*6,vr:(Math.random()-.5)*9,g:kind==='confetti'?210:150});
+ }
+ fxLoop();
+}
+function toast(txt,kind='ok'){
+ if(U.reduced)return;
+ toasts.push({txt,kind,x:W*.62,y:H*.42,t:0,d:.95});
+ fxLoop();
+}
 // ---------- çizim
 const RS=UfkoraSahne('../assets/oyun/sera/',['sera','defne','araba','tarh','fide','solgun'],'20261225g',()=>draw());
-// Toprak tarh: köşeler ve kenar aynı kalır, içi istenen boya uzar.
 function tarh(x,y,w,h){
  if(!RS.var('tarh')){C.fillStyle='#7a5638';U.rr(C,x,y,w,h,16);C.fill();C.fillStyle='#8d6644';U.rr(C,x+6,y+6,w-12,h-12,12);C.fill();return}
- const k=.13,m=.142,e=Math.max(20,Math.min(34,w*.05)),X=[0,k,1-k,1],Y=[0,m,1-m,1],A=[x,x+e,x+w-e,x+w],B=[y,y+e,y+h-e,y+h];
+ const k=.13,m=.142,e=Math.max(18,Math.min(32,w*.05)),X=[0,k,1-k,1],Y=[0,m,1-m,1],A=[x,x+e,x+w-e,x+w],B=[y,y+e,y+h-e,y+h];
  for(let j=0;j<3;j++)for(let i=0;i<3;i++)RS.bolum(C,'tarh',[X[i],Y[j],X[i+1],Y[j+1]],A[i],B[j],A[i+1]-A[i]+.6,B[j+1]-B[j]+.6);
 }
-function sprout(x,y,s,k,dead){
- if(RS.var('fide')){const ad=dead?'solgun':'fide',w=s*(dead?.74:.72)*(.35+.65*k),h=w*(dead?1.18:1.3);if(k>0)RS.ciz(C,ad,x-w/2,y+s*.42-h,w,h);return}
+const CICEK=['#ffd54f','#ff9eb5','#fff6e2'];
+function sprout(x,y,s,k,dead,bloom,idx){
+ const bounce=k>=1?1:k<.7?(k/.7)*1.16:1.16-((k-.7)/.3)*.16;
+ if(RS.var('fide')){
+  const ad=dead?'solgun':'fide',w=s*(dead?.74:.72)*(.35+.65*bounce),h=w*(dead?1.18:1.3);
+  if(k>0)RS.ciz(C,ad,x-w/2,y+s*.42-h,w,h);
+  if(!dead&&bloom>0&&k>=.95){
+   const br=Math.max(2.2,s*.11)*bloom,fy=y+s*.42-h+h*.22,fx2=x+((idx%2?1:-1)*w*.12);
+   C.fillStyle=CICEK[idx%CICEK.length];C.beginPath();C.arc(fx2,fy,br,0,7);C.fill();
+   C.fillStyle='#f29d18';C.beginPath();C.arc(fx2,fy,br*.42,0,7);C.fill();
+  }
+  return;
+ }
  C.fillStyle='#6b4a32';C.beginPath();C.ellipse(x,y+s*.28,s*.32,s*.12,0,0,7);C.fill();
  if(k<=0)return;const g=dead?'#b49a4a':'#3FA968',g2=dead?'#9c8238':'#2d8a52';
- C.strokeStyle=g2;C.lineWidth=Math.max(1,s*.08);C.beginPath();C.moveTo(x,y+s*.25);C.lineTo(x,y+s*.25-s*.42*k);C.stroke();
- const ty=y+s*.25-s*.42*k;C.fillStyle=g;
- C.beginPath();C.ellipse(x-s*.16*k,ty,s*.18*k,s*.09*k,-.5,0,7);C.fill();
- C.beginPath();C.ellipse(x+s*.16*k,ty-s*.04,s*.18*k,s*.09*k,.5,0,7);C.fill();
+ C.strokeStyle=g2;C.lineWidth=Math.max(1,s*.08);C.beginPath();C.moveTo(x,y+s*.25);C.lineTo(x,y+s*.25-s*.42*bounce);C.stroke();
+ const ty=y+s*.25-s*.42*bounce;C.fillStyle=g;
+ C.beginPath();C.ellipse(x-s*.16*bounce,ty,s*.18*bounce,s*.09*bounce,-.5,0,7);C.fill();
+ C.beginPath();C.ellipse(x+s*.16*bounce,ty-s*.04,s*.18*bounce,s*.09*bounce,.5,0,7);C.fill();
 }
 function draw(){
  if(!C||!st)return;C.clearRect(0,0,W,H);
  // Sera resmi sahneyi doldurur; Defne ile araba solda, tarh sağda.
  {const o=Math.max(W/1440,H/960);if(!RS.ciz(C,'sera',(W-1440*o)/2,(H-960*o)*.7,1440*o,960*o)){C.fillStyle='#dbe8d6';C.fillRect(0,0,W,H);C.fillStyle='#c9b79c';C.fillRect(0,H*.82,W,H*.18)}}
- const cartW=Math.min(190,W*.25),cx=8,ch=cartW*398/581,zemin=H*.965;
+ const cartW=Math.min(186,W*.25),cx=8,ch=cartW*398/581,zemin=H*.965;
  {const h=Math.min(H*.74,cartW*2.02),w=h*441/893;RS.golge(C,cx+cartW*.5,zemin-4,cartW*.56,9,.4);RS.ciz(C,'defne',cx+cartW*.02,zemin-cartW*.16-h,w,h)}
  const rem=st.planted?st.planted.rem:st.n,ay=zemin-ch;
- {const s=cartW*.2,ad=st.planted;if(st.n&&rem)for(let i=0;i<(ad?Math.min(rem,8):6);i++)sprout(cx+cartW*(.3+.6*(ad?(i+.5)/Math.min(rem,8):(i+.5)/6)),ay+ch*.2,s*1.25,1,!!ad)}
+ {const s=cartW*.2,ad=st.planted;if(st.n&&rem)for(let i=0;i<(ad?Math.min(rem,8):6);i++)sprout(cx+cartW*(.3+.6*(ad?(i+.5)/Math.min(rem,8):(i+.5)/6)),ay+ch*.2,s*1.25,1,!!ad,0,i)}
  if(!RS.ciz(C,'araba',cx,ay,cartW,ch)){C.fillStyle='#b9673f';U.rr(C,cx,ay+ch*.2,cartW,ch*.5,8);C.fill()}
- C.fillStyle='#fff';C.font=`800 ${Math.max(12,Math.min(20,cartW*.115))}px Nunito Sans, sans-serif`;C.textAlign='center';C.textBaseline='middle';
- C.fillText(st.planted?(rem?`${rem} açıkta`:'boşaldı'):st.gizli?'? fide':st.n?`${st.n} fide`:'',cx+cartW*.61,ay+ch*.42);C.textBaseline='alphabetic';
- const bx=cx+cartW+Math.max(6,W*.015),by=H*.06,bw=W-bx-10,bh=H*.9;
+ C.fillStyle='#fff';C.font=`800 ${Math.max(12,Math.min(19,cartW*.112))}px Nunito Sans, sans-serif`;C.textAlign='center';C.textBaseline='middle';
+ C.fillText(st.planted?(rem?`${rem} açıkta!`:'boşaldı ✓'):st.gizli?'? fide':st.n?`${st.n} fide`:'',cx+cartW*.61,ay+ch*.42);C.textBaseline='alphabetic';
+ // Hata sarsıntısı (yalnız tarhta, reduced-motion kapalıyken)
+ const sx=shakeT>0&&!U.reduced?Math.sin(shakeT*48)*5*(shakeT/.25):0;
+ const bx=cx+cartW+Math.max(6,W*.015)+sx,by=H*.055,bw=W-(cx+cartW+Math.max(6,W*.015))-10,bh=H*.905;
  tarh(bx,by,bw,bh);
  if(!st.n)return;
- const r=st.r,q=st.gizli?5:st.planted?st.planted.q:Math.floor(st.n/r); // kapalı arabada sıra uzunluğu gösterilmez
- const cols=st.gizli?6:st.planted?Math.max(1,q):Math.max(1,Math.ceil(st.n/r));
- const ke=Math.max(20,Math.min(34,bw*.05)),iw=bw-2*ke-12,ih=bh-2*ke-34,cs=Math.min(iw/cols,ih/r,78),gx=bx+(bw-cs*cols)/2,gy=by+ke+4+(ih-cs*r)/2;
- // sıra izleri
- C.strokeStyle='rgba(22,9,3,.6)';C.lineWidth=Math.max(1,Math.min(4,cs*.12));
- for(let i=0;i<r;i++){const y=gy+cs*(i+.62);C.beginPath();C.moveTo(gx-4,y);C.lineTo(gx+cs*cols+4,y);C.stroke()}
- if(st.planted&&q){let k=0,tot=r*q;for(let i=0;i<r;i++)for(let j=0;j<q;j++){const p=Math.max(0,Math.min(1,st.anim*tot*1.3-k));sprout(gx+cs*(j+.5),gy+cs*(i+.45),cs,p,!!st.planted.rem&&!st.gizli);k++}
-  if(st.gizli){C.fillStyle='#fff6e2';for(let i=0;i<r;i++)for(let j=0;j<3;j++){C.beginPath();C.arc(gx+cs*(5.25+j*.25),gy+cs*(i+.5),Math.max(1.5,cs*.05),0,7);C.fill()}}}
- C.fillStyle='#fff6e2';C.font=`800 ${Math.max(15,Math.min(22,W/34))}px Nunito Sans, sans-serif`;C.textAlign='left';
- C.fillText(st.planted?(st.gizli?`${r} sıra: ${st.planted.rem?`${st.planted.rem} arttı`:'artmadı'}`:`${r} sıra × ${q} = ${r*q}`):`${r} sıra hazır`,bx+ke+8,by+bh-ke-9);
+ const r=st.r,q=st.gizli?5:st.planted?st.planted.q:Math.floor(st.n/r);
+ // Çok uzun sıralarda (q > 14) okunaklı gösterim: 4 fide + "⋯ ×q ⋯" şeridi + 4 fide
+ const bundled=!st.gizli&&q>14;
+ const visCols=st.gizli?6:bundled?10:Math.max(1,st.planted?q:Math.ceil(st.n/r));
+ const ke=Math.max(18,Math.min(32,bw*.05)),rowLabelW=r<=12?22:0;
+ const iw=bw-2*ke-14-rowLabelW,ih=bh-2*ke-38;
+ const cs=Math.min(iw/visCols,ih/r,76);
+ const gx=bx+ke+rowLabelW+6+(iw-cs*visCols)/2;
+ const topPad=Math.max(10,cs*.22);
+ const gy=by+ke+topPad+(ih-topPad-cs*r)/2;
+ // Kare düzen vurgusu (tam kare dikildiğinde altın çerçeve)
+ const isSquare=st.planted&&!st.gizli&&!st.planted.rem&&r===q&&r>1;
+ if(isSquare){
+  C.save();C.strokeStyle='rgba(247,209,84,.9)';C.lineWidth=3.5;
+  U.rr(C,gx-6,gy-6,cs*visCols+12,cs*r+12,12);C.stroke();C.restore();
+ }
+ // Sıra izleri ve sıra numaraları
+ C.strokeStyle='rgba(22,9,3,.52)';C.lineWidth=Math.max(1.2,Math.min(4,cs*.11));
+ for(let i=0;i<r;i++){
+  const y=gy+cs*(i+.62);
+  C.beginPath();C.moveTo(gx-4,y);C.lineTo(gx+cs*visCols+4,y);C.stroke();
+  if(rowLabelW&&r<=12){
+   C.fillStyle='rgba(255,246,226,.82)';C.font=`800 ${Math.max(11,Math.min(15,cs*.36))}px Nunito Sans, sans-serif`;C.textAlign='right';C.textBaseline='middle';
+   C.fillText(String(i+1),gx-9,gy+cs*(i+.5));
+  }
+ }
+ C.textBaseline='alphabetic';
+ // Dikmeden önce hafif toprak yuvaları
+ if(!st.planted&&!st.gizli){
+  C.fillStyle='rgba(255,246,226,.17)';
+  for(let i=0;i<r;i++)for(let j=0;j<visCols;j++){
+   if(bundled&&(j===4||j===5))continue;
+   C.beginPath();C.ellipse(gx+cs*(j+.5),gy+cs*(i+.6),Math.max(2.5,cs*.16),Math.max(1.4,cs*.07),0,0,7);C.fill();
+  }
+ }
+ if(st.planted&&q){
+  const tot=r*(bundled?8:visCols);let k=0;
+  const bl=!st.planted.rem&&!st.gizli?(U.reduced?1:bloomT):0;
+  for(let i=0;i<r;i++)for(let j=0;j<visCols;j++){
+   if(bundled&&(j===4||j===5))continue;
+   const startT=(k/Math.max(1,tot))*.45;
+   const p=Math.max(0,Math.min(1,(st.anim-startT)/.55));
+   sprout(gx+cs*(j+.5),gy+cs*(i+.45),cs,p,!!st.planted.rem&&!st.gizli,bl,k);
+   k++;
+  }
+  if(bundled){
+   // Sıranın ortasında belirgin "⋯ ×q ⋯" rozeti: eksik fide sanılmasın
+   const pillW=Math.max(cs*2.05,64),pillH=Math.max(20,Math.min(28,cs*.56));
+   const pillX=gx+cs*5-pillW/2;
+   for(let i=0;i<r;i++){
+    const py=gy+cs*(i+.48)-pillH/2;
+    C.fillStyle=st.planted.rem?'rgba(155,44,34,.9)':'rgba(6,62,50,.9)';
+    U.rr(C,pillX,py,pillW,pillH,pillH/2);C.fill();
+    C.strokeStyle='#f5dc89';C.lineWidth=1.5;U.rr(C,pillX,py,pillW,pillH,pillH/2);C.stroke();
+    C.fillStyle='#fff6e2';C.font=`800 ${Math.max(11,Math.min(14,pillH*.56))}px Nunito Sans, sans-serif`;C.textAlign='center';C.textBaseline='middle';
+    C.fillText(`⋯ ×${q} ⋯`,gx+cs*5,py+pillH/2);
+   }
+   C.textBaseline='alphabetic';
+  }
+  if(st.gizli){C.fillStyle='#fff6e2';for(let i=0;i<r;i++)for(let j=0;j<3;j++){C.beginPath();C.arc(gx+cs*(5.25+j*.25),gy+cs*(i+.5),Math.max(1.5,cs*.05),0,7);C.fill()}}
+ }
+ // Alt durum etiketi (tarh içinde okunaklı şerit)
+ const lbl=st.planted
+  ?(st.gizli?`${r} sıra: ${st.planted.rem?`${st.planted.rem} arttı`:'artmadı ✓'}`
+   :st.planted.rem?`${r} × ${q} = ${r*q} · ${st.planted.rem} açıkta`:`${r} × ${q} = ${r*q} ✓${isSquare?' · KARE!':''}`)
+  :`${r} sıra hazır`;
+ C.font=`800 ${Math.max(14,Math.min(20,W/34))}px Nunito Sans, sans-serif`;C.textAlign='left';
+ const lw=C.measureText(lbl).width+20,lh=30,lx=bx+ke+4,ly=by+bh-ke-lh-2;
+ C.fillStyle=st.planted?(st.planted.rem?'rgba(155,44,34,.9)':'rgba(15,98,58,.92)'):'rgba(38,22,10,.65)';
+ U.rr(C,lx,ly,Math.min(lw,bw-2*ke-8),lh,10);C.fill();
+ C.fillStyle='#fff6e2';C.textBaseline='middle';
+ C.fillText(lbl,lx+10,ly+lh/2);C.textBaseline='alphabetic';
+ // Parçacıklar ve konfetiler
+ fx.forEach(p=>{
+  const a=Math.max(0,1-p.t/p.d);
+  C.save();C.globalAlpha=a;C.fillStyle=p.col;
+  if(p.rect){C.translate(p.x,p.y);C.rotate(p.rot);C.fillRect(-p.r,-p.r*.55,p.r*2,p.r*1.1)}
+  else{C.beginPath();C.arc(p.x,p.y,p.r*(.5+.5*a),0,7);C.fill()}
+  C.restore();
+ });
+ // Yüzen kutlama rozeti
+ toasts.forEach(m=>{
+  const a=m.t<.18?m.t/.18:Math.max(0,1-(m.t-.55)/(m.d-.55));
+  C.save();C.globalAlpha=a;
+  C.font=`800 ${Math.max(16,Math.min(24,W/28))}px Outfit,"Nunito Sans",sans-serif`;
+  const tw=C.measureText(m.txt).width+26,th=36;
+  C.fillStyle=m.kind==='kare'?'#e69d00':m.kind==='bad'?'#c93f33':'#0e6b40';
+  U.rr(C,m.x-tw/2,m.y-th/2,tw,th,18);C.fill();
+  C.strokeStyle='#fff6e2';C.lineWidth=2;U.rr(C,m.x-tw/2,m.y-th/2,tw,th,18);C.stroke();
+  C.fillStyle='#fff';C.textAlign='center';C.textBaseline='middle';
+  C.fillText(m.txt,m.x,m.y);C.restore();
+ });
 }
 // ---------- oyun mantığı
 async function plant(){
- if(busy||(st.gizli&&!st.drops))return;busy=true;try{
+ if(busy||st.cleared||(st.gizli&&!st.drops))return;busy=true;try{
  const n=st.n,r=st.r,q=Math.floor(n/r),rem=n%r;
- st.planted={q,rem};st.anim=0;
- await U.anim(700,t=>{st.anim=t;draw()});
+ st.planted={q,rem};st.anim=0;bloomT=0;lastNewPair='';
+ ses.cal('dik',r);
+ await U.anim(300,t=>{st.anim=t;draw()});
+ st.anim=1;draw();
+ const bedCx=W*.62,bedCy=H*.46;
  if(st.gizli){
-  if(st.dene.some(x=>x[0]===r))U.say(`${r} sırayı zaten denedin: ${rem?`${rem} fide artar`:'fide artmaz'}.`,'info');
-  else{st.dene.push([r,rem]);st.drops--;U.say(`${r} sıra: <b>${rem?`${rem} fide arttı`:'fide artmadı'}</b>. ${st.drops?'Hangi sayılar buna uyar?':'Su bitti, artık sayıyı söyle.'}`,'info')}
+  if(st.dene.some(x=>x[0]===r)){ses.cal('var');U.say(`${r} sırayı denedin (${rem?`${rem} artar`:'artmaz'}).`,'info')}
+  else{st.dene.push([r,rem]);st.drops--;ses.cal(rem?'hata':'ok');burst(bedCx,bedCy,rem?'bad':'ok');toast(rem?`${rem} arttı`:'Artmadı ✓',rem?'bad':'ok');U.say(`<b>${r} sıra:</b> ${rem?`${rem} fide arttı`:'fide artmadı ✓'}.${st.drops?'':' Su bitti — sayıyı söyle!'}`,'info')}
  }else if(rem){
+  st.tried[r]=false;shakeT=.25;fxLoop();
   if(!workshop){st.fails++;st.drops=Math.max(0,st.drops-1)}
-  U.say(`${n} fide ${r} sıraya: ${r} × ${q} = ${r*q}, <b>${rem} fide açıkta kaldı</b>. ${r}, ${U.gen(n)} çarpanı değil.`,'bad');
+  ses.cal('hata');burst(bedCx,bedCy,'bad');toast(`+${rem} açıkta`,'bad');
+  U.say(`<b>${r} × ${q} = ${r*q}</b> — <b>${rem} fide açıkta</b>. ${r}, ${U.gen(n)} çarpanı değil.`,'bad');
  }else{
+  st.tried[r]=true;bloomT=.05;fxLoop();
   const a=Math.min(r,q),b=Math.max(r,q),dup=st.found.some(p=>p[0]===a&&p[1]===b);
-  if(dup)U.say(`${r} × ${q} = ${n}: bu düzen panoda var (${a} × ${b}).${r>q?' Bundan sonra hep çevrilmiş düzenler çıkar.':''}`,'info');
-  else{st.found.push([a,b]);st.found.sort((x,y)=>x[0]-y[0]);U.say(`<b>${r} × ${q} = ${n}</b>. Fide artmadı: ${r} ve ${q}, ${U.gen(n)} çarpanları.`,'ok')}
+  if(dup){ses.cal('var');toast(`${a} × ${b} var`,'ok');U.say(`${r} × ${q} = ${n} panoda var (${a} × ${b}).${r>q?' Çiftler dönmeye başladı!':''}`,'info')}
+  else{
+   st.found.push([a,b]);st.found.sort((x,y)=>x[0]-y[0]);lastNewPair=`${a}x${b}`;
+   const kare=a===b;
+   ses.cal(kare?'kare':'ok');burst(bedCx,bedCy,kare?'kare':'ok');
+   toast(kare?`KARE! ${a} × ${a}`:`${a} × ${b} ✓`,kare?'kare':'ok');
+   U.say(`<b>${r} × ${q} = ${n}</b> ✓${kare?' <b>Kare tarh!</b>':''} (${r} ve ${q} çarpan)`,'ok');
+  }
  }
  sync();
  }finally{busy=false}
 }
+function starHeroHtml(s){
+ return`<div class="star-hero" aria-hidden="true">${[0,1,2].map(i=>i<s?`<span class="st-on" style="animation-delay:${i*110}ms">★</span>`:`<span class="st-off">☆</span>`).join('')}</div>`;
+}
+function starListHtml(items){
+ return`<ul class="yildiz-liste">${items.map(([ok,txt])=>`<li class="${ok?'tam':'eksik'}"><span class="ikon">${ok?'✓':'✗'}</span><span>${txt}</span></li>`).join('')}</ul>`;
+}
 function done(){
- if(busy)return;
+ if(busy||st.cleared)return;
  if(st.gizli)return sayiSor();
  const n=st.n,all=pairs(n),lv=LV[L];
  if(st.found.length<all.length){
   if(!workshop){st.fails++;st.drops=Math.max(0,st.drops-1)}
-  const lo=st.found.map(p=>p[0]);
-  U.say(`Panoda ${st.found.length} düzen var, eksik kaldı. Çarpanlar çift çift gelir (${lo.length?lo.map(a=>`${a} ↔ ${n/a}`).join(', '):'1 ↔ '+n}). Denemediğin bir sıra sayısı var mı?`,'bad');sync();return}
- if(workshop){U.say(defterEkle(n)||`${n} zaten defterde: ${all.length} düzen.`,'ok');sync();kaydir('#say');return}
- if(st.practice){st.boardDone=true;U.say(`Pano tamam! ${U.gen(n)} bütün düzenleri: ${all.map(p=>p.join(' × ')).join(', ')}.`,'ok');return}
- if(lv.pick&&all.length<lv.need){st.pickTries++;U.say(`${n} fide ile yalnız ${all.length} farklı düzen var; ${lv.need} müşteriye yetmez.`,'bad');setTimeout(()=>{if(!workshop&&!st.practice)pickCart()},900);return}
- U.clk.stop();defterEkle(n);
- let s=1;if(lv.pick?st.pickTries===0:st.pred===all.length)s++;if(st.fails<=1)s++;
+  ses.cal('hata');shakeT=.22;fxLoop();
+  const lo=st.found.map(p=>p[0]),eksikSay=all.length-st.found.length;
+  toast(`${eksikSay} düzen eksik`,'bad');
+  U.say(`<b>${eksikSay} düzen</b> daha var! ${lo.length?lo.map(a=>`${a}↔${n/a}`).join(', '):'1 sıradan başla!'}`,'bad');sync();return}
+ if(workshop){ses.cal('tamam');burst(W*.62,H*.4,'confetti');toast('Deftere işlendi!','ok');U.say(defterEkle(n)||`${n} zaten defterde (${all.length} düzen).`,'ok');sync();kaydir('#say');return}
+ if(st.practice){st.boardDone=true;ses.cal('tamam');burst(W*.62,H*.4,'confetti');toast('Pano tamam!','ok');U.say(`Pano tamam! ${all.map(p=>p.join('×')).join(', ')}`,'ok');return}
+ if(lv.pick&&all.length<lv.need){
+  st.pickTries++;if(!st.badCarts.includes(n))st.badCarts.push(n);st.needNewCart=true;
+  ses.cal('hata');shakeT=.22;fxLoop();toast(`Yalnız ${all.length} düzen`,'bad');
+  U.say(`<b>${n} fide</b> yalnız <b>${all.length} düzen</b> verdi (${lv.need} gerek). Başka araba seç!`,'bad');
+  sync();
+  setTimeout(()=>{if(!workshop&&!st.practice&&st.needNewCart&&!U.$('#modal').classList.contains('open'))pickCart()},900);
+  return}
+ U.clk.stop();defterEkle(n);st.cleared=true;
+ const tahminOk=lv.pick?st.pickTries===0:st.pred===all.length,suOk=st.fails<=1;
+ let s=1;if(tahminOk)s++;if(suOk)s++;
+ ses.cal(s===3?'ucyildiz':'tamam');
+ burst(W*.6,H*.38,'confetti');if(s===3)burst(W*.35,H*.45,'confetti');
+ toast(s===3?'MÜKEMMEL! ★★★':'PANO TAMAM!','ok');
  res[L]=s;starsTot=res.reduce((a,b)=>a+(b||0),0);
  log[L]=lv.pick?{ad:'Araba seçimi',tahmin:`${st.firstPick} fide`,gercek:`${n} fide`,tuttu:st.pickTries===0}:{ad:`${n} fide`,tahmin:`${st.pred} düzen`,gercek:`${all.length} düzen`,tuttu:st.pred===all.length};
  const last=L===LV.length-1;kayit.yaz({round,L:last?L:L+1,res,log,sn:U.clk.sec()});sync();
- const line=lv.pick?`${U.gen(n)} ${all.length} düzeni var: ${all.map(p=>p.join(' × ')).join(', ')}.`
-  :`Tahminin ${st.pred}, gerçek ${all.length}: ${all.map(p=>p.join(' × ')).join(', ')}.`;
+ const line=lv.pick?`${n} fide → <b>${all.length} düzen</b>: ${all.map(p=>p.join('×')).join(', ')}`
+  :`Tahmin <b>${st.pred}</b> · Gerçek <b>${all.length}</b> (${all.map(p=>p.join('×')).join(', ')})`;
  const k=Math.sqrt(n);
- const note=Number.isInteger(k)?`<p>${n} = ${k} × ${k}: kare tarh! ${k} kendisiyle eşleşir; bu yüzden ${U.gen(n)} çarpan sayısı tektir: ${all.length*2-1}.</p>`:all.length===1?`<p>${n} yalnız 1 × ${n} tarhına sığar. 1'den büyük olup yalnız 1 × kendisi düzenine sığan sayılara asal sayı denir.</p>`:'';
- U.modal({title:`Pano tamam! ${'★'.repeat(s)}${'☆'.repeat(3-s)}`,body:`<p>${line}</p>${note}<p class="muted">Yıldızlar: pano tamam · ${lv.pick?'ilk arabada doğru seçim':'tahmin tuttu'} · en çok 1 boşa damla</p>`,
-  buttons:last?[{t:'Oyun sonu',cls:'pri',fn:finale}]:[{t:'Sonraki araba',cls:'pri',fn:()=>go(L+1)}]});
+ const note=Number.isInteger(k)?`<p><b>Kare sayı!</b> ${n} = ${k}×${k} → çarpan sayısı tek (${all.length*2-1}).</p>`:all.length===1?`<p><b>Asal sayı!</b> Yalnız 1×${n} düzeni var.</p>`:'';
+ const starsHtml=starListHtml([[true,'Pano tamam'],[tahminOk,lv.pick?'İlk arabada doğru seçim':'Tahmin tuttu'],[suOk,'En çok 1 boşa damla']]);
+ modalAc({title:`Pano tamam!`,esc:true,onEsc:()=>sync(),body:`${starHeroHtml(s)}<p>${line}</p>${note}${starsHtml}`,
+  buttons:[{t:'Sahneye bak',cls:'ghost',fn:()=>sync()},last?{t:'Oyun sonu',cls:'pri',fn:finale}:{t:'Sonraki araba',cls:'pri',fn:()=>go(L+1)}]});
 }
 // ---- kapalı araba: sayıyı söyle
 function sayiSor(){
- U.modal({title:'Arabada kaç fide var?',esc:true,body:`${ipucuListe(LV[L].kapali)}${st.dene.length?`<p>Denemelerin: ${st.dene.map(([r,k])=>`${r} sırada ${k?`${k} artar`:'artmaz'}`).join(', ')}.</p>`:''}<div class="pick sik" id="pk"></div>`,buttons:[{t:'Geri dön',cls:'ghost'}],after:c=>{
+ modalAc({title:'Arabada kaç fide var?',esc:true,body:`${ipucuListe(LV[L].kapali)}${st.dene.length?`<p class="muted">Denemeler: ${st.dene.map(([r,k])=>`${r}→${k?`${k} artar`:'tam'}`).join(', ')}</p>`:''}<div class="pick sik" id="pk"></div>`,buttons:[{t:'Geri dön',cls:'ghost'}],after:c=>{
   c.querySelector('#pk').innerHTML=Array.from({length:UST-ALT+1},(_,i)=>`<button type="button" data-v="${ALT+i}">${ALT+i}</button>`).join('');
   c.querySelectorAll('#pk button').forEach(b=>b.onclick=()=>{U.close();soyle(+b.dataset.v)})}});
 }
@@ -245,18 +619,21 @@ function celiski(p,dene,v){
  for(const r of p.tam)if(v%r)return say(r,'İpucu artmaz diyor.');
  for(const r of p.artar)if(v%r===0)return say(r,'İpucu artar diyor.');
  if(p.kalan&&v%p.kalan[0]!==p.kalan[1])return say(p.kalan[0],`İpucu ${p.kalan[1]} artar diyor.`);
- for(const[r,k]of dene)if(v%r!==k)return say(r,`Denemende ${k?`${k} fide artmıştı`:'fide artmamıştı'}.`);
+ for(const[r,k]of dene)if(v%r!==k)return say(r,`Denemende ${k?`${k} artmıştı`:'artmamıştı'}.`);
  return null}
 function soyle(v){const lv=LV[L],n=lv.n;st.ilk??=v;
- if(v!==n){st.fails++;st.drops=Math.max(0,st.drops-1);
-  U.say(celiski(lv.kapali,st.dene,v)||`${v} bütün bilgilere uyuyor ama arabadaki sayı o değil. Uyan başka sayı var mı?`,'bad');sync();return}
+ if(v!==n){st.fails++;st.drops=Math.max(0,st.drops-1);ses.cal('hata');shakeT=.22;fxLoop();
+  U.say(celiski(lv.kapali,st.dene,v)||`${v} uyuyor ama arabadaki sayı başka!`,'bad');sync();return}
  U.clk.stop();const ilk=st.ilk===n,kullanilan=5-st.drops;let s=1;if(ilk)s++;if(kullanilan<=2)s++;
- st.gizli=false;st.r=1;st.planted=null;res[L]=s;starsTot=res.reduce((a,b)=>a+(b||0),0);
+ st.gizli=false;st.r=1;st.planted=null;st.cleared=true;ses.cal(s===3?'ucyildiz':'tamam');
+ burst(W*.6,H*.38,'confetti');toast(`${n} FİDE!`,'ok');
+ res[L]=s;starsTot=res.reduce((a,b)=>a+(b||0),0);
  log[L]={ad:`Kapalı araba ${L+1}`,tahmin:`${st.ilk} fide`,gercek:`${n} fide`,tuttu:ilk};
  kayit.yaz({round,L:L+1,res,log,sn:U.clk.sec()});sync();draw();
  const c=adaylar(lv.kapali),r=ayiran(lv.kapali,c)[0];
- U.modal({title:`Arabada ${n} fide var! ${'★'.repeat(s)}${'☆'.repeat(3-s)}`,body:`<p>İpuçlarına ${c.length} sayı uyuyordu: ${c.join(', ')}. ${r} sırayı denemek onları ayırmaya yeter: ${c.map(x=>`${x} için ${x%r||'0'}`).join(', ')} fide artar.</p><p class="muted">Yıldızlar: sayı bulundu · ilk söyleyişte · en çok 2 damla su</p>`,
-  buttons:[{t:'Sonraki araba',cls:'pri',fn:()=>go(L+1)}]})}
+ const starsHtml=starListHtml([[true,'Sayı bulundu'],[ilk,'İlk söyleyişte doğru'],[kullanilan<=2,'En çok 2 damla su']]);
+ modalAc({title:`Arabada ${n} fide var!`,esc:true,onEsc:()=>sync(),body:`${starHeroHtml(s)}<p>Adaylar: <b>${c.join(', ')}</b> · ${r} sıra hepsini ayırır (${c.map(x=>`${x}→${x%r}`).join(', ')}).</p>${starsHtml}`,
+  buttons:[{t:'Sahneye bak',cls:'ghost',fn:()=>sync()},{t:'Sonraki araba',cls:'pri',fn:()=>go(L+1)}]})}
 function finale(){const usta=round>=USTA,five=LV[4].n,prime=LV[3].n,limit=Math.floor(Math.sqrt(five));
  UfkoraOyun.bitis({baslik:'Sera panosu doldu!',kod:UfkoraKod.oyundan('sera',round+1,LV,log),yildiz:starsTot,enCok:LV.length*3,
   satirlar:log.map((x,i)=>x&&{...x,yildiz:res[i]||0,yildizEnCok:3}).filter(Boolean),
@@ -264,41 +641,63 @@ function finale(){const usta=round>=USTA,five=LV[4].n,prime=LV[3].n,limit=Math.f
   tekrar:newRound,ek:{ad:`Sayı Defteri: ${defter.s.size} / ${DEFTER.length}`,is:()=>{atolyeGecis();U.$('#bMode').textContent='Oyuna dön';kaydir('#pDefter')}},siradaki:{ad:'Paylaşım Makinesi',url:'pide.html'},atolye:'../atolye.html?sinif=6'})}
 function restart(){res=[];log=[];starsTot=0;U.clk.reset();go(0)}
 function newRound(){setRound(round+1);restart()}
+const ornekSvg=`<div class="ornek-kutu"><div class="mini-blok">${mini(2,3)}<span>2 × 3</span></div><span class="esit">=</span><div class="mini-blok">${mini(3,2)}<span>3 × 2</span></div><span class="muted">Çevirince aynı<br><b>= 1 düzen</b></span></div>`;
 function askPred(){
- U.modal({title:'Tahmin kilidi',body:`<p><b class="num">${st.n}</b> fide eşit sıralara dikilecek, hiç artmayacak. 3 × 4 ile 4 × 3 aynı düzen sayılır.</p><p><b>Kaç farklı düzen çıkar?</b></p><div class="pick" id="pk"></div>`,buttons:[],after:c=>{
-  c.querySelector('#pk').innerHTML=[1,2,3,4,5,6,7].map(i=>`<button data-v="${i}">${i}</button>`).join('');
-  c.querySelectorAll('#pk button').forEach(b=>b.onclick=()=>{st.pred=+b.dataset.v;U.close();U.clk.start();sync();U.say('Sıra sayısını seç, tarhı dik. Fide artarsa 1 damla su gider.','info')})}});
+ modalAc({title:'Kaç düzen çıkar?',esc:true,onEsc:()=>sync(),body:`<p><b class="big num" style="font-size:28px">${st.n}</b> fide eşit sıralara, artmadan dikilecek.</p>${ornekSvg}<div class="pick" id="pk"></div>`,buttons:[{t:'Sahneye bak',cls:'ghost',fn:()=>sync()}],after:c=>{
+  c.querySelector('#pk').innerHTML=[1,2,3,4,5,6,7].map(i=>`<button type="button" data-v="${i}">${i}</button>`).join('');
+  c.querySelectorAll('#pk button').forEach(b=>b.onclick=()=>{st.pred=+b.dataset.v;ses.cal('tik',st.pred);U.close();U.clk.start();sync();U.say('Sıra seç → <b>Tarhı dik</b>','info')})}});
 }
 function pickCart(){const lv=LV[L];
- U.modal({title:'Araba seç',body:`<p>${lv.s}</p><p class="muted">Sonra bu sayının bütün düzenlerini bul.</p><div class="pick" id="pk"></div>`,buttons:[],after:c=>{
-  c.querySelector('#pk').innerHTML=lv.pick.map(i=>`<button data-v="${i}">${i} fide</button>`).join('');
-  c.querySelectorAll('#pk button').forEach(b=>b.onclick=()=>{st.n=+b.dataset.v;st.firstPick=st.firstPick||st.n;st.found=[];st.r=1;st.planted=null;st.pred=0;U.close();U.clk.start();sync();draw();U.say(`${st.n} fidenin bütün düzenlerini bul.`,'info')})}});
+ modalAc({title:'Hangi arabayı alırsın?',esc:true,onEsc:()=>sync(),body:`<p><b>En az ${lv.need} farklı düzen</b> çıkaran arabayı seç!</p><div class="pick" id="pk"></div>`,buttons:[{t:'Sahneye bak',cls:'ghost',fn:()=>sync()}],after:c=>{
+  c.querySelector('#pk').innerHTML=lv.pick.map(i=>{const kotu=st.badCarts.includes(i);return`<button type="button" data-v="${i}" class="${kotu?'denendi':''}">${i} fide${kotu?` (${pairs(i).length} düzen)`:''}</button>`}).join('');
+  c.querySelectorAll('#pk button').forEach(b=>b.onclick=()=>{st.n=+b.dataset.v;st.firstPick=st.firstPick||st.n;st.found=[];st.tried={};st.r=1;st.planted=null;st.pred=0;st.needNewCart=false;bloomT=0;ses.cal('tik',5);U.close();U.clk.start();sync();draw();U.say(`<b>${st.n} fide</b> — en az ${lv.need} düzen bul!`,'info')})}});
 }
-function go(i){L=i;st=fresh();save();U.story(LV[L].s);sync();draw();
- if(st.gizli){U.clk.start();U.say('İpuçlarına uyan sayıları düşün, sonra bir sıra sayısı dene.','info');
-  if(!i)U.modal({title:'Usta turu: kapalı arabalar',body:'<p>Arabadaki sayı bu kez görünmüyor. İpuçlarını kullan, gerekirse bir sıra sayısı dene, sonra <b>Sayıyı söyle</b>.</p><p class="muted">Her deneme ve her yanlış sayı 1 damla su götürür.</p>',buttons:[{t:'Başla',cls:'pri'}]});return}
- U.say(LV[L].pick?'Bir araba seç.':'Önce tahmin et.','info');LV[L].pick?pickCart():askPred()}
-function tour(){const back=L;U.clk.stop();st={n:6,pred:2,found:[],r:1,drops:5,fails:0,planted:null,anim:1,practice:true};U.story('Deneme turu: 6 fide.');sync();draw();U.say('Deneme turu: yıldız yok.','info');
+function go(i){L=i;st=fresh();lastNewPair='';bloomT=0;save();U.story(LV[L].s);sync();draw();
+ if(st.gizli){U.clk.start();U.say('İpuçlarına bak → bir sıra dene!','info');
+  if(!i)modalAc({title:'Usta turu: kapalı arabalar',esc:true,body:'<p>Sayı gizli! İpuçlarını kullan, gerekirse sıra dene, sonra <b>Sayıyı söyle</b>.</p>',buttons:[{t:'Başla',cls:'pri'}]});return}
+ U.say(LV[L].pick?'Bir araba seç.':'Kaç düzen çıkar? Tahmin et.','info');LV[L].pick?pickCart():askPred()}
+function tour(){
+ UfkoraOyun.kapat();U.close();
+ const back=L,bittiMi=LV.every((_,i)=>res[i]);
+ U.clk.stop();
+ st={n:6,pred:2,found:[],tried:{},badCarts:[],r:1,drops:5,fails:0,planted:null,anim:1,practice:true,cleared:false,needNewCart:false};
+ bloomT=0;U.story('Deneme: 6 fide');sync();draw();U.say('Deneme turu — yıldız gitmez.','info');
  U.tour([
-  {el:'#pOrder',t:'<b>6 fide</b> var. Onları <b>eşit sıralara, hiç artmadan</b> dik. Her farklı düzen panoya yazılır.'},
-  {el:'#pOrder',t:'Bölümlerde önce kaç farklı düzen olacağını <b>tahmin</b> edersin. Bu denemede tahminin 2.'},
-  {el:'#rp',t:'<b>+</b> düğmesine basarak sıra sayısını <b>4</b> yap.',check:()=>st.r===4,skip:()=>setR(4),delay:300},
-  {el:'#bPlant',t:'Şimdi <b>Tarhı dik</b> düğmesine bas.',check:()=>st.planted&&st.r===4,skip:()=>plant()},
-  {el:'#stage',t:'<b>2 fide açıkta kaldı</b>, 1 damla su gitti. Demek ki 4, 6\'nın çarpanı değil.'},
-  {el:'#rSl',t:'Kaydırıcıyla sıra sayısını <b>2</b> yap ve <b>Tarhı dik</b>.',check:()=>st.found.some(p=>p[0]===2),skip:async()=>{setR(2);await plant()}},
-  {el:'#pano',t:'<b>2 × 3 = 6</b> panoda. 3 × 2 aynı düzenin çevrilmiş hâlidir, yeniden yazılmaz.'},
-  {el:'#rSl',t:'6 fidenin <b>bir düzeni daha</b> var. Bul ve dik.',check:()=>st.found.length>=2,skip:async()=>{setR(1);await plant()}},
-  {el:'#bDone',t:'Bütün düzenleri bulduysan <b>Pano tamam</b> de. Eksik varsa su gider.',check:()=>st.boardDone,skip:()=>done()},
-  {el:'.tools',t:'Hazırsın! <b>Rehber</b> bu turu yeniden açar.',go:'Oyuna başla'}],()=>go(back))}
-const how=(cb,cb2)=>U.modal({title:'Nasıl oynanır',body:`<p>Fideleri <b>eşit sıralara, hiç artmadan</b> dik. Bir sayının bütün düzenlerini bul.</p><p>1. Kaç düzen çıkacağını tahmin et.<br>2. Sıra sayısını seç, <b>Tarhı dik</b>.<br>3. Hepsini bulunca <b>Pano tamam</b> de.</p><p class="muted">Fide artarsa ya da düzen eksik kalırsa 1 damla su gider.</p>`,buttons:cb?[{t:'Rehberle başla',cls:'pri',fn:cb},{t:'Rehberi atla, oyna',fn:cb2}]:[{t:'Tamam',cls:'pri'}]});
-function atolyeGecis(){workshop=!workshop;if(workshop){U.clk.stop();st={n:24,pred:0,found:[],r:1,drops:5,fails:0,planted:null,anim:1};U.story('Atölye: Sayı Defteri\'ni doldur.');sync();draw();U.say('Bir sayı seç ve bütün düzenlerini bul. Burada su gitmez.','info')}
+  {el:'#stage',t:'<b>6 fideyi</b> artmadan eşit sıralara dik!'},
+  {el:'#qRows',t:'<b>4</b> sırayı seç.',check:()=>st.r===4,skip:()=>setR(4),delay:140},
+  {el:'#bPlant',t:'<b>Tarhı dik</b> düğmesine bas.',check:()=>st.planted&&st.r===4,skip:()=>plant(),delay:360},
+  {el:'#stage',t:'<b>2 fide açıkta!</b> 4, 6\'nın çarpanı değil.'},
+  {el:'#qRows',t:'Şimdi <b>2</b> sırayı seç ve dik.',check:()=>st.found.some(p=>p[0]===2),skip:async()=>{setR(2);await plant()},delay:340},
+  {el:'#pano',t:'<b>2 × 3 = 6</b> panoda! 3 × 2 aynı düzen sayılır.'},
+  {el:'#qRows',t:'<b>1 düzen</b> daha var — bul ve dik!',check:()=>st.found.length>=2,skip:async()=>{setR(1);await plant()},delay:340},
+  {el:'#bDone',t:'Hepsini bulunca <b>Pano tamam</b> de.',check:()=>st.boardDone,skip:()=>done(),delay:280},
+  {el:'#pPlan',t:'Hazırsın! Hadi gerçek seraya geçelim.',go:'Oyuna başla'}],()=>{if(bittiMi)finale();else go(back)})}
+const how=(cb,cb2)=>modalAc({title:'Sera Planlayıcısı',esc:!cb,body:`${ornekSvg}<div class="adimlar"><span><b>1</b>Tahmin et</span><span><b>2</b>Sıra dik</span><span><b>3</b>Hepsini bul</span></div><p class="muted" style="text-align:center">Artan fide = 1 damla su gider.</p>`,buttons:cb?[{t:'Hemen oyna',cls:'pri',fn:cb2},{t:'1 dk Rehber',cls:'ghost',fn:cb}]:[{t:'Tamam',cls:'pri'}]});
+function atolyeGecis(){workshop=!workshop;if(workshop){UfkoraOyun.kapat();U.clk.stop();st={n:lastWorkshopN,pred:0,found:[],tried:{},badCarts:[],r:1,drops:5,fails:0,planted:null,anim:1,cleared:false,needNewCart:false};bloomT=0;U.story('Atölye: Sayı Defteri');sync();draw();U.say('Sayı seç, düzenleri bul, <b>Deftere işle</b>.','info')}
  else if(LV.every((_,i)=>res[i]))finale();else go(L)}
-U.init({start(){U.$('#rm').onclick=()=>setR(st.r-1);U.$('#rp').onclick=()=>setR(st.r+1);U.$('#rSl').oninput=e=>setR(+e.target.value);
+// Sahneye tıklayınca hızlı dikim (kilitli değilse)
+cv.onclick=()=>{if(!busy&&!U.$('#bPlant').disabled&&!st.planted)plant()};
+// Klavye kısayolları (modal kapalıyken)
+addEventListener('keydown',e=>{
+ if(U.$('#modal').classList.contains('open')){
+  if(e.key==='Escape'&&modalEscFn){const fn=modalEscFn;modalEscFn=null;setTimeout(()=>fn(),0)}
+  return;
+ }
+ if(document.querySelector('dialog[open]')||busy||!st||!st.n)return;
+ const tag=document.activeElement?.tagName;
+ if(tag==='INPUT'&&document.activeElement.type==='range')return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();if(!U.$('#rm').disabled)setR(st.r-1)}
+ else if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();if(!U.$('#rp').disabled)setR(st.r+1)}
+ else if((e.key==='Enter'||e.key===' ')&&tag!=='BUTTON'&&tag!=='A'){e.preventDefault();if(!U.$('#bPlant').disabled)plant()}
+ else if((e.key==='t'||e.key==='T')&&!e.metaKey&&!e.ctrlKey){if(!U.$('#bDone').disabled)done()}
+});
+U.init({start(){ses.init();
+  U.$('#rm').onclick=()=>setR(st.r-1);U.$('#rp').onclick=()=>setR(st.r+1);U.$('#rSl').oninput=e=>setR(+e.target.value);
   U.$('#bPlant').onclick=plant;U.$('#bDone').onclick=done;
   // ?tur=4 o turu açar; kayıt başka turdaysa o turun başından başlar.
   const ist=Number(new URLSearchParams(location.search).get('tur')),k=kayit.oku(),ok=restore(k),atla=Number.isInteger(ist)&&ist>0&&ist<1000&&round!==ist-1;
   if(atla){setRound(ist-1);L=0;res=[];log=[];starsTot=0;U.clk.reset()}
-st=fresh();resize();sync();
+  st=fresh();resize();sync();
   if(ok&&!atla&&(L||res.some(Boolean))){const all=res.every(Boolean);
    if(all)return finale();
    UfkoraOyun.devam({satir:`${round+1}. tur, bölüm ${L+1} / ${LV.length}. Şu ana kadar ${starsTot} yıldız topladın.`,devam:()=>go(L),bastan:restart})}
