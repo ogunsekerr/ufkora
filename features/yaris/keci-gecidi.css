@@ -1,10 +1,103 @@
-.kumanda.kc{display:grid;grid-template-columns:minmax(0,1fr) minmax(84px,20%);align-items:stretch;gap:8px}
+.kumanda.kc{display:grid;grid-template-columns:minmax(0,1fr) minmax(92px,21%);align-items:stretch;gap:8px}
 .kc .tuslar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-.kumanda.kc button{min-width:0;padding:4px}
+.kumanda.kc button{min-width:0;padding:4px;transition:transform .12s ease,background-color .15s ease,box-shadow .15s ease}
 .kc .tuslar button{font-size:clamp(20px,1.7vw,32px)}
 .kc .denendi:not(.secili){background:#ead9cd;color:#7a2413;text-decoration:line-through;box-shadow:0 0 0 1px rgba(122,36,19,.3)}
-.kc .git b{display:block;font:800 clamp(18px,1.6vw,30px)/1.1 var(--bas)}
-.kc .git span{font:600 clamp(14px,1.1vw,21px) var(--say)}
+.kc .git b{display:block;font:800 clamp(18px,1.6vw,28px)/1.1 var(--bas)}
+.kc .git span{font:700 clamp(13px,1.05vw,19px) var(--say);opacity:.92}
 .soz .n{white-space:nowrap}
-.gorev .n{font-weight:700}
-@media(max-width:760px),(max-aspect-ratio:1/1){.kumanda.kc,.kc .tuslar{gap:5px}.kumanda.kc .tuslar button{min-height:44px}.soz{font-size:14px}}
+
+/* renk kodlu görev rozetleri */
+.o-kervan .gorev{padding:4px 10px 6px}
+.o-kervan .etiketler{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.o-kervan .etiket{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font:700 clamp(14px,1.2vw,19px)/1.2 var(--met);border:1.5px solid transparent;white-space:nowrap}
+.o-kervan .etiket .n{font-family:var(--say);font-weight:800}
+.o-kervan .e-can{background:#fdf0c7;color:#6e4704;border-color:#d99a1c}
+.o-kervan .e-yos{background:#fde2dc;color:#8a1d11;border-color:#c8371e}
+.o-kervan .e-kiyi{background:#d7eedf;color:#114a2c;border-color:#2c7a4b}
+.o-kervan .e-yildiz{margin-left:auto;background:#fff4d1;color:#7b4f00;border-color:#d99a1c}
+
+/* görsel kutlama ve sıçrama efektleri (yalnız transform ve opacity) */
+.o-kervan .kc-pop{transform-box:fill-box;transform-origin:center;animation:kc-pop .76s ease-out forwards}
+.o-kervan .kc-dalga{transform-box:fill-box;transform-origin:center;animation:kc-dalga .68s ease-out forwards}
+.o-kervan .kc-parca{transform-box:fill-box;transform-origin:center;animation:kc-parca .72s cubic-bezier(.15,.7,.2,1) forwards}
+.o-kervan .kc-konfeti{transform-box:fill-box;transform-origin:center;animation:kc-konfeti 1.25s cubic-bezier(.14,.74,.25,1) forwards}
+.o-kervan .kc-afis-g{transform-box:fill-box;transform-origin:center;animation:kc-afis .32s cubic-bezier(.2,1.3,.4,1) forwards}
+.o-kervan .kc-hata-halka{transform-box:fill-box;transform-origin:center;animation:kc-nabiz 1.2s ease-in-out infinite}
+.o-kervan .bayrak-g.kc-salla .bayrak-bez{transform-box:fill-box;transform-origin:left center;animation:kc-bayrak .38s ease-in-out 4}
+
+@keyframes kc-pop{0%{opacity:0;transform:translateY(6px) scale(.75)}22%{opacity:1;transform:translateY(-4px) scale(1.06)}100%{opacity:0;transform:translateY(-22px) scale(.94)}}
+@keyframes kc-dalga{0%{opacity:.95;transform:scale(.7)}100%{opacity:0;transform:scale(2.1)}}
+@keyframes kc-parca{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.35)}}
+@keyframes kc-konfeti{0%{opacity:1;transform:translate(0,0) scale(1) rotate(0deg)}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 18px)) scale(.5) rotate(220deg)}}
+@keyframes kc-afis{0%{opacity:0;transform:scale(.72)}100%{opacity:1;transform:scale(1)}}
+@keyframes kc-nabiz{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.09)}}
+@keyframes kc-bayrak{0%,100%{transform:skewY(0deg)}50%{transform:skewY(-9deg)}}
+
+/* bilgisayar rakip kumandası açıkça kilitli görünsün */
+.o-kervan .taraf.bot .kumanda.kc{opacity:.62;filter:saturate(.6)}
+.o-kervan .taraf.bot .kumanda.kc button{cursor:default;pointer-events:none;box-shadow:0 0 0 1px rgba(29,47,39,.14)}
+.o-kervan .taraf.bot .kumanda.kc button.secili{background:var(--sag);color:#fff;opacity:1}
+.o-kervan .taraf.bot .kumanda.kc button:disabled{opacity:.78}
+.o-kervan .bot-ozet{display:none}
+
+/* duraklatma kalkanı: her iki tarafı da tamamen ve simetrik gizler */
+.o-kervan.kc-durdu .taraf .oyun,
+.o-kervan.kc-durdu .taraf .soz{opacity:0!important;pointer-events:none!important}
+.o-kervan.kc-durdu .alan{position:relative}
+.o-kervan.kc-durdu .alan::after{content:'⏸ Duraklatıldı';position:absolute;inset:0;z-index:12;display:grid;place-items:center;padding:24px;text-align:center;background:rgba(2,67,50,.96);color:var(--sari);font:800 clamp(26px,3.2vw,44px)/1.2 var(--bas);letter-spacing:-.01em}
+
+/* çerçeveli başlangıç, rehber ve sonuç kartları (#ekran .ic) */
+body.o-kervan .ekran{background:radial-gradient(circle at 20% 15%,#0a5c44 0%,#024332 58%,#012e22 100%)}
+body.o-kervan .ekran .ic{background:linear-gradient(160deg,rgba(8,82,62,.96),rgba(2,50,38,.98));border:2px solid rgba(245,220,137,.34);border-radius:26px;padding:clamp(18px,3vw,36px);box-shadow:0 24px 60px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,243,222,.16)}
+body.o-kervan .ekran .iki img{border:2px solid rgba(245,220,137,.38);box-shadow:0 16px 36px rgba(0,0,0,.3)}
+body.o-kervan .ekran .kaydir{background:rgba(1,36,27,.45);border:1px solid rgba(245,220,137,.22);border-radius:16px;padding:6px 14px;margin:14px 0}
+body.o-kervan .ekran table{margin:4px 0}
+body.o-kervan .ekran tr:last-child th,
+body.o-kervan .ekran tr:last-child td{border-bottom:0}
+
+/* rehber güvenli üst şerit: taşları ve düğmeleri asla kapatmaz */
+body.o-kervan.deneme .taraf.sol{padding-top:92px}
+body.o-kervan.deneme #rehber{top:56px!important;left:50%!important;transform:translateX(-50%);width:min(680px,calc(100vw - 16px));padding:9px 14px;font-size:15px;border:2px solid rgba(245,220,137,.48)}
+body.o-kervan.deneme #rehber p{margin:2px 0 7px;line-height:1.28}
+body.o-kervan.deneme #rehber button{min-height:38px;padding:4px 12px;font-size:14px}
+
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ /* 390px genişlikte tüm 1..12 tuşları >= 46x48px */
+ .kumanda.kc{grid-template-columns:minmax(0,1fr) 76px;gap:5px;padding:5px 6px 6px}
+ .kc .tuslar{gap:4px}
+ .kumanda.kc .tuslar button{min-height:48px;min-width:44px;font-size:19px;padding:2px}
+ .kc .git{min-height:48px;padding:4px}
+ .kc .git b{font-size:16px}
+ .kc .git span{font-size:12px}
+ .soz{font-size:14px;min-height:36px}
+ .o-kervan .etiket{font-size:13px;padding:2px 8px}
+ body.o-kervan.deneme .taraf.sol{padding-top:106px}
+ body.o-kervan.deneme #rehber{top:50px!important;font-size:14px;padding:8px 11px}
+
+ /* mobilde başlangıç ve sonuç kartları 390x844 ekrana taşmadan sığsın */
+ body.o-kervan .ekran{padding:10px}
+ body.o-kervan .ekran .ic{padding:14px 14px 12px;border-radius:18px}
+ body.o-kervan .ekran h2{font-size:26px}
+ body.o-kervan .ekran p,body.o-kervan .ekran li{font-size:14px;margin:6px 0}
+ body.o-kervan .ekran .grup{margin-top:9px}
+ body.o-kervan .ekran .grup>span{font-size:13px;margin-bottom:4px}
+ body.o-kervan .ekran .sira{gap:6px}
+ body.o-kervan .ekran button{min-height:40px;font-size:14px;padding:6px 11px;border-radius:10px}
+ body.o-kervan .ekran button.basla{min-height:46px;font-size:18px;padding:8px 20px}
+ body.o-kervan .ekran input{min-height:40px;font-size:14px;padding:6px 10px}
+
+ /* mobilde bilgisayara karşı: kırpılmış ikinci nehir yerine şık rakip ilerleme şeridi */
+ body.o-kervan.botlu .alan{grid-template-rows:minmax(0,1fr) auto}
+ body.o-kervan.botlu .taraf.bot{flex:none;border-top-width:4px}
+ body.o-kervan.botlu .taraf.bot .gorev,
+ body.o-kervan.botlu .taraf.bot .sahne,
+ body.o-kervan.botlu .taraf.bot .kumanda,
+ body.o-kervan.botlu .taraf.bot .soz{display:none}
+ body.o-kervan.botlu .taraf.bot .bot-ozet{display:flex;flex-direction:column;gap:5px;padding:2px 10px 8px}
+ .o-kervan .bot-ozet .bo-ust{display:flex;justify-content:space-between;align-items:center;font:700 13px var(--met);color:var(--murekkep)}
+ .o-kervan .bot-ozet .bo-ust b{font-family:var(--say);color:var(--sag)}
+ .o-kervan .bot-ozet .bo-durum{color:var(--soluk);font-weight:700}
+ .o-kervan .bot-ozet .bo-bar{height:10px;border-radius:999px;background:#d6e2d2;overflow:hidden;border:1px solid rgba(29,47,39,.15)}
+ .o-kervan .bot-ozet .bo-bar i{display:block;height:100%;background:var(--sag);border-radius:999px;transition:width .25s ease}
+}
