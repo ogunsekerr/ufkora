@@ -17,24 +17,53 @@
 .fr{display:flex;align-items:center;gap:10px}
 .fr .bar{width:44px;height:3px;background:var(--ink);border-radius:2px}
 .fcol{display:flex;flex-direction:column;align-items:center;gap:4px}
+.stepper .st-in{width:46px;min-height:42px;text-align:center;font:800 21px "Nunito Sans",sans-serif;border:1.5px solid var(--line);border-radius:10px;background:#fffdf8;color:var(--ink);padding:2px 0;user-select:text;-webkit-user-select:text}
+.stepper .st-in:focus-visible{outline:3px solid var(--ana);outline-offset:1px;border-color:var(--ana)}
+.prev-kutu{margin-top:8px;padding:7px 9px;border-radius:12px;background:#f7f1e3;border:1px solid var(--line)}
+.prev-ust{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;color:var(--mute);margin-bottom:4px}
+.prev-ust b{color:var(--ink);font:800 14px "Nunito Sans",sans-serif}
+.row.aksiyon{flex-wrap:nowrap}.row.aksiyon #go{flex:1;padding-inline:10px}.row.aksiyon #clrPay{flex:none;padding-inline:12px}
+.ws-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.ws-head h3{margin:0}.ws-head button{min-height:32px;padding:3px 10px;font-size:12px;border-radius:9px}
+.sl-ust{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--mute)}.sl-ust b{color:var(--ink)}
+.ws-hazir{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.ws-hazir button{min-height:34px;padding:4px 8px;font-size:12px;border-radius:10px}
+.denk-serit{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.denk-pul{padding:2px 9px;border-radius:99px;background:#dff2e8;border:1px solid #7fc2a1;color:#0a5c46;font:800 13px "Nunito Sans",sans-serif}
 #log{width:100%;border-collapse:collapse;font:600 15px "Nunito Sans",sans-serif}
 #log td,#log th{padding:4px 6px;text-align:right;border-bottom:1px solid var(--line)}
 #log th{font:700 13px "Nunito Sans",sans-serif;color:var(--mute)}
 .tiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tiles.tahmin{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tiles.tahmin button{padding:8px 4px;font-size:14px;line-height:1.15}
+.tiles.kurallar{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .side .say{margin:0;flex:none}
+.side,.hud,.mcard,.stage,.top,#say,.dots,.panel,.uo-pencere,button{user-select:none;-webkit-user-select:none}
+.uo-kod output{user-select:all;-webkit-user-select:all}
 .tiles button{font:700 16px "Nunito Sans",sans-serif}
 .tiles.bicak{display:grid;grid-template-columns:repeat(3,1fr)}.tiles.bicak button{padding:8px 6px}.tiles.bicak svg{display:block;width:100%;height:18px;margin-bottom:4px}
 .ticket{align-items:center;flex-wrap:wrap;gap:6px 18px}.ticket span{display:inline-flex;align-items:center;gap:8px}.ticket img{height:20px;width:auto}
 .ticket .yuz{width:40px;height:40px;border-radius:50%;background:#cfe0d7 url(../assets/oyun/pide/cocuk.webp?v=20261224) 0 4%/480% auto}
 .defter{background:linear-gradient(90deg,#0000 26px,#eeb0a4 26px 28px,#0000 28px),#fffdf6;padding-left:38px}
+.side.kural-ust .defter{order:-1}
+.side.kural-ust #pOrder{order:-2}
+.stage canvas.say-el{cursor:pointer}
 .soru{font-weight:700;margin:12px 0 0}
 #log .simdi td{background:#fdf0c4;font-weight:800}
+#log .yeni td{background:#e3f4ea;font-weight:800}
+.modal.peek{background:rgba(2,45,34,.08);align-items:end;padding-bottom:10px;pointer-events:none}
+@media(min-width:761px){.modal.peek{justify-items:start;padding-left:max(2vw,16px)}}
+.modal.peek .mcard{max-width:420px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.22);pointer-events:auto}
+.modal.peek .mcard .mb>*:not(.peek-bar),.modal.peek .mcard h2,.modal.peek .mcard>.row{display:none}
+.peek-bar{display:none;align-items:center;justify-content:space-between;gap:10px}
+.modal.peek .peek-bar{display:flex}
+body.tahta .ticket{font-size:36px}body.tahta .tiles button{font-size:19px}body.tahta #log{font-size:18px}body.tahta .stepper .st-in{font-size:25px;width:54px}
 </style></head><body>
 <header class="top">
  <a class="brand" href="../atolye.html?sinif=6" aria-label="Ufkora"><img class="brand-logo" src="../assets/ufkora-clay-logo.webp" alt="" width="44" height="33"><span class="brand-word">UFKORA</span></a>
  <div class="ttl"><h1>Paylaşım Makinesi</h1><small>6. sınıf · Kesir ve bölme ilişkisi</small></div>
  <nav class="tools" aria-label="Oyun araçları">
-  <button id="bTour">Rehber</button><button id="bHow">Nasıl oynanır</button><button id="bMode">Atölye modu</button><button id="bBoard">Tahtada göster</button><button id="bFull">Tam ekran</button><button id="bReset">Yeniden başlat</button>
+  <button id="bTour">Rehber</button><button id="bHow">Nasıl oynanır</button><button id="bMode">Atölye modu</button><button id="bBoard">Tahtada göster</button><button id="bSes" aria-pressed="true">Ses açık</button><button id="bFull">Tam ekran</button><button id="bReset">Yeniden başlat</button>
  </nav>
 </header>
 <div class="hud"><div class="dots" id="dots"></div><div class="story" id="story"></div><div class="clock" id="clock"></div><div class="stars" id="stars"></div></div>
@@ -87,6 +116,30 @@ function siparisler(tur){
 function dagit(a,b,k,kisi){const T=a*k,per=kisi||Math.floor(T/b),doyan=Math.min(b,per?Math.floor(T/per):0);return{T,k,per,doyan,sirayla:!!kisi,artan:T-doyan*per}}
 let tur=1,R=siparisler(1);
 const kayit=UfkoraOyun.kayit('pide'),SURUM=2;
+// ------- sentezlenmiş fırın ses motoru (dış dosya yok, sessiz tercih kayıtlı)
+const SES=(()=>{
+ let ctx=null,acik=true;
+ try{if(localStorage.getItem('ufkora-pide-ses')==='0')acik=false}catch{}
+ const ac=()=>{if(!acik)return null;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=ctx||new AC();if(ctx.state==='suspended')ctx.resume();return ctx}catch{return null}};
+ const nota=(f,sure=.08,tip='triangle',vol=.08,gecik=0,f2=null)=>{const c=ac();if(!c)return;const t=c.currentTime+gecik,o=c.createOscillator(),g=c.createGain();
+  o.type=tip;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+sure);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+sure);
+  o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+sure+.02)};
+ const guncelle=()=>{const b=U.$('#bSes');if(!b)return;b.textContent=acik?'Ses açık':'Ses kapalı';b.setAttribute('aria-pressed',String(acik));b.classList.toggle('on',!acik)};
+ return{
+  get acik(){return acik},
+  degistir(){acik=!acik;try{localStorage.setItem('ufkora-pide-ses',acik?'1':'0')}catch{}guncelle();if(acik)this.tik()},
+  bagla(){guncelle();const b=U.$('#bSes');if(b)b.onclick=()=>this.degistir()},
+  tik(){nota(620,.04,'triangle',.055,0,470)},
+  adim(d){nota(d>0?560:420,.045,'triangle',.055,0,d>0?660:350)},
+  kol(){nota(180,.1,'sawtooth',.06,0,120);nota(260,.08,'triangle',.05,.05,340)},
+  kes(i=0){nota(860+Math.min(i,8)*45,.045,'triangle',.06,0,340)},
+  servis(i=0){nota(420+(i%8)*38,.05,'sine',.05,0,520+(i%8)*38)},
+  zil(){nota(1046,.16,'sine',.09,0);nota(1568,.24,'triangle',.075,.06)},
+  hata(){nota(320,.12,'triangle',.075,0,260);nota(250,.18,'sine',.07,.1,210)},
+  tamam(y=3){[523,659,784].slice(0,Math.max(1,y)).forEach((f,i)=>nota(f,.18,'triangle',.085,i*.085));if(y>=3)nota(1046,.24,'sine',.09,.26)},
+  bitis(){[523,659,784,1046].forEach((f,i)=>nota(f,.22,'triangle',.09,i*.095))}};
+})();
 // Resimdeki yerler, 1344 piksel genişliğindeki özgün sahnenin pikselleriyle: pişirme penceresi, kolun ve dişlilerin merkezi.
 const G={en:1344,ust:413,pencere:[440,148,934,310],kol:[994,205],dis:[[978,268,50],[963,303,36]]};
 const K=UfkoraSahne('../assets/oyun/pide/',['firin','lambri','masa','cocuk','tepsi','kol','dis1','dis2'],'20261224',()=>draw());
@@ -98,16 +151,22 @@ const PIDE=(()=>{const c=document.createElement('canvas'),w=c.width=900,h=c.heig
  x.strokeStyle='#a55a10';x.lineWidth=5;U.rr(x,3,3,w-6,h-6,19);x.stroke();return c})(),PIDE_RESMI=PIDE.toDataURL();
 const pideDilim=(bas,son,x,y,w,h)=>w>0&&h>0&&C.drawImage(PIDE,bas*900,0,(son-bas)*900,150,x,y,w,h);
 const cv=U.$('#cv');let C,W,H;
-let L=0,res=[],notlar=[],starsTot=0,workshop=false,busy=false,log=[],st;
+let L=0,res=[],notlar=[],starsTot=0,workshop=false,busy=false,log=[],wlog=[],wDenk={},sonLog='',st,finTimer=null,basTimer=null,basInt=null;
+const durBas=()=>{clearTimeout(basTimer);clearInterval(basInt);basTimer=basInt=null};
 // asama: plan (tahmin + bıçak) → pay (kişi başı payı yaz) → son
-function fresh(r){return{r,a:r.a||0,b:r.b||0,tahmin:null,k:null,denenen:[],asama:'plan',bos:1,tam:null,pay:null,payda:null,payDeneme:0,ip:null,denenenIp:0,satir:0,kuralDeneme:0,defterHata:[0,0],kural:null,d:null,phase:0,t:0,bitti:false}}
-function resize(){({ctx:C,w:W,h:H}=U.fit(cv));draw()}
+function fresh(r){return{r,a:r.a||0,b:r.b||0,tahmin:null,k:null,hoverK:null,denenen:[],asama:'plan',tam:null,pay:null,payda:null,payDeneme:0,ip:null,denenenIp:0,satir:0,kuralDeneme:0,denenenKural:[],defterHata:[0,0],kural:null,d:null,phase:0,t:0,bitti:false,konfeti:null,sayilan:new Set()}}
+function sayKonum(){const say=U.$('#say'),pIn=U.$('#pIn');if(!say||!pIn)return;
+ if(innerWidth<=760){if(pIn.nextElementSibling!==say)pIn.after(say)}
+ else if(say.parentElement!==U.$('.play'))U.$('.play').append(say)}
+function resize(){sayKonum();({ctx:C,w:W,h:H}=U.fit(cv));draw()}
 // ---------- çizim
 // Eş dilimlere ayrılan pide: kesilen her sınırda aralık açılır ve ekmek içi görünür. kes: kesilmiş sınır sayısı.
-function parca(x,y,w,h,i,k,sol,sag,artik){const g=Math.min(4,w*.14),a=x+(sol?g/2:0),b=w-(sol?g/2:0)-(sag?g/2:0);
+let dilimNok=[];
+function parca(x,y,w,h,i,k,sol,sag,artik,secili){const g=Math.min(4,w*.14),a=x+(sol?g/2:0),b=w-(sol?g/2:0)-(sag?g/2:0);
  pideDilim(i/k,(i+1)/k,a,y,b,h);
  const ic=Math.min(2,b*.16);C.fillStyle='#fff0c9';if(sol)C.fillRect(a,y+h*.06,ic,h*.86);if(sag)C.fillRect(a+b-ic,y+h*.06,ic,h*.86);
- if(artik){C.strokeStyle='#ffe14d';C.lineWidth=3;U.rr(C,a-1,y-2,b+2,h+4,Math.min(4,b/2));C.stroke()}}
+ if(artik){C.strokeStyle='#ffe14d';C.lineWidth=3;U.rr(C,a-1,y-2,b+2,h+4,Math.min(4,b/2));C.stroke()}
+ else if(secili){C.fillStyle='rgba(10,92,70,.24)';C.fillRect(a,y,b,h);C.strokeStyle='#0a5c46';C.lineWidth=2.4;U.rr(C,a-1,y-1,b+2,h+2,Math.min(4,b/2));C.stroke()}}
 function pide(x,y,w,h,k,kes){for(let i=0;i<k;i++)parca(x+w*i/k,y,w/k,h,i,k,i>0&&i<=kes,i<k-1&&i<kes)}
 const katlar=()=>Math.max(1,st.d&&st.phase>=2?Math.ceil(st.d.per/st.d.k):1);
 // Pencereye n pideyi eş boyda dizer; çoksa iki sütun olur.
@@ -115,7 +174,7 @@ function dizi(p,n){const s=n>4?2:1,r=Math.ceil(n/s),gx=p.w*.04,gy=Math.min(8,p.h
  return{w,h,s,yer:i=>[p.x+p.w/2+(i%s-(s-1)/2)*(w+gx)-w/2,p.y+p.h/2+(Math.floor(i/s)-(r-1)/2)*(h+gy)-h/2]}}
 // Üst yarı fırın resmidir; telefonda yalnız fırıncı ile makine görünür. Alt yarıda çocuk sıraları kurulur.
 function geo(b,a){const dar=W<640,x0=dar?186:0,x1=dar?1052:G.en,o=W/(x1-x0),bak=Math.min(dar?14:22,Math.max(0,G.ust-H*.5/o)),X=v=>(v-x0)*o,Y=v=>(v-bak)*o,ut=Y(G.ust),[p0,p1,p2,p3]=G.pencere,p={x:X(p0),y:Y(p1),w:(p2-p0)*o,h:(p3-p1)*o};
- const sat=b>4&&W<760?2:1,sut=Math.ceil(b/sat),kat=katlar(),rh=(H-ut)/sat,cw=(W-10)/sut,pw=Math.min(cw*.96,rh*1.25,300);
+ const sat=b>4&&W<920?2:1,sut=Math.ceil(b/sat),kat=katlar(),rh=(H-ut)/sat,cw=(W-10)/sut,pw=Math.min(cw*.96,rh*1.25,300);
  const plH=Math.min(pw*.31*(1+(kat-1)*.5),rh*(kat>1?.5:.4)),mh=Math.max(plH*1.16,rh*.3),kh=Math.min(rh-mh+rh*.03,cw*1.3),mY=j=>ut+Math.floor(j/sut)*rh+rh-mh;
  const plX=j=>{const r=Math.floor(j/sut),n=Math.min(sut,b-r*sut);return W/2+(j%sut-(n-1)/2)*Math.min(cw,pw*1.22)-pw/2},plY=j=>mY(j)+(mh-plH)*.45;
  const tw=pw*.76,ta=2,th=Math.min(tw/4.6,(plH*.62-ta*(kat-1))/kat);
@@ -149,89 +208,162 @@ function siralar(g,b,eksik,bos){for(let r=0;r<g.sat;r++){const bas=r*g.sut,son=M
 function yazi(m,x,y,f,c){C.fillStyle=c;C.font=f;C.textAlign='center';C.textBaseline='middle';C.fillText(m,x,y);C.textBaseline='alphabetic'}
 function draw(){if(!C||!st)return;C.clearRect(0,0,W,H);
  if(st.r.rule&&!workshop)return kuralCiz();
- const a=st.a,b=st.b,d=st.d,ph=st.phase;if(!b)return;
- const g=geo(b,a),z=g.dz;
- etiket([workshop?'Atölye':st.r.practice?'Deneme turu':`Sipariş ${L+1}`],ph===1?[`Her pide ${st.k} dilime kesiliyor`]:ph===3&&[d.artan?`${d.artan} dilim arttı`:'Hiç dilim artmadı',d.artan?'artti':'tamam']);
+ const ph=st.phase;
+ const a=st.r.inv&&ph===0?(st.ip||0):st.a,b=st.b,d=st.d;if(!b)return;
+ const g=geo(b,Math.max(a,1)),z=g.dz,pk=ph===0?(st.r.inv?st.r.f[1]:(st.hoverK||st.k)):null;
+ etiket([workshop?'Atölye':st.r.practice?'Deneme turu':`Sipariş ${L+1}`],ph===0&&st.r.inv?(a?[`Fırında ${a} pide · her biri ${st.r.f[1]} dilim`]:['Fırına pide ekle']):ph===0&&pk&&pk>1?[`Önizleme: her pide ${pk} dilim`]:ph===1?[`Her pide ${st.k} dilime kesiliyor`]:ph===3&&[d.artan?`${d.artan} dilim arttı`:'Hiç dilim artmadı',d.artan?'artti':'tamam']);
  ustSahne(g);siralar(g,b,j=>ph===3&&j>=d.doyan);
+ // Ters siparişte hedef pay hayaleti (her tabakta p/q kesik kılavuz)
+ if(st.r.inv&&ph===0){const[p,q]=st.r.f,satSay=Math.ceil(p/q);
+  for(let j=0;j<b;j++){for(let r0=0;r0<satSay;r0++){const tx=g.plX(j)+(g.pw-g.tw)/2,ty=g.py(j,r0),nDil=Math.min(q,p-r0*q);
+   C.save();C.setLineDash([4,3]);C.strokeStyle='rgba(10,92,70,.65)';C.lineWidth=1.5;U.rr(C,tx-2,ty-2,g.tw+4,g.th+4,4);C.stroke();C.setLineDash([]);
+   C.fillStyle='rgba(234,163,52,.28)';for(let c=0;c<nDil;c++){const sw=g.tw/q;C.fillRect(tx+c*sw+1,ty+1,Math.max(1,sw-2),g.th-2)}
+   C.restore()}}
+  if(!a){const q2=g.p;yazi('Kaç pide gerekir?',q2.x+q2.w/2,q2.y+q2.h*.46,`700 ${Math.max(15,q2.h*.24)}px Bricolage Grotesque, sans-serif`,'#f7cc63');
+   yazi(`Her çocuk ${p}/${q} pide istiyor`,q2.x+q2.w/2,q2.y+q2.h*.72,`600 ${Math.max(12,q2.h*.15)}px Nunito Sans, sans-serif`,'#fff3d4');return}}
  // kesik çizgi: bütün bir pidenin yeri
  if(ph>=2){C.setLineDash([5,4]);C.strokeStyle='rgba(120,66,14,.75)';C.lineWidth=1.6;for(let j=0;j<b;j++)if(!(ph===3&&j>=d.doyan))for(let k=0;k<g.kat;k++){U.rr(C,g.plX(j)+(g.pw-g.tw)/2-2,g.py(j,k)-2,g.tw+4,g.th+4,Math.min(5,g.th/3));C.stroke()}C.setLineDash([])}
- if(ph<2){for(let i=0;i<a;i++){const[x,y]=z.yer(i),k=ph?st.k:1;pide(x,y,z.w,z.h,k,ph?Math.floor(st.t*(k-1)+.02):0)}
-  if(ph===1&&st.k>1){const n=st.k-1,i=Math.floor(Math.min(n-.001,st.t*n));C.save();C.shadowColor='#ffcf5c';C.shadowBlur=14;C.fillStyle='#fff3c4';
-   for(let s=0;s<Math.min(z.s,a);s++)C.fillRect(z.yer(s)[0]+z.w*(i+1)/st.k-1.5,g.p.y,3,g.p.h);C.restore()}
+ if(ph<2){dilimNok=[];for(let i=0;i<a;i++){const[x,y]=z.yer(i),k=ph?st.k:1;pide(x,y,z.w,z.h,k,ph?Math.floor(st.t*(k-1)+.02):0);
+   if(ph===0&&pk&&pk>1){C.save();C.strokeStyle='rgba(255,248,220,.9)';C.lineWidth=2;C.setLineDash([4,3]);
+    for(let c=1;c<pk;c++){const cx=x+z.w*c/pk;C.beginPath();C.moveTo(cx,y+1);C.lineTo(cx,y+z.h-1);C.stroke()}C.restore()}}
+  if(ph===1&&st.k>1){const n=st.k-1,i=Math.floor(Math.min(n-.001,st.t*n)),fr=(st.t*n)%1;C.save();C.shadowColor='#ffcf5c';C.shadowBlur=14;C.fillStyle='#fff3c4';
+   for(let s=0;s<Math.min(z.s,a);s++){const lx=z.yer(s)[0]+z.w*(i+1)/st.k;C.fillRect(lx-1.5,g.p.y,3,g.p.h);
+    if(!U.reduced){C.shadowBlur=0;C.fillStyle='#ffe89c';for(let q=0;q<4;q++){const sx=lx+Math.sin(q*2.3+i)*14*fr,sy=g.p.y+g.p.h*(.2+.2*q)+fr*12;C.beginPath();C.arc(sx,sy,2.2*(1-fr*.6),0,7);C.fill()}C.fillStyle='#fff3c4'}}
+   C.restore()}
   return}
+ dilimNok=[];
  for(let i=0;i<a;i++){const[px,y]=z.yer(i);for(let c=0;c<d.k;c++){const n=i*d.k+c,sw=z.w/d.k,sx=px+sw*c;
    if(n>=d.T-d.artan){parca(sx,y,sw,z.h,c,d.k,c>0,c<d.k-1,ph===3);continue}
    const j=d.sirayla?Math.floor(n/d.per):n%b,yer=d.sirayla?n%d.per:Math.floor(n/b),row=Math.floor(yer/d.k),col=yer%d.k,tw=g.tw/d.k;
-   const p=Math.max(0,Math.min(1,(st.t-n/d.T*.6)/.4)),tx=g.plX(j)+(g.pw-g.tw)/2+col*tw,ty=g.py(j,row);
-   parca(sx+(tx-sx)*p,y+(ty-y)*p-Math.sin(p*Math.PI)*40,sw+(tw-sw)*p,z.h+(g.th-z.h)*p,p<1?c:col,d.k,1,1)}}}
-// Kural bölümü: seçilen kuralın kaç pide istediğini, elde olan pideyle yan yana gösterir.
+   const p=Math.max(0,Math.min(1,(st.t-n/d.T*.52)/.48)),tx=g.plX(j)+(g.pw-g.tw)/2+col*tw,ty=g.py(j,row);
+   const sek=p>.85&&p<1?-Math.sin((p-.85)/.15*Math.PI)*5:0,secili=ph===3&&j===0&&st.sayilan.has(yer);
+   parca(sx+(tx-sx)*p,y+(ty-y)*p-Math.sin(p*Math.PI)*36+sek,sw+(tw-sw)*p,z.h+(g.th-z.h)*p,p<1?c:col,d.k,1,1,false,secili);
+   if(ph===3&&j===0&&!d.artan&&!st.r.inv)dilimNok.push({yer,x:tx,y:ty,w:tw,h:g.th})}}
+ // Fırında kalan artık dilim rozeti
+ if(ph===3&&d.artan>0){const q=g.p,txt=`Artan: ${d.artan} dilim!`;C.save();C.font=`800 ${Math.max(13,Math.round(16*g.o))}px Nunito Sans, sans-serif`;
+  const bw=C.measureText(txt).width+24,bh=28,bx=q.x+q.w/2-bw/2,by=q.y+q.h-bh-6;
+  C.fillStyle='#a53422';U.rr(C,bx,by,bw,bh,14);C.fill();C.strokeStyle='#ffe14d';C.lineWidth=2.5;C.stroke();
+  yazi(txt,q.x+q.w/2,by+bh/2+.5,C.font,'#fffdf8');C.restore()}
+ // İlk tepside 1 bütün kılavuzu ve dilim sayısı rozeti (cevabı kesir olarak ele vermeden sayımı kolaylaştırır)
+ if(ph===3&&d.per>0&&!d.artan){const x0=g.plX(0)+g.pw/2,by=Math.min(H-14,g.plY(0)+g.plH+2),tamAdet=Math.floor(d.per/d.k),art=d.per%d.k;
+  const rozet=st.sayilan.size>0?`Sayılan: ${st.sayilan.size} / ${d.per} dilim`:tamAdet>0&&art>0?`${tamAdet} bütün + ${art} dilim`:`${d.per} dilim · 1 bütün = ${d.k}`;
+  C.save();C.font=`800 ${Math.max(11,Math.min(13,g.pw*.095))}px Nunito Sans, sans-serif`;
+  const bw=C.measureText(rozet).width+16,bh=22,bx=Math.max(6,Math.min(W-bw-6,x0-bw/2));
+  C.fillStyle='#fffdf8';U.rr(C,bx,by-bh+2,bw,bh,11);C.fill();C.strokeStyle='#0a5c46';C.lineWidth=1.6;C.stroke();
+  yazi(rozet,bx+bw/2,by-bh/2+2.5,C.font,'#17352b');C.restore()}
+ // 3 yıldız kutlama konfetisi
+ if(st.konfeti){const kf=st.konfeti,t=kf.t;C.save();C.globalAlpha=Math.max(0,1-Math.max(0,(t-.65)/.35));
+  kf.p.forEach(p=>{const px=p.x+p.vx*t*140,py=p.y+p.vy*t*140+t*t*120;C.save();C.translate(px,py);C.rotate(p.r+t*p.vr);C.fillStyle=p.c;C.fillRect(-p.w/2,-p.h/2,p.w,p.h);C.restore()});C.restore()}}
+// Kural bölümü: seçilen kuralın kişi başı payını tepsilerde, toplam gereken pideyi fırında gösterir.
 function kuralCiz(){const k=st.kural,a=k?k.a:0,ist=k?k.pay/k.payda:0,n=Math.max(a,Math.ceil(ist-1e-9)),g=geo(k?k.b:4,n),z=g.dz,q=g.p;
- etiket([`Bölüm ${L+1}`],k?[`Deneme: ${k.a} pide, ${k.b} kişi`]:['Ekran bozuldu'],k&&[k.sonuc,ist===a?'tamam':'artti']);
+ etiket([`Bölüm ${L+1}`],k?[`Deneme: ${k.a} pide, ${k.b} kişi`]:['Örüntüyü yakala'],k&&[k.sonuc,ist===a?'tamam':'artti']);
  ustSahne(g);siralar(g,k?k.b:4,()=>false,true);
- if(!k){yazi('Kural?',q.x+q.w/2,q.y+q.h/2,`600 ${q.h*.42}px Bricolage Grotesque, sans-serif`,'#f7cc63');return}
+ if(!k){yazi('Defterdeki kural ne?',q.x+q.w/2,q.y+q.h*.46,`700 ${Math.max(16,q.h*.24)}px Bricolage Grotesque, sans-serif`,'#f7cc63');
+  yazi('Pide ve kişi sayısına bak',q.x+q.w/2,q.y+q.h*.72,`600 ${Math.max(12,q.h*.15)}px Nunito Sans, sans-serif`,'#fff3d4');return}
+ // Fırında eldeki pide vs kuralın istediği pide
  for(let i=0;i<n;i++){const[x,y]=z.yer(i);
   if(i>=a){C.setLineDash([6,4]);C.strokeStyle='#ffb3a4';C.lineWidth=2.5;U.rr(C,x,y,z.w,z.h,6);C.stroke();C.setLineDash([]);continue}
-  const dolu=Math.max(0,Math.min(1,ist-i));C.globalAlpha=.32;pide(x,y,z.w,z.h,1,0);C.globalAlpha=1;if(dolu)pideDilim(0,dolu,x,y,z.w*dolu,z.h)}}
-async function runMachine(kisi){busy=true;sync();if(innerWidth<=760)U.$('#stage').scrollIntoView({block:'start',behavior:U.reduced?'auto':'smooth'});
- st.d=dagit(st.a,st.b,st.k,kisi);
- st.phase=1;await U.anim(st.k>1?Math.min(1900,450+(st.k-1)*170):450,t=>{st.t=t;draw()});
- st.phase=2;await U.anim(Math.min(2800,900+st.d.T*40),t=>{st.t=t;draw()});
+  const dolu=Math.max(0,Math.min(1,ist-i));C.globalAlpha=.32;pide(x,y,z.w,z.h,1,0);C.globalAlpha=1;if(dolu)pideDilim(0,dolu,x,y,z.w*dolu,z.h)}
+ // Fırın altı net karşılaştırma şeridi
+ {const oz=`Eldeki: ${a} pide · Gereken: ${sade(k.pay,k.payda)} pide`;C.save();C.font=`800 ${Math.max(12,Math.round(14*g.o))}px Nunito Sans, sans-serif`;
+  const bw=Math.min(q.w-12,C.measureText(oz).width+20),bh=24,bx=q.x+q.w/2-bw/2,by=q.y+q.h-bh-5;
+  C.fillStyle=ist===a?'#0a5c46':'#a53422';U.rr(C,bx,by,bw,bh,12);C.fill();
+  yazi(oz,q.x+q.w/2,by+bh/2+.5,C.font,'#fffdf8');C.restore()}
+ // Çocuk tepsilerinde bu kurala göre kişi başı düşen pay
+ const kisiBasi=Math.max(0,Math.min(2.5,ist/k.b));
+ for(let j=0;j<k.b;j++){const tx=g.plX(j)+(g.pw-g.tw)/2,ty=g.py(j,0);
+  C.save();C.setLineDash([4,3]);C.strokeStyle='rgba(120,66,14,.7)';C.lineWidth=1.5;U.rr(C,tx-2,ty-2,g.tw+4,g.th+4,4);C.stroke();C.setLineDash([]);
+  const dol=Math.min(1,kisiBasi);if(dol>0)pideDilim(0,dol,tx,ty,g.tw*dol,g.th);
+  if(kisiBasi>1){C.font='800 11px Nunito Sans, sans-serif';const tw=C.measureText('>1 pide').width+10;C.fillStyle='#a53422';U.rr(C,tx+g.tw/2-tw/2,ty-17,tw,16,8);C.fill();yazi('>1 pide',tx+g.tw/2,ty-8.5,C.font,'#fffdf8')}
+  C.restore()}}
+async function runMachine(kisi){busy=true;st.hoverK=null;st.sayilan.clear();sync();if(innerWidth<=760)U.$('#stage').scrollIntoView({block:'start',behavior:U.reduced?'auto':'smooth'});
+ st.d=dagit(st.a,st.b,st.k,kisi);SES.kol();
+ st.phase=1;let sonKes=-1;await U.anim(st.k>1?Math.min(1050,320+(st.k-1)*110):320,t=>{st.t=t;
+  if(st.k>1){const idx=Math.floor(Math.min(st.k-1.001,t*(st.k-1)));if(idx!==sonKes){sonKes=idx;SES.kes(idx)}}draw()});
+ st.phase=2;let sonSes=-1;const sesAdim=Math.max(1,Math.ceil(st.d.T/10));
+ await U.anim(Math.min(1450,680+Math.min(st.d.T,24)*26),t=>{st.t=t;const idx=Math.floor(t*st.d.T/sesAdim);if(idx!==sonSes&&idx*sesAdim<st.d.T){sonSes=idx;SES.servis(idx)}draw()});
  st.phase=3;st.t=1;draw();busy=false}
 // ---------- panel
-function stepper(id,v,lab){return`<div class="fcol"><span class="muted">${lab}</span><div class="stepper"><button data-f="${id}-" data-s="${id}" data-d="-1" aria-label="${lab} azalt">−</button><output class="num">${v??'?'}</output><button data-f="${id}+" data-s="${id}" data-d="1" aria-label="${lab} artır">+</button></div></div>`}
-const kesir=()=>`<div class="fb"><div>${stepper('tam',st.tam,'tam')}</div><div class="fr"><div class="fcol">${stepper('pay',st.pay,'pay')}<div class="bar" style="width:120px"></div>${stepper('payda',st.payda,'payda')}</div></div></div><div style="margin-top:8px">${prev()}</div>`;
-const eksik=()=>payVar()?'':`<p class="muted" style="margin:8px 0 0">${st.pay==null&&st.payda==null?'Kesrin henüz boş.':`Kesrin ${st.pay==null?'payı':'paydası'} eksik.`}</p>`;
+function stepper(id,v,lab){return`<div class="fcol"><span class="muted">${lab}</span><div class="stepper"><button type="button" data-f="${id}-" data-s="${id}" data-d="-1" aria-label="${lab} azalt">−</button><input class="num st-in" data-f="${id}i" data-in="${id}" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="?" value="${v??''}" aria-label="${lab}"><button type="button" data-f="${id}+" data-s="${id}" data-d="1" aria-label="${lab} artır">+</button></div></div>`}
+const kesir=(bilesikIpucu=false)=>`<div class="fb"><div>${stepper('tam',st.tam,'tam')}</div><div class="fr"><div class="fcol">${stepper('pay',st.pay,'pay')}<div class="bar" style="width:128px"></div>${stepper('payda',st.payda,'payda')}</div></div></div>${bilesikIpucu?'<p class="muted" style="margin:6px 0 0">Tam kısmı boş bırakıp bileşik kesir de yazabilirsin.</p>':''}<div class="prev-kutu"><div class="prev-ust"><span>Kesir önizleme</span><b>${payVar()?payMetin():'—'}</b></div>${prev()}</div>`;
+const eksik=()=>payVar()?'':`<p class="muted" style="margin:8px 0 0">${st.pay==null&&st.payda==null&&st.tam==null?'Kesrin henüz boş.':st.pay!=null&&st.payda==null?'Kesrin paydası eksik.':st.pay==null&&st.payda!=null?'Kesrin payı eksik.':'Tam ya da kesir gir.'}</p>`;
 // Bıçak düğmesindeki küçük resim: o bıçakla kesilmiş tek pide.
 const kesim=k=>`<svg viewBox="0 0 84 18" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:k},(_,i)=>`<rect x="${(i*84/k+.7).toFixed(2)}" y="1" width="${(84/k-1.4).toFixed(2)}" height="16" rx="1.5" fill="#eaa334" stroke="#b86814" stroke-width=".8"/>`).join('')}</svg>`;
 const TAHMIN=['1 pideden az','tam 1 pide','1 pideden çok'];
 function sync(){const r=st.r,odak=document.activeElement?.dataset?.f;
- U.$('#pOrder').innerHTML=workshop?`<h3>Atölye: serbest fırın</h3><label class="sl">Pide: <b class="num">${st.a}</b><input type="range" id="wa" data-f="wa" min="1" max="10" value="${st.a}"></label><label class="sl">Kişi: <b class="num">${st.b}</b><input type="range" id="wb" data-f="wb" min="1" max="8" value="${st.b}"></label><label class="sl">Dilim: <b class="num">${st.k}</b><input type="range" id="wk" data-f="wk" min="1" max="12" value="${st.k}"></label><button class="pri" id="wr" data-f="wr" ${busy?'disabled':''}>Makineyi çalıştır</button>`
- :r.rule?`<h3>Bölüm ${L+1}: Kuralı yaz</h3><p>${r.s}</p>`:r.inv?`<h3>Bölüm ${L+1}: Ters sipariş</h3><div class="ticket">${r.b}<small>çocuk</small> ${r.f[0]}/${r.f[1]}<small>pide kişi başı</small></div>`
+ U.$('.side').classList.toggle('kural-ust',!workshop&&!!r.rule);
+ U.$('#pOrder').innerHTML=workshop?`<div class="ws-head"><h3>Atölye: serbest fırın</h3><button type="button" class="ghost" id="wsBack">Oyuna dön</button></div><label class="sl"><span class="sl-ust"><span>Pide</span><b class="num">${st.a}</b></span><input type="range" id="wa" data-f="wa" min="1" max="10" value="${st.a}"></label><label class="sl"><span class="sl-ust"><span>Kişi</span><b class="num">${st.b}</b></span><input type="range" id="wb" data-f="wb" min="1" max="8" value="${st.b}"></label><label class="sl"><span class="sl-ust"><span>Dilim</span><b class="num">${st.k}</b></span><input type="range" id="wk" data-f="wk" min="1" max="12" value="${st.k}"></label><div class="ws-hazir">${[[4,6,3,'4 pide · 6 kişi'],[7,3,6,'7 pide · 3 kişi'],[3,4,8,'3 pide · 4 kişi'],[5,8,8,'5 pide · 8 kişi']].map(([a,b,k,ad])=>`<button type="button" data-wp="${a},${b},${k}">${ad}</button>`).join('')}</div><button class="pri" id="wr" data-f="wr" style="width:100%" ${busy?'disabled':''}>Makineyi çalıştır</button>`
+ :r.rule?`<h3>Bölüm ${L+1}: Kuralı yaz</h3><p>${r.s}</p>`:r.inv?`<h3>Bölüm ${L+1}: Ters sipariş</h3><div class="ticket"><span>${r.b}<i class="yuz"></i><small>çocuk</small></span><span>${r.f[0]}/${r.f[1]}<img src="${PIDE_RESMI}" alt=""><small>kişi başı</small></span></div>`
  :`<h3>${r.practice?'Deneme turu':'Bölüm '+(L+1)}: Sipariş fişi</h3><div class="ticket"><span>${st.a}<img src="${PIDE_RESMI}" alt=""><small>pide</small></span><span>${st.b}<i class="yuz"></i><small>kişi</small></span></div>`;
  const pin=U.$('#pIn');
- if(workshop){const d=st.phase===3?st.d:null;pin.innerHTML=`<h3>Ne gördün?</h3>${d?`<p class="num" style="font-size:19px">${d.T} dilim ÷ ${st.b} kişi: herkese ${d.per}${d.artan?`, ${d.artan} artar`:''}</p><p class="muted">${d.artan?'Hangi dilim sayısında hiçbir şey artmaz?':`Kişi başı ${yaz(d.per,d.k)} pide = ${st.a} ÷ ${st.b}`}</p>`:'<p class="muted">Pide, kişi ve dilim sayısını seç, sonra çalıştır. Aynı payı veren başka bir dilim sayısı bulabilir misin?</p>'}`;
+ if(workshop){const d=st.phase===3?st.d:null,key=`${st.a}/${st.b}`,bulunan=wDenk[key]?[...wDenk[key]].sort((x,y)=>x-y):[];
+  const denkHtml=bulunan.length?`<div class="denk-serit" aria-label="Bulunan denk kesirler">${bulunan.map(k=>`<span class="denk-pul">${st.a*k/st.b}/${k}</span>`).join('<span class="muted">=</span>')}</div>`:'';
+  pin.innerHTML=`<h3>Ne gördün?</h3>${d?`<p class="num" style="font-size:19px">${d.T} dilim ÷ ${st.b} kişi: herkese ${d.per}${d.artan?`, ${d.artan} artar`:''}</p><p class="muted">${d.artan?'Hangi dilim sayısında hiç dilim artmaz?':`Kişi başı ${yaz(d.per,d.k)} pide = ${st.a} ÷ ${st.b}`}</p>`:'<p class="muted">Pide, kişi ve dilim sayısını seç ya da hazır örnek dene. Aynı payı veren başka bir dilim bulabilir misin?</p>'}${denkHtml}`;
   [['wa','a'],['wb','b'],['wk','k']].forEach(([id,k])=>{const e=U.$('#'+id);e.disabled=busy;e.oninput=()=>{st[k]=+e.value;st.phase=0;sync();draw()}});
-  U.$('#wr').onclick=async()=>{await runMachine();if(!st.d.artan)addLog(st.a,st.b);sync()}}
+  U.$('#pOrder').querySelectorAll('[data-wp]').forEach(b=>b.onclick=()=>{if(busy)return;const[a,b0,k]=b.dataset.wp.split(',').map(Number);st.a=a;st.b=b0;st.k=k;st.phase=0;st.d=null;SES.tik();sync();draw()});
+  const wb=U.$('#wsBack');if(wb)wb.onclick=()=>{if(!busy)U.$('#bMode').click()};
+  U.$('#wr').onclick=async()=>{await runMachine();if(!st.d.artan){addLog(st.a,st.b,true);(wDenk[key]=wDenk[key]||new Set()).add(st.k);SES.zil()}else SES.hata();sync()}}
  else if(r.rule)kuralPanel(pin,r);
- else if(r.inv){pin.innerHTML=`<h3>Fırına kaç pide verelim? ${st.bitti?'':'<span class="lock">Kilit</span>'}</h3><p class="muted">Makine her pideyi ${r.f[1]} dilime keser, sırayla herkese ${r.f[0]} dilim verir.</p><div class="row">${stepper('ip',st.ip,'pide')}</div><div class="row" style="margin-top:10px"><button class="pri" id="go" data-f="go" ${busy||st.bitti||st.ip==null?'disabled':''}>Kilitle ve çalıştır</button></div>`}
+ else if(r.inv){pin.innerHTML=`<h3>Fırına kaç pide verelim? ${st.bitti?'':'<span class="lock">Kilit</span>'}</h3><p class="muted">Her pide ${r.f[1]} dilim kesilir, her çocuk ${r.f[0]} dilim alır.</p><div class="row">${stepper('ip',st.ip,'pide')}${st.ip?`<span class="muted">${st.ip} × ${r.f[1]} = <b>${st.ip*r.f[1]} dilim</b></span>`:''}</div><div class="row" style="margin-top:10px"><button class="pri" id="go" data-f="go" ${busy||st.bitti||st.ip==null?'disabled':''}>Kilitle ve çalıştır</button></div>`}
  else if(st.asama==='plan')pin.innerHTML=`<h3>Önce planla <span class="lock">${st.tahmin==null?'Tahmin kilidi':'Bıçak seç'}</span></h3>
-  <p class="soru">1. Bir kişinin payı ne kadar olur?</p><div class="tiles" role="group" aria-label="Tahmin">${TAHMIN.map((t,i)=>`<button data-f="t${i}" data-t="${i}" class="${st.tahmin===i?'on':''}" aria-pressed="${st.tahmin===i}" ${busy||st.denenen.length?'disabled':''}>${t}</button>`).join('')}</div>
+  <p class="soru">1. Bir kişinin payı ne kadar olur?</p><div class="tiles tahmin" role="group" aria-label="Tahmin">${TAHMIN.map((t,i)=>`<button data-f="t${i}" data-t="${i}" class="${st.tahmin===i?'on':''}" aria-pressed="${st.tahmin===i}" ${busy||st.denenen.length?'disabled':''}>${t}</button>`).join('')}</div>
   <p class="soru">2. Hiç dilim artmasın. Pideler kaça kesilsin?</p><div class="tiles bicak" role="group" aria-label="Bıçak">${r.bicak.map(k=>`<button data-f="k${k}" data-k="${k}" class="${st.k===k?'on':''}" aria-pressed="${st.k===k}" ${busy||st.denenen.includes(k)?'disabled':''}>${kesim(k)}${k} dilim${st.denenen.includes(k)?' ✗':''}</button>`).join('')}</div>
   <div class="row" style="margin-top:12px"><button class="pri" id="go" data-f="go" ${busy||st.tahmin==null||st.k==null||st.denenen.includes(st.k)?'disabled':''}>Kilitle, makineyi çalıştır</button></div>`;
- else pin.innerHTML=`<h3>3. Bir tabakta ne kadar pide var?</h3>${kesir()}<div class="row" style="margin-top:10px"><button class="pri" id="go" data-f="go" ${busy||st.bitti||!payVar()?'disabled':''}>Payı deftere yaz</button></div>${eksik()}`;
- pin.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(st.bitti||busy)return;const k=b.dataset.s,d=+b.dataset.d,lim={tam:[0,9],pay:[0,24],payda:[1,12],ip:[1,12]}[k];st[k]=Math.max(lim[0],Math.min(lim[1],(st[k]??0)+d));sync()});
- pin.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{st.tahmin=+b.dataset.t;sync()});
- pin.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{st.k=+b.dataset.k;st.phase=0;st.d=null;sync();draw()});
+ else pin.innerHTML=`<h3>3. Bir tabakta ne kadar pide var?</h3>${kesir(st.a>st.b)}<div class="row aksiyon" style="margin-top:10px"><button class="pri" id="go" data-f="go" ${busy||st.bitti||!payVar()?'disabled':''}>Payı deftere yaz</button><button type="button" class="ghost" id="clrPay" ${busy||st.bitti||(st.tam==null&&st.pay==null&&st.payda==null)?'disabled':''}>Temizle</button></div>${eksik()}`;
+ const LIM={tam:[1,9],pay:[1,24],payda:[1,12],ip:[1,12]};
+ const adimla=(k,d)=>{if(st.bitti||busy){durBas();return}const[mn,mx]=LIM[k],cur=st[k];
+  if(cur==null){if(d<0){durBas();return}st[k]=mn}
+  else{const nxt=cur+d;st[k]=nxt<mn?null:Math.min(mx,nxt);if(st[k]==null||st[k]===mx)durBas()}
+  SES.adim(d);if(k==='ip')st.phase=0;sync();if(k==='ip')draw()};
+ pin.querySelectorAll('[data-s]').forEach(b=>{const k=b.dataset.s,d=+b.dataset.d;
+  b.onclick=()=>{if(b.dataset.tekrar){delete b.dataset.tekrar;return}adimla(k,d)};
+  b.onpointerdown=e=>{if(e.button>0||st.bitti||busy)return;durBas();basTimer=setTimeout(()=>{b.dataset.tekrar='1';adimla(k,d);basInt=setInterval(()=>adimla(k,d),110)},380)}});
+ pin.querySelectorAll('[data-in]').forEach(inp=>{const k=inp.dataset.in,[mn,mx]=LIM[k];
+  inp.onfocus=()=>{try{inp.select()}catch{}};
+  inp.oninput=()=>{if(st.bitti||busy)return;const raw=inp.value.replace(/\D/g,'');
+   if(!raw){st[k]=null}else{const n=parseInt(raw,10);st[k]=n<mn?null:Math.min(mx,n)}
+   if(k==='ip')st.phase=0;sync();if(k==='ip')draw()};
+  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const g=U.$('#go');if(g&&!g.disabled)g.click()}
+   else if(e.key==='ArrowUp'){e.preventDefault();adimla(k,1)}
+   else if(e.key==='ArrowDown'){e.preventDefault();adimla(k,-1)}}});
+ const clr=U.$('#clrPay');if(clr)clr.onclick=()=>{if(st.bitti||busy)return;payBos();SES.tik();sync()};
+ pin.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{st.tahmin=+b.dataset.t;SES.tik();sync()});
+ pin.querySelectorAll('[data-k]').forEach(b=>{const kv=+b.dataset.k;
+  b.onclick=()=>{st.k=kv;st.hoverK=null;st.phase=0;st.d=null;SES.tik();sync();draw()};
+  b.onpointerenter=()=>{if(!busy&&!b.disabled&&st.phase===0){st.hoverK=kv;draw()}};
+  b.onpointerleave=()=>{if(st.hoverK===kv){st.hoverK=null;draw()}}});
  const go=U.$('#go');if(go)go.onclick=r.inv?inverse:r.rule?defterYaz:st.asama==='plan'?kes:payYaz;
- if(odak){const e=document.querySelector(`[data-f="${odak}"]`);(e&&!e.disabled?e:null)?.focus({preventScroll:true})}
- const bekle=!workshop&&r.rule?r.defter.slice(st.satir):[];
- U.$('#log tbody').innerHTML=log.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td><td>${a}/${b}</td></tr>`).join('')+bekle.map(([a,b],i)=>`<tr class="${i?'':'simdi'}"><td>${a}</td><td>${b}</td><td>?</td></tr>`).join('')||'<tr><td colspan="3" class="muted" style="text-align:left">Boş</td></tr>';
+ if(!workshop&&!r.practice&&st.bitti&&st.sonucAc){const b=document.createElement('button');b.type='button';b.className='pri';b.style.marginTop='10px';b.style.width='100%';b.textContent=L===R.length-1?'Sonuçlarımı gör':'Sonuca dön / Sonraki sipariş';b.onclick=()=>st.sonucAc();pin.append(b)}
+ if(odak){const e=document.querySelector(`[data-f="${odak}"]`);if(e&&!e.disabled){e.focus({preventScroll:true});if(e.classList.contains('st-in')&&e.setSelectionRange){const n=e.value.length;e.setSelectionRange(n,n)}}}
+ const bekle=!workshop&&r.rule?r.defter.slice(st.satir):[],aktifLog=workshop?wlog:log;
+ U.$('#log tbody').innerHTML=aktifLog.map(([a,b])=>`<tr class="${sonLog===`${a}/${b}`?'yeni':''}"><td>${a}</td><td>${b}</td><td>${a}/${b}</td></tr>`).join('')+bekle.map(([a,b],i)=>`<tr class="${i?'':'simdi'}"><td>${a}</td><td>${b}</td><td>?</td></tr>`).join('')||'<tr><td colspan="3" class="muted" style="text-align:center">Henüz kayıt yok</td></tr>';
  U.dots(R.length,workshop?-1:L,res.map(x=>x!=null),R.map(o=>o.rule?'Kuralı yaz':o.inv?'Ters sipariş':`${o.a} pide, ${o.b} kişi`));U.stars(starsTot,R.length*3)}
 const KURAL=['pide ÷ kişi','kişi ÷ pide','pide − kişi','1 ÷ kişi'];
 function kuralPanel(pin,r){const s=r.defter[st.satir];
- pin.innerHTML=s?`<h3>Defteri tamamla (${st.satir+1}/2)</h3><p><b class="num">${s[0]} pide, ${s[1]} kişi.</b> Üstteki satırlara bak. Kişi başı ne kadar olur?</p>${kesir()}<div class="row" style="margin-top:10px"><button class="pri" id="go" data-f="go" ${payVar()?'':'disabled'}>Deftere yaz</button></div>${eksik()}`
- :`<h3>Kişi başı pay = ?</h3><p class="muted">Bir kural seç, makine denesin.</p><div class="tiles">${r.sira.map(i=>`<button data-f="r${i}" data-i="${i}" ${st.bitti?'disabled':''}>${KURAL[i]}</button>`).join('')}</div>`;
+ pin.innerHTML=s?`<h3>Defteri tamamla (${st.satir+1}/2)</h3><p><b class="num">${s[0]} pide, ${s[1]} kişi.</b> Üstteki satırlara bak. Kişi başı ne kadar olur?</p>${kesir(s[0]>s[1])}<div class="row aksiyon" style="margin-top:10px"><button class="pri" id="go" data-f="go" ${payVar()?'':'disabled'}>Deftere yaz</button><button type="button" class="ghost" id="clrPay" ${st.tam==null&&st.pay==null&&st.payda==null?'disabled':''}>Temizle</button></div>${eksik()}`
+ :`<h3>Kişi başı pay = ?</h3><p class="muted">Bir kural seç, makine denesin.</p><div class="tiles kurallar">${r.sira.map(i=>`<button data-f="r${i}" data-i="${i}" ${st.bitti||st.denenenKural.includes(i)?'disabled':''}>${KURAL[i]}${st.denenenKural.includes(i)?' ✗':''}</button>`).join('')}</div>`;
  pin.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>rule(+b.dataset.i))}
-// Kesir tam girilmeli ya da yalnız tam sayı verilmeli.
-function payVar(){return st.pay!=null&&st.payda!=null||st.tam>0&&st.pay==null&&st.payda==null}
+// Kesir tam girilmeli (pay>=1, payda>=1) ya da yalnız tam sayı (tam>=1) verilmeli.
+function payVar(){return (st.pay>0&&st.payda>0)||(st.tam>0&&st.pay==null&&st.payda==null)}
 const payEsit=(a,b)=>((st.tam??0)*(st.payda??1)+(st.pay??0))*b===a*(st.payda??1);
-const payMetin=()=>st.pay?`${st.tam?st.tam+' tam ':''}${st.pay}/${st.payda}`:`${st.tam??0}`;
+const payMetin=()=>st.pay>0?`${st.tam?st.tam+' tam ':''}${st.pay}/${st.payda}`:`${st.tam??0}`;
 const payBos=()=>{st.tam=st.pay=st.payda=null};
-function prev(){const w=26,h=12,P=[];for(let i=0;i<st.tam;i++)P.push(`<g transform="translate(${i*(w*2.6+6)},0)">${pbar(1,1)}</g>`);
- if(st.pay>0&&st.payda)for(let i=0;i<Math.ceil(st.pay/st.payda);i++){const n=Math.min(st.payda,st.pay-i*st.payda);P.push(`<g transform="translate(${((st.tam||0)+i)*(w*2.6+6)},0)">${pbar(n,st.payda)}</g>`)}
- return`<svg width="100%" height="${h+8}" viewBox="0 0 ${Math.max(1,P.length)*(w*2.6+6)} ${h+8}" preserveAspectRatio="xMinYMid meet" aria-label="Yazdığın kesrin çizimi">${P.join('')}</svg>`}
-function pbar(n,d){const W2=67.6,h=12;let o=`<rect x="0" y="2" width="${W2}" height="${h}" rx="6" fill="none" stroke="#c9803d" stroke-dasharray="3 2"/>`;
- for(let i=0;i<n;i++)o+=`<rect x="${i*W2/d+.5}" y="2" width="${W2/d-1}" height="${h}" rx="3" fill="#eaa334" stroke="#b86814" stroke-width=".7"/>`;return o}
+function prev(){const w=30,h=18,P=[];for(let i=0;i<(st.tam||0);i++)P.push(`<g transform="translate(${i*(w*2.6+7)},0)">${pbar(1,1)}</g>`);
+ if(st.pay>0&&st.payda)for(let i=0;i<Math.ceil(st.pay/st.payda);i++){const n=Math.min(st.payda,st.pay-i*st.payda);P.push(`<g transform="translate(${((st.tam||0)+i)*(w*2.6+7)},0)">${pbar(n,st.payda)}</g>`)}
+ if(!P.length)P.push(`<g transform="translate(0,0)">${pbar(0,st.payda||st.k||4)}</g>`);
+ return`<svg width="100%" height="${h+8}" viewBox="0 0 ${Math.max(3,P.length)*(w*2.6+7)} ${h+8}" preserveAspectRatio="xMinYMid meet" aria-label="Yazdığın kesrin çizimi">${P.join('')}</svg>`}
+function pbar(n,d){const W2=78,h=18;let o=`<rect x="0" y="2" width="${W2}" height="${h}" rx="6" fill="#fffdf8" stroke="#c9803d" stroke-width="1.3" stroke-dasharray="4 3"/>`;
+ for(let i=0;i<n;i++)o+=`<rect x="${i*W2/d+.8}" y="2.8" width="${Math.max(1,W2/d-1.6)}" height="${h-1.6}" rx="3" fill="#eaa334" stroke="#b86814" stroke-width=".8"/>`;return o}
 function mixed(a,b){const q=Math.floor(a/b),r=a%b;return r?`${q} tam ${r}/${b}`:`${q}`}
 const sade=(a,b)=>{const g=U.gcd(a,b);return b/g===1?`${a/g}`:`${a/g}/${b/g}`};
 const yaz=(a,b)=>U.gcd(a,b)>1?`${a}/${b} = ${sade(a,b)}`:`${a}/${b}`;
-function addLog(a,b){if(!log.some(([x,y])=>x===a&&y===b))log.push([a,b]);if(log.length>8)log.shift()}
+function addLog(a,b,wsOnly=false){const hedef=wsOnly?wlog:log;if(!hedef.some(([x,y])=>x===a&&y===b))hedef.push([a,b]);if(hedef.length>12)hedef.shift();sonLog=`${a}/${b}`}
 // ---------- mantık
-const uyar=m=>{U.say(m,'bad');if(innerWidth<=760)U.$('#say').scrollIntoView({block:'nearest'})};
+const uyar=m=>{SES.hata();U.say(m,'bad');if(innerWidth<=760)U.$('#say').scrollIntoView({block:'nearest'})};
 async function kes(){const s=st;U.clk.start();await runMachine();const d=s.d,{a,b,k}=s;
- if(d.artan){s.denenen.push(k);s.k=null;sync();
+ if(d.artan){s.denenen.push(k);s.k=null;SES.hata();sync();
   U.say(`${a} pide × ${k} = ${d.T} dilim. ${d.per?`Kişi başına ${d.per} dilim verildi`:`${b} kişiye birer dilim bile yetmedi`}, <b>${d.artan} dilim arttı</b>. Başka bir bıçak dene.`,'bad');return}
- s.asama='pay';sync();U.say(`${d.T} dilim ${b} kişiye tam bölündü. Kesik çizgi bir bütün pide. Şimdi bir tabaktaki payı yaz.`,'ok');
+ s.asama='pay';SES.zil();sync();U.say(`${d.T} dilim ${b} kişiye tam bölündü. Kesik çizgi bir bütün pide. Şimdi bir tabaktaki payı yaz.`,'ok');
  if(innerWidth<=760)U.$('#pIn').scrollIntoView({block:'nearest'})}
 function payYaz(){const{a,b,d}=st;st.payDeneme++;const dogru=payEsit(a,b),dedi=payMetin();
  if(!dogru){uyar(st.payDeneme===1?`${dedi} bu tabağa uymuyor. Bir pide kaç dilime kesildi, tabakta kaç dilim var?`:`${dedi} olmadı. Tabakta ${d.per} dilim var, her biri pidenin 1/${d.k} kadarı.`);return}
@@ -243,54 +375,85 @@ function payYaz(){const{a,b,d}=st;st.payDeneme++;const dogru=payEsit(a,b),dedi=p
   '1 pideyle karşılaştırma · ilk bıçakta artıksız · payı ilk yazışta doğru')}
 async function inverse(){const s=st,r=s.r,[p,q]=r.f;U.clk.start();s.a=s.ip;s.k=q;s.denenenIp++;await runMachine(p);
  const d=s.d,gerek=p*r.b/q;if(s.denenenIp===1)s.ilkIp=s.ip;
- if(s.ip!==gerek){sync();U.say(d.doyan<r.b?`${s.ip} pide × ${q} = ${d.T} dilim. Yalnız ${d.doyan} çocuk ${p} dilimini aldı, <b>${r.b-d.doyan} çocuk eksik kaldı</b>. Toplam kaç dilim gerekir?`:`Herkes aldı ama <b>${d.artan} dilim arttı</b>. Toplam kaç dilim gerekiyordu?`,'bad');return}
+ if(s.ip!==gerek){SES.hata();sync();U.say(d.doyan<r.b?`${s.ip} pide × ${q} = ${d.T} dilim. Yalnız ${d.doyan} çocuk ${p} dilimini aldı, <b>${r.b-d.doyan} çocuk eksik kaldı</b>. Toplam kaç dilim gerekir?`:`Herkes aldı ama <b>${d.artan} dilim arttı</b>. Toplam kaç dilim gerekiyordu?`,'bad');return}
  addLog(s.a,r.b);
  finish(Math.max(1,4-s.denenenIp),`${r.b} çocuk × ${p} dilim = ${r.b*p} dilim. Her pidede ${q} dilim var: ${r.b*p} ÷ ${q} = <b>${gerek} pide</b>. Kontrol: ${gerek} ÷ ${r.b} = ${yaz(gerek,r.b)}.`,
   {ad:`Ters sipariş: ${r.b} kişi, ${p}/${q}`,tahmin:`${s.ilkIp} pide`,gercek:`${gerek} pide`,tuttu:s.denenenIp===1},'ilk denemede 3 · ikincide 2 · sonrasında 1')}
 function defterYaz(){const[a,b]=st.r.defter[st.satir],dedi=payMetin();U.clk.start();
  if(!payEsit(a,b)){const n=++st.defterHata[st.satir],o=log.find(([x,y])=>x<y&&x>1)||[3,4];
   uyar(n===1?`${dedi} defterdeki düzene uymuyor. Üstteki satırlarda pide ve kişi sayısı kesrin neresinde?`:`Örnek satır: ${o[0]} pide ${o[1]} kişide ${o[0]}/${o[1]}. Aynı düzeni ${a} pide, ${b} kişi için kur.`);return}
- addLog(a,b);st.satir++;payBos();sync();U.say(`${a} pide, ${b} kişi: ${a}/${b}${a>b?`, yani ${mixed(a,b)}`:''}. ${st.satir<2?'Bir satır daha var.':'Defter tamam. Bütün satırları anlatan kuralı seç.'}`,'ok')}
+ addLog(a,b);st.satir++;payBos();SES.zil();sync();U.say(`${a} pide, ${b} kişi: ${a}/${b}${a>b?`, yani ${mixed(a,b)}`:''}. ${st.satir<2?'Bir satır daha var.':'Defter tamam. Bütün satırları anlatan kuralı seç.'}`,'ok')}
 function rule(i){st.kuralDeneme++;const kucuk=log.find(([a,b])=>a>1&&a<b)||[3,4],buyuk=log.find(([a,b])=>a>b&&a%b)||[5,4],[a,b]=i===2?buyuk:kucuk;
  // Kuralın istediği toplam pide = kişi × kişi başı pay
  const pay=[a,b*b,b*(a-b),1][i],payda=[1,a,1,1][i],ist=pay/payda;
  const sonuc=ist===a?`${a} pide tam yetti`:ist>a?'Pide yetmedi!':`${a-ist} pide arttı!`;
- st.kural={a,b,pay,payda,sonuc};draw();if(innerWidth<=760)U.$('#stage').scrollIntoView({block:'start',behavior:U.reduced?'auto':'smooth'});
+ st.kural={a,b,pay,payda,sonuc};if(i!==0&&!st.denenenKural.includes(i)){st.denenenKural.push(i);sync()}draw();if(innerWidth<=760)U.$('#stage').scrollIntoView({block:'start',behavior:U.reduced?'auto':'smooth'});
  if(i===0)return kuralBitti();
- U.say(`"${KURAL[i]}" kuralına göre ${a} pide ${b} kişide herkese ${[0,`${b}/${a}`,a-b,`1/${b}`][i]} pide düşer. ${b} kişi için ${sade(pay,payda)} pide gerekir, elde ${a} var. <b>${sonuc}</b>`,'bad')}
+ SES.hata();U.say(`"${KURAL[i]}" kuralına göre ${a} pide ${b} kişide herkese ${[0,`${b}/${a}`,a-b,`1/${b}`][i]} pide düşer. ${b} kişi için ${sade(pay,payda)} pide gerekir, elde ${a} var. <b>${sonuc}</b>`,'bad')}
 function kuralBitti(){st.bitti=true;
  finish(st.defterHata.filter(h=>!h).length+(st.kuralDeneme===1?1:0),'Kural yazıldı: <b>kişi başı = pide ÷ kişi = pide/kişi</b>. Bölme ve kesir aynı paylaşımı anlatıyor.',
  {ad:'Makinenin kuralı',tahmin:`${st.kuralDeneme}. denemede`,gercek:'pide ÷ kişi'},'iki defter satırı ilk yazışta · kural ilk denemede')}
-function finish(y,msg,not,olcut){st.bitti=true;U.say(msg,'ok');{const s=st;if(!U.reduced&&!s.r.rule)U.anim(850,t=>{if(s===st){s.zip=t<1?t:0;draw()}})}if(st.r.practice){st.pdone=true;sync();return}
+function finish(y,msg,not,olcut){durBas();st.bitti=true;SES.tamam(y);U.say(msg,'ok');{const cur=st;if(!U.reduced&&!cur.r.rule){U.anim(850,t=>{if(cur===st){cur.zip=t<1?t:0;draw()}});
+  if(y>=3){cur.konfeti={t:0,p:Array.from({length:24},(_,j)=>({x:W*.18+Math.random()*W*.64,y:H*.42+Math.random()*H*.18,vx:(Math.random()-.5)*1.7,vy:-.8-Math.random()*.8,w:5+Math.random()*5,h:4+Math.random()*4,r:Math.random()*6,vr:(Math.random()-.5)*9,c:['#f5dc89','#3FA968','#E0873A','#3D7BE0','#E0564B'][j%5]}))};
+   U.anim(1050,t=>{if(st===cur&&cur.konfeti){cur.konfeti.t=t;draw();if(t>=1){cur.konfeti=null;draw()}}})}}}if(st.r.practice){st.pdone=true;sync();return}
  y=Math.max(1,y);U.clk.stop();res[L]=y;notlar[L]=not;starsTot=res.reduce((a,b)=>a+(b||0),0);sync();kaydet(L+1);busy=true;
- const last=L===R.length-1;
- setTimeout(()=>{busy=false;U.modal({title:`${not.gercek==='pide ÷ kişi'?'Makine yeniden çalışıyor':'Sipariş tamam'} ${'★'.repeat(y)}${'☆'.repeat(3-y)}`,body:`<p>${msg}</p><p class="muted">Yıldızlar: ${olcut}</p>`,buttons:[last?{t:'Sonuçlarımı gör',cls:'pri',fn:bitir}:{t:'Sonraki sipariş',cls:'pri',fn:()=>go(L+1)}]})},U.reduced?0:900)}
+ const last=L===R.length-1;clearTimeout(finTimer);
+ const sonuc=()=>U.modal({title:`${not.gercek==='pide ÷ kişi'?'Makine yeniden çalışıyor':'Sipariş tamam'} ${'★'.repeat(y)}${'☆'.repeat(3-y)}`,
+  body:`<div class="peek-bar"><span>Fırın ve tepsileri inceliyorsun.</span><button type="button" class="pri" id="unpeekPide">Sonuca dön</button></div><p>${msg}</p><p class="muted">Yıldızlar: ${olcut}</p>`,
+  buttons:[last?{t:'Sonuçlarımı gör',cls:'pri',fn:()=>{U.$('#modal').classList.remove('peek');bitir()}}:{t:'Sonraki sipariş',cls:'pri',fn:()=>{U.$('#modal').classList.remove('peek');go(L+1)}},{t:'Sahneye bak',cls:'ghost',keep:true,fn:()=>{SES.tik();U.$('#modal').classList.add('peek');U.$('#unpeekPide')?.focus()}}],
+  after:c=>{const u=c.querySelector('#unpeekPide');if(u)u.onclick=()=>{SES.tik();U.$('#modal').classList.remove('peek')}}});
+ st.sonucAc=sonuc;sync();
+ finTimer=setTimeout(()=>{finTimer=null;busy=false;sonuc()},U.reduced?0:850)}
 // ---------- kayıt ve oyun sonu
 function kaydet(bolum=L){kayit.yaz({s:SURUM,tur,bolum,res,notlar,log,sure:U.clk.sec()})}
 function oku(){const k=kayit.oku();if(!k||k.s!==SURUM||!Number.isInteger(k.tur)||k.tur<1||!Number.isInteger(k.bolum)||k.bolum<0||k.bolum>R.length||!Array.isArray(k.res)||!Array.isArray(k.notlar)||!Array.isArray(k.log))return false;
  tur=k.tur;R=siparisler(tur);L=k.bolum;res=k.res;notlar=k.notlar;log=k.log;starsTot=res.reduce((a,b)=>a+(b||0),0);U.clk.reset(Number(k.sure)||0);return true}
-function bitir(){U.clk.stop();U.say('Bütün siparişler tamam. Sonuçların kayıtlı.','ok');
+function bitir(){U.clk.stop();SES.bitis();U.say('Bütün siparişler tamam. Sonuçların kayıtlı.','ok');
  UfkoraOyun.bitis({baslik:'Bütün siparişler tamam!',kod:UfkoraKod.oyundan('pide',tur,R,notlar),yildiz:starsTot,enCok:R.length*3,satirlar:notlar.map((n,i)=>({...n,yildiz:res[i],yildizEnCok:3})),
   soru:teacher.kapanis,tekrar:()=>yeniTur(tur+1),siradaki:{ad:'Panayır Müfettişi',url:'panayir.html'},atolye:'../atolye.html?sinif=6'})}
-function yeniTur(t){tur=t;R=siparisler(t);res=[];notlar=[];starsTot=0;log=[];workshop=false;U.$('#bMode').textContent='Atölye modu';U.clk.reset();go(0);kaydet(0)}
-function go(i){L=i;st=fresh(R[L]);U.story(R[L].s);U.say(R[L].rule?'Üstteki satırlara bak, boş satırın kesrini yaz.':R[L].inv?'Kaç pide gerektiğini bul, sonra çalıştır.':'Önce tahmin et, sonra bıçağı seç.','info');sync();draw()}
-function tour(){st=fresh({a:2,b:4,bicak:[2,3,5],practice:true});const eski=log.slice(),s=st;U.clk.stop();U.story('Deneme turu: 2 pide, 4 kişi.');sync();draw();U.say('Deneme turu: yıldız yok.','info');
+function devamEt(){const k=kayit.oku(),hedef=k&&Number.isInteger(k.bolum)?k.bolum:L;if(hedef>=R.length){L=R.length;st=fresh({a:3,b:4,bicak:[]});st.bitti=true;st.asama='pay';sync();draw();return bitir()}go(hedef)}
+function yeniTur(t){durBas();U.$('#modal').classList.remove('peek');clearTimeout(finTimer);finTimer=null;busy=false;tur=t;R=siparisler(t);res=[];notlar=[];starsTot=0;log=[];wlog=[];wDenk={};sonLog='';workshop=false;U.$('#bMode').textContent='Atölye modu';U.clk.reset();go(0);kaydet(0)}
+function go(i){durBas();U.$('#modal').classList.remove('peek');clearTimeout(finTimer);finTimer=null;busy=false;L=i;st=fresh(R[L]);U.story(R[L].s);U.say(R[L].rule?'Üstteki satırlara bak, boş satırın kesrini yaz.':R[L].inv?'Kaç pide gerektiğini bul, sonra çalıştır.':'Önce tahmin et, sonra bıçağı seç.','info');sync();draw()}
+function tour(){durBas();U.$('#modal').classList.remove('peek');clearTimeout(finTimer);finTimer=null;busy=false;st=fresh({a:2,b:4,bicak:[2,3,5],practice:true});const eski=log.slice(),s=st;U.clk.stop();U.story('Deneme turu: 2 pide, 4 kişi.');sync();draw();U.say('Deneme turu: yıldız yok.','info');
  U.tour([
   {el:'#pOrder',t:'Sipariş: <b>2 pide, 4 kişi</b>. Herkese <b>eşit</b> pay düşecek.'},
-  {el:'#pIn',t:'Önce tahmin et: bir kişiye <b>1 pideden az mı, tam 1 mi, çok mu</b> düşer?',check:()=>s.tahmin!=null,skip:()=>{s.tahmin=0;sync()},delay:500},
-  {el:'#pIn',t:'Şimdi <b>bıçak</b> seç: her pide o kadar dilime kesilir. <b>Hiç dilim artmasın.</b> Sonra makineyi çalıştır.',check:()=>s.phase===3&&!busy,skip:()=>{s.tahmin??=0;s.k=2;return kes()},delay:900},
-  {el:'#stage',t:'Artan dilim <b>sarı</b> kalır. Hiç artmayana kadar başka bıçak dene.',check:()=>s.asama==='pay'&&!busy,skip:()=>{s.k=2;return kes()},delay:2500},
-  {el:'#pIn',t:'Kesik çizgi <b>bir bütün pide</b>. Tabakta bunun ne kadarı var? Kesri kur, <b>deftere yaz</b>.',check:()=>s.pdone,skip:()=>{s.tam=null;s.pay=1;s.payda=2;payYaz()},delay:900},
+  {el:'#pIn',t:'Önce tahmin et: bir kişiye <b>1 pideden az mı, tam 1 mi, çok mu</b> düşer?',check:()=>s.tahmin!=null,skip:()=>{s.tahmin=0;sync()},delay:450},
+  {el:'#pIn',t:'Şimdi <b>bıçak</b> seç: her pide o kadar dilime kesilir. <b>Hiç dilim artmasın.</b> Sonra makineyi çalıştır.',check:()=>s.phase===3&&!busy,skip:()=>{s.tahmin??=0;s.k=2;return kes()},delay:700},
+  {el:'#stage',get t(){return s.denenen.length?'Artan dilim <b>sarı</b> kalır. Hiç artmayana kadar başka bıçak dene.':'Hiç dilim artmadı! Şimdi tabaktaki payı yazacağız.'},check:()=>s.asama==='pay'&&!busy,skip:()=>{s.k=2;return kes()},get delay(){return s.denenen.length?1200:250}},
+  {el:'#pIn',t:'Kesik çizgi <b>bir bütün pide</b>. Tabakta bunun ne kadarı var? Kesri kur, <b>deftere yaz</b>.',check:()=>s.pdone,skip:()=>{s.tam=null;s.pay=1;s.payda=2;payYaz()},delay:750},
   {el:'#log',t:'Siparişler bu <b>deftere</b> yazılır. Makinenin kuralını buradan bulacaksın.'},
-  {el:'.tools',t:'Hazırsın! Denk kesirler de doğru sayılır: 1/2 yerine 2/4 yazabilirsin.',go:'Siparişe geç'}],()=>{log=eski;if(L>=R.length)bitir();else go(L)})}
-const how=(cb,cb2)=>U.modal({title:'Nasıl oynanır',body:`<img class="mkapak" src="../assets/oyun/pide/kapak.webp?v=20261224" alt=""><p>Pideleri herkese eşit paylaştır.</p><p>1. Tahmin et: kişi başı 1 pideden az mı, çok mu?<br>2. Bıçağı seç. Hiç dilim artmasın.<br>3. Kişi başı payı kesirle yaz.</p>`,buttons:cb?[{t:'Rehberle başla',cls:'pri',fn:cb},{t:'Rehberi atla, oyna',fn:cb2}]:[{t:'Tamam',cls:'pri'}]});
+  {el:'.tools',t:'Hazırsın! Denk kesirler de doğru sayılır: 1/2 yerine 2/4 yazabilirsin.',go:'Siparişe geç'}],()=>{log=eski;devamEt()})}
+const how=(cb,cb2)=>U.modal({title:'Nasıl oynanır',body:`<img class="mkapak" src="../assets/oyun/pide/kapak.webp?v=20261224" alt=""><p>Pideleri herkese eşit paylaştır.</p><p>1. Tahmin et: kişi başı 1 pideden az mı, çok mu?<br>2. Bıçağı seç. Hiç dilim artmasın.<br>3. Kişi başı payı kesirle yaz.</p>`,buttons:cb?[{t:'Rehberle başla',cls:'pri',fn:cb},{t:'Rehberi atla, oyna',fn:cb2}]:[{t:'Tamam',cls:'pri',fn:()=>{if(!workshop&&st&&!st.r.practice&&st.bitti&&st.sonucAc)st.sonucAc()}}]});
 const teacher=UfkoraKartlar.pide;
 const atolyeSt=()=>{const s=fresh({a:3,b:4});s.k=4;return s};
-U.init({tour,teacher,get busy(){return busy},start(){if(innerWidth<=760)U.$('#pIn').after(U.$('#say'));else U.$('.play').append(U.$('#say'));resize();
+U.init({tour,teacher,get busy(){return busy},start(){SES.bagla();sayKonum();
+  addEventListener('pointerup',durBas);addEventListener('pointercancel',durBas);addEventListener('blur',durBas);
+  U.$('.tools').addEventListener('click',e=>{if(e.target.closest('button')&&!e.target.closest('#bSes'))U.$('#modal').classList.remove('peek')},true);
+  addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;
+   if(e.key==='Escape'&&U.$('#modal').classList.contains('peek')){U.$('#modal').classList.remove('peek');return}
+   if(U.$('#modal').classList.contains('open')||document.querySelector('dialog[open]'))return;
+   const inInp=e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
+   if(inInp)return;
+   const k=e.key.toLowerCase();
+   if(k==='m'){SES.degistir();return}
+   if(busy||!st||st.bitti)return;
+   if(k==='enter'){if(e.target&&e.target.closest&&e.target.closest('button,a,input,textarea,select'))return;const g=U.$('#go');if(g&&!g.disabled){e.preventDefault();g.click()}return}
+   if(!workshop&&!st.r.rule&&!st.r.inv&&st.asama==='plan'&&(k==='1'||k==='2'||k==='3')){
+    const idx=+k-1;
+    if(st.tahmin==null){const b=U.$('#pIn').querySelectorAll('[data-t]')[idx];if(b&&!b.disabled){e.preventDefault();b.click()}}
+    else{const b=U.$('#pIn').querySelectorAll('[data-k]')[idx];if(b&&!b.disabled){e.preventDefault();b.click()}}}});
+  cv.addEventListener('click',e=>{if(!st||busy||st.phase!==3||!dilimNok.length)return;
+   const rc=cv.getBoundingClientRect(),x=e.clientX-rc.left,y=e.clientY-rc.top;
+   const hit=dilimNok.find(d=>x>=d.x-2&&x<=d.x+d.w+2&&y>=d.y-4&&y<=d.y+d.h+4);
+   if(hit){st.sayilan.has(hit.yer)?st.sayilan.delete(hit.yer):st.sayilan.add(hit.yer);SES.tik();draw()}});
+  cv.addEventListener('pointermove',e=>{if(!st||busy||st.phase!==3||!dilimNok.length)return cv.classList.remove('say-el');
+   const rc=cv.getBoundingClientRect(),x=e.clientX-rc.left,y=e.clientY-rc.top;
+   cv.classList.toggle('say-el',dilimNok.some(d=>x>=d.x-2&&x<=d.x+d.w+2&&y>=d.y-4&&y<=d.y+d.h+4))});
+  resize();
   if(!oku())return how(tour,()=>go(0));
   if(L>=R.length){st=fresh({a:3,b:4,bicak:[]});st.bitti=true;st.asama='pay';sync();draw();return bitir()}
   const b=L,y=starsTot;go(b);if(b||res.length)UfkoraOyun.devam({satir:`${R.length} siparişin ${b} tanesi bitti, ${y} yıldızın var. Sıradaki: ${b+1}. bölüm.`,devam(){},bastan:()=>yeniTur(tur)})},
  resize,how,reset(){yeniTur(tur)},get workshop(){return workshop},
- toggleMode(){workshop=!workshop;if(workshop){U.clk.stop();st=atolyeSt();U.story('Atölye: kendi siparişini ver.');sync();draw();U.say('Sayıları seç, makineyi çalıştır.','info')}else if(L>=R.length){st=fresh({a:3,b:4,bicak:[]});st.bitti=true;st.asama='pay';sync();draw();bitir()}else go(L)}});
+ toggleMode(){U.$('#modal').classList.remove('peek');clearTimeout(finTimer);finTimer=null;busy=false;workshop=!workshop;if(workshop){U.close();U.clk.stop();st=atolyeSt();U.story('Atölye: kendi siparişini ver.');sync();draw();U.say('Sayıları seç, makineyi çalıştır.','info')}else devamEt()}});
 }
 </script></body></html>
